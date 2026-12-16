@@ -1,3 +1,3 @@
 Error: upload failed: YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.
-[2026-12-16T21:19:12+00:00] Uploading trending-20261215-205011.mp4 -> publish at 2026-12-16T14:00:00-08:00 (America/Los_Angeles)
-[2026-12-16T21:19:13+00:00] Batch upload failed: YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.
+[2026-12-16T22:15:36+00:00] Uploading trending-20261215-205011.mp4 -> publish at 2026-12-16T16:00:00-08:00 (America/Los_Angeles)
+[2026-12-16T22:15:37+00:00] Batch upload failed: YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.
