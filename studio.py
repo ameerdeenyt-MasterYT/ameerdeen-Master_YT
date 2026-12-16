@@ -95,9 +95,9 @@ STYLES = {
         "category_id": "17",
         "motion_art": "human",
         "image_prefix": HUMAN_IMAGE_PREFIX,
-        "voice": "en-US-BrianNeural",
-        "edge_rate": "+30%",
-        "edge_pitch": "+5Hz",
+        "voice": "en-US-ChristopherNeural",
+        "edge_rate": "+60%",
+        "edge_pitch": "+15Hz",
         "prompt": (
             "Vertical 9:16 realistic AI football debate short in a meme style. Topic: {idea}. "
             "Real human football stars argue in a press room, then play in a packed stadium at night. "
@@ -130,9 +130,9 @@ STYLES = {
         "category_id": "25",
         "motion_art": "human",
         "image_prefix": HUMAN_IMAGE_PREFIX,
-        "voice": "en-US-AndrewNeural",
-        "edge_rate": "+25%",
-        "edge_pitch": "+5Hz",
+        "voice": "en-US-ChristopherNeural",
+        "edge_rate": "+60%",
+        "edge_pitch": "+15Hz",
         "captions": {"size": 70, "chars": 17},
         "prompt": (
             "Vertical 9:16 realistic news explainer short about today's trending topic. Topic: {idea}. "
