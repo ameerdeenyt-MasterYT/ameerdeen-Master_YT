@@ -626,6 +626,37 @@ def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100):
                 v += hamp * math.sin(two_pi * freq * mult * t)
             buf[s + k] += amp * env * v
 
+    if mood == "horror":
+        # Low drone, slow heartbeat and sparse eerie piano for the Roblox story.
+        for k in range(n):
+            t = k / sample_rate
+            lfo = 0.75 + 0.25 * math.sin(two_pi * 0.11 * t)
+            buf[k] += 0.16 * lfo * math.sin(two_pi * 55.0 * t)
+            buf[k] += 0.05 * lfo * math.sin(two_pi * 82.5 * t)
+        b = 0.0
+        while b < duration:
+            add_note(48.0, b, 0.22, 0.22, decay=16.0, harmonics=((1, 1.0), (2, 0.4)))
+            add_note(44.0, b + 0.18, 0.18, 0.14, decay=18.0, harmonics=((1, 1.0),))
+            b += 1.15
+        eerie = [220.0, 261.63, 329.63, 196.0, 174.61, 220.0, 293.66, 261.63]
+        t0 = 0.4
+        i = 0
+        while t0 < duration:
+            add_note(eerie[i % len(eerie)], t0, 2.4, 0.05, decay=1.1,
+                     harmonics=((1, 1.0), (2, 0.25), (3, 0.1)))
+            t0 += 1.9
+            i += 1
+        add_note(880.0, duration * 0.55, 2.0, 0.012, decay=0.8, harmonics=((1, 1.0),))
+        peak = max((abs(v) for v in buf), default=1.0) or 1.0
+        scale = 0.7 / peak
+        pcm = array("h", (int(max(-1.0, min(1.0, v * scale)) * 32767) for v in buf))
+        with wave.open(str(out_wav), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sample_rate)
+            w.writeframes(pcm.tobytes())
+        return
+
     beat = 0.62
     eighth = beat / 2.0
     bar_len = eighth * 8.0

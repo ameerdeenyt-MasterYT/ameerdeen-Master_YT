@@ -57,17 +57,17 @@ STYLES = {
         "category_id": "20",
         "motion_art": "roblox",
         "image_prefix": ROBLOX_IMAGE_PREFIX,
-        "voice": "en-US-GuyNeural",
-        "edge_rate": "+75%",
+        "voice": "en-US-ChristopherNeural",
+        "edge_rate": "+60%",
         "edge_pitch": "+15Hz",
-        "music": "classical",
+        "music": "horror",
         "captions": {"size": 76, "chars": 15},
         "prompt": (
             "Vertical 9:16 Roblox-style animated story short in the viral 'In this town' format. "
             "Blocky Roblox characters, bright colorful low-poly suburban town, dramatic plot twist. "
             "A fast young male narrator says: \"In this town, {idea}\". "
             "Fast pacing, expressive Roblox faces, cinematic Roblox camera angles, sound effects, "
-            "soft classical music in the background. No text overlays, no watermarks."
+            "eerie horror music in the background. No text overlays, no watermarks."
         ),
         "title": "In this town... {short} 😱 #roblox #shorts",
         "description": "In this town, {idea}\n\nMore Roblox stories every day! Follow for part 2 🎮\n#roblox #shorts #robloxstories",
