@@ -1,0 +1,2 @@
+# Your own prompts for the 18:00 trending topic videos (real humans). One per line.
+# Used first, in order, before today's Google News headline. Write a full simple topic line.

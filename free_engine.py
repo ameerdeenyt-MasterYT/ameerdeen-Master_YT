@@ -1,0 +1,1081 @@
+#!/usr/bin/env python3
+"""free_engine.py - make a short video for free, with no API key.
+
+How it works:
+  1. A free text service (text.pollinations.ai, no account) writes 4 short lines.
+     If it fails, a built-in script is used.
+  2. A free image service (image.pollinations.ai, no account) draws one picture
+     per line. It allows about 1 picture per 45 seconds.
+  3. The Mac's built-in voice ("say") reads the script.
+  4. ffmpeg (from the local .vendor folder) joins the pictures with a zoom
+     effect and the voice into a 9:16 MP4.
+
+The free image service adds a small watermark to each picture.
+"""
+
+import base64
+from array import array
+import json
+import math
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import wave
+from pathlib import Path
+
+import channel
+
+ROOT = Path(__file__).resolve().parent
+VENDOR_DIR = ROOT / ".vendor"
+TEXT_URL = "https://text.pollinations.ai/"
+IMAGE_URL = "https://image.pollinations.ai/prompt/"
+USER_AGENT = "mychannel/1.0"
+
+
+# --------------------------------------------------------------------------
+# ffmpeg
+# --------------------------------------------------------------------------
+
+def ffmpeg_exe():
+    if str(VENDOR_DIR) not in sys.path:
+        sys.path.insert(0, str(VENDOR_DIR))
+    try:
+        import imageio_ffmpeg
+    except ImportError:
+        raise channel.ChannelError(
+            "ffmpeg is not installed. Run: python3 -m pip install --target .vendor imageio-ffmpeg"
+        )
+    exe = Path(imageio_ffmpeg.get_ffmpeg_exe())
+    if not exe.exists():
+        raise channel.ChannelError(
+            "ffmpeg file is missing. Run: python3 -m pip install --target .vendor imageio-ffmpeg"
+        )
+    return str(exe)
+
+
+# --------------------------------------------------------------------------
+# Free web services (no account, no key)
+# --------------------------------------------------------------------------
+
+def _http_get(url, timeout=90):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.headers, resp.read()
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read()
+        except Exception:
+            body = b""
+        return e.code, e.headers, body
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        raise channel.ChannelError(f"Free service network error: {e}")
+
+
+def fetch_script(prompt):
+    """Ask the free text service for a short script. Returns plain text."""
+    url = TEXT_URL + urllib.parse.quote(prompt, safe="")
+    status, headers, body = _http_get(url, timeout=45)
+    if status in (402, 429):
+        wait = headers.get("Retry-After") if headers else None
+        raise channel.ChannelError(f"free text service is busy (HTTP {status}, retry after {wait}s)")
+    if status != 200:
+        raise channel.ChannelError(f"free text service error (HTTP {status})")
+    return body.decode("utf-8", "replace").strip()
+
+
+def parse_script(text, min_lines=4, max_lines=4):
+    """Clean the model reply into a list of short narration lines."""
+    lines = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        line = re.sub(r"^\s*(?:[-*\u2022]|\d+[\.\)])\s*", "", line)
+        line = line.strip().strip('"').strip("'").strip()
+        if not line:
+            continue
+        if len(line) > 220:
+            line = line[:220].rsplit(" ", 1)[0]
+        lines.append(line)
+        if len(lines) >= max_lines:
+            break
+    if len(lines) < min_lines:
+        return None
+    return lines
+
+
+def fetch_image(prompt, dest, width, height, seed, attempts=3):
+    """Download one generated picture to dest. Waits on busy replies."""
+    params = urllib.parse.urlencode({
+        "width": width, "height": height, "seed": seed, "nologo": "true",
+    })
+    url = f"{IMAGE_URL}{urllib.parse.quote(prompt, safe='')}?{params}"
+    last_error = "no response"
+    for _ in range(attempts):
+        status, headers, body = _http_get(url, timeout=150)
+        ctype = ""
+        if headers is not None:
+            try:
+                ctype = (headers.get("Content-Type") or "").lower()
+            except Exception:
+                ctype = ""
+        if status == 200 and ctype.startswith("image/") and len(body) > 1000:
+            dest.write_bytes(body)
+            return
+        last_error = f"HTTP {status}"
+        if status in (402, 429, 500, 502, 503):
+            wait = None
+            if headers is not None:
+                try:
+                    wait = float(headers.get("Retry-After"))
+                except Exception:
+                    wait = None
+            wait = 46 if wait is None else min(max(wait, 5), 120)
+            channel.log(f"Free image service is busy ({last_error}). Waiting {int(wait)}s...")
+            time.sleep(wait)
+            continue
+        raise channel.ChannelError(
+            f"Free image service error ({last_error}): {body[:160].decode('utf-8', 'replace')}"
+        )
+    raise channel.ChannelError(f"Free image service did not return an image ({last_error}).")
+
+
+# --------------------------------------------------------------------------
+# Agnes AI free image + image-to-video (optional; needs AGNES_API_KEY in .env)
+# --------------------------------------------------------------------------
+
+AGNES_BASE = "https://apihub.agnes-ai.com"
+AGNES_DEFAULT_IMAGE_MODEL = "agnes-image-2.5-flash"
+AGNES_DEFAULT_VIDEO_MODEL = "agnes-video-2.5-flash"
+_agnes_last_create = [0.0]
+
+
+def _load_dotenv():
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):]
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def agnes_api_key():
+    _load_dotenv()
+    return (os.environ.get("AGNES_API_KEY") or "").strip()
+
+
+def _agnes_call(method, url, key, payload=None, timeout=120, raw=False):
+    headers = {"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT}
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read()
+            if raw:
+                return resp.status, body
+            try:
+                return resp.status, json.loads(body.decode("utf-8", "replace"))
+            except ValueError:
+                return resp.status, {"detail": body[:300].decode("utf-8", "replace")}
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read()
+        except Exception:
+            body = b""
+        if raw:
+            return e.code, body
+        try:
+            return e.code, json.loads(body.decode("utf-8", "replace"))
+        except ValueError:
+            return e.code, {"detail": body[:300].decode("utf-8", "replace")}
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        raise channel.ChannelError(f"Agnes AI network error: {e}")
+
+
+def agnes_image(prompt, dest, width, height, free_cfg):
+    """Draw one picture with the free Agnes image model. Raises ChannelError on failure."""
+    key = agnes_api_key()
+    if not key:
+        raise channel.ChannelError("AGNES_API_KEY is not set in .env")
+    model = str(free_cfg.get("agnes_image_model") or AGNES_DEFAULT_IMAGE_MODEL)
+    url = f"{AGNES_BASE}/v1/images/generations"
+    sizes = [f"{width}x{height}", "1024x1792", "1024x1024"]
+    last = "no response"
+    for size in sizes:
+        status = 0
+        data = {}
+        for attempt in range(3):
+            try:
+                status, data = _agnes_call("POST", url, key, {
+                    "model": model, "prompt": prompt, "n": 1, "size": size,
+                }, timeout=75)
+            except channel.ChannelError as e:
+                last = str(e)
+                wait = 5 * (attempt + 1)
+                channel.log(f"Agnes image network problem ({last}). Waiting {wait}s, then retry...")
+                time.sleep(wait)
+                status = 0
+                data = {}
+                continue
+            if status == 429 or status in (500, 502, 503, 504):
+                wait = 8 * (attempt + 1)
+                channel.log(f"Agnes image is busy (HTTP {status}). Waiting {wait}s...")
+                last = f"HTTP {status}"
+                time.sleep(wait)
+                continue
+            break
+        if status == 0:
+            raise channel.ChannelError(f"Agnes image failed after retries ({last})")
+        if status != 200 or not isinstance(data, dict):
+            last = f"HTTP {status}: {str(data)[:160]}"
+            if status in (400, 422):
+                continue
+            raise channel.ChannelError(f"Agnes image failed ({last})")
+        items = data.get("data") or []
+        if not items:
+            last = "no image in reply"
+            continue
+        item = items[0]
+        if item.get("url"):
+            req = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    dest.write_bytes(r.read())
+            except (urllib.error.URLError, OSError, TimeoutError) as e:
+                raise channel.ChannelError(f"Could not download Agnes image: {e}")
+            return
+        if item.get("b64_json"):
+            dest.write_bytes(base64.b64decode(item["b64_json"]))
+            return
+        last = "reply has no url or b64_json"
+    raise channel.ChannelError(f"Agnes image failed ({last})")
+
+
+def _upload_public_image(path):
+    """Put a local picture on a free public file host so Agnes can read it."""
+    for cmd in (
+        ["curl", "-sS", "--max-time", "90", "-F", "reqtype=fileupload",
+         "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
+        ["curl", "-sS", "--max-time", "90", "-F", f"file=@{path}", "https://0x0.st"],
+    ):
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        except (OSError, subprocess.SubprocessError):
+            continue
+        out = (proc.stdout or "").strip()
+        if out.startswith("http://") or out.startswith("https://"):
+            return out.splitlines()[0].strip()
+    return ""
+
+
+def motion_prompt(description, human=False):
+    """Prompt that tells the video model how to move the characters in a scene."""
+    if human:
+        return (
+            f"Animate this vertical realistic live-action scene with real humans: {description}. "
+            "The real people move naturally and clearly: bodies shift, they walk or turn, "
+            "heads and arms move, faces change expression and mouths move as if talking. "
+            "Background, lights and camera move slightly. "
+            "Keep the same people, faces, clothes, realistic photo style, colours and setting as the picture. "
+            "Photorealistic real humans only. No Roblox, no blocky bodies, no cartoon, "
+            "no text, no captions, no watermark."
+        )
+    return (
+        f"Animate this vertical Roblox 3D animated story scene: {description}. "
+        "The Roblox characters move naturally and clearly: bodies shift, they walk or turn, "
+        "heads and arms move, faces change expression and mouths move as if talking. "
+        "Fog, lights and background move slightly and the camera pushes in slowly. "
+        "Keep the same Roblox characters, blocky Roblox style, colours and setting as the picture. "
+        "No text, no captions, no watermark."
+    )
+
+
+def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
+    """Turn one picture into a moving clip with the free Agnes video model.
+    Saves the MP4 to out_mp4. Raises ChannelError on failure."""
+    key = agnes_api_key()
+    if not key:
+        raise channel.ChannelError("AGNES_API_KEY is not set in .env")
+    model = str(free_cfg.get("agnes_video_model") or AGNES_DEFAULT_VIDEO_MODEL)
+    seconds = max(4, min(12, int(seconds)))
+    raw = Path(image_path).read_bytes()
+    mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
+    data_uri = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+    public_url = [""]
+
+    def frame_ref(use_public):
+        if not use_public:
+            return data_uri
+        if not public_url[0]:
+            public_url[0] = _upload_public_image(image_path)
+        if not public_url[0]:
+            raise channel.ChannelError("could not upload the picture to a free public host")
+        return public_url[0]
+
+    attempts = [("keyframe", False), ("keyframe", True)]
+    video_id = ""
+    mode_used = attempts[0][0]
+    last = "no response"
+    create_url = f"{AGNES_BASE}/v1/videos"
+    create_timeout = float(free_cfg.get("video_create_timeout_seconds", 600) or 600)
+    create_deadline = time.time() + create_timeout
+    gap = float(free_cfg.get("video_create_gap_seconds", 62) or 0)
+    variant = 0
+    while not video_id and variant < len(attempts):
+        mode, use_public = attempts[variant]
+        try:
+            ref = frame_ref(use_public)
+        except channel.ChannelError as e:
+            last = str(e)
+            variant += 1
+            continue
+        payload = {
+            "model": model, "prompt": prompt, "mode": mode,
+            "first_frame": ref, "seconds": str(seconds),
+            "size": "720P", "n": 1,
+        }
+        # keyframe mode follows the input picture, so it must not send aspect_ratio
+        if mode != "keyframe":
+            payload["aspect_ratio"] = "9:16"
+        retry_wait = 25
+        while True:
+            # the free video model allows about 1 new task a minute
+            wait_left = gap - (time.time() - _agnes_last_create[0])
+            if _agnes_last_create[0] and wait_left > 0:
+                time.sleep(wait_left)
+            _agnes_last_create[0] = time.time()
+            status, data = _agnes_call("POST", create_url, key, payload, timeout=120)
+            code = str(data.get("code") or "") if isinstance(data, dict) else ""
+            if status in (200, 201) and isinstance(data, dict):
+                video_id = str(data.get("video_id") or data.get("id") or data.get("task_id") or "")
+                if video_id:
+                    mode_used = mode
+                    break
+                last = f"no video id in reply: {str(data)[:160]}"
+                channel.log(f"Agnes video attempt ({mode}, public image={use_public}) failed: {last}")
+                variant += 1
+                break
+            if status in (429, 502, 503, 504) or code == "video_queue_full":
+                last = f"HTTP {status} {code or 'busy'}".strip()
+                if time.time() + retry_wait > create_deadline:
+                    variant = len(attempts)
+                    break
+                channel.log(f"Agnes video is busy ({last}). Waiting {retry_wait}s, then retry...")
+                time.sleep(retry_wait)
+                retry_wait = min(90, int(retry_wait * 1.5))
+                continue
+            last = f"HTTP {status} ({mode}, public image={use_public}): {str(data)[:200]}"
+            channel.log(f"Agnes video attempt failed: {last}")
+            variant += 1
+            break
+    if not video_id:
+        raise channel.ChannelError(f"Agnes video task failed: {last}")
+    channel.log(f"Agnes video task {video_id} created ({mode_used}); waiting for the clip...")
+
+    poll_url = (f"{AGNES_BASE}/agnesapi?video_id={urllib.parse.quote(video_id)}"
+                f"&model_name={urllib.parse.quote(model)}")
+    timeout = float(free_cfg.get("video_timeout_seconds", 900) or 900)
+    poll = max(1.0, float(free_cfg.get("video_poll_seconds", 3) or 3))
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        status, data = _agnes_call("GET", poll_url, key, timeout=60)
+        if status == 200 and isinstance(data, dict):
+            state = str(data.get("status") or "").lower()
+            if state == "completed":
+                url = data.get("url") or ""
+                if not url:
+                    raise channel.ChannelError("Agnes video completed but gave no url")
+                req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                try:
+                    with urllib.request.urlopen(req, timeout=300) as r, open(out_mp4, "wb") as f:
+                        shutil.copyfileobj(r, f, 1024 * 1024)
+                except (urllib.error.URLError, OSError, TimeoutError) as e:
+                    raise channel.ChannelError(f"Could not download animated clip: {e}")
+                if not out_mp4.exists() or out_mp4.stat().st_size < 1000:
+                    raise channel.ChannelError("Animated clip download was empty")
+                return
+            if state in ("failed", "error", "cancelled"):
+                raise channel.ChannelError(f"Agnes video failed: {data.get('error') or data}")
+        elif status in (400, 401, 403, 404):
+            raise channel.ChannelError(f"Agnes video status error (HTTP {status}): {str(data)[:160]}")
+        time.sleep(poll)
+    raise channel.ChannelError("Agnes video timed out")
+
+
+# --------------------------------------------------------------------------
+# Narration script and voice
+# --------------------------------------------------------------------------
+
+def narration_text(style, idea):
+    ctx = {"idea": idea, "Idea": idea[:1].upper() + idea[1:]}
+    lines = []
+    for template in style.get("narration", []):
+        try:
+            lines.append(template.format(**ctx))
+        except (KeyError, ValueError, IndexError) as e:
+            raise channel.ChannelError(f"custom_style narration has a bad placeholder: {e}")
+    if not lines:
+        raise channel.ChannelError("This style has no narration lines.")
+    return lines
+
+
+def build_story(style, idea):
+    """Build the scene list for a style that has a 7-scene story template.
+    Returns a list of {"image", "line"} dicts, or None if the style has no story."""
+    story = style.get("story")
+    if not story:
+        return None
+    ctx = {"idea": idea, "Idea": idea[:1].upper() + idea[1:]}
+    out = []
+    for i, scene in enumerate(story):
+        try:
+            image = str(scene["image"]).format(**ctx)
+            line = str(scene["line"]).format(**ctx)
+        except (KeyError, ValueError, IndexError) as e:
+            raise channel.ChannelError(f"custom_style story scene {i + 1} has a bad placeholder: {e}")
+        out.append({"image": image, "line": line})
+    return out
+
+
+def planned_script(cfg, style, idea):
+    """Script for dry runs (no network). Returns (lines, note)."""
+    story = build_story(style, idea)
+    if story:
+        return [s["line"] for s in story], f"{len(story)}-scene story"
+    if cfg["free"].get("use_ai_script", True) and style.get("script_prompt"):
+        return narration_text(style, idea), "built-in sample; a real run asks the free AI text service first"
+    return narration_text(style, idea), "built-in"
+
+
+def make_script(cfg, style, idea):
+    """Try the free AI text service first, then fall back to built-in lines."""
+    fallback = narration_text(style, idea)
+    free_cfg = cfg["free"]
+    if not free_cfg.get("use_ai_script", True) or not style.get("script_prompt"):
+        return fallback
+    try:
+        prompt = style["script_prompt"].format(idea=idea, Idea=idea[:1].upper() + idea[1:])
+    except (KeyError, ValueError, IndexError) as e:
+        raise channel.ChannelError(f"custom_style script_prompt has a bad placeholder: {e}")
+    try:
+        text = fetch_script(prompt)
+    except channel.ChannelError as e:
+        channel.log(f"AI script failed ({e}); using the built-in script.")
+        return fallback
+    lines = parse_script(text)
+    if not lines:
+        channel.log("AI script was not usable; using the built-in script.")
+        return fallback
+    return [l.replace("<", "").replace(">", "") for l in lines]
+
+
+def is_edge_voice(voice):
+    """True for free Microsoft Edge online voices like en-US-GuyNeural."""
+    return "-" in voice and voice.endswith("Neural")
+
+
+def edge_voice(text, out_wav, voice, rate_str, pitch_str, ffmpeg):
+    """Free online voice from edge-tts (no key, works on Mac and Linux)."""
+    if str(VENDOR_DIR) not in sys.path:
+        sys.path.insert(0, str(VENDOR_DIR))
+    try:
+        import asyncio
+        import edge_tts
+    except ImportError:
+        raise channel.ChannelError("edge-tts is not installed in .vendor")
+    mp3 = Path(str(out_wav) + ".mp3")
+
+    async def run():
+        comm = edge_tts.Communicate(text, voice, rate=rate_str, pitch=pitch_str)
+        await comm.save(str(mp3))
+
+    try:
+        asyncio.run(run())
+    except Exception as e:
+        try:
+            mp3.unlink()
+        except OSError:
+            pass
+        raise channel.ChannelError(f"edge-tts failed: {e}")
+    if not mp3.exists() or mp3.stat().st_size < 500:
+        raise channel.ChannelError("edge-tts returned an empty file")
+    proc = subprocess.run(
+        [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp3),
+         "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav)],
+        capture_output=True, text=True,
+    )
+    try:
+        mp3.unlink()
+    except OSError:
+        pass
+    if proc.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 100:
+        raise channel.ChannelError(f"edge-tts audio convert failed: {(proc.stderr or '')[:200]}")
+
+
+def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100):
+    """Write a soft original piano-and-strings music bed (no copyright) as WAV.
+
+    Calm minor key arpeggio with a quiet pad and bass, about 80 beats a minute.
+    """
+    n = int(max(1.0, float(duration)) * sample_rate)
+    buf = array("f", [0.0]) * n
+    two_pi = 2.0 * math.pi
+
+    def add_note(freq, start, length, amp, decay=4.0, harmonics=((1, 1.0), (2, 0.3))):
+        s = int(start * sample_rate)
+        if s >= n or freq <= 0:
+            return
+        ln = min(int(length * sample_rate), n - s)
+        attack = max(1, int(0.012 * sample_rate))
+        for k in range(ln):
+            t = k / sample_rate
+            env = math.exp(-decay * t)
+            if k < attack:
+                env *= k / attack
+            v = 0.0
+            for mult, hamp in harmonics:
+                v += hamp * math.sin(two_pi * freq * mult * t)
+            buf[s + k] += amp * env * v
+
+    beat = 0.62
+    eighth = beat / 2.0
+    bar_len = eighth * 8.0
+    # chord = (bass frequency, [chord tones from low to high])
+    chords = [
+        (55.00, [110.00, 220.00, 261.63, 329.63, 440.00]),   # A minor
+        (43.65, [87.31, 174.61, 220.00, 261.63, 349.23]),    # F major
+        (65.41, [130.81, 261.63, 329.63, 392.00, 523.25]),   # C major
+        (49.00, [98.00, 196.00, 246.94, 293.66, 392.00]),    # G major
+    ]
+    arp = [1, 2, 3, 4, 3, 2, 4, 3]
+    loop_len = bar_len * len(chords)
+    loops = int(math.ceil((duration + 1.0) / loop_len))
+    for loop in range(loops):
+        t0 = loop * loop_len
+        for bar, (bass, tones) in enumerate(chords):
+            bar_start = t0 + bar * bar_len
+            add_note(bass, bar_start, bar_len, 0.11, decay=1.6, harmonics=((1, 1.0),))
+            for tone in tones[1:]:
+                add_note(tone, bar_start, bar_len * 1.05, 0.022, decay=0.25, harmonics=((1, 1.0),))
+            for step, idx in enumerate(arp):
+                note_start = bar_start + step * eighth
+                accent = 1.0 if step in (0, 4) else 0.72
+                add_note(tones[idx], note_start, eighth * 2.4, 0.085 * accent, decay=4.6)
+    peak = max((abs(v) for v in buf), default=1.0) or 1.0
+    scale = 0.7 / peak
+    pcm = array("h", (int(max(-1.0, min(1.0, v * scale)) * 32767) for v in buf))
+    with wave.open(str(out_wav), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sample_rate)
+        w.writeframes(pcm.tobytes())
+
+
+def make_voice(voice, rate, text, out_wav):
+    cmd = [
+        "say", "-v", voice, "-r", str(rate),
+        "--data-format=LEI16@44100", "-o", str(out_wav), text,
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+    except FileNotFoundError:
+        raise channel.ChannelError(
+            "The 'say' voice command was not found. The free engine needs a Mac."
+        )
+    if proc.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 100:
+        msg = (proc.stderr or proc.stdout or "").strip()
+        raise channel.ChannelError(
+            f"Voice generation failed ({msg or 'unknown error'}). "
+            f"Check free.voice in settings.json; try Daniel, Samantha or Karen."
+        )
+
+
+def wav_duration(path):
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def concat_wavs(parts, gaps, out_wav):
+    """Join voice WAV files with silent pauses between them."""
+    with wave.open(str(parts[0]), "rb") as w0:
+        params = (w0.getnchannels(), w0.getsampwidth(), w0.getframerate())
+    out = wave.open(str(out_wav), "wb")
+    try:
+        out.setnchannels(params[0])
+        out.setsampwidth(params[1])
+        out.setframerate(params[2])
+        for idx, part in enumerate(parts):
+            with wave.open(str(part), "rb") as w:
+                if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != params:
+                    raise channel.ChannelError("Voice files have different formats.")
+                out.writeframes(w.readframes(w.getnframes()))
+            gap = gaps[idx] if idx < len(gaps) else 0.0
+            if gap > 0:
+                out.writeframes(b"\x00" * int(params[2] * gap) * params[0] * params[1])
+    finally:
+        out.close()
+
+
+# --------------------------------------------------------------------------
+# Render
+# --------------------------------------------------------------------------
+
+def media_duration(ffmpeg, path):
+    """Length of a media file in seconds (0 when unknown)."""
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-i", str(path)],
+            capture_output=True, text=True,
+        )
+    except OSError:
+        return 0.0
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", proc.stderr or "")
+    if not m:
+        return 0.0
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+
+def render_video(ffmpeg, images, durations, audio_path, out_path, width, height, fps):
+    """Join still pictures (with a slow zoom) and one voice track into an MP4."""
+    entries = [("image", img) for img in images]
+    render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps)
+
+
+def caption_font():
+    """Path of a bold font for on-screen captions (macOS first, then Linux)."""
+    for p in (
+        "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/Library/Fonts/Arial Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    ):
+        if Path(p).exists():
+            return p
+    return ""
+
+
+def caption_chunks(lines, durations, max_chars=15, max_words=4):
+    """Split each narration line into short caption chunks timed to its voice.
+    Returns a list of (start, end, upper_text, color)."""
+    events = []
+    t0 = 0.0
+    for line, dur in zip(lines, durations):
+        words = " ".join(str(line).split()).split(" ")
+        chunks = []
+        cur = ""
+        for w in words:
+            if cur and (len(cur) + 1 + len(w) > max_chars or len(cur.split(" ")) >= max_words):
+                chunks.append(cur)
+                cur = w
+            else:
+                cur = (cur + " " + w).strip()
+        if cur:
+            chunks.append(cur)
+        if not chunks:
+            t0 += dur
+            continue
+        voice = max(0.4, float(dur) - 0.15)
+        weights = [max(1, len(c.replace(" ", ""))) for c in chunks]
+        total_w = float(sum(weights))
+        cursor = t0
+        for i, (c, w) in enumerate(zip(chunks, weights)):
+            length = voice * w / total_w
+            color = "yellow" if i == len(chunks) - 1 and len(chunks) > 1 else "white"
+            events.append((cursor, cursor + length, c.upper(), color))
+            cursor += length
+        t0 += float(dur)
+    return events
+
+
+def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
+                 music_path=None, music_volume=0.16, music_twist_volume=0.26,
+                 caption_events=None, caption_size=66):
+    """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
+
+    Video clips are slowed up to 1.6x and then held on the last frame so they
+    exactly cover the voice line of their scene. If music_path is given, that
+    music bed is mixed softly under the voice and gets a little louder near the end.
+    """
+    if len(entries) != len(durations):
+        raise channel.ChannelError("Scene list and duration list have different lengths.")
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
+    sw, sh = int(width * 1.25), int(height * 1.25)
+    filters = []
+    labels = []
+    for i, ((kind, path), dur) in enumerate(zip(entries, durations)):
+        if kind == "video":
+            cmd += ["-i", str(path)]
+            clip_len = media_duration(ffmpeg, path)
+            factor = 1.0
+            if 0.2 < clip_len < dur:
+                factor = min(dur / clip_len, 1.6)
+            filters.append(
+                f"[{i}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
+                f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+                f"crop={width}:{height},fps={fps},"
+                f"tpad=stop_mode=clone:stop_duration={dur:.3f},"
+                f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
+            )
+        else:
+            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
+            if i % 2 == 0:
+                zoom = "min(1.0+0.0012*on,1.18)"
+            else:
+                zoom = "max(1.18-0.0012*on,1.0)"
+            if i % 3 == 0:
+                pan_x = "iw/2-(iw/zoom/2)"
+            elif i % 3 == 1:
+                pan_x = "(iw-iw/zoom)*min(on/900,1)"
+            else:
+                pan_x = "(iw-iw/zoom)*(1-min(on/900,1))"
+            filters.append(
+                f"[{i}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
+                f"crop={sw}:{sh},"
+                f"zoompan=z='{zoom}':x='{pan_x}':y='ih/2-(ih/zoom/2)':"
+                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
+            )
+        labels.append(f"[v{i}]")
+    audio_index = len(entries)
+    cmd += ["-i", str(audio_path)]
+    filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vout]")
+    vlabel = "vout"
+    font = caption_font() if caption_events else ""
+    if caption_events and font:
+        cap_dir = Path(out_path).parent
+        for idx, event in enumerate(caption_events):
+            start, end, text, color = event
+            tf = cap_dir / f"cap{idx}.txt"
+            tf.write_text(text, encoding="utf-8")
+            safe_font = font.replace("\\", "/").replace(":", "\\:")
+            safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
+            nxt = f"capv{idx}"
+            filters.append(
+                f"[{vlabel}]drawtext=fontfile='{safe_font}':textfile='{safe_tf}':"
+                f"fontsize={int(caption_size)}:fontcolor={color}:borderw=7:bordercolor=black:"
+                f"shadowx=3:shadowy=3:shadowcolor=black@0.55:"
+                f"x=(w-text_w)/2:y=(h-text_h)*0.58:line_spacing=8:text_align=C:"
+                f"enable='between(t,{start:.2f},{end:.2f})'[{nxt}]"
+            )
+            vlabel = nxt
+
+    total = sum(durations)
+    if music_path:
+        music_index = len(entries) + 1
+        cmd += ["-i", str(music_path)]
+        twist = total * 0.72
+        fade_out = max(0.0, total - 2.0)
+        filters.append(
+            f"[{audio_index}:a]apad=pad_dur=0.5,atrim=0:{total:.3f},asetpts=PTS-STARTPTS[va]"
+        )
+        filters.append(
+            f"[{music_index}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
+            f"volume='if(gt(t,{twist:.2f}),{music_twist_volume},{music_volume})':eval=frame,"
+            f"afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out:.3f}:d=2[ma]"
+        )
+        filters.append(
+            "[va][ma]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
+        )
+        audio_args = ["-map", f"[{vlabel}]", "-map", "[aout]"]
+    else:
+        audio_args = ["-map", f"[{vlabel}]", "-map", f"{audio_index}:a",
+                      "-af", f"apad=pad_dur=0.5,atrim=0:{total:.3f}"]
+    cmd += [
+        "-filter_complex", ";".join(filters),
+    ] + audio_args + [
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-pix_fmt", "yuv420p", "-r", str(fps),
+        "-c:a", "aac", "-b:a", "160k",
+        "-t", f"{total:.3f}",
+        "-movflags", "+faststart",
+        str(out_path),
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 1000:
+        raise channel.ChannelError(f"ffmpeg failed: {(proc.stderr or '').strip()[:400]}")
+
+
+# --------------------------------------------------------------------------
+# Collage check
+# --------------------------------------------------------------------------
+
+def looks_like_collage(ffmpeg, path):
+    """True when the free picture has stacked panels (a storyboard/collage).
+
+    The free image model sometimes draws 2-4 panels in one picture. That shows
+    up as a full-width cut between rows, or a flat separator row, inside the
+    image. Real single pictures do not have that.
+    """
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-v", "error", "-i", str(path), "-vf", "scale=72:128",
+             "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+            capture_output=True,
+        )
+    except OSError:
+        return False
+    raw = proc.stdout
+    w, h = 72, 128
+    if len(raw) != w * h:
+        return False
+    rows = [raw[r * w:(r + 1) * w] for r in range(h)]
+
+    def std(row):
+        mean = sum(row) / w
+        return (sum((v - mean) ** 2 for v in row) / w) ** 0.5
+
+    def mad(a, b):
+        return sum(abs(x - y) for x, y in zip(a, b)) / w
+
+    stds = [std(r) for r in rows]
+    for r in range(int(h * 0.10), int(h * 0.90)):
+        a, b = rows[r - 1], rows[r]
+        diff = mad(a, b)
+        if diff <= 12:
+            continue
+        frac = sum(1 for x, y in zip(a, b) if abs(x - y) > 18) / w
+        if frac >= 0.9:
+            return True
+        if frac >= 0.5 and (stds[r - 1] < 5 or stds[r] < 5):
+            return True
+    return False
+
+
+# --------------------------------------------------------------------------
+# Main entry
+# --------------------------------------------------------------------------
+
+def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
+    """Make one free video and save it to dest_path. Returns info about it.
+
+    If images_dir is given, scene pictures are read from that folder (scene1.jpg ...)
+    instead of asking the free web picture service.
+    """
+    free_cfg = cfg["free"]
+    ffmpeg = ffmpeg_exe()
+    human = style.get("motion_art") == "human"
+    voice = str(style.get("voice") or free_cfg.get("voice", "Daniel"))
+    rate = int(free_cfg.get("rate", 180))
+    edge_rate = str(style.get("edge_rate") or free_cfg.get("edge_rate", "+25%"))
+    edge_pitch = str(style.get("edge_pitch") or free_cfg.get("edge_pitch", "+5Hz"))
+    img_w = int(free_cfg.get("image_width", 720))
+    img_h = int(free_cfg.get("image_height", 1280))
+    out_w = int(free_cfg.get("video_width", 1080))
+    out_h = int(free_cfg.get("video_height", 1920))
+    fps = int(free_cfg.get("fps", 30))
+    gap = max(0, int(free_cfg.get("image_gap_seconds", 46)))
+
+    work = Path(tempfile.mkdtemp(prefix="mychannel-free-"))
+    try:
+        story = build_story(style, idea)
+        if story:
+            lines = [s["line"] for s in story]
+            descriptions = [s["image"] for s in story]
+        else:
+            lines = make_script(cfg, style, idea)
+            scenes = style.get("scenes") or []
+            if scenes:
+                ctx = {"idea": idea, "Idea": idea[:1].upper() + idea[1:]}
+                try:
+                    scenes = [s.format(**ctx) for s in scenes]
+                except (KeyError, ValueError, IndexError) as e:
+                    raise channel.ChannelError(f"custom_style scenes has a bad placeholder: {e}")
+            descriptions = scenes if scenes else [l[:140] for l in lines]
+        n_scenes = len(descriptions)
+        channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
+
+        wav = work / "voice.wav"
+
+        def speak(text, part):
+            if is_edge_voice(voice):
+                try:
+                    edge_voice(text, part, voice, edge_rate, edge_pitch, ffmpeg)
+                    return
+                except channel.ChannelError as e:
+                    channel.log(f"Online voice failed ({e}); using the Mac voice.")
+            make_voice(free_cfg.get("voice_fallback", "Daniel"), rate, text, part)
+
+        if len(lines) == n_scenes:
+            pause = float(free_cfg.get("scene_pause_seconds", 0.8))
+            tail = 0.5
+            parts = []
+            gaps = []
+            durations = []
+            for i, line in enumerate(lines):
+                part = work / f"voice{i + 1}.wav"
+                speak(line, part)
+                gap_i = pause if i < len(lines) - 1 else tail
+                parts.append(part)
+                gaps.append(gap_i)
+                durations.append(wav_duration(part) + gap_i)
+            concat_wavs(parts, gaps, wav)
+            music = work / "music.wav"
+            total = sum(durations)
+            music_path = None
+            if style.get("music"):
+                channel.log("Making the classical music bed...")
+                make_music_bed(total + 0.3, music, mood=str(style["music"]))
+                music_path = music
+        else:
+            speak(" ".join(lines), wav)
+            total = wav_duration(wav) + 0.5
+            weights = [1] * n_scenes
+            wsum = float(sum(weights))
+            durations = [total * w / wsum for w in weights]
+            music_path = None
+            if style.get("music"):
+                channel.log("Making the classical music bed...")
+                music = work / "music.wav"
+                make_music_bed(total + 0.3, music, mood=str(style["music"]))
+                music_path = music
+
+        key = agnes_api_key()
+        img_style = style.get("image_style", "")
+        img_prefix = style.get("image_prefix") or (
+            "Vertical 9:16 photorealistic live-action photo" if human
+            else "Vertical 9:16 Roblox 3D animation movie still"
+        )
+        no_roblox = (
+            "Real human people only, photorealistic, no Roblox, no blocky body, no cartoon."
+            if human else "Roblox 3D animation style."
+        )
+        images = []
+        if images_dir:
+            folder = Path(images_dir)
+            if not folder.is_dir():
+                raise channel.ChannelError(f"Images folder not found: {folder}")
+
+            def scene_num(p):
+                m = re.search(r"(\d+)", p.stem)
+                return int(m.group(1)) if m else 0
+
+            files = sorted(
+                [p for p in folder.iterdir()
+                 if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")],
+                key=scene_num,
+            )
+            if len(files) < len(descriptions):
+                raise channel.ChannelError(
+                    f"{folder} has {len(files)} picture(s), but this story needs {len(descriptions)}. "
+                    f"Name them scene1.jpg ... scene{len(descriptions)}.jpg"
+                )
+            images = files[:len(descriptions)]
+            channel.log(f"Using {len(images)} pictures from {folder} (no web picture service)")
+        else:
+            use_agnes_img = bool(key) and bool(free_cfg.get("use_agnes_image", True))
+            base_seed = int(time.time()) % 100000
+            last_fetch = [0.0]
+
+            def wait_turn():
+                if last_fetch[0] and gap:
+                    remaining = gap - (time.time() - last_fetch[0])
+                    if remaining > 0:
+                        time.sleep(remaining)
+
+            for i, desc in enumerate(descriptions):
+                desc = desc[:200]
+                dest = work / f"scene{i + 1}.jpg"
+                if use_agnes_img:
+                    try:
+                        channel.log(f"Drawing image {i + 1}/{len(descriptions)} with Agnes AI...")
+                        agnes_image(
+                            f"{img_prefix}, {desc}. {img_style}. {no_roblox} "
+                            "Single scene, cinematic lighting, high detail, no text, no captions, no watermark.",
+                            dest, img_w, img_h, free_cfg,
+                        )
+                        if dest.exists() and dest.stat().st_size > 1000:
+                            images.append(dest)
+                            continue
+                    except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                        channel.log(f"Agnes image failed ({e}); using the free web picture service for scene {i + 1}.")
+                variants = [
+                    f"{img_style}, {desc}, {no_roblox} single scene, one picture, vertical, high detail, no text",
+                    f"{desc}, {img_style}, {no_roblox} one picture, vertical",
+                    f"one single illustration of {desc}, {img_style}, {no_roblox} vertical, high detail",
+                ]
+                for attempt, prompt in enumerate(variants):
+                    wait_turn()
+                    note = "" if attempt == 0 else f" (try {attempt + 1})"
+                    channel.log(f"Drawing image {i + 1}/{len(descriptions)}{note}...")
+                    fetch_image(prompt, dest, img_w, img_h, base_seed + i * 11 + attempt * 1000)
+                    last_fetch[0] = time.time()
+                    if not looks_like_collage(ffmpeg, dest):
+                        break
+                    if attempt < len(variants) - 1:
+                        channel.log("Free picture came out as a collage. Trying again...")
+                    else:
+                        channel.log("Warning: free picture still looks like a collage; using it.")
+                images.append(dest)
+
+        clips = [None] * n_scenes
+        animated = 0
+        max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
+        fail_streak = 0
+        if bool(free_cfg.get("animate", True)):
+            if key:
+                for i in range(n_scenes):
+                    if max_fail and fail_streak >= max_fail:
+                        channel.log("Agnes video is not free right now; using still pictures with zoom for the rest of this video.")
+                        break
+                    need = durations[i] if i < len(durations) else 8.0
+                    secs = max(4, min(12, int(math.ceil(need))))
+                    clip = work / f"clip{i + 1}.mp4"
+                    try:
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with Agnes AI video (this takes a few minutes)...")
+                        agnes_animate(images[i], motion_prompt(descriptions[i], human=human), clip, secs, free_cfg)
+                        clips[i] = clip
+                        animated += 1
+                        fail_streak = 0
+                        channel.log(f"Scene {i + 1}/{n_scenes} animated.")
+                    except channel.ChannelError as e:
+                        fail_streak += 1
+                        channel.log(f"Scene {i + 1} animation failed ({e}); using a still picture with zoom for it.")
+            else:
+                channel.log("AGNES_API_KEY is not set in .env: characters will not move (still pictures with zoom).")
+
+        entries = []
+        for i in range(n_scenes):
+            entries.append(("video", clips[i]) if clips[i] else ("image", images[i]))
+        out = work / "video.mp4"
+        caption_events = None
+        caption_size = 66
+        if style.get("captions"):
+            cap_cfg = style["captions"] if isinstance(style["captions"], dict) else {}
+            caption_size = int(cap_cfg.get("size", 66))
+            caption_events = caption_chunks(lines, durations, max_chars=int(cap_cfg.get("chars", 15)))
+            channel.log(f"Adding {len(caption_events)} on-screen captions.")
+        channel.log("Rendering video with ffmpeg...")
+        render_mixed(
+            ffmpeg, entries, durations, wav, out, out_w, out_h, fps,
+            music_path=music_path,
+            music_volume=float(free_cfg.get("music_volume", 0.16)),
+            music_twist_volume=float(free_cfg.get("music_twist_volume", 0.26)),
+            caption_events=caption_events, caption_size=caption_size,
+        )
+        shutil.move(str(out), str(dest_path))
+        return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated}
+    finally:
+        shutil.rmtree(work, ignore_errors=True)

@@ -1,0 +1,10 @@
+{
+  "timezone": "America/Los_Angeles",
+  "post_days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+  "post_times": ["06:00", "09:00", "12:00", "15:00", "18:00"],
+  "min_lead_minutes": 15,
+  "category_id": "22",
+  "tags": [],
+  "made_for_kids": false,
+  "playlist_id": ""
+}

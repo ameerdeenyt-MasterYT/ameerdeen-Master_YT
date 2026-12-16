@@ -1,0 +1,1034 @@
+#!/usr/bin/env python3
+"""studio.py - make AI shorts from settings and post them on schedule.
+
+Reads settings.json, picks the next idea for your chosen style, asks
+WaveSpeedAI to generate a vertical video, saves it to ./queue with its title
+and description, then channel.py uploads and schedules it.
+
+Commands:
+  preview        Show settings, next idea and the prompt (no API call).
+  generate       Make one video and put it in ./queue. --dry-run prints only.
+  auto           Make videos until queue has keep_ready waiting, then upload
+                 and schedule them. This is what cron runs.
+  install-cron   Run "auto" every 30 minutes.
+  uninstall-cron Remove that cron job.
+
+Needs WAVESPEED_API_KEY in the environment or in ./.env.
+"""
+
+import argparse
+import json
+import os
+import shlex
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+import channel
+import free_engine
+
+ROOT = Path(__file__).resolve().parent
+SETTINGS_PATH = ROOT / "settings.json"
+STUDIO_STATE_PATH = ROOT / "studio_state.json"
+IDEAS_DIR = ROOT / "ideas"
+QUEUE_DIR = ROOT / "queue"
+LOCK_PATH = ROOT / ".studio.lock"
+MAX_TITLE = 100
+
+API_BASE = "https://api.wavespeed.ai/api/v3"
+
+ROBLOX_IMAGE_PREFIX = "Vertical 9:16 Roblox 3D animation movie still"
+HUMAN_IMAGE_PREFIX = "Vertical 9:16 photorealistic live-action photo"
+ROBLOX_IMAGE_STYLE = "Roblox 3D animation, blocky Roblox characters, cinematic lighting, high detail"
+HUMAN_IMAGE_STYLE = (
+    "Photorealistic live-action, real human people with realistic faces and bodies, natural skin, "
+    "cinematic lighting, high detail, no Roblox, no blocky body, no cartoon, no anime"
+)
+
+STYLES = {
+    "roblox_in_this_town": {
+        "label": "In this town (Roblox story)",
+        "category_id": "20",
+        "motion_art": "roblox",
+        "image_prefix": ROBLOX_IMAGE_PREFIX,
+        "voice": "en-US-GuyNeural",
+        "edge_rate": "+75%",
+        "edge_pitch": "+15Hz",
+        "music": "classical",
+        "captions": {"size": 76, "chars": 15},
+        "prompt": (
+            "Vertical 9:16 Roblox-style animated story short in the viral 'In this town' format. "
+            "Blocky Roblox characters, bright colorful low-poly suburban town, dramatic plot twist. "
+            "A fast young male narrator says: \"In this town, {idea}\". "
+            "Fast pacing, expressive Roblox faces, cinematic Roblox camera angles, sound effects, "
+            "soft classical music in the background. No text overlays, no watermarks."
+        ),
+        "title": "In this town... {short} 😱 #roblox #shorts",
+        "description": "In this town, {idea}\n\nMore Roblox stories every day! Follow for part 2 🎮\n#roblox #shorts #robloxstories",
+        "tags": ["roblox", "in this town", "roblox shorts", "roblox stories", "shorts"],
+        "image_style": ROBLOX_IMAGE_STYLE,
+        "story": [
+            {"image": "wide shot of a quiet Roblox town at night, every house dark, fog on the empty street, moody blue lighting, Roblox 3D animation, cinematic",
+             "line": "In this town, {idea}"},
+            {"image": "Roblox teenager Jake with dark hair in a black hoodie sitting on his bed in a dark bedroom, looking at a glowing clock, moonlight through the window, Roblox 3D animation",
+             "line": "But Jake wanted to know why. So one night, he decided to find out for himself."},
+            {"image": "Roblox teenager Jake in a black hoodie quietly opening the front door of his house and stepping outside into the dark street, Roblox 3D animation, cinematic lighting",
+             "line": "He quietly opened the front door and stepped outside. Just one quick look, he told himself."},
+            {"image": "a mysterious dark silhouette figure standing at the end of a foggy Roblox street under a street lamp, Jake in a black hoodie watching from a distance, spooky cinematic, Roblox 3D animation",
+             "line": "Then he saw it. A dark figure stood at the end of the street... and slowly said: Jake? Is that you?"},
+            {"image": "Roblox teenager Jake in a black hoodie running back inside his house and locking the front door, scared expression, dark hallway, Roblox 3D animation",
+             "line": "Jake ran back inside and locked the door. Something was following him."},
+            {"image": "a glowing smartphone on a bed in a dark Roblox bedroom with a message notification from Mom, Jake in a black hoodie looking at it, cinematic",
+             "line": "Then his phone lit up with a message from Mom: I am upstairs. Do not open the door."},
+            {"image": "Roblox teenager Jake in a black hoodie at the bottom of the stairs in a dark house, looking up at the dark staircase, shadows, Roblox 3D animation, spooky",
+             "line": "Jake slowly looked toward the staircase. Then... who was standing outside?"},
+        ],
+    },
+    "soccer": {
+        "label": "Football debate (real humans)",
+        "category_id": "17",
+        "motion_art": "human",
+        "image_prefix": HUMAN_IMAGE_PREFIX,
+        "voice": "en-US-BrianNeural",
+        "edge_rate": "+30%",
+        "edge_pitch": "+5Hz",
+        "prompt": (
+            "Vertical 9:16 realistic AI football debate short in a meme style. Topic: {idea}. "
+            "Real human football stars argue in a press room, then play in a packed stadium at night. "
+            "Photorealistic live-action, real humans only, no Roblox, no cartoon, excited narrator. "
+            "No text overlays, no watermarks."
+        ),
+        "title": "{Idea} ⚽🔥 #soccer #shorts",
+        "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
+        "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
+        "image_style": HUMAN_IMAGE_STYLE,
+        "story": [
+            {"image": "wide shot of a huge modern football stadium at night, packed crowd, bright floodlights, green pitch, real human fans in the stands, photorealistic live-action sports photo",
+             "line": "{Idea} Everyone has an opinion."},
+            {"image": "Leo, a real human football star, 26 years old, short dark hair, wearing a red jersey, standing in the stadium tunnel before a big match, confident smile, realistic human, photorealistic",
+             "line": "Meet Leo. Red jersey. He scores in every big match. He says the answer is easy: him."},
+            {"image": "Marco, a real human football star, 29 years old, short blond hair, wearing a blue jersey, arms crossed in the mixed zone of a stadium, realistic human, photorealistic",
+             "line": "Then there is Marco. Blue jersey. He says Leo is not even close."},
+            {"image": "Leo in the red jersey and Marco in the blue jersey facing each other in a bright press room, microphones on the table, both talking and pointing at each other, realistic humans, photorealistic",
+             "line": "Before the Champions League final, they met in the press room. Microphones on. Cameras rolling."},
+            {"image": "Marco in the blue jersey pointing at a big screen with football match statistics in a press room, Leo in the red jersey laughing, realistic humans, photorealistic",
+             "line": "Marco showed the numbers. Leo just laughed and showed his trophy shelf."},
+            {"image": "a real human football coach in a dark suit standing between Leo in the red jersey and Marco in the blue jersey in a press room, holding up a golden football trophy, realistic humans, photorealistic",
+             "line": "Then the coach walked in with the trophy and said one thing: settle it on the pitch."},
+            {"image": "Leo in the red jersey and Marco in the blue jersey kicking the ball on the pitch during a Champions League style night match in a packed stadium, floodlights, celebration, realistic humans, photorealistic",
+             "line": "So on Saturday, only one of them can be right. Who is your pick? Tell us in the comments."},
+        ],
+    },
+    "trending": {
+        "label": "Daily trending topic (real humans)",
+        "category_id": "25",
+        "motion_art": "human",
+        "image_prefix": HUMAN_IMAGE_PREFIX,
+        "voice": "en-US-AndrewNeural",
+        "edge_rate": "+25%",
+        "edge_pitch": "+5Hz",
+        "captions": {"size": 70, "chars": 17},
+        "prompt": (
+            "Vertical 9:16 realistic news explainer short about today's trending topic. Topic: {idea}. "
+            "A real human news reporter in a TV studio and on the street, real people reading news on phones. "
+            "Photorealistic live-action, real humans only, neutral simple facts, no Roblox, no cartoon. "
+            "No text overlays, no watermarks."
+        ),
+        "title": "{short} 😳 #trending #shorts",
+        "description": "{idea}\n\nToday's top story, explained simply. Follow for daily trending news! 📰\n#trending #news #shorts",
+        "tags": ["trending", "news", "today news", "explained", "shorts"],
+        "image_style": HUMAN_IMAGE_STYLE,
+        "story": [
+            {"image": "Maya, a 33-year-old real human female news reporter with dark hair, wearing a yellow blazer, standing in a modern TV news studio with big screens behind her, realistic human, photorealistic",
+             "line": "Everyone is talking about this today: {idea}"},
+            {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, holding a microphone and reporting live on a busy city street, real human people walking past looking at their phones, photorealistic",
+             "line": "It is one of the top stories on Google News today, and people everywhere are sharing it."},
+            {"image": "a real human man and woman sitting on a couch in a living room watching a news report on a TV, realistic humans, photorealistic",
+             "line": "Some people love the news. Others are not so sure."},
+            {"image": "close-up of real human hands holding a smartphone showing a news feed, blurred city street behind, realistic human, photorealistic",
+             "line": "On social media, the debate is already big."},
+            {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, standing in a busy TV newsroom with other real human reporters working at desks with monitors, photorealistic",
+             "line": "Reporters are still checking the facts, so more details may come soon."},
+            {"image": "a crowd of real human people talking on a city street in the daytime, one man holding a newspaper, realistic humans, photorealistic",
+             "line": "One thing is clear: everyone will be watching what happens next."},
+            {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, smiling at the camera in the TV news studio, realistic human, photorealistic",
+             "line": "What do you think about this story? Tell us in the comments, and follow for more daily news."},
+        ],
+    },
+}
+
+
+class TransientError(channel.ChannelError):
+    """Temporary problem (rate limit, server error, network). Safe to poll again."""
+
+
+# --------------------------------------------------------------------------
+# Settings, state, ideas
+# --------------------------------------------------------------------------
+
+def load_env():
+    """Read KEY=VALUE lines from ./.env into os.environ (without overrides)."""
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[len("export "):]
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def get_api_key():
+    load_env()
+    key = os.environ.get("WAVESPEED_API_KEY", "").strip()
+    if not key:
+        raise channel.ChannelError(
+            "Missing WAVESPEED_API_KEY. Get an API key at https://wavespeed.ai/accesskey "
+            "and put this line in .env next to settings.json:\n  WAVESPEED_API_KEY=your-key"
+        )
+    return key
+
+
+def load_settings():
+    if not SETTINGS_PATH.exists():
+        raise channel.ChannelError(f"Missing {SETTINGS_PATH.name}.")
+    try:
+        cfg = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise channel.ChannelError(f"settings.json is not valid JSON: {e}")
+
+    cfg.setdefault("enabled", True)
+    cfg.setdefault("engine", "free")
+    cfg.setdefault("style", "roblox_in_this_town")
+    cfg.setdefault("model", "alibaba/wan-3.0/text-to-video")
+    cfg.setdefault("model_options", {})
+    cfg.setdefault("keep_ready", 1)
+    cfg.setdefault("auto_window_hours", 5)
+    cfg.setdefault("batch_horizon_hours", 34)
+    cfg.setdefault("made_for_kids", False)
+    cfg.setdefault("playlist_id", "")
+    cfg.setdefault("custom_style", {})
+    cfg.setdefault("slot_styles", {})
+    free_defaults = {
+        "voice": "Daniel",
+        "rate": 180,
+        "use_ai_script": True,
+        "image_gap_seconds": 46,
+        "image_width": 720,
+        "image_height": 1280,
+        "video_width": 1080,
+        "video_height": 1920,
+        "fps": 30,
+        "animate": True,
+        "use_agnes_image": True,
+        "agnes_image_model": "agnes-image-2.5-flash",
+        "agnes_video_model": "agnes-video-2.5-flash",
+        "video_poll_seconds": 3,
+        "video_timeout_seconds": 900,
+        "video_create_timeout_seconds": 900,
+        "video_create_gap_seconds": 62,
+    }
+    user_free = cfg.get("free") or {}
+    if not isinstance(user_free, dict):
+        raise channel.ChannelError("settings.json: free must be an object.")
+    free_cfg = dict(free_defaults)
+    free_cfg.update(user_free)
+    cfg["free"] = free_cfg
+
+    if cfg["engine"] not in ("free", "wavespeed"):
+        raise channel.ChannelError(
+            f"settings.json: unknown engine '{cfg['engine']}'. Use 'free' or 'wavespeed'."
+        )
+    if cfg["style"] not in STYLES:
+        raise channel.ChannelError(
+            f"settings.json: unknown style '{cfg['style']}'. Use one of: {', '.join(STYLES)}"
+        )
+    if not isinstance(cfg["slot_styles"], dict):
+        raise channel.ChannelError("settings.json: slot_styles must be an object like {\"06:00\": \"roblox_in_this_town\"}.")
+    for slot_time, slot_style in cfg["slot_styles"].items():
+        if slot_style not in STYLES:
+            raise channel.ChannelError(
+                f"settings.json: slot_styles {slot_time} has unknown style '{slot_style}'. "
+                f"Use one of: {', '.join(STYLES)}"
+            )
+    if not isinstance(cfg["model_options"], dict):
+        raise channel.ChannelError("settings.json: model_options must be an object like {\"duration\": 8}.")
+    if not isinstance(cfg["custom_style"], dict):
+        raise channel.ChannelError("settings.json: custom_style must be an object.")
+    if int(cfg["keep_ready"]) < 0:
+        raise channel.ChannelError("settings.json: keep_ready must be 0 or more.")
+    return cfg
+
+
+def load_studio_state():
+    if not STUDIO_STATE_PATH.exists():
+        return {"used": {}, "generated": []}
+    try:
+        st = json.loads(STUDIO_STATE_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise channel.ChannelError(f"studio_state.json is damaged: {e}")
+    st.setdefault("used", {})
+    st.setdefault("generated", [])
+    return st
+
+
+def save_studio_state(st):
+    tmp = STUDIO_STATE_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(st, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, STUDIO_STATE_PATH)
+
+
+def style_for(cfg, style_name=None):
+    name = style_name or cfg["style"]
+    style = dict(STYLES[name])
+    custom = cfg.get("custom_style") or {}
+    for key in ("prompt", "title", "description", "tags", "category_id",
+                "image_style", "narration", "script_prompt", "scenes", "story"):
+        if key in custom:
+            style[key] = custom[key]
+    return style
+
+
+def ideas_path(cfg, style_name):
+    custom = cfg.get("ideas_file")
+    if custom:
+        p = Path(custom)
+        return p if p.is_absolute() else (ROOT / p)
+    return IDEAS_DIR / f"{style_name}.txt"
+
+
+def load_ideas(cfg, style_name):
+    path = ideas_path(cfg, style_name)
+    if not path.exists():
+        raise channel.ChannelError(
+            f"Missing idea file {path}. Add ideas to it, one per line."
+        )
+    ideas = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            ideas.append(line)
+    if not ideas:
+        raise channel.ChannelError(f"Idea file {path} is empty. Add one idea per line.")
+    return ideas
+
+
+def custom_ideas_path(style_name):
+    return IDEAS_DIR / f"custom_{style_name}.txt"
+
+
+def load_custom_ideas(style_name):
+    """Prompts the user typed into ideas/custom_<style>.txt, one per line."""
+    path = custom_ideas_path(style_name)
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def custom_prompts_left(style_name):
+    used_map = load_studio_state().get("used_custom") or {}
+    used = set(used_map.get(style_name, [])) if isinstance(used_map, dict) else set()
+    return [idea for idea in load_custom_ideas(style_name) if idea not in used]
+
+
+TRENDING_RSS = (
+    "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+)
+TRENDING_CACHE_PATH = ROOT / "trending_cache.json"
+
+
+UNSAFE_TOPIC_WORDS = (
+    "murder", "shooting", "shoot", "shot ", "killed", "kills", "dead", "dies", "died",
+    "death", "rape", "assault", "attack", "stabbing", "abuse", "suicide", "war ",
+    "missile", "bomb", "crash", "hostage", "kidnap", "terror", "massacre",
+)
+
+
+def fetch_trending_topics(limit=10, timeout=25):
+    """Fetch today's top story headlines from Google News RSS (free, no key).
+    Skips heavy or violent stories so the video stays safe and simple."""
+    import xml.etree.ElementTree as ET
+    topics = []
+    for url in TRENDING_RSS:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = resp.read()
+        except (urllib.error.URLError, OSError, TimeoutError) as e:
+            channel.log(f"Trending news fetch failed: {e}")
+            continue
+        try:
+            root = ET.fromstring(data)
+        except Exception:
+            continue
+        for item in root.iter("item"):
+            title = " ".join((item.findtext("title") or "").split())
+            if " - " in title:
+                title = title.rsplit(" - ", 1)[0].strip()
+            low = title.lower()
+            if any(w in low for w in UNSAFE_TOPIC_WORDS):
+                continue
+            if len(title) < 25 or len(title) > 110 or title in topics:
+                continue
+            topics.append(title)
+            if len(topics) >= limit:
+                return topics
+    return topics
+
+
+def trending_topics(cfg):
+    """Today's trending topics. Each new day tries a fresh Google News fetch."""
+    today = datetime.now().astimezone().strftime("%Y-%m-%d")
+    cache = {}
+    if TRENDING_CACHE_PATH.exists():
+        try:
+            cache = json.loads(TRENDING_CACHE_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            cache = {}
+    have = cache.get("topics") if isinstance(cache, dict) else None
+    if not isinstance(have, list) or cache.get("date") != today or len(have) < 2:
+        fresh = fetch_trending_topics()
+        if fresh:
+            cache = {"date": today, "topics": fresh}
+            try:
+                TRENDING_CACHE_PATH.write_text(
+                    json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8"
+                )
+            except OSError:
+                pass
+            channel.log(f"Trending topic today: {fresh[0]}")
+    topics = cache.get("topics") if isinstance(cache, dict) else []
+    return [str(t) for t in (topics or []) if str(t).strip()]
+
+
+def next_idea(cfg, style_name):
+    """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
+    first, one per video. For 'trending', today's top Google News headline is used
+    next. When those run out, built-in ideas for the style are used."""
+    left = custom_prompts_left(style_name)
+    if left:
+        return left[0], False, "custom"
+    if style_name == "trending":
+        used_set = set(load_studio_state()["used"].get(style_name, []))
+        fresh = [t for t in trending_topics(cfg) if t not in used_set]
+        if fresh:
+            return fresh[0], False, "trending"
+    ideas = load_ideas(cfg, style_name)
+    used_set = set(load_studio_state()["used"].get(style_name, []))
+    for idea in ideas:
+        if idea not in used_set:
+            return idea, False, "auto"
+    return ideas[0], True, "auto"
+
+
+def short_title(idea):
+    text = idea.strip().rstrip(".")
+    for sep in [". ", ", ", " - ", ": ", "; "]:
+        idx = text.find(sep)
+        if 0 < idx <= 55:
+            return text[:idx].strip()
+    if len(text) <= 60:
+        return text
+    return text[:57].rstrip() + "..."
+
+
+def build_post(cfg, style, idea):
+    short = short_title(idea)
+    try:
+        prompt = style["prompt"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
+        title = style["title"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
+        description = style["description"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
+    except (KeyError, ValueError, IndexError) as e:
+        raise channel.ChannelError(f"settings.json custom_style has a bad placeholder: {e}")
+    title = title.replace("<", "").replace(">", "").strip()
+    if len(title) > MAX_TITLE:
+        title = title[: MAX_TITLE - 1].rstrip() + "…"
+    tags = style.get("tags", [])
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    return prompt, title, description, [str(t) for t in tags]
+
+
+# --------------------------------------------------------------------------
+# WaveSpeedAI API
+# --------------------------------------------------------------------------
+
+def _extract_msg(text):
+    try:
+        data = json.loads(text)
+        if isinstance(data, dict):
+            err = data.get("error") or data.get("message") or data
+            if isinstance(err, dict):
+                return err.get("message") or json.dumps(err)
+            return str(err)
+    except Exception:
+        pass
+    return text or "unknown error"
+
+
+def _ws_call(req):
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = resp.read().decode("utf-8", "replace")
+            return json.loads(body)
+    except urllib.error.HTTPError as e:
+        text = e.read().decode("utf-8", "replace")
+        msg = _extract_msg(text)
+        cls = TransientError if e.code in (429, 500, 502, 503, 504) else channel.ChannelError
+        raise cls(f"WaveSpeedAI error (HTTP {e.code}): {msg}")
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise TransientError(f"Network error: {e}")
+    except json.JSONDecodeError:
+        raise channel.ChannelError("WaveSpeedAI returned an unexpected response.")
+
+
+def _auth_headers(api_key, json_body=True):
+    headers = {"Authorization": f"Bearer {api_key}"}
+    if json_body:
+        headers["Content-Type"] = "application/json"
+    return headers
+
+
+def submit_task(api_key, model, payload):
+    url = f"{API_BASE}/{model}"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers=_auth_headers(api_key),
+        method="POST",
+    )
+    try:
+        resp = _ws_call(req)
+    except TransientError as e:
+        raise channel.ChannelError(
+            f"{e}. The task may already exist. Check wavespeed.ai history before running again."
+        )
+    task = resp.get("data") if isinstance(resp, dict) and "data" in resp else resp
+    if not isinstance(task, dict) or not task.get("id"):
+        raise channel.ChannelError("WaveSpeedAI did not return a task id.")
+    return task["id"]
+
+
+def wait_task(api_key, task_id, timeout=1500):
+    """Poll until done and return the output URL."""
+    url = f"{API_BASE}/predictions/{urllib.parse.quote(task_id)}/result"
+    deadline = time.time() + timeout
+    delay = 2
+    while True:
+        if time.time() > deadline:
+            raise channel.ChannelError(
+                f"Timed out waiting for task {task_id}. Check wavespeed.ai history."
+            )
+        try:
+            resp = _ws_call(urllib.request.Request(url, headers=_auth_headers(api_key, False)))
+            task = resp.get("data") if isinstance(resp, dict) and "data" in resp else resp
+            status = task.get("status")
+            if status == "completed":
+                outputs = task.get("outputs") or []
+                if not outputs:
+                    raise channel.ChannelError(f"Task {task_id} completed but returned no video.")
+                out = outputs[0]
+                if isinstance(out, dict):
+                    out = out.get("url") or out.get("video") or out.get("video_url")
+                if not out:
+                    raise channel.ChannelError(f"Task {task_id} returned no video URL.")
+                return out
+            if status in ("failed", "cancelled", "timeout", "deleted"):
+                raise channel.ChannelError(
+                    f"Generation {status}: {task.get('error') or 'no details'}"
+                )
+        except TransientError:
+            pass  # temporary: keep polling
+        time.sleep(delay)
+        delay = min(delay + 2, 8)
+
+
+def download_file(url, dest):
+    part = dest.with_name(dest.name + ".part")
+    req = urllib.request.Request(url, headers={"User-Agent": "mychannel/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp, open(part, "wb") as f:
+            shutil.copyfileobj(resp, f, 1024 * 1024)
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        try:
+            part.unlink()
+        except OSError:
+            pass
+        raise channel.ChannelError(f"Could not download the generated video: {e}")
+    os.replace(part, dest)
+
+
+# --------------------------------------------------------------------------
+# Generate
+# --------------------------------------------------------------------------
+
+def queue_file_name(style_name):
+    base = f"{style_name}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    name = base
+    n = 2
+    while (QUEUE_DIR / f"{name}.mp4").exists():
+        name = f"{base}-{n}"
+        n += 1
+    return f"{name}.mp4"
+
+
+def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None):
+    """Generate one video, save it to queue with metadata, update state.
+
+    images_dir: optional folder with scene1.jpg ... sceneN.jpg pictures to use
+    instead of the free web picture service (free engine only).
+    slot: optional datetime this video is planned for (used by channel.py to
+    upload it to the right posting slot).
+    """
+    name = style_name or cfg["style"]
+    style = style_for(cfg, name)
+    idea, new_cycle, source = next_idea(cfg, name)
+    prompt, title, description, tags = build_post(cfg, style, idea)
+
+    payload = {"prompt": prompt}
+    payload.update(cfg["model_options"])
+    engine = cfg["engine"]
+
+    if dry_run:
+        print(f"Style: {name} ({style['label']})")
+        print(f"Engine: {engine}")
+        if engine == "free":
+            print("       (free AI pictures + Mac voice + ffmpeg, no API key)")
+        else:
+            print(f"Model: {cfg['model']}")
+        print(f"Idea:  {idea}  ({ {'custom': 'your prompt', 'trending': 'today trending topic'}.get(source, 'built-in') }" + (", new cycle" if new_cycle else "") + ")")
+        print(f"Title: {title}")
+        if engine == "free":
+            lines, note = free_engine.planned_script(cfg, style, idea)
+            print(f"Voice: {cfg['free']['voice']}   Scenes: {len(lines)} pictures")
+            print(f"Narration ({note}):\n  " + " ".join(lines))
+        else:
+            print("Prompt:\n  " + prompt)
+            print("Request body:\n  " + json.dumps(payload, ensure_ascii=False))
+        return None
+
+    QUEUE_DIR.mkdir(exist_ok=True)
+    fname = queue_file_name(name)
+    dest = QUEUE_DIR / fname
+
+    if engine == "free":
+        if images_dir and dry_run:
+            print(f"Pictures: {images_dir}")
+        channel.log(f"Making free {name} video: {idea}")
+        info = free_engine.create_video(cfg, name, style, idea, dest, images_dir=images_dir)
+        task_id = ""
+        channel.log(f"Rendered {fname} ({info['scenes']} scenes, {info['duration']}s, "
+                    f"{info.get('animated', 0)} animated scene(s))")
+    else:
+        api_key = get_api_key()
+        channel.log(f"Generating {name} video with {cfg['model']}: {idea}")
+        task_id = submit_task(api_key, cfg["model"], payload)
+        channel.log(f"Task {task_id} submitted. Waiting for the video...")
+        video_url = wait_task(api_key, task_id)
+        download_file(video_url, dest)
+
+    meta = {
+        "title": title,
+        "description": description,
+        "tags": tags,
+        "category_id": str(style.get("category_id", "22")),
+        "made_for_kids": bool(cfg["made_for_kids"]),
+        "idea": idea,
+        "style": name,
+        "slot": slot.isoformat(timespec="seconds") if slot else "",
+    }
+    if cfg.get("playlist_id"):
+        meta["playlist_id"] = cfg["playlist_id"]
+    dest.with_name(dest.name + ".json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    st = load_studio_state()
+    if source == "custom":
+        uc = st.get("used_custom")
+        if not isinstance(uc, dict):
+            uc = {}
+        used_custom = uc.setdefault(name, [])
+        if idea not in used_custom:
+            used_custom.append(idea)
+        st["used_custom"] = uc
+    elif new_cycle:
+        st["used"][name] = [idea]
+    else:
+        used = st["used"].setdefault(name, [])
+        if idea not in used:
+            used.append(idea)
+    st["generated"].append({
+        "file": fname,
+        "style": name,
+        "idea": idea,
+        "model": cfg["model"],
+        "task_id": task_id,
+        "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+    })
+    save_studio_state(st)
+    channel.log(f"Saved {fname} ({title})")
+    return dest
+
+
+def pending_count():
+    state = channel.load_state()
+    return len([p for p in channel.scan_queue() if p.name not in state["scheduled"]])
+
+
+def online_check(timeout=8):
+    """True when this computer can reach the internet."""
+    try:
+        req = urllib.request.Request(
+            "https://www.google.com/generate_204", headers={"User-Agent": "mychannel/1.0"}
+        )
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return 200 <= resp.status < 400
+    except Exception:
+        return False
+
+
+def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
+    """Free posting slots within `horizon` hours that are not taken and not
+    already claimed by videos waiting in the queue."""
+    now = datetime.now().astimezone()
+    state = channel.load_state()
+    merged = {"scheduled": dict(state["scheduled"])}
+    try:
+        for p in channel.scan_queue():
+            if p.name in state["scheduled"]:
+                continue
+            meta_path = p.with_name(p.name + ".json")
+            if not meta_path.exists():
+                continue
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if meta.get("slot"):
+                merged["scheduled"]["__pending__" + p.name] = {"publish_at": meta["slot"]}
+    except channel.ChannelError:
+        pass
+    free = channel.plan_slots(ch_cfg, merged, max_videos)
+    return [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon][:max_videos]
+
+
+# --------------------------------------------------------------------------
+# Commands
+# --------------------------------------------------------------------------
+
+def cmd_preview():
+    cfg = load_settings()
+    slot_styles = cfg.get("slot_styles") or {}
+    name = cfg["style"]
+    next_slot_str = ""
+    if slot_styles:
+        try:
+            nxt = channel.plan_slots(channel.load_config(), channel.load_state(), 1)[0]
+            next_slot_str = nxt.isoformat(timespec="seconds")
+            name = slot_styles.get(nxt.strftime("%H:%M")) or name
+        except channel.ChannelError:
+            pass
+    style = style_for(cfg, name)
+    idea, new_cycle, source = next_idea(cfg, name)
+    prompt, title, description, tags = build_post(cfg, style, idea)
+    print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
+    print(f"Style:      {name} ({style['label']})")
+    if slot_styles:
+        print(f"Slots:      " + ", ".join(f"{k}={v}" for k, v in sorted(slot_styles.items())))
+        if next_slot_str:
+            print(f"Next slot:  {next_slot_str}")
+    print(f"Engine:     {cfg['engine']}")
+    if cfg["engine"] == "free":
+        print(f"Free mode:  voice={cfg['free']['voice']} rate={cfg['free']['rate']} "
+              f"AI script={'on' if cfg['free']['use_ai_script'] else 'off'} "
+              f"picture gap={cfg['free']['image_gap_seconds']}s")
+        motion = ("moving clips (Agnes AI, free)" if free_engine.agnes_api_key()
+                  else "still pictures with zoom (add AGNES_API_KEY to .env to make characters move)")
+        print(f"Motion:     {motion}")
+    else:
+        print(f"Model:      {cfg['model']}")
+        print(f"Options:    {json.dumps(cfg['model_options'])}")
+    print(f"Keep ready: {cfg['keep_ready']} video(s) waiting in queue")
+    print(f"Waiting:    {pending_count()} video(s)")
+    print(f"Your prompts waiting: {len(custom_prompts_left(name))} (ideas/custom_{name}.txt)")
+    label = {"custom": "your prompt", "trending": "today's trending topic"}.get(source, "built-in")
+    print(f"\nNext idea:  {idea}  ({label}{', new cycle' if new_cycle else ''})")
+    print(f"Title:      {title}")
+    print(f"Tags:       {', '.join(tags)}")
+    print(f"\nPrompt:\n{prompt}")
+    print(f"\nDescription:\n{description}")
+
+
+def cmd_generate(count, dry_run, style_name=None, images_dir=None):
+    cfg = load_settings()
+    made = 0
+    for _ in range(count):
+        result = generate_one(cfg, style_name=style_name, dry_run=dry_run, images_dir=images_dir)
+        made += 1
+        if dry_run:
+            print()
+    if not dry_run:
+        print(f"Generated {made} video(s) into {QUEUE_DIR}.")
+
+
+def acquire_lock():
+    """Stop two cron runs from generating at the same time."""
+    for _ in range(2):
+        try:
+            fd = os.open(str(LOCK_PATH), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, str(os.getpid()).encode())
+            os.close(fd)
+            return True
+        except FileExistsError:
+            try:
+                age = time.time() - LOCK_PATH.stat().st_mtime
+                pid_text = LOCK_PATH.read_text(encoding="utf-8").strip()
+                pid = int(pid_text) if pid_text.isdigit() else 0
+            except (OSError, ValueError):
+                continue
+            stale = age > 21600  # old lock from a crashed run (6 hours)
+            if pid > 0 and not stale:
+                try:
+                    os.kill(pid, 0)  # is that process still alive?
+                except ProcessLookupError:
+                    stale = True
+                except PermissionError:
+                    pass
+            if stale:
+                try:
+                    LOCK_PATH.unlink()
+                except OSError:
+                    pass
+                continue
+            return False
+    return False
+
+
+def release_lock():
+    try:
+        LOCK_PATH.unlink()
+    except OSError:
+        pass
+
+
+def cmd_auto():
+    """Safety net that runs every 30 minutes. When the internet is back it
+    uploads waiting videos and makes videos for near-term free slots, so the
+    schedule heals itself after the Mac was off or offline."""
+    cfg = load_settings()
+    if not cfg["enabled"]:
+        print("Automation is paused (enabled is false in settings.json).")
+        return 0
+    if not online_check():
+        print("No internet right now. Will try again at the next run.")
+        return 0
+    if not acquire_lock():
+        print("Another studio run is still working. Skipping this run.")
+        return 0
+    failed = False
+    try:
+        ch_cfg = channel.load_config()
+        if pending_count() > 0:
+            try:
+                channel.cmd_run()
+            except channel.ChannelError as e:
+                print(f"Error: upload failed: {e}", file=sys.stderr)
+                channel.log(f"Auto upload failed: {e}")
+                failed = True
+        slot_styles = cfg.get("slot_styles") or {}
+        horizon = float(cfg.get("auto_horizon_hours", 72))
+        per_run = max(1, int(cfg.get("auto_videos_per_run", 2)))
+        todo = planned_free_slots(cfg, ch_cfg, horizon, per_run)
+        if not todo:
+            print("Nothing to do now: uploads are done and the next %.0fh of slots are full." % horizon)
+            return 1 if failed else 0
+        for s in todo:
+            if not online_check():
+                print("Internet went away. Stopping this run.")
+                break
+            style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
+            if style_name not in STYLES:
+                raise channel.ChannelError(f"Unknown style '{style_name}' for slot {s.strftime('%H:%M')}.")
+            try:
+                generate_one(cfg, style_name=style_name, slot=s)
+            except channel.ChannelError as e:
+                print(f"Error: generation failed for {style_name}: {e}", file=sys.stderr)
+                channel.log(f"Auto generation failed for {style_name}: {e}")
+                failed = True
+                continue
+            try:
+                channel.cmd_run()
+            except channel.ChannelError as e:
+                print(f"Error: upload failed: {e}", file=sys.stderr)
+                channel.log(f"Auto upload failed: {e}")
+                failed = True
+    finally:
+        release_lock()
+    return 1 if failed else 0
+
+
+def cmd_batch(dry_run=False, hours=None):
+    """Daily batch: upload waiting videos, then make one video for every free slot
+    in the next `batch_horizon_hours` (default about 3 days), up to
+    `batch_max_videos` videos in one run."""
+    cfg = load_settings()
+    if not cfg["enabled"]:
+        print("Automation is paused (enabled is false in settings.json).")
+        return 0
+    slot_styles = cfg.get("slot_styles") or {}
+    ch_cfg = channel.load_config()
+    horizon = float(hours or cfg.get("batch_horizon_hours", 82))
+    max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
+
+    def plan():
+        return planned_free_slots(cfg, ch_cfg, horizon, max_videos)
+
+    if dry_run:
+        todo = plan()
+        print(f"Daily batch plan ({len(todo)} video(s)):")
+        for s in todo:
+            name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
+            print(f"  {s.isoformat(timespec='seconds')}  {name}")
+        if not todo:
+            print("  (no free slot in the next %.0fh)" % horizon)
+        return 0
+
+    if not acquire_lock():
+        print("Another studio run is still working. Skipping this run.")
+        return 0
+    failed = False
+    try:
+        try:
+            channel.cmd_run()  # upload anything still waiting first
+        except channel.ChannelError as e:
+            print(f"Error: upload failed: {e}", file=sys.stderr)
+            channel.log(f"Batch upload failed: {e}")
+            return 1
+        todo = plan()
+        if not todo:
+            print("Nothing to make: every slot in the next %.0fh is already full." % horizon)
+            return 0
+        print(f"Daily batch: making {len(todo)} video(s):")
+        for s in todo:
+            name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
+            print(f"  {s.isoformat(timespec='seconds')}  {name}")
+        for s in todo:
+            style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
+            if style_name not in STYLES:
+                raise channel.ChannelError(f"Unknown style '{style_name}' for slot {s.strftime('%H:%M')}.")
+            try:
+                generate_one(cfg, style_name=style_name, slot=s)
+            except channel.ChannelError as e:
+                print(f"Error: generation failed for {style_name}: {e}", file=sys.stderr)
+                channel.log(f"Batch generation failed for {style_name}: {e}")
+                failed = True
+                continue
+            try:
+                channel.cmd_run()  # upload it right away when possible
+            except channel.ChannelError as e:
+                print(f"Error: upload failed: {e}", file=sys.stderr)
+                channel.log(f"Batch upload failed: {e}")
+                failed = True
+    finally:
+        release_lock()
+    return 1 if failed else 0
+
+
+def _install_cron():
+    if not shutil.which("crontab"):
+        raise channel.ChannelError("The 'crontab' command was not found on this computer.")
+    lines = [l for l in channel._crontab_lines() if channel.CRON_MARKER not in l]
+    root = shlex.quote(str(ROOT))
+    py = shlex.quote(sys.executable)
+    batch_job = (f"0 12 * * * cd {root} && {py} studio.py batch "
+                 f">> {root}/cron.log 2>&1  {channel.CRON_MARKER}")
+    auto_job = (f"*/30 * * * * cd {root} && {py} studio.py auto "
+                f">> {root}/cron.log 2>&1  {channel.CRON_MARKER}")
+    lines.append(batch_job)
+    lines.append(auto_job)
+    channel._write_crontab(lines)
+    print("Cron jobs installed:")
+    print("  - every day at 12:00: 'studio.py batch' makes the next 3 videos (one per series) and schedules them")
+    print("  - every 30 minutes: 'studio.py auto' is a safety net and uploads waiting videos")
+    print("The computer must be on and awake at 12:00 and when a video must be uploaded.")
+
+
+def _uninstall_cron():
+    lines = channel._crontab_lines()
+    kept = [l for l in lines if channel.CRON_MARKER not in l]
+    if len(kept) == len(lines):
+        print("No mychannel cron job found.")
+        return
+    channel._write_crontab(kept)
+    print("mychannel cron job removed.")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="studio.py",
+        description="Make AI shorts from settings.json and post them on schedule.",
+    )
+    sub = parser.add_subparsers(dest="cmd")
+    sub.add_parser("preview", help="Show settings, next idea and prompt (no API call).")
+    p_gen = sub.add_parser("generate", help="Make video(s) and put them in ./queue.")
+    p_gen.add_argument("--count", type=int, default=1, help="How many videos to make (default 1).")
+    p_gen.add_argument("--dry-run", action="store_true", help="Show the prompt, do not call the API.")
+    p_gen.add_argument("--style", choices=list(STYLES), help="Override the style in settings.json.")
+    p_gen.add_argument("--images", help="Folder with scene1.jpg ... sceneN.jpg pictures to use instead of the free web picture service.")
+    sub.add_parser("auto", help="Top up the queue, upload and schedule (for cron).")
+    p_batch = sub.add_parser("batch", help="Make the next 3 videos (one per series) and schedule them (for cron at 12:00).")
+    p_batch.add_argument("--dry-run", action="store_true", help="Show which slots and styles would be made.")
+    p_batch.add_argument("--hours", type=float, help="How far ahead to fill slots (default batch_horizon_hours).")
+    sub.add_parser("install-cron", help="Run 'batch' daily at 12:00 and 'auto' every 30 minutes.")
+    sub.add_parser("uninstall-cron", help="Remove the cron job.")
+
+    args = parser.parse_args(argv)
+    if not args.cmd:
+        parser.print_help()
+        return 0
+    try:
+        if args.cmd == "preview":
+            cmd_preview()
+        elif args.cmd == "generate":
+            if args.count < 1:
+                raise channel.ChannelError("--count must be 1 or more.")
+            cmd_generate(args.count, args.dry_run, style_name=args.style, images_dir=args.images)
+        elif args.cmd == "auto":
+            return cmd_auto()
+        elif args.cmd == "batch":
+            return cmd_batch(dry_run=args.dry_run, hours=args.hours)
+        elif args.cmd == "install-cron":
+            _install_cron()
+        elif args.cmd == "uninstall-cron":
+            _uninstall_cron()
+    except channel.ChannelError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

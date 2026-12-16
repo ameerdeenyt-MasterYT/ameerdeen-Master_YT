@@ -1,0 +1,15 @@
+.env
+client_secret.json
+token.json
+state.json
+studio_state.json
+upload_log.txt
+cron.log
+queue/*.mp4
+queue/*.mov
+queue/*.webm
+queue/*.json
+__pycache__/
+*.part
+.vendor/
+.studio.lock

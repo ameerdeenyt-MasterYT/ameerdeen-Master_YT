@@ -1,0 +1,732 @@
+#!/usr/bin/env python3
+"""mychannel - schedule videos from ./queue to YouTube automatically.
+
+Commands:
+  auth            Connect your YouTube channel (one time).
+  run             Upload queued videos and schedule them at the next free slots.
+                  Use --dry-run to see the plan without uploading.
+  status          Show config, next slots and the queue.
+  install-cron    Run "run" every 30 minutes with cron.
+  uninstall-cron  Remove that cron job.
+
+Uses only the Python standard library.
+"""
+
+import argparse
+import http.client
+import http.server
+import json
+import mimetypes
+import os
+import shlex
+import shutil
+import secrets
+import ssl
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import webbrowser
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+CONFIG_PATH = ROOT / "config.json"
+CLIENT_SECRET_PATH = ROOT / "client_secret.json"
+TOKEN_PATH = ROOT / "token.json"
+STATE_PATH = ROOT / "state.json"
+LOG_PATH = ROOT / "upload_log.txt"
+QUEUE_DIR = ROOT / "queue"
+
+SCOPES = ["https://www.googleapis.com/auth/youtube"]
+AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+TOKEN_URL = "https://oauth2.googleapis.com/token"
+API_URL = "https://www.googleapis.com/youtube/v3"
+UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3"
+VIDEO_EXTS = {".mp4", ".mov", ".m4v", ".webm", ".mkv", ".avi", ".flv"}
+DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+CRON_MARKER = "# mychannel-auto"
+
+
+class ChannelError(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------
+# Config, state, logging
+# --------------------------------------------------------------------------
+
+def load_config():
+    if not CONFIG_PATH.exists():
+        raise ChannelError(f"Missing {CONFIG_PATH.name}. Create it first.")
+    try:
+        cfg = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ChannelError(f"{CONFIG_PATH.name} is not valid JSON: {e}")
+
+    cfg.setdefault("timezone", "")
+    cfg.setdefault("post_days", [])
+    cfg.setdefault("post_times", [])
+    cfg.setdefault("min_lead_minutes", 15)
+    cfg.setdefault("category_id", "22")
+    cfg.setdefault("tags", [])
+    cfg.setdefault("made_for_kids", False)
+    cfg.setdefault("playlist_id", "")
+
+    bad_days = [d for d in cfg["post_days"] if d not in DAY_NAMES]
+    if bad_days:
+        raise ChannelError(f"config.json: bad day names {bad_days}. Use {DAY_NAMES}.")
+    if not cfg["post_days"]:
+        raise ChannelError("config.json: post_days is empty.")
+    if not cfg["post_times"]:
+        raise ChannelError("config.json: post_times is empty.")
+    for t in cfg["post_times"]:
+        try:
+            parse_hhmm(t)
+        except Exception:
+            raise ChannelError(f"config.json: bad time '{t}'. Use HH:MM like 18:00.")
+    if cfg["timezone"]:
+        try:
+            ZoneInfo(cfg["timezone"])
+        except Exception:
+            raise ChannelError(f"config.json: unknown timezone '{cfg['timezone']}'.")
+    return cfg
+
+
+def parse_hhmm(text):
+    parts = text.split(":")
+    if len(parts) != 2:
+        raise ValueError(text)
+    h, m = int(parts[0]), int(parts[1])
+    if not (0 <= h <= 23 and 0 <= m <= 59):
+        raise ValueError(text)
+    return h, m
+
+
+def get_tz(cfg):
+    if cfg["timezone"]:
+        return ZoneInfo(cfg["timezone"])
+    return datetime.now().astimezone().tzinfo
+
+
+def load_state():
+    if not STATE_PATH.exists():
+        return {"scheduled": {}}
+    try:
+        state = json.loads(STATE_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ChannelError(f"state.json is damaged ({e}). Fix or restore it before running.")
+    state.setdefault("scheduled", {})
+    return state
+
+
+def save_state(state):
+    tmp = STATE_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, STATE_PATH)
+
+
+def log(msg):
+    line = f"[{datetime.now().astimezone().isoformat(timespec='seconds')}] {msg}"
+    print(line)
+    try:
+        with open(LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except OSError:
+        pass
+
+
+# --------------------------------------------------------------------------
+# Scheduling
+# --------------------------------------------------------------------------
+
+def next_slots(cfg, start, count):
+    """Return the next `count` slot datetimes at or after `start`."""
+    tz = get_tz(cfg)
+    days = set(cfg["post_days"])
+    times = sorted(datetime.strptime(t, "%H:%M").time() for t in cfg["post_times"])
+    local_start = start.astimezone(tz)
+    cur = local_start.date()
+    out = []
+    for _ in range(366 * 3):
+        if DAY_NAMES[cur.weekday()] in days:
+            for t in times:
+                dt = datetime(cur.year, cur.month, cur.day, t.hour, t.minute, tzinfo=tz)
+                if dt >= local_start:
+                    out.append(dt)
+                    if len(out) == count:
+                        return out
+        cur += timedelta(days=1)
+    raise ChannelError("Could not find enough posting slots in the next 3 years.")
+
+
+def plan_slots(cfg, state, count, now=None):
+    """Return the next `count` free slot datetimes after now (+ lead time)."""
+    if count <= 0:
+        return []
+    now = now or datetime.now().astimezone()
+    after = now + timedelta(minutes=int(cfg["min_lead_minutes"]))
+    taken = set()
+    for entry in state["scheduled"].values():
+        try:
+            taken.add(datetime.fromisoformat(entry["publish_at"]))
+        except Exception:
+            continue
+    out = []
+    cursor = after
+    for _ in range(20):
+        want = count - len(out) + len(taken) + 2
+        candidates = next_slots(cfg, cursor, want)
+        for slot in candidates:
+            if slot in taken:
+                continue
+            out.append(slot)
+            if len(out) == count:
+                return out
+        cursor = candidates[-1] + timedelta(seconds=1)
+    raise ChannelError("Could not find enough free posting slots.")
+
+
+# --------------------------------------------------------------------------
+# Queue
+# --------------------------------------------------------------------------
+
+def scan_queue():
+    """Return video files in queue/, sorted by name. Hidden and temp files are ignored."""
+    QUEUE_DIR.mkdir(exist_ok=True)
+    files = []
+    for p in sorted(QUEUE_DIR.iterdir(), key=lambda x: x.name.lower()):
+        if p.name.startswith(".") or not p.is_file():
+            continue
+        if p.suffix.lower() in VIDEO_EXTS:
+            files.append(p)
+    return files
+
+
+def load_video_meta(cfg, path):
+    """Read optional sidecar JSON (<file>.json or <stem>.json) and merge with config."""
+    meta = {}
+    for cand in (path.with_name(path.name + ".json"), path.with_suffix(".json")):
+        if cand.exists():
+            try:
+                meta = json.loads(cand.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as e:
+                raise ChannelError(f"{cand.name} is not valid JSON: {e}")
+            break
+
+    title = str(meta.get("title") or path.stem).replace("<", "").replace(">", "").strip()
+    if not title:
+        raise ChannelError(f"{path.name}: title is empty.")
+    if len(title) > 100:
+        raise ChannelError(f"{path.name}: title is longer than 100 characters.")
+
+    description = str(meta.get("description", ""))
+    if len(description) > 5000:
+        raise ChannelError(f"{path.name}: description is longer than 5000 characters.")
+
+    tags = meta.get("tags", cfg["tags"])
+    if isinstance(tags, str):
+        tags = [t.strip() for t in tags.split(",") if t.strip()]
+    tags = [str(t) for t in tags]
+    if sum(len(t) for t in tags) > 500:
+        raise ChannelError(f"{path.name}: tags are longer than 500 characters in total.")
+
+    category_id = str(meta.get("category_id", cfg["category_id"]))
+    made_for_kids = bool(meta.get("made_for_kids", cfg["made_for_kids"]))
+    playlist_id = str(meta.get("playlist_id", cfg["playlist_id"]) or "")
+
+    thumbnail = None
+    if meta.get("thumbnail"):
+        tp = Path(meta["thumbnail"])
+        thumbnail = tp if tp.is_absolute() else (QUEUE_DIR / tp)
+        if not thumbnail.exists():
+            raise ChannelError(f"{path.name}: thumbnail not found: {thumbnail}")
+
+    return {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": tags,
+            "categoryId": category_id,
+        },
+        "selfDeclaredMadeForKids": made_for_kids,
+        "playlist_id": playlist_id,
+        "thumbnail": thumbnail,
+        "slot": str(meta.get("slot") or ""),
+    }
+
+
+# --------------------------------------------------------------------------
+# OAuth
+# --------------------------------------------------------------------------
+
+def load_client():
+    if not CLIENT_SECRET_PATH.exists():
+        raise ChannelError(
+            "Missing client_secret.json. In Google Cloud Console, enable 'YouTube Data API v3', "
+            "create an OAuth client of type 'Desktop app', download its JSON, and save it as "
+            f"{CLIENT_SECRET_PATH}."
+        )
+    try:
+        data = json.loads(CLIENT_SECRET_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise ChannelError(f"client_secret.json is not valid JSON: {e}")
+    info = data.get("installed") or data.get("web") or data
+    if "client_id" not in info or "client_secret" not in info:
+        raise ChannelError("client_secret.json does not contain client_id and client_secret.")
+    return info["client_id"], info["client_secret"]
+
+
+def http_json(req_or_url, data=None, headers=None, method=None):
+    if isinstance(req_or_url, str):
+        req = urllib.request.Request(req_or_url, data=data, headers=headers or {}, method=method)
+    else:
+        req = req_or_url
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            body = resp.read()
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        try:
+            msg = json.loads(body)["error"]["message"]
+        except Exception:
+            msg = body or str(e)
+        raise ChannelError(f"Google API error (HTTP {e.code}): {msg}")
+    except urllib.error.URLError as e:
+        raise ChannelError(f"Network error: {e.reason}")
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        raise ChannelError("Google returned an unexpected response.")
+
+
+def do_auth():
+    client_id, client_secret = load_client()
+    oauth_state = secrets.token_urlsafe(24)
+    result = {}
+
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            if q.get("state") != [oauth_state]:
+                self.send_response(400)
+                self.end_headers()
+                return
+            result["code"] = q.get("code", [None])[0]
+            result["error"] = q.get("error", [None])[0]
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(
+                b"<html><body><h2>mychannel is connected.</h2>"
+                b"<p>You can close this tab and go back to the terminal.</p></body></html>"
+            )
+
+        def log_message(self, *args):
+            pass
+
+    server = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    server.timeout = 1
+    port = server.server_address[1]
+    redirect_uri = f"http://127.0.0.1:{port}"
+
+    params = urllib.parse.urlencode({
+        "client_id": client_id,
+        "redirect_uri": redirect_uri,
+        "response_type": "code",
+        "scope": " ".join(SCOPES),
+        "access_type": "offline",
+        "prompt": "consent",
+        "state": oauth_state,
+    })
+    url = f"{AUTH_URL}?{params}"
+
+    print("Open this URL in a browser and approve access to your YouTube channel:\n")
+    print(url + "\n")
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+    print("Waiting for the Google sign-in to finish...")
+
+    deadline = time.time() + 300
+    while "code" not in result and "error" not in result and time.time() < deadline:
+        server.handle_request()
+    server.server_close()
+
+    if result.get("error"):
+        raise ChannelError(f"Google sign-in failed: {result['error']}")
+    if not result.get("code"):
+        raise ChannelError("Timed out waiting for Google sign-in. Run 'auth' again.")
+
+    data = urllib.parse.urlencode({
+        "code": result["code"],
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "redirect_uri": redirect_uri,
+        "grant_type": "authorization_code",
+    }).encode()
+    tok = http_json(TOKEN_URL, data=data, headers={
+        "Content-Type": "application/x-www-form-urlencoded",
+    })
+    if not tok.get("refresh_token"):
+        raise ChannelError("Google did not return a refresh token. Remove the app's access at "
+                           "myaccount.google.com/permissions and run 'auth' again.")
+
+    saved = {
+        "client_id": client_id,
+        "client_secret": client_secret,
+        "refresh_token": tok["refresh_token"],
+        "access_token": tok.get("access_token", ""),
+        "expires_at": time.time() + int(tok.get("expires_in", 3600)) - 60,
+    }
+    TOKEN_PATH.write_text(json.dumps(saved, indent=2), encoding="utf-8")
+    os.chmod(TOKEN_PATH, 0o600)
+    print(f"Connected. Token saved to {TOKEN_PATH.name}.")
+    print("Note: if your Google Cloud OAuth app is in 'Testing' mode, the token expires in 7 days. "
+          "Set the app's publishing status to 'In production' to avoid that.")
+
+
+def access_token():
+    if not TOKEN_PATH.exists():
+        raise ChannelError("Not connected to YouTube. Run: python3 channel.py auth")
+    try:
+        tok = json.loads(TOKEN_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        raise ChannelError("token.json is damaged. Run: python3 channel.py auth")
+    if tok.get("access_token") and tok.get("expires_at", 0) > time.time() + 30:
+        return tok["access_token"]
+    if not tok.get("refresh_token"):
+        raise ChannelError("token.json has no refresh token. Run: python3 channel.py auth")
+
+    data = urllib.parse.urlencode({
+        "client_id": tok["client_id"],
+        "client_secret": tok["client_secret"],
+        "refresh_token": tok["refresh_token"],
+        "grant_type": "refresh_token",
+    }).encode()
+    try:
+        new = http_json(TOKEN_URL, data=data, headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+        })
+    except ChannelError as e:
+        if "invalid_grant" in str(e):
+            raise ChannelError("The saved YouTube login expired or was revoked. "
+                               "Run: python3 channel.py auth")
+        raise
+    tok["access_token"] = new["access_token"]
+    tok["expires_at"] = time.time() + int(new.get("expires_in", 3600)) - 60
+    TOKEN_PATH.write_text(json.dumps(tok, indent=2), encoding="utf-8")
+    os.chmod(TOKEN_PATH, 0o600)
+    return tok["access_token"]
+
+
+# --------------------------------------------------------------------------
+# YouTube uploads
+# --------------------------------------------------------------------------
+
+def _api_error(resp, body):
+    text = body.decode("utf-8", "replace")
+    try:
+        msg = json.loads(text)["error"]["message"]
+    except Exception:
+        msg = text
+    return ChannelError(f"YouTube API error (HTTP {resp.status}): {msg}")
+
+
+def upload_video(token, path, snippet, status):
+    """Resumable upload. Returns the new video ID."""
+    size = path.stat().st_size
+    mime = mimetypes.guess_type(path.name)[0] or "video/*"
+    ctx = ssl.create_default_context()
+    meta = json.dumps({"snippet": snippet, "status": status}).encode("utf-8")
+
+    conn = http.client.HTTPSConnection("www.googleapis.com", timeout=120, context=ctx)
+    try:
+        conn.request(
+            "POST",
+            "/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+            body=meta,
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json; charset=UTF-8",
+                "Content-Length": str(len(meta)),
+                "X-Upload-Content-Length": str(size),
+                "X-Upload-Content-Type": mime,
+            },
+        )
+        resp = conn.getresponse()
+        body = resp.read()
+    except OSError as e:
+        raise ChannelError(f"Network error while starting upload: {e}")
+    finally:
+        conn.close()
+
+    if resp.status != 200:
+        raise _api_error(resp, body)
+    location = resp.getheader("Location")
+    if not location:
+        raise ChannelError("YouTube did not return an upload URL.")
+
+    u = urllib.parse.urlparse(location)
+    target = u.path + ("?" + u.query if u.query else "")
+    conn = http.client.HTTPSConnection(u.netloc, timeout=600, context=ctx)
+    try:
+        conn.putrequest("PUT", target)
+        conn.putheader("Authorization", f"Bearer {token}")
+        conn.putheader("Content-Type", mime)
+        conn.putheader("Content-Length", str(size))
+        conn.endheaders()
+        with open(path, "rb") as f:
+            while True:
+                chunk = f.read(1024 * 1024)
+                if not chunk:
+                    break
+                conn.send(chunk)
+        resp = conn.getresponse()
+        body = resp.read()
+    except OSError as e:
+        raise ChannelError(f"Network error during upload of {path.name}: {e}")
+    finally:
+        conn.close()
+
+    if resp.status not in (200, 201):
+        raise _api_error(resp, body)
+    return json.loads(body)["id"]
+
+
+def set_thumbnail(token, video_id, thumb_path):
+    mime = mimetypes.guess_type(thumb_path.name)[0] or "image/jpeg"
+    data = thumb_path.read_bytes()
+    url = f"{UPLOAD_URL}/thumbnails/set?videoId={urllib.parse.quote(video_id)}&uploadType=media"
+    http_json(url, data=data, headers={
+        "Authorization": f"Bearer {token}",
+        "Content-Type": mime,
+    }, method="POST")
+
+
+def add_to_playlist(token, video_id, playlist_id):
+    payload = json.dumps({
+        "snippet": {
+            "playlistId": playlist_id,
+            "resourceId": {"kind": "youtube#video", "videoId": video_id},
+        }
+    }).encode()
+    http_json(f"{API_URL}/playlistItems?part=snippet", data=payload, headers={
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    }, method="POST")
+
+
+def _next_free_slot(cfg, taken, after):
+    """First slot at or after `after` that is not in `taken`."""
+    cursor = after
+    for _ in range(50):
+        candidates = next_slots(cfg, cursor, 30)
+        for slot in candidates:
+            if slot not in taken:
+                return slot
+        cursor = candidates[-1] + timedelta(seconds=1)
+    raise ChannelError("Could not find a free posting slot.")
+
+
+def cmd_run(dry_run=False):
+    cfg = load_config()
+    state = load_state()
+    tz = get_tz(cfg)
+
+    pending = [p for p in scan_queue() if p.name not in state["scheduled"]]
+    if not pending:
+        print("Queue is empty. Nothing to upload.")
+        return
+
+    after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
+    taken = set()
+    for entry in state["scheduled"].values():
+        try:
+            taken.add(datetime.fromisoformat(entry["publish_at"]))
+        except Exception:
+            continue
+    items = [(p, load_video_meta(cfg, p)) for p in pending]
+    # videos made for a planned slot go first, in slot order
+    items.sort(key=lambda pm: (pm[1].get("slot") or "9999", pm[0].name))
+    plans = []
+    for path, meta in items:
+        slot = None
+        want_text = meta.get("slot") or ""
+        if want_text:
+            try:
+                want = datetime.fromisoformat(want_text)
+                if want.tzinfo is None:
+                    want = want.replace(tzinfo=tz)
+                if want >= after and want not in taken:
+                    slot = want
+            except ValueError:
+                slot = None
+        if slot is None:
+            slot = _next_free_slot(cfg, taken, after)
+        taken.add(slot)
+        plans.append((path, slot, meta))
+
+    if dry_run:
+        print("Dry run. Nothing will be uploaded.\n")
+        for path, slot, meta in plans:
+            print(f"  {path.name}\n    title:  {meta['snippet']['title']}\n"
+                  f"    publish: {slot.isoformat(timespec='seconds')} ({slot.tzname()})")
+        return
+
+    token = None
+    for path, slot, meta in plans:
+        if token is None:
+            token = access_token()
+        publish_at = slot.isoformat(timespec="seconds")
+        status = {
+            "privacyStatus": "private",
+            "publishAt": publish_at,
+            "selfDeclaredMadeForKids": meta["selfDeclaredMadeForKids"],
+        }
+        log(f"Uploading {path.name} -> publish at {publish_at} ({tz})")
+        video_id = upload_video(token, path, meta["snippet"], status)
+
+        warnings = []
+        if meta["playlist_id"]:
+            try:
+                add_to_playlist(token, video_id, meta["playlist_id"])
+            except ChannelError as e:
+                warnings.append(f"playlist: {e}")
+        if meta["thumbnail"]:
+            try:
+                set_thumbnail(token, video_id, meta["thumbnail"])
+            except ChannelError as e:
+                warnings.append(f"thumbnail: {e}")
+
+        state["scheduled"][path.name] = {
+            "video_id": video_id,
+            "title": meta["snippet"]["title"],
+            "publish_at": publish_at,
+            "uploaded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        }
+        save_state(state)
+        log(f"Scheduled {path.name} as https://youtu.be/{video_id} at {publish_at}")
+        for w in warnings:
+            log(f"Warning for {path.name}: {w}")
+
+
+# --------------------------------------------------------------------------
+# Status and cron
+# --------------------------------------------------------------------------
+
+def cmd_status():
+    cfg = load_config()
+    state = load_state()
+    tz = get_tz(cfg)
+    print(f"Timezone: {tz}")
+    print(f"Post days: {', '.join(cfg['post_days'])} at {', '.join(cfg['post_times'])}")
+    print(f"Connected: {'yes' if TOKEN_PATH.exists() else 'no (run: python3 channel.py auth)'}")
+
+    print("\nNext slots:")
+    for slot in next_slots(cfg, datetime.now(tz), 5):
+        print(f"  {slot.isoformat(timespec='seconds')} ({slot.tzname()})")
+
+    videos = scan_queue()
+    print(f"\nQueue ({len(videos)} video file(s) in queue/):")
+    if not videos:
+        print("  (empty)")
+    for p in videos:
+        if p.name in state["scheduled"]:
+            entry = state["scheduled"][p.name]
+            print(f"  [scheduled] {p.name} -> {entry['video_id']} at {entry['publish_at']}")
+        else:
+            print(f"  [pending]   {p.name}")
+
+    scheduled = sorted(state["scheduled"].items(), key=lambda kv: kv[1].get("publish_at", ""))
+    if scheduled:
+        print("\nAll scheduled videos:")
+        for name, entry in scheduled:
+            print(f"  {entry.get('publish_at', '?')}  {name}  {entry.get('video_id', '')}")
+
+
+def _crontab_lines():
+    p = subprocess.run(["crontab", "-l"], capture_output=True, text=True)
+    if p.returncode != 0:
+        return []
+    return p.stdout.splitlines()
+
+
+def _write_crontab(lines):
+    p = subprocess.run(["crontab", "-"], input="\n".join(lines) + "\n",
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        raise ChannelError(f"crontab failed: {p.stderr.strip()}")
+
+
+def cmd_install_cron():
+    if not shutil.which("crontab"):
+        raise ChannelError("The 'crontab' command was not found on this computer.")
+    lines = [l for l in _crontab_lines() if CRON_MARKER not in l]
+    root = shlex.quote(str(ROOT))
+    py = shlex.quote(sys.executable)
+    job = (f"*/30 * * * * cd {root} && {py} channel.py run "
+           f">> {root}/cron.log 2>&1  {CRON_MARKER}")
+    lines.append(job)
+    _write_crontab(lines)
+    print("Cron job installed. It runs 'channel.py run' every 30 minutes.")
+    print("The computer must be on and awake when a new video is waiting in queue/.")
+    print("A video only needs one run to be uploaded. YouTube then publishes it at its slot,")
+    print("even when the computer is off.")
+
+
+def cmd_uninstall_cron():
+    lines = _crontab_lines()
+    kept = [l for l in lines if CRON_MARKER not in l]
+    if len(kept) == len(lines):
+        print("No mychannel cron job found.")
+        return
+    _write_crontab(kept)
+    print("mychannel cron job removed.")
+
+
+# --------------------------------------------------------------------------
+# Entry point
+# --------------------------------------------------------------------------
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        prog="channel.py",
+        description="Schedule videos from ./queue to YouTube automatically.",
+    )
+    sub = parser.add_subparsers(dest="cmd")
+    sub.add_parser("auth", help="Connect your YouTube channel (one time).")
+    p_run = sub.add_parser("run", help="Upload queued videos and schedule them.")
+    p_run.add_argument("--dry-run", action="store_true",
+                       help="Show the plan without uploading.")
+    sub.add_parser("status", help="Show setup, next slots and queue.")
+    sub.add_parser("install-cron", help="Run 'run' every 30 minutes with cron.")
+    sub.add_parser("uninstall-cron", help="Remove the cron job.")
+
+    args = parser.parse_args(argv)
+    if not args.cmd:
+        parser.print_help()
+        return 0
+    try:
+        if args.cmd == "auth":
+            do_auth()
+        elif args.cmd == "run":
+            cmd_run(dry_run=args.dry_run)
+        elif args.cmd == "status":
+            cmd_status()
+        elif args.cmd == "install-cron":
+            cmd_install_cron()
+        elif args.cmd == "uninstall-cron":
+            cmd_uninstall_cron()
+    except ChannelError as e:
+        print(f"Error: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

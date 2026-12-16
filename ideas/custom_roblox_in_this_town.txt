@@ -1,0 +1,4 @@
+# Your own prompts for the 06:00 "In this town" Roblox horror videos. One per line.
+# Used first, in order, one per video. When the list is empty, built-in ideas in ideas/roblox_in_this_town.txt are used.
+# Write the town rule or mystery, like: nobody goes outside after 9 PM
+nobody goes outside after 9 PM

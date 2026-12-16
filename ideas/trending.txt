@@ -1,0 +1,15 @@
+# Backup topics for the 18:00 trending videos (real humans).
+# The channel fetches today's top stories from Google News first.
+# If the news fetch fails or all headlines were used, one of these lines is used.
+A new study shows how sleep changes with age
+A big storm is moving across the country this week
+A famous singer just announced a world tour
+A new phone is coming out and people have strong opinions
+A robot just won a big chess tournament
+A new movie broke a box office record this weekend
+A city just opened its first free public train line
+A big football transfer is almost done
+A new electric car can drive over 600 miles
+The world's biggest video game event starts this week
+Scientists found a new animal deep in the ocean
+A famous chef opened a free cooking school

@@ -1,0 +1,3 @@
+# Your own prompts for the 12:00 football debate videos (real humans). One per line.
+# Used first, in order, one per video. When empty, built-in ideas in ideas/soccer.txt are used.
+# Write a debate topic or question, like: Who is the best striker in the world?

@@ -1,0 +1,19 @@
+# Football debate topics for the 12:00 soccer videos (real humans). One per line.
+# Line 1 of the video says the topic word for word, then two star players argue.
+# Questions work best. Change the topic every time; a new one is picked each day.
+Who is the best footballer in the world right now?
+Who will win the Champions League this season?
+Messi or Ronaldo: who is the real GOAT?
+Which team has the best attack in Europe?
+Who is the best goalkeeper in the world right now?
+Which young star will win the Ballon d'Or first?
+Should a legend retire at the top or play one more season?
+Who is the best defender in the Champions League?
+Which club has the loudest fans in Europe?
+Who deserves the Golden Boot this season?
+Which team is the biggest surprise in Europe this year?
+Who is the best manager in football today?
+Is a super league good or bad for football?
+Which player will score in the Champions League final?
+Who is the most underrated player in Europe?
+Which team has the best midfield in the world?
