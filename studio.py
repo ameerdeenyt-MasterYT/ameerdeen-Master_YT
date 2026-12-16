@@ -1105,11 +1105,7 @@ def cmd_batch(dry_run=False, hours=None):
     failed = False
     try:
         try:
-            st = channel.load_state()
-            pending_now = [p for p in channel.scan_queue() if p.name not in st["scheduled"]]
-            channel.cmd_run(limit=1)  # upload one video at a time
-            if pending_now:
-                return 0  # uploaded one waiting video; the next run uploads the next one
+            channel.cmd_run()  # upload every waiting video first
         except channel.ChannelError as e:
             print(f"Error: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
