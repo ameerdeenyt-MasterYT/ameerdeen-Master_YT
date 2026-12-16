@@ -853,7 +853,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
                 f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
                 f"crop={sw}:{sh},"
                 f"zoompan=z='{zoom}':x='{pan_x}':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s={width}:{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
+                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
         labels.append(f"[v{i}]")
