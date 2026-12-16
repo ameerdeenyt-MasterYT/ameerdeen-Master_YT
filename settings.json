@@ -3,15 +3,30 @@
   "engine": "free",
   "style": "roblox_in_this_town",
   "slot_styles": {
-    "06:00": "roblox_in_this_town",
-    "09:00": "trending",
-    "12:00": "soccer",
-    "15:00": "trending",
-    "18:00": "trending"
+    "04:00": "roblox_in_this_town",
+    "05:00": "trending",
+    "06:00": "soccer",
+    "07:00": "trending",
+    "08:00": "roblox_in_this_town",
+    "09:00": "soccer",
+    "10:00": "trending",
+    "11:00": "soccer",
+    "12:00": "roblox_in_this_town",
+    "13:00": "trending",
+    "14:00": "soccer",
+    "15:00": "roblox_in_this_town",
+    "16:00": "trending",
+    "17:00": "soccer",
+    "18:00": "trending",
+    "19:00": "roblox_in_this_town",
+    "20:00": "soccer",
+    "21:00": "trending",
+    "22:00": "trending",
+    "23:00": "soccer"
   },
   "keep_ready": 1,
   "auto_window_hours": 5,
-  "batch_horizon_hours": 168,
+  "batch_horizon_hours": 26,
   "batch_max_videos": 20,
   "made_for_kids": false,
   "playlist_id": "",
@@ -28,8 +43,10 @@
     "video_width": 1080,
     "video_height": 1920,
     "fps": 30,
-    "animate": true,
+    "animate": false,
     "animation_max_failures": 1,
+    "animation_max_scenes": 2,
+    "keyframe_motion": true,
     "use_agnes_image": true,
     "agnes_image_model": "agnes-image-2.5-flash",
     "agnes_video_model": "agnes-video-2.5-flash",
@@ -38,7 +55,7 @@
     "video_create_timeout_seconds": 120,
     "video_create_gap_seconds": 62,
     "music_volume": 0.16,
-    "music_twist_volume": 0.26
+    "music_twist_volume": 0.24
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {
@@ -48,6 +65,6 @@
     "generate_audio": true,
     "enable_prompt_expansion": false
   },
-  "auto_horizon_hours": 72,
+  "auto_horizon_hours": 26,
   "auto_videos_per_run": 2
 }

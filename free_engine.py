@@ -274,6 +274,64 @@ def agnes_image(prompt, dest, width, height, free_cfg):
     raise channel.ChannelError(f"Agnes image failed ({last})")
 
 
+def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
+    """Make the next moment of an existing picture with Agnes image editing (free).
+    Keeps the same character and background, and changes the pose or action."""
+    key = agnes_api_key()
+    if not key:
+        raise channel.ChannelError("AGNES_API_KEY is not set in .env")
+    model = str(free_cfg.get("agnes_image_model") or AGNES_DEFAULT_IMAGE_MODEL)
+    url = f"{AGNES_BASE}/v1/images/generations"
+    raw = Path(src_path).read_bytes()
+    mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
+    data_uri = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+    last = "no response"
+    for size in (f"{width}x{height}", "1024x1792", "1024x1024"):
+        payload = {"model": model, "prompt": prompt, "n": 1, "size": size,
+                   "extra_body": {"image": [data_uri]}}
+        status = 0
+        data = {}
+        for attempt in range(2):
+            try:
+                status, data = _agnes_call("POST", url, key, payload, timeout=75)
+            except channel.ChannelError as e:
+                last = str(e)
+                time.sleep(4 * (attempt + 1))
+                status = 0
+                data = {}
+                continue
+            if status == 429 or status in (500, 502, 503, 504):
+                last = f"HTTP {status}"
+                time.sleep(6 * (attempt + 1))
+                continue
+            break
+        if status == 0 and last.startswith("Agnes AI network error"):
+            raise channel.ChannelError(f"Agnes image edit failed after retries ({last})")
+        if status != 200 or not isinstance(data, dict):
+            last = f"HTTP {status}: {str(data)[:150]}"
+            if status in (400, 422):
+                continue
+            raise channel.ChannelError(f"Agnes image edit failed ({last})")
+        items = data.get("data") or []
+        if not items:
+            last = "no image in reply"
+            continue
+        item = items[0]
+        if item.get("url"):
+            req = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
+            try:
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    dest.write_bytes(r.read())
+            except (urllib.error.URLError, OSError, TimeoutError) as e:
+                raise channel.ChannelError(f"Could not download edited Agnes image: {e}")
+            return
+        if item.get("b64_json"):
+            dest.write_bytes(base64.b64decode(item["b64_json"]))
+            return
+        last = "reply has no url or b64_json"
+    raise channel.ChannelError(f"Agnes image edit failed ({last})")
+
+
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
@@ -442,10 +500,17 @@ def narration_text(style, idea):
     return lines
 
 
-def build_story(style, idea):
+def build_story(style, idea, variant=0):
     """Build the scene list for a style that has a 7-scene story template.
-    Returns a list of {"image", "line"} dicts, or None if the style has no story."""
+    When the style has several templates (style["stories"]), `variant` picks one.
+    Returns a list of {"image", "line", "move"} dicts, or None if the style has no story."""
+    stories = style.get("stories")
     story = style.get("story")
+    if isinstance(stories, list) and stories:
+        try:
+            story = stories[int(variant) % len(stories)]
+        except (TypeError, ValueError, IndexError):
+            story = stories[0]
     if not story:
         return None
     ctx = {"idea": idea, "Idea": idea[:1].upper() + idea[1:]}
@@ -454,9 +519,10 @@ def build_story(style, idea):
         try:
             image = str(scene["image"]).format(**ctx)
             line = str(scene["line"]).format(**ctx)
+            move = str(scene.get("move") or "").format(**ctx)
         except (KeyError, ValueError, IndexError) as e:
             raise channel.ChannelError(f"custom_style story scene {i + 1} has a bad placeholder: {e}")
-        out.append({"image": image, "line": line})
+        out.append({"image": image, "line": line, "move": move})
     return out
 
 
@@ -726,6 +792,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     sw, sh = int(width * 1.25), int(height * 1.25)
     filters = []
     labels = []
+    inp = 0
     for i, ((kind, path), dur) in enumerate(zip(entries, durations)):
         if kind == "video":
             cmd += ["-i", str(path)]
@@ -734,11 +801,41 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             if 0.2 < clip_len < dur:
                 factor = min(dur / clip_len, 1.6)
             filters.append(
-                f"[{i}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
+                f"[{inp}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
                 f"scale={width}:{height}:force_original_aspect_ratio=increase,"
                 f"crop={width}:{height},fps={fps},"
                 f"tpad=stop_mode=clone:stop_duration={dur:.3f},"
                 f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
+            )
+            inp += 1
+        elif kind == "pair":
+            # Moving character: show the first picture, then blend into the
+            # "one moment later" picture of the same scene (pose changed).
+            img_a, img_b = path
+            mid = max(0.7, dur * 0.40)
+            fade = min(0.55, max(0.25, dur * 0.16))
+            if mid + fade > dur - 0.2:
+                mid = max(0.4, dur - fade - 0.2)
+            len_a = mid + fade + 0.05
+            len_b = max(0.25, dur - mid)
+            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{len_a:.3f}", "-i", str(img_a)]
+            idx_a = inp
+            inp += 1
+            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{len_b:.3f}", "-i", str(img_b)]
+            idx_b = inp
+            inp += 1
+            zoom_a = "min(1.0+0.0012*on,1.18)"
+            zoom_b = "min(1.06+0.0012*on,1.22)"
+            for idx_x, zoom_x, lab in ((idx_a, zoom_a, f"pa{i}"), (idx_b, zoom_b, f"pb{i}")):
+                filters.append(
+                    f"[{idx_x}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
+                    f"crop={sw}:{sh},"
+                    f"zoompan=z='{zoom_x}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                    f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[{lab}]"
+                )
+            filters.append(
+                f"[pa{i}][pb{i}]xfade=transition=fade:duration={fade:.3f}:offset={mid:.3f},"
+                f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,format=yuv420p[v{i}]"
             )
         else:
             cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
@@ -753,13 +850,14 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             else:
                 pan_x = "(iw-iw/zoom)*(1-min(on/900,1))"
             filters.append(
-                f"[{i}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
+                f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
                 f"crop={sw}:{sh},"
                 f"zoompan=z='{zoom}':x='{pan_x}':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
+                f"d=1:s={width}:{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
             )
+            inp += 1
         labels.append(f"[v{i}]")
-    audio_index = len(entries)
+    audio_index = inp
     cmd += ["-i", str(audio_path)]
     filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vout]")
     vlabel = "vout"
@@ -784,7 +882,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
 
     total = sum(durations)
     if music_path:
-        music_index = len(entries) + 1
+        music_index = audio_index + 1
         cmd += ["-i", str(music_path)]
         twist = total * 0.72
         fade_out = max(0.0, total - 2.0)
@@ -868,7 +966,7 @@ def looks_like_collage(ffmpeg, path):
 # Main entry
 # --------------------------------------------------------------------------
 
-def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
+def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story_variant=0):
     """Make one free video and save it to dest_path. Returns info about it.
 
     If images_dir is given, scene pictures are read from that folder (scene1.jpg ...)
@@ -890,11 +988,13 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
 
     work = Path(tempfile.mkdtemp(prefix="mychannel-free-"))
     try:
-        story = build_story(style, idea)
+        story = build_story(style, idea, story_variant)
         if story:
             lines = [s["line"] for s in story]
             descriptions = [s["image"] for s in story]
+            moves = [s.get("move", "") for s in story]
         else:
+            moves = []
             lines = make_script(cfg, style, idea)
             scenes = style.get("scenes") or []
             if scenes:
@@ -904,6 +1004,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
                 except (KeyError, ValueError, IndexError) as e:
                     raise channel.ChannelError(f"custom_style scenes has a bad placeholder: {e}")
             descriptions = scenes if scenes else [l[:140] for l in lines]
+            moves = [""] * len(descriptions)
         n_scenes = len(descriptions)
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
 
@@ -936,7 +1037,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
             total = sum(durations)
             music_path = None
             if style.get("music"):
-                channel.log("Making the classical music bed...")
+                channel.log("Making the music bed...")
                 make_music_bed(total + 0.3, music, mood=str(style["music"]))
                 music_path = music
         else:
@@ -947,7 +1048,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
             durations = [total * w / wsum for w in weights]
             music_path = None
             if style.get("music"):
-                channel.log("Making the classical music bed...")
+                channel.log("Making the music bed...")
                 music = work / "music.wav"
                 make_music_bed(total + 0.3, music, mood=str(style["music"]))
                 music_path = music
@@ -1030,13 +1131,42 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
                         channel.log("Warning: free picture still looks like a collage; using it.")
                 images.append(dest)
 
+        # Moving characters without waiting for the busy video queue:
+        # ask Agnes image editing for "one moment later" frame of each scene.
+        moved = [None] * n_scenes
+        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key) and not images_dir
+        if use_edits:
+            for i in range(n_scenes):
+                action = (moves[i] if i < len(moves) else "") or (
+                    "the main character moves clearly, changes pose and changes facial expression"
+                )
+                edit_prompt = (
+                    "Same exact vertical 9:16 picture: keep the same character or characters, same faces, "
+                    "same clothes, same bodies, same background, same camera angle, same lighting and same colours. "
+                    f"One moment later in the same scene: {action}. "
+                    + ("Keep the same real human people, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
+                       if human else "Keep the same Roblox 3D animation style and the same blocky Roblox character. ")
+                    + "Single scene, high detail, no text, no captions, no watermark."
+                )
+                dest = work / f"move{i + 1}.jpg"
+                try:
+                    channel.log(f"Adding character movement to scene {i + 1}/{n_scenes} with Agnes image edit...")
+                    agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
+                    if dest.exists() and dest.stat().st_size > 1000:
+                        moved[i] = dest
+                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    channel.log(f"Movement frame failed for scene {i + 1} ({e}); using still motion only.")
+
         clips = [None] * n_scenes
         animated = 0
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
+        max_clips = int(free_cfg.get("animation_max_scenes", 0) or 0)
         fail_streak = 0
         if bool(free_cfg.get("animate", True)):
             if key:
                 for i in range(n_scenes):
+                    if max_clips and animated >= max_clips:
+                        break
                     if max_fail and fail_streak >= max_fail:
                         channel.log("Agnes video is not free right now; using still pictures with zoom for the rest of this video.")
                         break
@@ -1058,7 +1188,12 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
 
         entries = []
         for i in range(n_scenes):
-            entries.append(("video", clips[i]) if clips[i] else ("image", images[i]))
+            if clips[i]:
+                entries.append(("video", clips[i]))
+            elif moved[i]:
+                entries.append(("pair", (images[i], moved[i])))
+            else:
+                entries.append(("image", images[i]))
         out = work / "video.mp4"
         caption_events = None
         caption_size = 66
@@ -1076,6 +1211,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None):
             caption_events=caption_events, caption_size=caption_size,
         )
         shutil.move(str(out), str(dest_path))
-        return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated}
+        moved_count = len([m for m in moved if m])
+        return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
+                "moving_scenes": moved_count}
     finally:
         shutil.rmtree(work, ignore_errors=True)

@@ -1,0 +1,326 @@
+# -*- coding: utf-8 -*-
+"""Story templates and style upgrades for studio.py.
+
+Each style has several 7-scene story templates. Every scene has:
+  image : prompt for the base picture
+  line  : narration line (becomes captions and voice)
+  move  : what the character does one moment later (used with Agnes image
+          editing to make the second frame, so the characters move)
+The studio rotates templates by posting hour, so videos look different.
+"""
+
+# --------------------------------------------------------------------------
+# Roblox "In this town" stories
+# --------------------------------------------------------------------------
+
+ROBLOX_RULE_1 = [
+    {"image": "wide shot of a quiet Roblox town at night, every house dark, fog on the empty street, moody blue lighting",
+     "line": "In this town, {idea}",
+     "move": "the old street lamp flickers twice and thick fog slowly rolls across the empty road"},
+    {"image": "Roblox teenager Jake with dark spiky hair in a black hoodie sitting on his bed in a dark bedroom, looking at a glowing alarm clock, moonlight through the window",
+     "line": "But Jake wanted to know why. So one night, he decided to find out for himself.",
+     "move": "Jake leans forward and reaches out to touch the glowing alarm clock, eyes wide and mouth open in shock"},
+    {"image": "Roblox teenager Jake in a black hoodie quietly opening the front door of his house and stepping outside into the dark street",
+     "line": "He quietly opened the front door and stepped outside. Just one quick look, he told himself.",
+     "move": "Jake fully steps outside onto the porch and turns his head left and right nervously, holding the door behind him"},
+    {"image": "a mysterious dark silhouette figure standing at the end of a foggy Roblox street under a street lamp, Jake in a black hoodie watching from a distance",
+     "line": "Then he saw it. A dark figure stood at the end of the street... and slowly said: Jake? Is that you?",
+     "move": "the dark figure raises one arm and points straight at Jake, while Jake stumbles one step back in fear"},
+    {"image": "Roblox teenager Jake in a black hoodie running back inside his house and locking the front door, scared expression, dark hallway",
+     "line": "Jake ran back inside and locked the door. Something was following him.",
+     "move": "Jake slams the door shut, locks it and presses his back against the door, breathing hard"},
+    {"image": "a glowing smartphone on a bed in a dark Roblox bedroom with a message notification from Mom, Jake in a black hoodie looking at it",
+     "line": "Then his phone lit up with a message from Mom: I am upstairs. Do not open the door.",
+     "move": "Jake grabs the phone with both hands and stares at the screen, his face turning pale"},
+    {"image": "Roblox teenager Jake in a black hoodie at the bottom of the stairs in a dark house, looking up at the dark staircase, shadows",
+     "line": "Jake slowly looked toward the staircase. Then... who was standing outside?",
+     "move": "Jake takes one slow step up the stairs and looks back over his shoulder at the front door"},
+]
+
+ROBLOX_RULE_2 = [
+    {"image": "wide shot of a dark Roblox school building at night, fog around the entrance, one classroom window glowing yellow, empty school yard",
+     "line": "In this town, {idea}",
+     "move": "the classroom light flickers and the old school bell above the door swings slowly by itself"},
+    {"image": "Roblox girl Mia with long black hair in a red jacket sitting at a desk in a dark classroom at night, looking at her phone, moonlight on the desks",
+     "line": "Mia always walked home before dark. But tonight she stayed late.",
+     "move": "Mia lifts her head from her phone and turns to look at the classroom door, worried"},
+    {"image": "Roblox girl Mia in a red jacket standing in an empty dark school hallway, closed lockers and classroom doors, flickering ceiling lights",
+     "line": "Then the hallway lights went out, one by one.",
+     "move": "Mia takes a few slow steps forward down the dark hallway, holding her arms close"},
+    {"image": "Roblox girl Mia in a red jacket looking at an old framed class photo on the school hallway wall, dusty frame",
+     "line": "On the wall was an old class photo from thirty years ago. One face looked just like her.",
+     "move": "Mia leans in close to the old photo and points at one face with a shaking hand"},
+    {"image": "a tall dark teacher silhouette standing at the end of a dark Roblox school hallway, pointing, Mia in a red jacket small in the foreground",
+     "line": "A teacher stood at the end of the hallway. She smiled and said: You are late.",
+     "move": "the teacher raises one hand and waves for Mia to come closer, while Mia steps back"},
+    {"image": "Roblox girl Mia in a red jacket pushing hard on a school exit door in a dark hallway, panic on her face",
+     "line": "Mia ran for the exit and pushed the door... but it would not open.",
+     "move": "Mia pushes both hands against the exit door, then spins around with wide scared eyes"},
+    {"image": "the same old framed class photo on the school wall in daylight, now clearly showing Mia in a red jacket standing with the other students",
+     "line": "In the morning, the school was empty. And on the old photo, there was Mia.",
+     "move": "in the class photo Mia slowly turns her head and smiles, while the other faces stay still"},
+]
+
+ROBLOX_RULE_3 = [
+    {"image": "wide shot of a foggy Roblox suburban street at night, empty road, blank street sign, glowing street lamps, dark trees",
+     "line": "In this town, {idea}",
+     "move": "fog drifts across the road and the blank street sign creaks as it sways in the wind"},
+    {"image": "Roblox boy Leo with messy brown hair, blue jacket and brown cap standing with his bike at a dark street corner at night, looking down a narrow side street",
+     "line": "Leo always took the same way home. But tonight he looked down a street that was on no map.",
+     "move": "Leo stops his bike completely and stares down the dark side street on his left, hesitating"},
+    {"image": "Roblox boy Leo in a blue jacket and brown cap riding his bike fast down a narrow dark street toward a burned old wooden house, moonlight",
+     "line": "Something was pulling him toward the old burned house at the end of the road.",
+     "move": "Leo pedals faster, leaning forward on the handlebars toward the burned house"},
+    {"image": "a burned old Roblox house at the end of a dark street with one warm glowing window, Leo in a blue jacket standing with his bike in front",
+     "line": "The old house had burned down years ago. But one window was glowing.",
+     "move": "the curtain in the glowing window moves and a small silhouette of a child looks out at Leo"},
+    {"image": "Roblox boy Leo in a blue jacket inside a dusty burned room holding a framed family photo, warm lamp light, broken wooden walls",
+     "line": "Inside, a family photo hung on the wall. Leo knew every face... except one.",
+     "move": "Leo wipes dust from the family photo, then freezes with his mouth open in shock"},
+    {"image": "Roblox boy Leo in a blue jacket spinning around with his bike light in the dark street outside the burned house, a small kid in old clothes standing behind him",
+     "line": "He turned around slowly. Someone was standing behind him.",
+     "move": "Leo spins around with his bike light shaking, the beam lands on a small kid in old clothes"},
+    {"image": "close-up of a small Roblox kid in old clothes smiling and waving at Leo in a blue jacket on a dark street, bike light between them",
+     "line": "The kid smiled and said: You finally came back, Leo.",
+     "move": "the kid slowly raises one hand and waves to Leo, while Leo drops his bike in shock"},
+]
+
+ROBLOX_RULE_4 = [
+    {"image": "wide shot of a rainy Roblox town street at night, wet road reflecting lights, a colorful glowing ice cream truck parked in the distance, heavy rain",
+     "line": "In this town, {idea}",
+     "move": "rain falls harder and the bright lights of the ice cream truck flicker twice"},
+    {     "image": "Roblox girl Ava with short brown hair in a yellow raincoat standing at her bedroom window at night, watching rain, an ice cream bowl on her desk",
+     "line": "Ava loved the rain. But tonight the ice cream truck stopped right outside her house.",
+     "move": "Ava picks up the empty ice cream bowl from her desk and looks at it, confused"},
+    {"image": "Roblox girl Ava in a yellow raincoat opening the front door of her house at night, rain falling, a bright glowing ice cream truck parked right outside",
+     "line": "So one rainy night, she followed the music outside.",
+     "move": "Ava steps out into the rain and walks toward the glowing ice cream truck, pulling up her hood"},
+    {"image": "a tall ice cream man silhouette inside a glowing Roblox ice cream truck window, stretching out one glowing ice cream cone toward Ava in a yellow raincoat",
+     "line": "The truck was open, but the ice cream man had no face.",
+     "move": "the ice cream man leans out of the truck window and pushes the glowing cone closer to Ava"},
+    {"image": "Roblox kids in old fashioned clothes standing in the rain around a glowing ice cream truck, all holding glowing ice cream cones, Ava in a yellow raincoat watching",
+     "line": "Around the truck stood kids in old clothes. They all stopped and turned to her.",
+     "move": "the kids slowly turn their heads toward Ava and lift their glowing ice cream cones toward her"},
+    {"image": "Roblox girl Ava in a yellow raincoat running back inside her house and locking the door at night, rain outside, dark hallway",
+     "line": "Ava ran back to her house and locked the door.",
+     "move": "Ava slams the door shut and peeks through the curtain at the empty rainy street"},
+    {"image": "a fresh bowl of ice cream on a wooden table in a dark Roblox house with a handwritten note next to it, Ava in a yellow raincoat looking at it",
+     "line": "On the table was a fresh bowl, still cold, and a note in her mother's writing: Do not look at them.",
+     "move": "Ava picks up the note with shaking hands and reads it, while the front door slowly opens behind her"},
+]
+
+ROBLOX_RULE_5 = [
+    {"image": "wide shot of a dark Roblox town square at night with a tall old clock tower, big full moon, glowing clock face, empty benches",
+     "line": "In this town, {idea}",
+     "move": "the huge clock hands on the tower move backwards and the big bell starts to swing"},
+    {"image": "Roblox boy Sam with messy black hair in a green hoodie standing at his bedroom window at night, looking out at a glowing clock tower in the distance",
+     "line": "Sam could hear the tower from his room. It never rang after midnight.",
+     "move": "Sam pulls back his curtain and leans toward the window, staring at the glowing clock face"},
+    {"image": "Roblox boy Sam in a green hoodie climbing old stone spiral stairs inside a dark clock tower with a flashlight, cobwebs on the walls",
+     "line": "At ten past midnight, he climbed the tower stairs to see why.",
+     "move": "Sam climbs the last steps and pushes open the heavy wooden door at the top of the tower"},
+    {"image": "top room of a clock tower with giant brass gears, a small old clock keeper in a long coat standing with his back turned, Sam in a green hoodie with flashlight",
+     "line": "At the top, a small old clock keeper was turning the giant gears.",
+     "move": "the old clock keeper slowly turns his head around to look at Sam, his eyes glowing pale blue"},
+    {"image": "the small old clock keeper pointing up at the huge glowing clock face inside the tower, Sam in a green hoodie watching with his flashlight lowered",
+     "line": "He pointed at the clock. It was about to strike thirteen.",
+     "move": "the clock keeper raises a shaking finger toward the huge clock face as the hands reach thirteen"},
+    {"image": "Roblox boy Sam in a green hoodie running down the dark spiral tower stairs with his hands over his ears, looking back up toward the light",
+     "line": "The tower bell rang once. Thirteen times. And Sam ran.",
+     "move": "Sam sprints down the spiral stairs, stumbling, and glances back up toward the top of the tower"},
+    {"image": "Roblox boy Sam in a green hoodie in his bedroom in the morning holding a rusty old tower key, sunlight through the window, clock on the wall showing twelve",
+     "line": "In the morning, the clock stood at twelve. But on Sam's desk was an old tower key, carved with one name: Sam.",
+     "move": "Sam picks up the rusty tower key and the carved name glows softly in his hand"},
+]
+
+# --------------------------------------------------------------------------
+# Football (real humans) stories
+# --------------------------------------------------------------------------
+
+SOCCER_1 = [
+    {"image": "wide shot of a huge modern football stadium at night, packed crowd, bright floodlights, green pitch, real human fans in the stands",
+     "line": "{Idea} Everyone has an opinion.",
+     "move": "the crowd jumps up waving scarves and the players run out of the tunnel onto the pitch"},
+    {"image": "Leo, a real human football star, 26 years old, short dark hair, wearing a red jersey, standing in the stadium tunnel before a big match, confident smile",
+     "line": "Meet Leo. Red jersey. He scores in every big match. He says the answer is easy: him.",
+     "move": "Leo walks forward out of the tunnel, smiles and taps his chest with one hand"},
+    {"image": "Marco, a real human football star, 29 years old, short blond hair, wearing a blue jersey, arms crossed in the mixed zone of a stadium",
+     "line": "Then there is Marco. Blue jersey. He says Leo is not even close.",
+     "move": "Marco uncrosses his arms, leans toward the camera and shakes his head with a smirk"},
+    {"image": "Leo in the red jersey and Marco in the blue jersey facing each other in a bright press room, microphones on the table, both talking and pointing at each other",
+     "line": "Before the Champions League final, they met in the press room. Microphones on. Cameras rolling.",
+     "move": "both lean over the table and point at each other, the microphones shaking"},
+    {"image": "Marco in the blue jersey pointing at a big screen with football match statistics in a press room, Leo in the red jersey laughing",
+     "line": "Marco showed the numbers. Leo just laughed and showed his trophy shelf.",
+     "move": "Marco slams his hand on the table and points at the stats screen while Leo throws his head back laughing"},
+    {"image": "a real human football coach in a dark suit standing between Leo in the red jersey and Marco in the blue jersey in a press room, holding up a golden football trophy",
+     "line": "Then the coach walked in with the trophy and said one thing: settle it on the pitch.",
+     "move": "the coach steps between them and lifts the golden trophy high above his head"},
+    {"image": "Leo in the red jersey and Marco in the blue jersey kicking the ball on the pitch during a Champions League style night match in a packed stadium, floodlights",
+     "line": "So on Saturday, only one of them can be right. Who is your pick? Tell us in the comments.",
+     "move": "Leo kicks the ball forward and Marco slides in to block it as camera flashes fill the stadium"},
+]
+
+SOCCER_2 = [
+    {"image": "wide shot of a cozy football cafe at night, real human fans cheering at tables, big TV screen showing a night football match, warm lights",
+     "line": "{Idea} In this cafe, everyone has an answer.",
+     "move": "the fans raise their arms and the TV screen flashes with a goal replay"},
+    {"image": "Leo, a real human football fan, 28 years old, short dark hair, wearing a red jersey, sitting at a table with a laptop showing football stats, pointing at the screen",
+     "line": "Leo has watched every match this season. He says the answer is very clear.",
+     "move": "Leo slams the table and points at the laptop screen with a serious face"},
+    {"image": "Marco, a real human football fan, 30 years old, short blond hair, wearing a blue jersey, sitting across the table with arms crossed, smirking",
+     "line": "Marco pulled up a chair. He says Leo only watches highlights.",
+     "move": "Marco leans back, crosses his arms tighter and shakes his head with a smirk"},
+    {"image": "real human Leo in a red jersey and Marco in a blue jersey leaning across a cafe table arguing, holding up their phones side by side, other fans watching",
+     "line": "Then they put their phones side by side. Both screens said the stats were on their side.",
+     "move": "both stand up slightly, lean across the table and jab fingers at each other's phones"},
+    {"image": "a real human cafe owner in a white apron standing between Leo in red and Marco in blue, holding an old football under one arm, smiling",
+     "line": "The cafe owner put an old football on the table and said only one thing: play.",
+     "move": "the cafe owner sets the football down on the table and points toward the door"},
+    {"image": "Leo in a red jersey and Marco in a blue jersey playing football on a small outdoor pitch at night under one floodlight, real humans, determined faces",
+     "line": "So they played. Under one light. Winner pays for the coffee.",
+     "move": "Leo dribbles and shoots while Marco stretches his leg to block the ball"},
+    {"image": "real human Leo in a red jersey and Marco in a blue jersey sitting back at the cafe table, tired and laughing, the football between them",
+     "line": "After the final whistle, they still argued. So who is right? Tell us in the comments.",
+     "move": "both reach out and shake hands, then look at the camera and point at each other"},
+]
+
+SOCCER_3 = [
+    {"image": "wide shot from inside a dark stadium tunnel looking out at a bright packed football pitch at night, floodlights at the end of the tunnel",
+     "line": "{Idea} Before kickoff, the tunnel was silent.",
+     "move": "the camera pushes slowly forward toward the bright pitch as shadows move ahead"},
+    {"image": "Leo, a real human football striker, 25 years old, short dark hair, red jersey, sitting on a bench in the stadium tunnel tying his boots, focused face",
+     "line": "Leo is a striker. He says no keeper in the world can stop him.",
+     "move": "Leo pulls his boots tight, stands up and looks ahead with a determined face"},
+    {"image": "Marco, a real human goalkeeper, 29 years old, short blond hair, black and blue keeper kit, big gloves, standing in the stadium tunnel, punching his glove",
+     "line": "Marco is the goalkeeper. He keeps a list of strikers he has stopped.",
+     "move": "Marco stretches both arms out wide and punches his fist into his glove"},
+    {"image": "real human Leo in a red jersey and Marco the goalkeeper in a black and blue kit facing each other in the stadium tunnel, close up, tense stares",
+     "line": "They met under the stadium tunnel. Only one of them walked out smiling.",
+     "move": "both step closer to each other, chests out, glaring face to face"},
+    {"image": "a real human referee in a black kit standing between Leo in red and Marco the goalkeeper in the tunnel, holding a football up in one hand",
+     "line": "The referee held up the ball and said: prove it.",
+     "move": "the referee holds the ball out between them and both players look down at it"},
+    {"image": "Leo in a red jersey striking the ball hard in a packed night stadium while Marco the goalkeeper dives full stretch toward the corner, real humans",
+     "line": "One shot. One save. The whole stadium stood up.",
+     "move": "Leo hits the shot and Marco dives across the goal, fingers stretched toward the ball, crowd rising"},
+    {"image": "real human Leo in a red jersey and Marco the goalkeeper in a black and blue kit shaking hands on the pitch after the match, tired smiles, stadium lights behind",
+     "line": "Who wins this debate? You decide. Tell us in the comments.",
+     "move": "they shake hands and point at each other, laughing, while the stadium lights shine behind"},
+]
+
+SOCCER_4 = [
+    {"image": "wide shot of a modern TV football studio at night, big screens showing match highlights, bright studio lights, empty desk, real human crew in the background",
+     "line": "{Idea} Tonight, two experts disagree completely.",
+     "move": "the big screens flash match highlights and the studio lights brighten"},
+    {"image": "Leo, a real human ex-footballer pundit, 40 years old, dark hair, grey suit and red tie, sitting in a TV studio chair, gesturing strongly at the camera",
+     "line": "Leo, the ex-striker, says the answer is obvious and everyone else is wrong.",
+     "move": "Leo leans forward in his chair and waves one finger at the camera"},
+    {"image": "Marco, a real human ex-footballer pundit, 42 years old, short blond hair, navy suit and blue tie, sitting in a TV studio holding a tablet, calm smile",
+     "line": "Marco, the ex-defender, brought one tablet full of numbers.",
+     "move": "Marco holds up the tablet and taps the screen with a pen, smiling calmly"},
+    {"image": "real human Leo in a grey suit and red tie and Marco in a navy suit and blue tie sitting across a TV studio desk arguing, pointing at each other, cameras in front",
+     "line": "The host asked one simple question. Both answered at the same time.",
+     "move": "both lean across the desk and point at the big screen behind them at the same time"},
+    {"image": "a real human TV host in a dark suit standing in front of a big studio screen showing football statistics, raising both hands for calm, Leo and Marco behind him",
+     "line": "The numbers said Marco was right. The highlights said Leo was right.",
+     "move": "the host steps in front of the screen and holds both hands up while Leo and Marco keep arguing behind him"},
+    {"image": "real human Leo in a grey suit and Marco in a navy suit pulling a golden football boot trophy across the studio desk toward themselves, host watching amused",
+     "line": "So the host gave them until Saturday. The pitch would decide.",
+     "move": "both grip the golden boot trophy and pull it across the desk toward themselves"},
+    {"image": "real human Leo in a grey suit and Marco in a navy suit laughing and sitting back in their TV studio chairs at the end of the show, warm studio lights",
+     "line": "The loudest voice does not win matches. Who is your pick? Tell us in the comments.",
+     "move": "both nod, point at the camera and sit back in their chairs smiling"},
+]
+
+# --------------------------------------------------------------------------
+# Trending news (real humans) stories
+# --------------------------------------------------------------------------
+
+TRENDING_1 = [
+    {"image": "Maya, a 33-year-old real human female news reporter with dark hair, wearing a yellow blazer, standing in a modern TV news studio with big screens behind her",
+     "line": "Everyone is talking about this today: {idea}",
+     "move": "Maya turns slightly toward the camera, raises her eyebrows and lifts one hand as she speaks"},
+    {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, holding a microphone and reporting live on a busy city street, real people walking past",
+     "line": "It is one of the top stories on Google News today, and people everywhere are sharing it.",
+     "move": "Maya walks one step forward with the microphone while people pass behind her and one man glances back"},
+    {"image": "a real human man and woman sitting on a couch in a living room watching a news report on a TV, disagreeing with each other",
+     "line": "Some people love the news. Others are not so sure.",
+     "move": "the man shrugs with open hands while the woman shakes her head and turns to face him"},
+    {"image": "close-up of real human hands holding a smartphone showing a news feed with comments, blurred city street behind",
+     "line": "On social media, the debate is already big.",
+     "move": "the thumb scrolls down the feed and tilts the phone, new comments popping up on the screen"},
+    {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, standing in a busy TV newsroom with other real human reporters working at monitors",
+     "line": "Reporters are still checking the facts, so more details may come soon.",
+     "move": "Maya steps toward a desk and points at a monitor where another reporter is typing fast"},
+    {"image": "a crowd of real human people talking on a city street in the daytime, one man in front holding a newspaper and reading it",
+     "line": "One thing is clear: everyone will be watching what happens next.",
+     "move": "the man lowers his newspaper and looks straight at the camera while people behind him turn their heads"},
+    {"image": "Maya, a real human female news reporter with dark hair in a yellow blazer, smiling at the camera in the TV news studio",
+     "line": "What do you think about this story? Tell us in the comments, and follow for more daily news.",
+     "move": "Maya smiles wider, folds her hands on the desk and nods at the camera"},
+]
+
+TRENDING_2 = [
+    {"image": "Tom, a 35-year-old real human male news reporter with short brown hair and glasses, wearing a navy suit and holding a microphone, standing in front of a big city hall building in daylight",
+     "line": "Everyone is talking about this today: {idea}",
+     "move": "Tom turns to the camera and lifts his microphone, wind moving his hair slightly"},
+    {"image": "Tom, a real human male news reporter in a navy suit with glasses, walking through a busy city street holding a microphone, real human people around looking at phones",
+     "line": "It is one of the top stories on Google News today, and people everywhere are sharing it.",
+     "move": "Tom walks forward through the crowd while a woman beside him looks up from her phone"},
+    {"image": "two real human friends sitting at a small cafe table in the daytime, one holding a phone showing news, both talking and disagreeing",
+     "line": "Some people love the news. Others are not so sure.",
+     "move": "one friend leans back and laughs while the other puts the phone down and shakes his head"},
+    {"image": "close-up of a real human hand holding a smartphone showing a news article and comment section, cafe table and coffee cup blurred behind",
+     "line": "On social media, the debate is already big.",
+     "move": "the thumb types a reply on the phone and taps send, then scrolls through new comments"},
+    {"image": "Tom, a real human male news reporter in a navy suit with glasses, standing in a busy TV newsroom pointing at a big monitor with other reporters working behind him",
+     "line": "Reporters are still checking the facts, so more details may come soon.",
+     "move": "Tom steps closer to the big monitor and points at it while a colleague turns in her chair"},
+    {"image": "a real human family sitting at a small dinner table in a living room watching a TV news report, plates on the table, evening light",
+     "line": "One thing is clear: everyone will be watching what happens next.",
+     "move": "the whole family turns their heads toward the TV at the same time, forks frozen in the air"},
+    {"image": "Tom, a real human male news reporter in a navy suit with glasses, smiling at the camera in front of the city hall building, holding his microphone down",
+     "line": "What do you think about this story? Tell us in the comments, and follow for more daily news.",
+     "move": "Tom smiles, nods and gestures toward the camera with his free hand"},
+]
+
+TRENDING_3 = [
+    {"image": "Priya, a 29-year-old real human female news reporter with curly dark hair, wearing a red blazer, standing in a modern news studio next to a big wall screen with a world map",
+     "line": "Everyone is talking about this today: {idea}",
+     "move": "Priya turns toward the big screen behind her and points at it, then looks back at the camera"},
+    {"image": "Priya, a real human female news reporter with curly dark hair in a red blazer, standing in front of a large touch screen showing breaking news graphics, touching the screen",
+     "line": "It is one of the top stories on Google News today, and people everywhere are sharing it.",
+     "move": "Priya swipes across the big touch screen and taps a point on the news graphic"},
+    {"image": "real human people sitting inside a subway train, one woman and one man looking at their phones and showing the screen to each other",
+     "line": "Some people love the news. Others are not so sure.",
+     "move": "the woman nods and shows her phone to the man, while the man shakes his head and leans back"},
+    {"image": "a real human female reporter holding a microphone on a city sidewalk, interviewing a real human woman who is talking and pointing at her phone",
+     "line": "On social media, the debate is already big.",
+     "move": "the woman being interviewed looks into the microphone and lifts her phone toward the camera"},
+    {"image": "Priya, a real human female news reporter in a red blazer, walking through a busy newsroom at night with reporters at desks and glowing monitors",
+     "line": "Reporters are still checking the facts, so more details may come soon.",
+     "move": "Priya walks between the desks and stops as a reporter turns around to show her a screen"},
+    {"image": "two real human friends sitting on a couch at home looking at one smartphone together, one laughing and one surprised, lamp light, evening",
+     "line": "One thing is clear: everyone will be watching what happens next.",
+     "move": "one friend shows the phone to the other; both lean in and point at the screen together"},
+    {"image": "Priya, a real human female news reporter with curly dark hair in a red blazer, smiling at the camera in the modern news studio with the big screen glowing behind her",
+     "line": "What do you think about this story? Tell us in the comments, and follow for more daily news.",
+     "move": "Priya smiles, points at the camera with one hand and nods as the screen behind her changes"},
+]
+
+STYLE_PATCH = {
+    "roblox_in_this_town": {
+        "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
+        "music": "classical",
+    },
+    "soccer": {
+        "stories": [SOCCER_1, SOCCER_2, SOCCER_3, SOCCER_4],
+        "captions": {"size": 72, "chars": 16},
+        "music": "classical",
+    },
+    "trending": {
+        "stories": [TRENDING_1, TRENDING_2, TRENDING_3],
+        "music": "classical",
+    },
+}

@@ -164,6 +164,13 @@ STYLES = {
 }
 
 
+import studio_content
+
+for _style_name, _patch in studio_content.STYLE_PATCH.items():
+    if _style_name in STYLES:
+        STYLES[_style_name].update(_patch)
+
+
 class TransientError(channel.ChannelError):
     """Temporary problem (rate limit, server error, network). Safe to poll again."""
 
@@ -299,7 +306,7 @@ def style_for(cfg, style_name=None):
     style = dict(STYLES[name])
     custom = cfg.get("custom_style") or {}
     for key in ("prompt", "title", "description", "tags", "category_id",
-                "image_style", "narration", "script_prompt", "scenes", "story"):
+                "image_style", "narration", "script_prompt", "scenes", "story", "stories"):
         if key in custom:
             style[key] = custom[key]
     return style
@@ -353,8 +360,14 @@ def custom_prompts_left(style_name):
 
 
 TRENDING_RSS = (
+    "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
 )
 TRENDING_CACHE_PATH = ROOT / "trending_cache.json"
 
@@ -366,11 +379,16 @@ UNSAFE_TOPIC_WORDS = (
 )
 
 
-def fetch_trending_topics(limit=10, timeout=25):
+def _topic_key(text):
+    return "".join(ch for ch in str(text).lower() if ch.isalnum())
+
+
+def fetch_trending_topics(limit=40, timeout=25):
     """Fetch today's top story headlines from Google News RSS (free, no key).
-    Skips heavy or violent stories so the video stays safe and simple."""
+    Reads several sections and mixes them, so the list has famous people,
+    sports, tech and world news. Skips heavy or violent stories."""
     import xml.etree.ElementTree as ET
-    topics = []
+    feeds = []
     for url in TRENDING_RSS:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
         try:
@@ -383,6 +401,7 @@ def fetch_trending_topics(limit=10, timeout=25):
             root = ET.fromstring(data)
         except Exception:
             continue
+        titles = []
         for item in root.iter("item"):
             title = " ".join((item.findtext("title") or "").split())
             if " - " in title:
@@ -390,16 +409,30 @@ def fetch_trending_topics(limit=10, timeout=25):
             low = title.lower()
             if any(w in low for w in UNSAFE_TOPIC_WORDS):
                 continue
-            if len(title) < 25 or len(title) > 110 or title in topics:
+            if len(title) < 25 or len(title) > 110:
                 continue
-            topics.append(title)
-            if len(topics) >= limit:
-                return topics
+            titles.append(title)
+        feeds.append(titles)
+    topics = []
+    seen = set()
+    idx = 0
+    while len(topics) < limit and any(idx < len(f) for f in feeds):
+        for f in feeds:
+            if idx < len(f):
+                title = f[idx]
+                key = _topic_key(title)
+                if key and key not in seen:
+                    seen.add(key)
+                    topics.append(title)
+                    if len(topics) >= limit:
+                        break
+        idx += 1
     return topics
 
 
-def trending_topics(cfg):
-    """Today's trending topics. Each new day tries a fresh Google News fetch."""
+def trending_topics(cfg, used=None):
+    """Today's trending topics. Fetches fresh Google News lists during the day
+    when the cached list is old or has too few unused topics."""
     today = datetime.now().astimezone().strftime("%Y-%m-%d")
     cache = {}
     if TRENDING_CACHE_PATH.exists():
@@ -408,17 +441,28 @@ def trending_topics(cfg):
         except (OSError, json.JSONDecodeError):
             cache = {}
     have = cache.get("topics") if isinstance(cache, dict) else None
-    if not isinstance(have, list) or cache.get("date") != today or len(have) < 2:
-        fresh = fetch_trending_topics()
+    if not isinstance(have, list) or cache.get("date") != today:
+        have = []
+    used_keys = set(_topic_key(t) for t in (used or []))
+    unused = [t for t in have if _topic_key(t) not in used_keys]
+    if len(have) < 8 or len(unused) < 10:
+        fresh = fetch_trending_topics(limit=40)
         if fresh:
-            cache = {"date": today, "topics": fresh}
+            merged = list(have)
+            seen = set(_topic_key(t) for t in merged)
+            for t in fresh:
+                k = _topic_key(t)
+                if k and k not in seen:
+                    seen.add(k)
+                    merged.append(t)
+            cache = {"date": today, "topics": merged[:80]}
             try:
                 TRENDING_CACHE_PATH.write_text(
                     json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8"
                 )
             except OSError:
                 pass
-            channel.log(f"Trending topic today: {fresh[0]}")
+            channel.log(f"Trending news list refreshed: {len(merged[:80])} headlines ready")
     topics = cache.get("topics") if isinstance(cache, dict) else []
     return [str(t) for t in (topics or []) if str(t).strip()]
 
@@ -432,7 +476,7 @@ def next_idea(cfg, style_name):
         return left[0], False, "custom"
     if style_name == "trending":
         used_set = set(load_studio_state()["used"].get(style_name, []))
-        fresh = [t for t in trending_topics(cfg) if t not in used_set]
+        fresh = [t for t in trending_topics(cfg, used_set) if t not in used_set]
         if fresh:
             return fresh[0], False, "trending"
     ideas = load_ideas(cfg, style_name)
@@ -594,6 +638,20 @@ def queue_file_name(style_name):
     return f"{name}.mp4"
 
 
+def _story_variant(cfg, style_name, slot, idea):
+    """Pick a story template. Every slot of a style in the day gets its own
+    template position, and the order rotates from day to day."""
+    slot_styles = cfg.get("slot_styles") or {}
+    same = sorted(t for t, s in slot_styles.items() if s == style_name)
+    if slot is not None:
+        key = slot.strftime("%H:%M")
+        day = slot.timetuple().tm_yday
+        if key in same:
+            return same.index(key) + day
+        return slot.hour + day
+    return sum(ord(c) for c in idea)
+
+
 def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None):
     """Generate one video, save it to queue with metadata, update state.
 
@@ -606,6 +664,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     style = style_for(cfg, name)
     idea, new_cycle, source = next_idea(cfg, name)
     prompt, title, description, tags = build_post(cfg, style, idea)
+    # Different posting slots pick different story templates, so every video looks new.
+    story_variant = _story_variant(cfg, name, slot, idea)
 
     payload = {"prompt": prompt}
     payload.update(cfg["model_options"])
@@ -637,10 +697,12 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         if images_dir and dry_run:
             print(f"Pictures: {images_dir}")
         channel.log(f"Making free {name} video: {idea}")
-        info = free_engine.create_video(cfg, name, style, idea, dest, images_dir=images_dir)
+        info = free_engine.create_video(cfg, name, style, idea, dest, images_dir=images_dir,
+                                        story_variant=story_variant)
         task_id = ""
         channel.log(f"Rendered {fname} ({info['scenes']} scenes, {info['duration']}s, "
-                    f"{info.get('animated', 0)} animated scene(s))")
+                    f"{info.get('animated', 0)} animated clip(s), "
+                    f"{info.get('moving_scenes', 0)} moving scene(s))")
     else:
         api_key = get_api_key()
         channel.log(f"Generating {name} video with {cfg['model']}: {idea}")
@@ -885,6 +947,7 @@ def cmd_auto():
                 print(f"Error: upload failed: {e}", file=sys.stderr)
                 channel.log(f"Auto upload failed: {e}")
                 failed = True
+                break
     finally:
         release_lock()
     return 1 if failed else 0
@@ -952,6 +1015,7 @@ def cmd_batch(dry_run=False, hours=None):
                 print(f"Error: upload failed: {e}", file=sys.stderr)
                 channel.log(f"Batch upload failed: {e}")
                 failed = True
+                break  # do not pile up videos that cannot be uploaded now
     finally:
         release_lock()
     return 1 if failed else 0
