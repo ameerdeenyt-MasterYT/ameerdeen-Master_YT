@@ -1,65 +1,58 @@
-# Football debate topics for the soccer videos (real humans, top 5 European leagues).
-# One per line. A new unused topic is picked for every video, then a match story
-# shows a famous star scoring and celebrating with his team.
-Who is the best striker in the Premier League?
-Haaland or Salah: who is the bigger Premier League star?
-Who will win the Premier League title this season?
-Who is the best player in La Liga right now?
-Mbappe or Yamal: who is the future of La Liga?
-Can Mbappe win the Ballon d'Or this season?
-Who is the best striker in Serie A today?
-Lautaro or Leao: who is the king of Milan?
-Which Serie A team deserves the title this season?
-Who is the best striker in the Bundesliga?
-Kane or Guirassy: who scores more this season?
-Can Harry Kane finally win the Champions League?
-Who is the best player in Ligue 1 right now?
-Dembele or Greenwood: who is the bigger star in France?
-Which league is the best in Europe right now?
-Who will win the Champions League this season?
-Who is the best footballer in the world right now?
-Messi or Ronaldo: who is the real GOAT?
-Who is the best young star in world football?
-Which club has the best attack in Europe?
-Who deserves the Ballon d'Or this year?
-Which top five league is the most exciting?
-Who is the best winger in Europe right now?
-Who is the most clutch goal scorer in Europe?
-Which team has the best midfield in Europe?
-Who is the best goalkeeper in Europe this season?
-Which club has the loudest fans in Europe?
-Who will win the Golden Boot in Europe this season?
-Which transfer was the biggest bargain ever?
-Which transfer was the biggest waste of money?
-Should Haaland win the Ballon d'Or before Mbappe?
-Is Mbappe the best player in the world right now?
-Is Salah the greatest Premier League winger ever?
-Is Harry Kane underrated or overrated?
-Who is the best captain in Europe?
-Which stadium has the best atmosphere in Europe?
-Which club plays the most beautiful football?
-Who is the best free kick taker in the world?
-Which national team will win the World Cup?
-Who is the best defender in the world right now?
-Which club has the best youth academy?
-Which derby is the biggest in Europe?
-Milan derby or Manchester derby: which is bigger?
-Who is the best striker in Europe right now?
-Which league produces the best young talent?
-Who should win the Champions League this year?
-Which club is the biggest in Europe?
-Is a super league good or bad for football?
-Should a legend retire at the top or play one more season?
-Who is the fastest player in Europe?
-Who is the best dribbler in the world?
-Which team is the biggest surprise this season?
-Which manager will win the Champions League first?
-Who is the most overrated player in Europe?
-Which league has the best title race this season?
-Who scores the best goals in Europe?
-Which club has the best away fans?
-Who is the best penalty taker in the world?
-Who is the best player you have seen live?
-Which player will win the next Ballon d'Or?
-Whose goal celebration is the best in football?
-Who is the most exciting player to watch in Europe?
+# Post-match stories for soccer videos (real humans, top 5 European leagues).
+# One per line. A new unused line is picked for every video, and the matching
+# big-club story is used: big team loses, dressing room reacts, revenge next.
+Manchester City lose to Everton
+Real Madrid lose to Celta Vigo
+Inter lose to Torino
+Bayern Munich lose to Mainz 05
+PSG lose to Lens
+Manchester City lose to West Ham
+Real Madrid lose to Getafe
+Inter lose to Lecce
+Bayern Munich lose to Augsburg
+PSG lose to Strasbourg
+Manchester City lose to Crystal Palace
+Real Madrid lose to Osasuna
+Inter lose to Como
+Bayern Munich lose to Werder Bremen
+PSG lose to Nantes
+Manchester City lose to Brighton
+Real Madrid lose to Mallorca
+Inter lose to Udinese
+Bayern Munich lose to Union Berlin
+PSG lose to Auxerre
+Manchester City lose to Fulham
+Real Madrid lose to Rayo Vallecano
+Inter lose to Genoa
+Bayern Munich lose to St. Pauli
+PSG lose to Le Havre
+Manchester City lose to Brentford
+Real Madrid lose to Alaves
+Inter lose to Cagliari
+Bayern Munich lose to Heidenheim
+PSG lose to Metz
+Manchester City lose to Wolves
+Real Madrid lose to Espanyol
+Inter lose to Hellas Verona
+Bayern Munich lose to Hoffenheim
+PSG lose to Lorient
+Manchester City lose to Bournemouth
+Real Madrid lose to Elche
+Inter lose to Parma
+Bayern Munich lose to Wolfsburg
+PSG lose to Brest
+Manchester City lose to Leeds
+Real Madrid lose to Girona
+Inter lose to Sassuolo
+Bayern Munich lose to Borussia Monchengladbach
+PSG lose to Toulouse
+Manchester City lose to Sunderland
+Real Madrid lose to Valencia
+Inter lose to Cremonese
+Bayern Munich lose to FC Koln
+PSG lose to Reims
+Manchester City lose to Nottingham Forest
+Real Madrid lose to Real Betis
+Inter lose to Pisa
+Bayern Munich lose to Stuttgart
+PSG lose to Nice

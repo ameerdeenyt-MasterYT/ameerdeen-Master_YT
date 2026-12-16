@@ -638,9 +638,23 @@ def queue_file_name(style_name):
     return f"{name}.mp4"
 
 
+SOCCER_LEAGUE_KEYS = (
+    (1, ("real madrid", "mbappe", "bellingham")),
+    (0, ("manchester city", "man city", "haaland", "foden")),
+    (2, ("inter", "lautaro", "barella")),
+    (3, ("bayern", "kane", "musiala")),
+    (4, ("psg", "paris", "dembele", "barcola")),
+)
+
+
 def _story_variant(cfg, style_name, slot, idea):
     """Pick a story template. Every slot of a style in the day gets its own
     template position, and the order rotates from day to day."""
+    if style_name == "soccer":
+        low = str(idea).lower()
+        for idx, words in SOCCER_LEAGUE_KEYS:
+            if any(w in low for w in words):
+                return idx
     slot_styles = cfg.get("slot_styles") or {}
     same = sorted(t for t, s in slot_styles.items() if s == style_name)
     if slot is not None:
