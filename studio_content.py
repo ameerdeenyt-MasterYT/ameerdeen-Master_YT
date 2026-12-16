@@ -441,9 +441,9 @@ SOCCER_LIGUE1 = [
 # --------------------------------------------------------------------------
 
 SOCCER_POST_MANCITY = [
-    {"image": "wide shot of a packed Premier League stadium at night after the final whistle, Manchester City players in sky blue kits on their knees on the pitch, Everton fans in blue celebrating wildly in the stands, floodlights",
+    {     "image": "wide shot of a packed Premier League stadium at night after the final whistle, Manchester City players in sky blue kits on their knees on the pitch, opposing fans celebrating wildly in the stands, floodlights",
      "line": "{Idea}. Nobody could believe it.",
-     "move": "the Everton fans jump and scream in the stands while the sky blue players drop their heads on the grass"},
+     "move": "the opposing fans jump and scream in the stands while the sky blue players drop their heads on the grass"},
     {"image": "Erling Haaland, a real human football star with long blond hair tied back, wearing a sky blue jersey number 9, sitting alone on a bench in the dressing room with his head down, sweat on his face, boots on, Rodri, a real human football star with short dark hair and a beard, wearing a sky blue jersey number 16, sitting beside him with his head down",
      "line": "Erling Haaland sat alone on the bench. Rodri sat next to him and said nothing.",
      "move": "Haaland buries his face in his hands, then lifts his head and stares ahead with angry eyes while Rodri shakes his head slowly"},
@@ -465,9 +465,9 @@ SOCCER_POST_MANCITY = [
 ]
 
 SOCCER_POST_REAL = [
-    {"image": "wide shot of a packed La Liga stadium at night after the final whistle, Real Madrid players in white kits on their knees on the pitch, Celta Vigo fans in sky blue celebrating wildly in the stands, floodlights",
+    {     "image": "wide shot of a packed La Liga stadium at night after the final whistle, Real Madrid players in white kits on their knees on the pitch, opposing fans celebrating wildly in the stands, floodlights",
      "line": "{Idea}. Nobody could believe it.",
-     "move": "the Celta fans jump and scream in the stands while the white shirts drop their heads on the grass"},
+     "move": "the opposing fans jump and scream in the stands while the white shirts drop their heads on the grass"},
     {"image": "Kylian Mbappe, a real human football star with short dark hair, wearing a white jersey number 9, sitting alone on a bench in the dressing room with his head down, sweat on his face, boots on, Vinicius Junior, a real human football star with short dark curly hair, wearing a white jersey number 7, sitting beside him with a towel over his head",
      "line": "Kylian Mbappe sat alone on the bench. Vinicius Junior sat next to him with a towel over his head.",
      "move": "Mbappe buries his face in his hands then lifts his head while Vinicius pulls the towel off and stares ahead"},
@@ -489,9 +489,9 @@ SOCCER_POST_REAL = [
 ]
 
 SOCCER_POST_INTER = [
-    {"image": "wide shot of a packed Serie A stadium at night after the final whistle, Inter Milan players in blue and black striped kits on their knees on the pitch, Torino fans in maroon celebrating in the stands, floodlights",
+    {     "image": "wide shot of a packed Serie A stadium at night after the final whistle, Inter Milan players in blue and black striped kits on their knees on the pitch, opposing fans celebrating in the stands, floodlights",
      "line": "{Idea}. Nobody could believe it.",
-     "move": "the Torino fans jump and scream in the stands while the blue and black players drop their heads on the grass"},
+     "move": "the opposing fans jump and scream in the stands while the blue and black players drop their heads on the grass"},
     {"image": "Lautaro Martinez, a real human football star with short dark hair and a beard, wearing a blue and black striped jersey number 10, sitting alone on a bench in the dressing room with his head down, sweat on his face, Marcus Thuram, a real human football star with short dark hair, wearing a blue and black striped jersey number 9, sitting beside him with his head down",
      "line": "Lautaro Martinez sat alone on the bench. Marcus Thuram sat next to him and said nothing.",
      "move": "Lautaro buries his face in his hands then lifts his head while Thuram shakes his head slowly"},
@@ -513,9 +513,9 @@ SOCCER_POST_INTER = [
 ]
 
 SOCCER_POST_BAYERN = [
-    {"image": "wide shot of a packed Bundesliga stadium at night after the final whistle, Bayern Munich players in red kits on their knees on the pitch, Mainz fans in red and white celebrating in the stands, floodlights",
+    {     "image": "wide shot of a packed Bundesliga stadium at night after the final whistle, Bayern Munich players in red kits on their knees on the pitch, opposing fans celebrating in the stands, floodlights",
      "line": "{Idea}. Nobody could believe it.",
-     "move": "the Mainz fans jump and scream in the stands while the red shirts drop their heads on the grass"},
+     "move": "the opposing fans jump and scream in the stands while the red shirts drop their heads on the grass"},
     {"image": "Harry Kane, a real human football star with short light brown hair and a beard, wearing a red jersey number 9, sitting alone on a bench in the dressing room with his head down, sweat on his face, Joshua Kimmich, a real human football star with short light brown hair, wearing a red jersey number 6, sitting beside him with his head down",
      "line": "Harry Kane sat alone on the bench. Joshua Kimmich sat next to him and said nothing.",
      "move": "Kane buries his face in his hands then lifts his head while Kimmich shakes his head slowly"},
@@ -537,9 +537,9 @@ SOCCER_POST_BAYERN = [
 ]
 
 SOCCER_POST_PSG = [
-    {"image": "wide shot of a packed Ligue 1 stadium at night after the final whistle, Paris Saint-Germain players in navy blue kits on their knees on the pitch, Lens fans in red and yellow celebrating in the stands, floodlights",
+    {     "image": "wide shot of a packed Ligue 1 stadium at night after the final whistle, Paris Saint-Germain players in navy blue kits on their knees on the pitch, opposing fans celebrating in the stands, floodlights",
      "line": "{Idea}. Nobody could believe it.",
-     "move": "the Lens fans jump and scream in the stands while the navy blue players drop their heads on the grass"},
+     "move": "the opposing fans jump and scream in the stands while the navy blue players drop their heads on the grass"},
     {"image": "Ousmane Dembele, a real human football star with short dark hair, wearing a navy blue jersey with a red stripe number 10, sitting alone on a bench in the dressing room with his head down, sweat on his face, Vitinha, a real human football star with short dark hair, wearing a navy blue jersey number 17, sitting beside him with his head down",
      "line": "Ousmane Dembele sat alone on the bench. Vitinha sat next to him and said nothing.",
      "move": "Dembele buries his face in his hands then lifts his head while Vitinha shakes his head slowly"},
@@ -560,13 +560,141 @@ SOCCER_POST_PSG = [
      "move": "Dembele screams at the crowd with arms wide while Barcola and Hakimi jump on him"},
 ]
 
+# --------------------------------------------------------------------------
+# Win stories: today's big European match result when the big club wins.
+# Same famous stars, moving and doing an action in every scene.
+# --------------------------------------------------------------------------
+
+SOCCER_WIN_MANCITY = [
+    {"image": "wide shot of a packed Premier League stadium at night after the final whistle, Manchester City players in sky blue kits celebrating on the pitch, sky blue fans going wild in the stands, floodlights",
+     "line": "{Idea}. Nobody could believe it.",
+     "move": "the sky blue players run toward the corner flag with arms raised while the fans jump and wave scarves"},
+    {"image": "Erling Haaland, a real human football star with long blond hair tied back, wearing a sky blue jersey number 9, smiling and pumping his fists in the dressing room, Rodri, a real human football star with short dark hair and a beard, wearing a sky blue jersey number 16, clapping beside him",
+     "line": "Erling Haaland led the way. Rodri clapped beside him.",
+     "move": "Haaland pumps both fists and laughs while Rodri claps harder and points at the badge on his sky blue shirt"},
+    {"image": "Phil Foden, a real human football star with short light brown hair, wearing a sky blue jersey number 47, and Bernardo Silva, a real human football star with long dark curly hair, wearing a sky blue jersey number 20, celebrating in the dressing room with a speaker behind them",
+     "line": "In the dressing room, Phil Foden and Bernardo Silva turned the music up.",
+     "move": "Foden jumps up shaking his fists while Bernardo spins his shirt above his head"},
+    {"image": "a real human football coach in a dark suit and sky blue tie at a press conference table with microphones and camera flashes, smiling, Erling Haaland in a sky blue jersey sitting beside him smiling",
+     "line": "In the press room, the coach said one thing: this is how champions answer. Haaland smiled beside him.",
+     "move": "the coach nods and points at the reporters while Haaland pats the table and smiles"},
+    {"image": "Erling Haaland and Bernardo Silva in sky blue jerseys standing on the pitch of a huge dark stadium at night after the match, looking up at the floodlights, a football under Haaland's arm",
+     "line": "Later that night, Haaland and Bernardo stood on the empty pitch and looked at the lights.",
+     "move": "Haaland lifts the football in one hand and roars with joy while Bernardo claps and points at the crowd"},
+    {"image": "Manchester City players Phil Foden, Rodri, Ruben Dias, Jeremy Doku and Erling Haaland in sky blue kits standing in a tight huddle in the dressing room with arms around each other, smiling",
+     "line": "Then Foden, Rodri, Dias and Doku shouted together: next match, we go again.",
+     "move": "the whole team tightens the circle, jumps together and roars"},
+    {"image": "Erling Haaland in a sky blue jersey smashing a football into the top corner of the net in a packed night stadium, teammates Phil Foden and Jeremy Doku in sky blue sprinting toward him",
+     "line": "And in the next match, Haaland did it again. Foden and Doku ran straight to him. This team is coming for everything.",
+     "move": "Haaland screams with arms wide while Foden and Doku jump on him"},
+]
+
+SOCCER_WIN_REAL = [
+    {"image": "wide shot of a packed La Liga stadium at night after the final whistle, Real Madrid players in white kits celebrating on the pitch, white fans going wild in the stands, floodlights",
+     "line": "{Idea}. Nobody could believe it.",
+     "move": "the white shirts run toward the corner flag with arms raised while the fans jump and wave white flags"},
+    {"image": "Kylian Mbappe, a real human football star with short dark hair, wearing a white jersey number 9, smiling and clapping in the dressing room, Vinicius Junior, a real human football star with short dark curly hair, wearing a white jersey number 7, grinning beside him with a towel around his neck",
+     "line": "Kylian Mbappe led the way. Vinicius Junior grinned beside him.",
+     "move": "Mbappe claps and laughs while Vinicius jumps up and points at the badge on his white shirt"},
+    {"image": "Jude Bellingham, a real human football star with short dark hair, wearing a white jersey number 5, and Rodrygo, a real human football star with short dark hair, wearing a white jersey number 11, celebrating in the dressing room",
+     "line": "In the dressing room, Jude Bellingham and Rodrygo danced across the floor.",
+     "move": "Bellingham jumps and pumps his fists while Rodrygo spins around with his arms wide"},
+    {"image": "a real human football coach in a dark suit at a press conference table with microphones and camera flashes, smiling, Kylian Mbappe in a white jersey sitting beside him smiling",
+     "line": "In the press room, the coach said one thing: this is how champions answer. Mbappe smiled beside him.",
+     "move": "the coach nods and points at the reporters while Mbappe pats the table and smiles"},
+    {"image": "Kylian Mbappe and Federico Valverde, a real human football star with short light brown hair and a beard wearing a white jersey number 15, standing on the pitch of a huge dark stadium at night after the match, looking up at the floodlights, a football under Mbappe's arm",
+     "line": "Later that night, Mbappe and Valverde stood on the empty pitch and looked at the lights.",
+     "move": "Mbappe lifts the football in one hand and roars with joy while Valverde claps and points at the crowd"},
+    {"image": "Real Madrid players Kylian Mbappe, Jude Bellingham, Vinicius Junior, Rodrygo and Federico Valverde in white kits standing in a tight huddle in the dressing room with arms around each other, smiling",
+     "line": "Then Mbappe, Bellingham, Vinicius and Valverde shouted together: next match, we go again.",
+     "move": "the whole team tightens the circle, jumps together and roars"},
+    {"image": "Kylian Mbappe in a white jersey smashing a football into the top corner of the net in a packed night stadium, teammates Vinicius Junior and Jude Bellingham in white sprinting toward him",
+     "line": "And in the next match, Mbappe did it again. Vinicius and Bellingham ran straight to him. This team is coming for everything.",
+     "move": "Mbappe screams with arms wide while Vinicius and Bellingham jump on him"},
+]
+
+SOCCER_WIN_INTER = [
+    {"image": "wide shot of a packed Serie A stadium at night after the final whistle, Inter Milan players in blue and black striped kits celebrating on the pitch, fans going wild in the stands, floodlights",
+     "line": "{Idea}. Nobody could believe it.",
+     "move": "the blue and black players slide on their knees with arms raised while the fans jump and wave flags"},
+    {"image": "Lautaro Martinez, a real human football star with short dark hair and a beard, wearing a blue and black striped jersey number 10, smiling and pumping his fists in the dressing room, Marcus Thuram, a real human football star with short dark hair, wearing a blue and black striped jersey number 9, laughing beside him",
+     "line": "Lautaro Martinez led the way. Marcus Thuram laughed beside him.",
+     "move": "Lautaro pumps both fists and roars while Thuram claps harder and points at the badge on his striped shirt"},
+    {"image": "Nicolo Barella, a real human football star with short dark hair, wearing a blue and black striped jersey number 23, and Federico Dimarco, a real human football star with short dark hair, wearing a blue and black striped jersey number 32, celebrating in the dressing room",
+     "line": "In the dressing room, Nicolo Barella and Federico Dimarco turned the music up.",
+     "move": "Barella jumps up shaking his fists while Dimarco spins his shirt above his head"},
+    {"image": "a real human football coach in a dark suit at a press conference table with microphones and camera flashes, smiling, Lautaro Martinez in a blue and black striped jersey sitting beside him smiling",
+     "line": "In the press room, the coach said one thing: this is how champions answer. Lautaro smiled beside him.",
+     "move": "the coach nods and points at the reporters while Lautaro pats the table and smiles"},
+    {"image": "Lautaro Martinez and Alessandro Bastoni, a real human football star with short dark hair wearing a blue and black striped jersey number 95, standing on the pitch of a huge dark stadium at night after the match, looking up at the floodlights, a football under Lautaro's arm",
+     "line": "Later that night, Lautaro and Bastoni stood on the empty pitch and looked at the lights.",
+     "move": "Lautaro lifts the football in one hand and roars with joy while Bastoni claps and points at the crowd"},
+    {"image": "Inter Milan players Lautaro Martinez, Nicolo Barella, Marcus Thuram, Federico Dimarco and Alessandro Bastoni in blue and black striped kits standing in a tight huddle in the dressing room with arms around each other, smiling",
+     "line": "Then Lautaro, Barella, Thuram and Dimarco shouted together: next match, we go again.",
+     "move": "the whole team tightens the circle, jumps together and roars"},
+    {"image": "Lautaro Martinez in a blue and black striped jersey smashing a football into the top corner of the net in a packed night stadium, teammates Marcus Thuram and Nicolo Barella sprinting toward him",
+     "line": "And in the next match, Lautaro did it again. Thuram and Barella ran straight to him. This team is coming for everything.",
+     "move": "Lautaro screams with arms wide while Thuram and Barella jump on him"},
+]
+
+SOCCER_WIN_BAYERN = [
+    {"image": "wide shot of a packed Bundesliga stadium at night after the final whistle, Bayern Munich players in red kits celebrating on the pitch, fans going wild in the stands, floodlights",
+     "line": "{Idea}. Nobody could believe it.",
+     "move": "the red shirts run toward the fans with arms raised while the crowd jumps and waves red flags"},
+    {"image": "Harry Kane, a real human football star with short light brown hair and a beard, wearing a red jersey number 9, smiling and pumping his fists in the dressing room, Joshua Kimmich, a real human football star with short light brown hair, wearing a red jersey number 6, clapping beside him",
+     "line": "Harry Kane led the way. Joshua Kimmich clapped beside him.",
+     "move": "Kane pumps both fists and laughs while Kimmich claps harder and points at the badge on his red shirt"},
+    {"image": "Jamal Musiala, a real human football star with short dark curly hair, wearing a red jersey number 42, and Michael Olise, a real human football star with short dark hair, wearing a red jersey number 17, celebrating in the dressing room",
+     "line": "In the dressing room, Jamal Musiala and Michael Olise turned the music up.",
+     "move": "Musiala jumps up shaking his fists while Olise spins his shirt above his head"},
+    {"image": "a real human football coach in a dark suit at a press conference table with microphones and camera flashes, smiling, Harry Kane in a red jersey sitting beside him smiling",
+     "line": "In the press room, the coach said one thing: this is how champions answer. Kane smiled beside him.",
+     "move": "the coach nods and points at the reporters while Kane pats the table and smiles"},
+    {"image": "Harry Kane and Alphonso Davies, a real human football star with short dark hair wearing a red jersey number 19, standing on the pitch of a huge dark stadium at night after the match, looking up at the floodlights, a football under Kane's arm",
+     "line": "Later that night, Kane and Davies stood on the empty pitch and looked at the lights.",
+     "move": "Kane lifts the football in one hand and roars with joy while Davies claps and points at the crowd"},
+    {"image": "Bayern Munich players Harry Kane, Jamal Musiala, Joshua Kimmich, Michael Olise and Alphonso Davies in red kits standing in a tight huddle in the dressing room with arms around each other, smiling",
+     "line": "Then Kane, Musiala, Kimmich and Olise shouted together: next match, we go again.",
+     "move": "the whole team tightens the circle, jumps together and roars"},
+    {"image": "Harry Kane in a red jersey smashing a football into the top corner of the net in a packed night stadium, teammates Jamal Musiala and Michael Olise in red sprinting toward him",
+     "line": "And in the next match, Kane did it again. Musiala and Olise ran straight to him. This team is coming for everything.",
+     "move": "Kane screams with arms wide while Musiala and Olise jump on him"},
+]
+
+SOCCER_WIN_PSG = [
+    {"image": "wide shot of a packed Ligue 1 stadium at night after the final whistle, Paris Saint-Germain players in navy blue kits celebrating on the pitch, fans going wild in the stands, floodlights",
+     "line": "{Idea}. Nobody could believe it.",
+     "move": "the navy blue players run toward the corner flag with arms raised while the fans jump and wave navy flags"},
+    {"image": "Ousmane Dembele, a real human football star with short dark hair, wearing a navy blue jersey with a red stripe number 10, smiling and pumping his fists in the dressing room, Vitinha, a real human football star with short dark hair, wearing a navy blue jersey number 17, clapping beside him",
+     "line": "Ousmane Dembele led the way. Vitinha clapped beside him.",
+     "move": "Dembele pumps both fists and laughs while Vitinha claps harder and points at the badge on his navy blue shirt"},
+    {"image": "Bradley Barcola, a real human football star with short dark hair, wearing a navy blue jersey number 29, and Achraf Hakimi, a real human football star with short dark hair, wearing a navy blue jersey number 2, celebrating in the dressing room",
+     "line": "In the dressing room, Bradley Barcola and Achraf Hakimi turned the music up.",
+     "move": "Barcola jumps up shaking his fists while Hakimi spins his shirt above his head"},
+    {"image": "a real human football coach in a dark suit at a press conference table with microphones and camera flashes, smiling, Ousmane Dembele in a navy blue jersey sitting beside him smiling",
+     "line": "In the press room, the coach said one thing: this is how champions answer. Dembele smiled beside him.",
+     "move": "the coach nods and points at the reporters while Dembele pats the table and smiles"},
+    {"image": "Ousmane Dembele and Marquinhos, a real human football star with short dark hair wearing a navy blue jersey number 5, standing on the pitch of a huge dark stadium at night after the match, looking up at the floodlights, a football under Dembele's arm",
+     "line": "Later that night, Dembele and Marquinhos stood on the empty pitch and looked at the lights.",
+     "move": "Dembele lifts the football in one hand and roars with joy while Marquinhos claps and points at the crowd"},
+    {"image": "Paris Saint-Germain players Ousmane Dembele, Bradley Barcola, Vitinha, Achraf Hakimi and Marquinhos in navy blue kits standing in a tight huddle in the dressing room with arms around each other, smiling",
+     "line": "Then Dembele, Barcola, Vitinha and Hakimi shouted together: next match, we go again.",
+     "move": "the whole team tightens the circle, jumps together and roars"},
+    {"image": "Ousmane Dembele in a navy blue jersey smashing a football into the top corner of the net in a packed night stadium, teammates Bradley Barcola and Achraf Hakimi in navy blue sprinting toward him",
+     "line": "And in the next match, Dembele did it again. Barcola and Hakimi ran straight to him. This team is coming for everything.",
+     "move": "Dembele screams with arms wide while Barcola and Hakimi jump on him"},
+]
+
 STYLE_PATCH = {
     "roblox_in_this_town": {
         "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
         "music": "horror",
     },
     "soccer": {
-        "stories": [SOCCER_POST_MANCITY, SOCCER_POST_REAL, SOCCER_POST_INTER, SOCCER_POST_BAYERN, SOCCER_POST_PSG],
+        "stories": [
+            SOCCER_POST_MANCITY, SOCCER_POST_REAL, SOCCER_POST_INTER, SOCCER_POST_BAYERN, SOCCER_POST_PSG,
+            SOCCER_WIN_MANCITY, SOCCER_WIN_REAL, SOCCER_WIN_INTER, SOCCER_WIN_BAYERN, SOCCER_WIN_PSG,
+        ],
         "captions": {"size": 72, "chars": 16},
         "music": "classical",
         "title": "{Idea} 😱 #soccer #football #shorts",

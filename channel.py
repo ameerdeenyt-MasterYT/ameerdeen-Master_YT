@@ -533,7 +533,7 @@ def _next_free_slot(cfg, taken, after):
     raise ChannelError("Could not find a free posting slot.")
 
 
-def cmd_run(dry_run=False):
+def cmd_run(dry_run=False, limit=None):
     cfg = load_config()
     state = load_state()
     tz = get_tz(cfg)
@@ -570,6 +570,9 @@ def cmd_run(dry_run=False):
             slot = _next_free_slot(cfg, taken, after)
         taken.add(slot)
         plans.append((path, slot, meta))
+
+    if limit is not None:
+        plans = plans[:max(1, int(limit))]
 
     if dry_run:
         print("Dry run. Nothing will be uploaded.\n")

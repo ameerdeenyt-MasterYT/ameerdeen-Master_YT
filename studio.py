@@ -19,6 +19,7 @@ Needs WAVESPEED_API_KEY in the environment or in ./.env.
 import argparse
 import json
 import os
+import re
 import shlex
 import shutil
 import subprocess
@@ -467,13 +468,109 @@ def trending_topics(cfg, used=None):
     return [str(t) for t in (topics or []) if str(t).strip()]
 
 
+SOCCER_NEWS_RSS = (
+    "https://www.theguardian.com/football/rss",
+    "https://feeds.bbci.co.uk/sport/football/rss.xml",
+    "https://www.espn.com/espn/rss/soccer/news",
+)
+SOCCER_CLUB_MAP = (
+    ("Manchester City", 0, ("manchester city", "man city")),
+    ("Real Madrid", 1, ("real madrid",)),
+    ("Inter", 2, ("inter milan", "inter")),
+    ("Bayern Munich", 3, ("bayern munich", "bayern")),
+    ("PSG", 4, ("paris saint-germain", "psg")),
+)
+SOCCER_RESULT_RE = re.compile(
+    r"^(routs?|beats?|defeats?|thrashes?|stuns?|edges?|sees?\s+off|sinks?|hammers?|crushes?|"
+    r"draws?|held|loses?\s+to|beaten\s+by|falls?\s+to|slips?\s+to|shocks?|wins?)\s+(.+)",
+    re.I,
+)
+_SOCCER_NEWS_CACHE = {"date": "", "items": []}
+
+
+def _extract_soccer_topic(title):
+    """Turn a football news headline into a short match topic for our big clubs.
+    Returns (idea, club_index, result) or None."""
+    text = " ".join(str(title).split())
+    low = text.lower()
+    for canonical, idx, aliases in SOCCER_CLUB_MAP:
+        for alias in aliases:
+            pos = low.find(alias)
+            if pos < 0:
+                continue
+            before = low[pos - 1] if pos > 0 else " "
+            after_pos = pos + len(alias)
+            after_ch = low[after_pos] if after_pos < len(low) else " "
+            if before.isalnum() or after_ch.isalnum():
+                continue
+            tail = text[after_pos:].strip()
+            m = SOCCER_RESULT_RE.match(tail)
+            if not m:
+                continue
+            verb = m.group(1).lower()
+            rest = m.group(2)
+            rest = re.split(r"\s+(?:to|in|as|after|and|at|with|on|for)\s+|[,;:.–—]", rest, maxsplit=1)[0]
+            rest = re.sub(r"^(?:\d+-man|ten-man|nine-man)\s+", "", rest.strip(), flags=re.I)
+            opponent = " ".join(rest.split()[:3]).strip(" '\"")
+            if len(opponent) < 2:
+                continue
+            if verb.startswith(("draw", "held")):
+                result = "draw"
+            elif verb.startswith(("lose", "beaten", "fall", "slip")):
+                result = "loss"
+            else:
+                result = "win"
+            return f"{canonical} {verb} {opponent}", idx, result
+    return None
+
+
+def fetch_soccer_topics(limit=8, timeout=20):
+    """Today's European football headlines from free RSS feeds (no key)."""
+    import xml.etree.ElementTree as ET
+    out = []
+    seen = set()
+    for url in SOCCER_NEWS_RSS:
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = resp.read()
+            root = ET.fromstring(data)
+        except Exception:
+            continue
+        for item in root.iter("item"):
+            title = " ".join((item.findtext("title") or "").split())
+            parsed = _extract_soccer_topic(title)
+            if parsed:
+                key = _topic_key(parsed[0])
+                if key and key not in seen:
+                    seen.add(key)
+                    out.append(parsed)
+            if len(out) >= limit:
+                break
+    return out
+
+
+def soccer_news_topics():
+    today = datetime.now().astimezone().strftime("%Y-%m-%d")
+    if _SOCCER_NEWS_CACHE["date"] != today:
+        _SOCCER_NEWS_CACHE["items"] = fetch_soccer_topics()
+        _SOCCER_NEWS_CACHE["date"] = today
+    return list(_SOCCER_NEWS_CACHE["items"])
+
+
 def next_idea(cfg, style_name):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
-    next. When those run out, built-in ideas for the style are used."""
+    next. For 'soccer', today's big European match result is used next. When those
+    run out, built-in ideas for the style are used."""
     left = custom_prompts_left(style_name)
     if left:
         return left[0], False, "custom"
+    if style_name == "soccer":
+        used_set = set(load_studio_state()["used"].get(style_name, []))
+        for idea, _club, _result in soccer_news_topics():
+            if idea not in used_set:
+                return idea, False, "soccer_news"
     if style_name == "trending":
         used_set = set(load_studio_state()["used"].get(style_name, []))
         fresh = [t for t in trending_topics(cfg, used_set) if t not in used_set]
@@ -647,14 +744,23 @@ SOCCER_LEAGUE_KEYS = (
 )
 
 
+def _soccer_is_win(idea):
+    low = f" {str(idea).lower()} "
+    return not any(w in low for w in (
+        " lose ", " loses ", " lost ", " beaten by ", " fall to ", " falls to ",
+        " slip to ", " slips to ", " held ", " draw ", " draws ",
+    ))
+
+
 def _story_variant(cfg, style_name, slot, idea):
     """Pick a story template. Every slot of a style in the day gets its own
     template position, and the order rotates from day to day."""
     if style_name == "soccer":
         low = str(idea).lower()
+        extra = 5 if _soccer_is_win(idea) else 0
         for idx, words in SOCCER_LEAGUE_KEYS:
             if any(w in low for w in words):
-                return idx
+                return idx + extra
     slot_styles = cfg.get("slot_styles") or {}
     same = sorted(t for t, s in slot_styles.items() if s == style_name)
     if slot is not None:
@@ -999,7 +1105,11 @@ def cmd_batch(dry_run=False, hours=None):
     failed = False
     try:
         try:
-            channel.cmd_run()  # upload anything still waiting first
+            st = channel.load_state()
+            pending_now = [p for p in channel.scan_queue() if p.name not in st["scheduled"]]
+            channel.cmd_run(limit=1)  # upload one video at a time
+            if pending_now:
+                return 0  # uploaded one waiting video; the next run uploads the next one
         except channel.ChannelError as e:
             print(f"Error: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
@@ -1024,7 +1134,7 @@ def cmd_batch(dry_run=False, hours=None):
                 failed = True
                 continue
             try:
-                channel.cmd_run()  # upload it right away when possible
+                channel.cmd_run(limit=1)  # upload it right away when possible
             except channel.ChannelError as e:
                 print(f"Error: upload failed: {e}", file=sys.stderr)
                 channel.log(f"Batch upload failed: {e}")
