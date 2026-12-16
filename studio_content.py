@@ -477,7 +477,7 @@ SOCCER_POST_REAL = [
     {"image": "a real human football coach in a dark suit at a press conference table with microphones and camera flashes, angry face, pointing forward, Kylian Mbappe in a white jersey sitting beside him with a hard face",
      "line": "In the press room, the coach said one thing: this is not how champions answer. Mbappe sat beside him and nodded.",
      "move": "the coach leans on the table and points at the reporters while Mbappe leans forward and nods hard"},
-    {"image": "Kylian Mbappe and Federico Valverde in white jerseys sitting on the grass of the empty night pitch of a huge dark stadium, looking up at the floodlights, a football beside them",
+    {"image": "Kylian Mbappe, a real human football star with short dark hair wearing a white jersey number 9, and Federico Valverde, a real human football star with short light brown hair and a beard wearing a white jersey number 15, sitting on the grass of the empty night pitch of a huge dark stadium, looking up at the floodlights, a football beside them",
      "line": "Later that night, Mbappe and Valverde stayed behind on the empty pitch.",
      "move": "Mbappe clenches both fists and looks up at the stadium lights while Valverde nods slowly with a hard face"},
     {"image": "Real Madrid players Kylian Mbappe, Jude Bellingham, Vinicius Junior, Rodrygo and Federico Valverde in white kits standing in a tight circle in the dressing room with arms around each other, the coach in the middle, fired up",
