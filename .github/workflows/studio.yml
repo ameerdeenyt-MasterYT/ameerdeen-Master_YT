@@ -7,9 +7,10 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
-  group: studio
+  group: studio-v2
   cancel-in-progress: false
 
 jobs:
@@ -17,6 +18,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
+      - name: Cancel older stuck runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          me = int(os.environ["GITHUB_RUN_ID"])
+          tok = os.environ["GH_TOKEN"]
+          def call(url, method="GET"):
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}, method=method)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  return json.load(r)
+          try:
+              runs = call(f"https://api.github.com/repos/{repo}/actions/runs?per_page=30").get("workflow_runs", [])
+              for r in runs:
+                  if r["id"] != me and r["status"] in ("in_progress", "queued") and r.get("name") == "Studio auto post":
+                      try:
+                          call(f"https://api.github.com/repos/{repo}/actions/runs/{r['id']}/cancel", "POST")
+                          print("Cancelled old run", r["id"])
+                      except Exception as e:
+                          print("Cancel failed", r["id"], e)
+          except Exception as e:
+              print("Run cleanup skipped:", e)
+          EOF
+
       - name: Get project files
         uses: actions/checkout@v4
         with:
@@ -57,5 +84,5 @@ jobs:
           git config user.email "studio-bot@users.noreply.github.com"
           git add -f state.json studio_state.json trending_cache.json ideas/custom_*.txt run.log || true
           git commit -m "Update studio state" || echo "No state change"
-          git pull --rebase || true
+          git pull --no-rebase -X ours || true
           git push || true
