@@ -14,9 +14,9 @@ The studio rotates templates by posting hour, so videos look different.
 # --------------------------------------------------------------------------
 
 ROBLOX_RULE_1 = [
-    {"image": "wide shot of a quiet Roblox town at night, every house dark, fog on the empty street, moody blue lighting",
+    {"image": "wide shot of a quiet Roblox town at night, every house dark, fog on the empty street, moody blue lighting, Jake in a black hoodie standing at his bedroom window in the foreground looking out",
      "line": "In this town, {idea}",
-     "move": "the old street lamp flickers twice and thick fog slowly rolls across the empty road"},
+     "move": "Jake pulls the curtain back and leans closer to the window as the old street lamp flickers twice and thick fog rolls across the road"},
     {"image": "Roblox teenager Jake with dark spiky hair in a black hoodie sitting on his bed in a dark bedroom, looking at a glowing alarm clock, moonlight through the window",
      "line": "But Jake wanted to know why. So one night, he decided to find out for himself.",
      "move": "Jake leans forward and reaches out to touch the glowing alarm clock, eyes wide and mouth open in shock"},
@@ -38,9 +38,9 @@ ROBLOX_RULE_1 = [
 ]
 
 ROBLOX_RULE_2 = [
-    {"image": "wide shot of a dark Roblox school building at night, fog around the entrance, one classroom window glowing yellow, empty school yard",
+    {"image": "wide shot of a dark Roblox school building at night, fog around the entrance, one classroom window glowing yellow, Mia in a red jacket walking toward the dark school entrance",
      "line": "In this town, {idea}",
-     "move": "the classroom light flickers and the old school bell above the door swings slowly by itself"},
+     "move": "Mia stops at the school door and looks up as the classroom light flickers and the old school bell above the door swings by itself"},
     {"image": "Roblox girl Mia with long black hair in a red jacket sitting at a desk in a dark classroom at night, looking at her phone, moonlight on the desks",
      "line": "Mia always walked home before dark. But tonight she stayed late.",
      "move": "Mia lifts her head from her phone and turns to look at the classroom door, worried"},
@@ -62,9 +62,9 @@ ROBLOX_RULE_2 = [
 ]
 
 ROBLOX_RULE_3 = [
-    {"image": "wide shot of a foggy Roblox suburban street at night, empty road, blank street sign, glowing street lamps, dark trees",
+    {"image": "wide shot of a foggy Roblox suburban street at night, blank street sign, glowing street lamps, dark trees, Leo in a blue jacket and brown cap standing with his bike at the corner",
      "line": "In this town, {idea}",
-     "move": "fog drifts across the road and the blank street sign creaks as it sways in the wind"},
+     "move": "Leo stops his bike and turns his head toward the dark side street as fog drifts across the road and the blank street sign creaks in the wind"},
     {"image": "Roblox boy Leo with messy brown hair, blue jacket and brown cap standing with his bike at a dark street corner at night, looking down a narrow side street",
      "line": "Leo always took the same way home. But tonight he looked down a street that was on no map.",
      "move": "Leo stops his bike completely and stares down the dark side street on his left, hesitating"},
@@ -86,9 +86,9 @@ ROBLOX_RULE_3 = [
 ]
 
 ROBLOX_RULE_4 = [
-    {"image": "wide shot of a rainy Roblox town street at night, wet road reflecting lights, a colorful glowing ice cream truck parked in the distance, heavy rain",
+    {"image": "wide shot of a rainy Roblox town street at night, wet road reflecting lights, a colorful glowing ice cream truck parked in the distance, heavy rain, Ava in a yellow raincoat at her bedroom window in the foreground looking out at the truck",
      "line": "In this town, {idea}",
-     "move": "rain falls harder and the bright lights of the ice cream truck flicker twice"},
+     "move": "Ava leans closer to the window and puts a hand on the glass as rain falls harder and the bright lights of the ice cream truck flicker twice"},
     {     "image": "Roblox girl Ava with short brown hair in a yellow raincoat standing at her bedroom window at night, watching rain, an ice cream bowl on her desk",
      "line": "Ava loved the rain. But tonight the ice cream truck stopped right outside her house.",
      "move": "Ava picks up the empty ice cream bowl from her desk and looks at it, confused"},
@@ -110,9 +110,9 @@ ROBLOX_RULE_4 = [
 ]
 
 ROBLOX_RULE_5 = [
-    {"image": "wide shot of a dark Roblox town square at night with a tall old clock tower, big full moon, glowing clock face, empty benches",
+    {"image": "wide shot of a dark Roblox town square at night with a tall old clock tower, big full moon, glowing clock face, Sam in a green hoodie standing at his bedroom window in the foreground looking out at the tower",
      "line": "In this town, {idea}",
-     "move": "the huge clock hands on the tower move backwards and the big bell starts to swing"},
+     "move": "Sam pulls back his curtain and leans toward the window as the huge clock hands on the tower move backwards and the big bell starts to swing"},
     {"image": "Roblox boy Sam with messy black hair in a green hoodie standing at his bedroom window at night, looking out at a glowing clock tower in the distance",
      "line": "Sam could hear the tower from his room. It never rang after midnight.",
      "move": "Sam pulls back his curtain and leans toward the window, staring at the glowing clock face"},

@@ -4,7 +4,8 @@
       "every night at 3 AM, the school bell rings",
       "nobody is allowed to go near the old bridge",
       "the ice cream man only comes when it rains",
-      "every house has the same number"
+      "every house has the same number",
+      "if you hear three knocks, do not open the door"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -185,6 +186,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-15T21:39:10-08:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261215-214556.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "if you hear three knocks, do not open the door",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-15T21:51:19-08:00"
     }
   ],
   "used_custom": {
