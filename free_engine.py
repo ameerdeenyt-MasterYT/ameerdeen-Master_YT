@@ -911,7 +911,10 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         "-movflags", "+faststart",
         str(out_path),
     ]
-    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=480)
+    except subprocess.TimeoutExpired:
+        raise channel.ChannelError("ffmpeg timed out while rendering")
     if proc.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 1000:
         raise channel.ChannelError(f"ffmpeg failed: {(proc.stderr or '').strip()[:400]}")
 
@@ -1203,13 +1206,24 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             caption_events = caption_chunks(lines, durations, max_chars=int(cap_cfg.get("chars", 15)))
             channel.log(f"Adding {len(caption_events)} on-screen captions.")
         channel.log("Rendering video with ffmpeg...")
-        render_mixed(
-            ffmpeg, entries, durations, wav, out, out_w, out_h, fps,
+        render_args = dict(
             music_path=music_path,
             music_volume=float(free_cfg.get("music_volume", 0.16)),
             music_twist_volume=float(free_cfg.get("music_twist_volume", 0.26)),
             caption_events=caption_events, caption_size=caption_size,
         )
+        try:
+            render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
+        except channel.ChannelError as e:
+            if any(kind == "pair" for kind, _ in entries):
+                channel.log(f"Moving render failed ({e}); using still pictures with zoom instead.")
+                safe_entries = [
+                    ("image", images[i]) if entries[i][0] == "pair" else entries[i]
+                    for i in range(n_scenes)
+                ]
+                render_mixed(ffmpeg, safe_entries, durations, wav, out, out_w, out_h, fps, **render_args)
+            else:
+                raise
         shutil.move(str(out), str(dest_path))
         moved_count = len([m for m in moved if m])
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,

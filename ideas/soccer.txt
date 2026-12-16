@@ -1,67 +1,65 @@
-# Football debate topics for the soccer videos (real humans). One per line.
-# Line 1 of the video says the topic word for word, then two stars argue.
-# A new unused topic is picked for every video.
-Who is the best footballer in the world right now?
+# Football debate topics for the soccer videos (real humans, top 5 European leagues).
+# One per line. A new unused topic is picked for every video, then a match story
+# shows a famous star scoring and celebrating with his team.
+Who is the best striker in the Premier League?
+Haaland or Salah: who is the bigger Premier League star?
+Who will win the Premier League title this season?
+Who is the best player in La Liga right now?
+Mbappe or Yamal: who is the future of La Liga?
+Can Mbappe win the Ballon d'Or this season?
+Who is the best striker in Serie A today?
+Lautaro or Leao: who is the king of Milan?
+Which Serie A team deserves the title this season?
+Who is the best striker in the Bundesliga?
+Kane or Guirassy: who scores more this season?
+Can Harry Kane finally win the Champions League?
+Who is the best player in Ligue 1 right now?
+Dembele or Greenwood: who is the bigger star in France?
+Which league is the best in Europe right now?
 Who will win the Champions League this season?
+Who is the best footballer in the world right now?
 Messi or Ronaldo: who is the real GOAT?
-Which team has the best attack in Europe?
-Who is the best goalkeeper in the world right now?
-Which young star will win the Ballon d'Or first?
-Should a legend retire at the top or play one more season?
-Who is the best defender in the Champions League?
+Who is the best young star in world football?
+Which club has the best attack in Europe?
+Who deserves the Ballon d'Or this year?
+Which top five league is the most exciting?
+Who is the best winger in Europe right now?
+Who is the most clutch goal scorer in Europe?
+Which team has the best midfield in Europe?
+Who is the best goalkeeper in Europe this season?
 Which club has the loudest fans in Europe?
-Who deserves the Golden Boot this season?
-Which team is the biggest surprise in Europe this year?
-Who is the best manager in football today?
-Is a super league good or bad for football?
-Which team has the best midfield in the world?
-Who is the most underrated player in Europe?
-Is winning the league better than winning the Champions League?
-Which player has the best free kick in the world?
-Who is the fastest player in football today?
-Which national team is the favourite for the World Cup?
-Who should win the Ballon d'Or this year?
+Who will win the Golden Boot in Europe this season?
 Which transfer was the biggest bargain ever?
 Which transfer was the biggest waste of money?
-Is Messi already the greatest of all time?
-Can Ronaldo still win a big trophy at his age?
-Which club should win the league this season?
-Who is the best winger in the world right now?
-Which league is the hardest in the world?
-Should penalties be replaced by something else?
-Is the away goals rule better than no rule?
-Who is the best captain in football today?
-Which team plays the most beautiful football?
-Which goalkeeper will win the Golden Glove?
-Who is the best young defender in the world?
-Should football have a winter break?
-Who is the best striker in the Champions League?
-Which club has the best youth academy?
-Who is the funniest football player on social media?
+Should Haaland win the Ballon d'Or before Mbappe?
+Is Mbappe the best player in the world right now?
+Is Salah the greatest Premier League winger ever?
+Is Harry Kane underrated or overrated?
+Who is the best captain in Europe?
 Which stadium has the best atmosphere in Europe?
-Should clubs be allowed to play matches abroad?
-Which team deserves to win the Champions League most?
-Who is the best free kick taker of all time?
-Which player should have won a Ballon d'Or but never did?
-Is it better to be a one-club legend or win everywhere?
-Which team has the best derby atmosphere?
-Who is the best signing of the season?
-Which manager would you trust with one final match?
-Which football movie is the best of all time?
-Who is the fastest defender in the world?
-Should the World Cup happen every four years?
-Which national team has the best fans?
-Who is the most creative midfielder in the world?
-Which club has the best away kit this season?
-Who takes the best penalty in football?
-Is a 1-0 win better than a 4-3 win?
-Which club is the best at buying young talent?
-Who is the best header of the ball right now?
-Which league has the most exciting title race?
-Who is the best footballer on social media?
-Which team should win the next World Cup?
-Should football stop for a water break in hot weather?
-Which club has the best stadium food?
+Which club plays the most beautiful football?
+Who is the best free kick taker in the world?
+Which national team will win the World Cup?
+Who is the best defender in the world right now?
+Which club has the best youth academy?
+Which derby is the biggest in Europe?
+Milan derby or Manchester derby: which is bigger?
+Who is the best striker in Europe right now?
+Which league produces the best young talent?
+Who should win the Champions League this year?
+Which club is the biggest in Europe?
+Is a super league good or bad for football?
+Should a legend retire at the top or play one more season?
+Who is the fastest player in Europe?
+Who is the best dribbler in the world?
+Which team is the biggest surprise this season?
+Which manager will win the Champions League first?
+Who is the most overrated player in Europe?
+Which league has the best title race this season?
+Who scores the best goals in Europe?
+Which club has the best away fans?
+Who is the best penalty taker in the world?
 Who is the best player you have seen live?
-Which team would beat a legends eleven?
-Who should be the next captain of the national team?
+Which player will win the next Ballon d'Or?
+Whose goal celebration is the best in football?
+Who is the most exciting player to watch in Europe?
