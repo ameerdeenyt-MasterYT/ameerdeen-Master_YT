@@ -51,7 +51,7 @@
     "agnes_image_model": "agnes-image-2.5-flash",
     "agnes_video_model": "agnes-video-2.5-flash",
     "video_poll_seconds": 3,
-    "video_timeout_seconds": 240,
+    "video_timeout_seconds": 360,
     "video_create_timeout_seconds": 30,
     "video_create_gap_seconds": 62,
     "music_volume": 0.16,

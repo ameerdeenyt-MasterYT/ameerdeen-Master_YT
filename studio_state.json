@@ -3,12 +3,14 @@
     "roblox_in_this_town": [
       "every night at 3 AM, the school bell rings",
       "nobody is allowed to go near the old bridge",
-      "the ice cream man only comes when it rains"
+      "the ice cream man only comes when it rains",
+      "every house has the same number"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
       "Who is the best footballer in the world right now?",
-      "Who will win the Champions League this season?"
+      "Who will win the Champions League this season?",
+      "Manchester City lose to Everton"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -17,7 +19,9 @@
       "Mike Johnson’s fitting farewell: one more chaotic day on the House floor",
       "Supreme Court rejects challenge to Washington state’s transgender-inclusive sports policy",
       "House GOP revolt tanks bid to advance defense policy bill",
-      "Grand jury refused to indict ex-FBI chief Comey in classified leak case, prosecutor says"
+      "Grand jury refused to indict ex-FBI chief Comey in classified leak case, prosecutor says",
+      "Avengers: Doomsday review: 'Lazy' Marvel superhero mega-blockbuster gives 'fans just what they want' ★★★☆☆",
+      "Texas Tech faces QB nightmare days before College Football Playoff opener"
     ]
   },
   "generated": [
@@ -140,6 +144,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-16T02:56:52+00:00"
+    },
+    {
+      "file": "trending-20261215-205011.mp4",
+      "style": "trending",
+      "idea": "Avengers: Doomsday review: 'Lazy' Marvel superhero mega-blockbuster gives 'fans just what they want' ★★★☆☆",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-15T20:55:52-08:00"
+    },
+    {
+      "file": "soccer-20261215-210032.mp4",
+      "style": "soccer",
+      "idea": "Manchester City lose to Everton",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-15T21:10:37-08:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261215-211037.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every house has the same number",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-15T21:16:36-08:00"
+    },
+    {
+      "file": "trending-20261215-211636.mp4",
+      "style": "trending",
+      "idea": "Texas Tech faces QB nightmare days before College Football Playoff opener",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-15T21:23:17-08:00"
     }
   ],
   "used_custom": {
