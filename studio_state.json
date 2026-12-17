@@ -28,7 +28,8 @@
       "Grand jury refused to indict ex-FBI chief Comey in classified leak case, prosecutor says",
       "Avengers: Doomsday review: 'Lazy' Marvel superhero mega-blockbuster gives 'fans just what they want' ★★★☆☆",
       "Texas Tech faces QB nightmare days before College Football Playoff opener",
-      "‘Avengers: Doomsday’ Sinks to MCU’s Lowest Rotten Tomatoes Score Ever at 45% on Night Before First Showtimes"
+      "‘Avengers: Doomsday’ Sinks to MCU’s Lowest Rotten Tomatoes Score Ever at 45% on Night Before First Showtimes",
+      "CFP says Texas Tech will forfeit playoff game if Thomas Castellanos plays"
     ]
   },
   "generated": [
@@ -239,6 +240,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T03:54:49+00:00"
+    },
+    {
+      "file": "trending-20261217-045207.mp4",
+      "style": "trending",
+      "idea": "CFP says Texas Tech will forfeit playoff game if Thomas Castellanos plays",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T05:10:03+00:00"
     }
   ],
   "used_custom": {
