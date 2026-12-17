@@ -5,7 +5,8 @@
       "nobody is allowed to go near the old bridge",
       "the ice cream man only comes when it rains",
       "every house has the same number",
-      "if you hear three knocks, do not open the door"
+      "if you hear three knocks, do not open the door",
+      "the mayor has been missing for ten years"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -13,7 +14,8 @@
       "Who will win the Champions League this season?",
       "Manchester City lose to Everton",
       "Real Madrid lose to Celta Vigo",
-      "Manchester City rout Bradford"
+      "Manchester City rout Bradford",
+      "Bayern Munich rout Barça"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -203,6 +205,22 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-15T22:20:32-08:00"
+    },
+    {
+      "file": "soccer-20261216-162625.mp4",
+      "style": "soccer",
+      "idea": "Bayern Munich rout Barça",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-16T16:33:08-08:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261216-163308.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the mayor has been missing for ten years",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-16T16:39:32-08:00"
     }
   ],
   "used_custom": {
