@@ -816,6 +816,64 @@ def narration_text(style, idea):
     return lines
 
 
+_NARRATION_CONTRACTIONS = (
+    (r"\bI will not\b", "I won't"),
+    (r"\bI have not\b", "I haven't"),
+    (r"\bI would not\b", "I wouldn't"),
+    (r"\bI am\b", "I'm"),
+    (r"\bI will\b", "I'll"),
+    (r"\bI have\b", "I've"),
+    (r"\bI would\b", "I'd"),
+    (r"\byou are\b", "you're"),
+    (r"\bwe are\b", "we're"),
+    (r"\bthey are\b", "they're"),
+    (r"\bit is\b", "it's"),
+    (r"\bthat is\b", "that's"),
+    (r"\bthere is\b", "there's"),
+    (r"\bwhat is\b", "what's"),
+    (r"\bwho is\b", "who's"),
+    (r"\bdo not\b", "don't"),
+    (r"\bdoes not\b", "doesn't"),
+    (r"\bdid not\b", "didn't"),
+    (r"\bis not\b", "isn't"),
+    (r"\bare not\b", "aren't"),
+    (r"\bwas not\b", "wasn't"),
+    (r"\bwere not\b", "weren't"),
+    (r"\bcan not\b", "can't"),
+    (r"\bcannot\b", "can't"),
+    (r"\bcould not\b", "couldn't"),
+    (r"\bwould not\b", "wouldn't"),
+    (r"\bshould not\b", "shouldn't"),
+    (r"\bhave not\b", "haven't"),
+    (r"\bhas not\b", "hasn't"),
+    (r"\bwill not\b", "won't"),
+    (r"\blet us\b", "let's"),
+)
+
+
+def humanize_narration(text):
+    """Use natural spoken contractions so the narrator sounds less robotic."""
+    out = str(text or "")
+    for pattern, replacement in _NARRATION_CONTRACTIONS:
+        def _swap(match, repl=replacement):
+            s = repl
+            if match.group(0)[:1].isupper():
+                s = s[:1].upper() + s[1:]
+            return s
+        out = re.sub(pattern, _swap, out, flags=re.I)
+    return " ".join(out.split())
+
+
+def _humanize_story(story):
+    out = []
+    for scene in story:
+        item = dict(scene)
+        if not item.get("voice"):
+            item["line"] = humanize_narration(item.get("line"))
+        out.append(item)
+    return out
+
+
 def build_story(style, idea, variant=0):
     """Build the scene list for a style that has a 7-scene story template.
     When the style has several templates (style["stories"]), `variant` picks one.
@@ -824,7 +882,7 @@ def build_story(style, idea, variant=0):
     if callable(builder):
         built = builder(style, idea, variant)
         if built:
-            return built
+            return _humanize_story(built)
     stories = style.get("stories")
     story = style.get("story")
     if isinstance(stories, list) and stories:
@@ -844,7 +902,7 @@ def build_story(style, idea, variant=0):
         except (KeyError, ValueError, IndexError) as e:
             raise channel.ChannelError(f"custom_style story scene {i + 1} has a bad placeholder: {e}")
         out.append({"image": image, "line": line, "move": move, "voice": scene.get("voice")})
-    return out
+    return _humanize_story(out)
 
 
 def planned_script(cfg, style, idea):
@@ -1274,7 +1332,8 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False,
         sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[:;])\s+", clean) if s.strip()]
         chunks = []
         for sentence in sentences:
-            words = sentence.split(" ")
+            # Keep parenthetical names together, e.g. (JEAN-PHILIPPE MATETA).
+            words = re.findall(r"\([^()]*\)\S*|\S+", sentence)
             if len(sentence) <= max_chars and len(words) <= max_words:
                 chunks.append(sentence)
                 continue
@@ -1289,6 +1348,17 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False,
                     cur.append(w)
             if cur:
                 made.append(" ".join(cur))
+            # Avoid a short orphan ending; borrow a word from the previous chunk.
+            if len(made) > 1:
+                last_words = made[-1].split(" ")
+                prev_words = made[-2].split(" ")
+                while len(last_words) <= 3 and len(prev_words) >= 5:
+                    last_words.insert(0, prev_words.pop())
+                    if len(" ".join(last_words)) > max_chars + 4:
+                        last_words.pop(0)
+                        break
+                made[-2] = " ".join(prev_words)
+                made[-1] = " ".join(last_words)
             if (len(made) > 1 and len(made[-1].split()) <= 2
                     and len(made[-1].split()) + len(made[-2].split()) <= max_words
                     and len(made[-2]) + 1 + len(made[-1]) <= max_chars + 8):
@@ -1438,7 +1508,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
             nxt = f"capv{idx}"
             filters.append(
-                f"[{vlabel}]drawtext=fontfile='{safe_font}':textfile='{safe_tf}':"
+                f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
                 f"fontsize={int(caption_size)}:fontcolor={color}:borderw=4:bordercolor=black@0.9:"
                 f"shadowx=2:shadowy=2:shadowcolor=black@0.5:"
                 f"x=(w-text_w)/2:y=h-text_h-205:line_spacing=5:text_align=C:"

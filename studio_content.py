@@ -1030,19 +1030,69 @@ def parse_soccer_match(idea):
     }
 
 
-def _soccer_cast(team, side="a"):
-    info = SOCCER_CLUB_INFO.get(team)
+def _soccer_fan_article(team):
+    low = str(team or "").lower()
+    if low.startswith(("uni", "udi", "use", "uto")):
+        return "a"
+    return "an" if low[:1] in "aeiou" else "a"
+
+
+def _soccer_research_star_names(team, research):
+    """Real players from this match (Player of the Match and goalscorers)."""
+    if not isinstance(research, dict):
+        return []
+    names = []
+    pom = str(research.get("player_of_match") or "").strip()
+    if pom and research.get("player_of_match_team") == team:
+        names.append(pom)
+    for goal in research.get("goals") or []:
+        if str(goal.get("team") or "") != team or goal.get("own_goal"):
+            continue
+        player = str(goal.get("player") or "").strip()
+        if player and all(player.lower() != n.lower() for n in names):
+            names.append(player)
+    return names
+
+
+def _soccer_cast(team, side="a", research=None):
+    info = SOCCER_CLUB_INFO.get(team) or {}
     suffix = "" if side == "a" else "_b"
-    if info and info.get("stars"):
-        stars = [{"name": s[0], "look": s[1], "voice": s[2]} for s in info["stars"]]
-        coach = {"name": info["coach"][0], "look": info["coach"][1], "voice": info["coach"][2]}
+    kit = info.get("kit") or f"{team} jersey"
+    stars = []
+    for name in _soccer_research_star_names(team, research):
+        stars.append({
+            "name": name,
+            "look": f"{name}, a real human football star wearing a {kit}, 26 years old, photorealistic live-action photo",
+            "voice": "small_star" + suffix,
+        })
+    if info.get("stars"):
+        for s in info["stars"]:
+            if all(s[0].lower() != star["name"].lower() for star in stars):
+                stars.append({"name": s[0], "look": s[1], "voice": s[2]})
+    while len(stars) < 2:
+        if not stars:
+            stars.append({
+                "name": f"the {team} captain",
+                "look": f"a real human football captain in a {kit}, 28 years old, short hair, photorealistic live-action photo",
+                "voice": "small_captain" + suffix,
+            })
+        else:
+            stars.append({
+                "name": f"the {team} number 10",
+                "look": f"a real human football star in a {kit}, 24 years old, short hair, photorealistic live-action photo",
+                "voice": "small_star" + suffix,
+            })
+    stars = stars[:2]
+    if info.get("coach"):
+        c = info["coach"]
+        coach = {"name": c[0], "look": c[1], "voice": c[2]}
     else:
-        stars = [
-            {"name": f"the {team} captain", "look": f"a real human football captain in a {team} jersey, 28 years old, short hair, photorealistic live-action photo", "voice": "small_captain" + suffix},
-            {"name": f"the {team} number 10", "look": f"a real human football star in a {team} jersey, 24 years old, short hair, photorealistic live-action photo", "voice": "small_star" + suffix},
-        ]
-        coach = {"name": f"the {team} coach", "look": f"a real human football coach in a {team} tracksuit, 50 years old, photorealistic live-action photo", "voice": "small_coach" + suffix}
-    fan = {"name": f"a {team} fan", "look": f"a real human {team} football fan wearing a {team} scarf, excited face, photorealistic live-action photo", "voice": "small_fan" + suffix}
+        coach = {
+            "name": f"the {team} coach",
+            "look": f"a real human football coach in a {team} tracksuit, 50 years old, photorealistic live-action photo",
+            "voice": "small_coach" + suffix,
+        }
+    fan = {"name": f"{_soccer_fan_article(team)} {team} fan", "look": f"a real human {team} football fan wearing a {team} scarf, excited face, photorealistic live-action photo", "voice": "small_fan" + suffix}
     return {"team": team, "star": stars[0], "star2": stars[1], "coach": coach, "fan": fan}
 
 
@@ -1095,15 +1145,97 @@ def _soccer_make_unique(cast_a, cast_b):
             ch["voice"] = v
 
 
+def soccer_comp_phrase(comp):
+    """Natural phrase for a competition name: 'in La Liga', 'in the Premier League'."""
+    if not comp:
+        return ""
+    if comp in ("La Liga", "Serie A", "Ligue 1", "MLS"):
+        return f" in {comp}"
+    return f" in the {comp}"
+
+
+def _soccer_ordinal(n):
+    try:
+        n = int(n)
+    except (TypeError, ValueError):
+        return ""
+    if 11 <= n % 100 <= 13:
+        suffix = "th"
+    else:
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suffix}"
+
+
+def _soccer_minute_phrase(goal):
+    raw = str(goal.get("time") or "").strip().rstrip("'")
+    m = re.match(r"(\d+)(?:\+(\d+))?", raw)
+    if not m:
+        return ""
+    number = int(m.group(1)) + (int(m.group(2)) if m.group(2) else 0)
+    return f" in the {_soccer_ordinal(number)} minute"
+
+
+def _soccer_natural_goals(research):
+    goals = research.get("goals") or []
+    if not goals:
+        return ""
+    parts = []
+    for goal in goals[:5]:
+        player = str(goal.get("player") or "").strip()
+        team = str(goal.get("team") or "").strip()
+        if not player or not team:
+            continue
+        when = _soccer_minute_phrase(goal)
+        if goal.get("own_goal"):
+            parts.append(f"{team} scored from a {player} own goal{when}")
+        elif goal.get("penalty"):
+            parts.append(f"{player} scored a penalty for {team}{when}")
+        else:
+            parts.append(f"{player} scored for {team}{when}")
+    if not parts:
+        return ""
+    lead = "Here's how the goals went. " if len(goals) <= 5 else f"There were {len(goals)} goals. "
+    return lead + ". ".join(parts) + "."
+
+
+def _soccer_natural_facts(research):
+    pom = str(research.get("player_of_match") or "").strip()
+    pom_team = str(research.get("player_of_match_team") or "").strip()
+    rating = str(research.get("player_of_match_rating") or "").strip()
+    natural_pom = ""
+    if pom:
+        team_part = f" for {pom_team}" if pom_team else ""
+        rating_part = f" with a {rating} rating" if rating else ""
+        natural_pom = f"{pom} was Player of the Match{team_part}{rating_part}."
+    home = str(research.get("home_club") or research.get("home_name") or "").strip()
+    away = str(research.get("away_club") or research.get("away_name") or "").strip()
+    possession = research.get("possession")
+    xg = research.get("xg")
+    natural_stats = ""
+    try:
+        if possession and len(possession) >= 2:
+            natural_stats = f"{home} had {possession[0]}% of the ball, and {away} had {possession[1]}%."
+            if xg and len(xg) >= 2:
+                natural_stats += f" Expected goals were {xg[0]} to {xg[1]}."
+        elif xg and len(xg) >= 2:
+            natural_stats = f"Expected goals were {xg[0]} to {xg[1]}."
+    except TypeError:
+        natural_stats = ""
+    return natural_pom, natural_stats
+
+
 def _soccer_ctx(match):
     ta, tb = match["team_a"], match["team_b"]
     winner, loser = match["winner"], match["loser"]
     score, comp = match["score"], match["competition"]
+    research = match.get("research") if isinstance(match, dict) else None
+    if not isinstance(research, dict):
+        research = {}
     if winner:
-        result_line = f"{winner} beat {loser}" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+        result_line = f"{winner} beat {loser}" + (f" {score}" if score else "") + soccer_comp_phrase(comp)
         result_short = f"{winner} {score} {loser}" if score else f"{winner} beat {loser}"
     else:
-        result_line = f"{ta} and {tb} drew" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+        result_line = f"{ta} and {tb} drew" + (f" {score}" if score else "") + soccer_comp_phrase(comp)
         result_short = f"{ta} {score} {tb}" if score else f"{ta} drew with {tb}"
     big_small = match["match_type"] == "big_small"
     big_big = match["match_type"] == "big_big"
@@ -1111,7 +1243,7 @@ def _soccer_ctx(match):
         fav, dog = match["big_team"], match["small_team"]
     else:
         fav, dog = (winner or ta), (loser or tb)
-    cast_a, cast_b = _soccer_cast(ta, "a"), _soccer_cast(tb, "b")
+    cast_a, cast_b = _soccer_cast(ta, "a", research), _soccer_cast(tb, "b", research)
     _soccer_make_unique(cast_a, cast_b)
     fav_cast = cast_a if fav == ta else cast_b
     dog_cast = cast_a if dog == ta else cast_b
@@ -1120,9 +1252,14 @@ def _soccer_ctx(match):
     draw = not winner
     fav_won = bool(winner and fav == winner)
     fav_lost = bool(loser and fav == loser)
+    natural_goals = _soccer_natural_goals(research)
+    natural_pom, natural_stats = _soccer_natural_facts(research)
+    fallback = f"The final score is confirmed: {result_line}."
+    research_hook = natural_goals or natural_stats or natural_pom or fallback
+    research_fact = natural_pom or natural_stats or natural_goals or fallback
     return {
         "raw": match["raw"], "team_a": ta, "team_b": tb, "score": score, "comp": comp,
-        "comp_phrase": f" in the {comp}" if comp else "", "score_phrase": f" {score}" if score else "",
+        "comp_phrase": soccer_comp_phrase(comp), "score_phrase": f" {score}" if score else "",
         "winner": winner, "loser": loser, "result_line": result_line, "result_short": result_short,
         "draw": draw, "big_small": big_small, "big_big": big_big, "match_type": match["match_type"],
         "fav": fav, "dog": dog, "fav_won": fav_won, "fav_lost": fav_lost,
@@ -1133,6 +1270,7 @@ def _soccer_ctx(match):
         "small_star": small_cast["star"], "small_coach": small_cast["coach"], "small_fan": small_cast["fan"],
         "big_won": big_small and fav_won, "big_lost": big_small and fav_lost, "big_drew": big_small and draw,
         "underdog_won": big_small and fav_lost, "underdog_drew": big_small and draw,
+        "research": research, "research_hook": research_hook, "research_fact": research_fact,
     }
 
 
@@ -1143,25 +1281,37 @@ def _soccer_locker(c):
         fav_line = f"{fs['name']} looked at the scoreboard and said: A draw? I wanted a winner, not a group hug!"
         dog_line = f"{ds['name']} laughed and said: A draw against {fav}? That feels like a trophy!"
         fan_line = f"{c['dog_fan']['name']} shouted: We held {fav}! Somebody frame this scoreboard!"
+        fc_line = f"{fc['name']} walked in and said: {c['result_short']}. Now somebody explain why nobody wanted to win."
+        dc_line = f"{dc['name']} said: We had a plan. The plan was to score one more goal. Nobody finished the job."
+        duel_line = f"{fs['name']} pointed at {ds['name']} and said: Next time, somebody win it. {ds['name']} replied: You first."
+        question = f"Was {c['team_a']} versus {c['team_b']} a fair draw? Tell us in the comments and follow for more football chaos!"
     elif c["fav_won"]:
         fav_line = f"{fs['name']} shouted: {c['result_short']}! Did anybody really doubt us?"
         dog_line = f"{ds['name']} said: We lost to {fav}, but at least we made them sweat for it!"
         fan_line = f"{c['dog_fan']['name']} said: We lost, but I got a selfie with {fs['name']}. Best day ever!"
+        fc_line = f"{fc['name']} walked in and said: {c['result_short']}. Now somebody explain why it took so long."
+        dc_line = f"{dc['name']} said: We had a plan. The plan was to score more goals than the other team. It did not work."
+        duel_line = f"{fs['name']} pointed at {ds['name']} and said: Enjoy the flight home. {ds['name']} replied: Enjoy your highlight reel."
+        question = f"Did {fav} deserve it, or was {dog} robbed? Tell us in the comments and follow for more football chaos!"
     else:
         fav_line = f"{fs['name']} stared at the scoreboard and said: {c['result_short']}? Somebody check that scoreboard twice!"
         dog_line = f"{ds['name']} shouted: {c['result_short']}! I am never washing this jersey again!"
         fan_line = f"{c['dog_fan']['name']} shouted: We beat {fav}! I am calling my grandmother right now!"
+        fc_line = f"{fc['name']} walked in and said: {c['result_short']}. Now somebody explain the first half to me."
+        dc_line = f"{dc['name']} said: We had a plan. The plan was to score more goals than them. It worked perfectly!"
+        duel_line = f"{ds['name']} pointed at {fs['name']} and said: Enjoy the flight home. {fs['name']} replied: Enjoy your highlight reel."
+        question = f"Did {dog} deserve it, or was {fav} robbed? Tell us in the comments and follow for more football chaos!"
     return [
-        _soccer_scene(f"wide shot of a packed modern football stadium at night, giant glowing scoreboard showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action sports photo", f"Stop everything! {c['result_line']}. Nobody predicted this script.", "the camera pans across the roaring crowd while the scoreboard glows", None),
+        _soccer_scene(f"wide shot of a packed modern football stadium at night, giant glowing scoreboard showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action sports photo", f"Stop everything! {c['result_line']}. {c['research_hook']}", "the camera pans across the roaring crowd while the scoreboard glows", None),
         _soccer_scene(f"{fs['look']} sitting on a bench in a bright locker room, holding his head or cheering, teammates in the same kit around him, photorealistic live-action photo", fav_line, "the star jumps up from the bench and points at the scoreboard while teammates react behind him", fs["voice"]),
-        _soccer_scene(f"{fc['look']} standing in the locker room with a clipboard, pointing at the players, photorealistic live-action photo", f"{fc['name']} walked in and said: {c['result_short']}. Now somebody explain the first half to me.", "the coach taps the clipboard and looks around while the players try not to laugh", fc["voice"]),
+        _soccer_scene(f"{fc['look']} standing in the locker room with a clipboard, pointing at the players, photorealistic live-action photo", fc_line, "the coach taps the clipboard and looks around while the players try not to laugh", fc["voice"]),
         _soccer_scene(f"{ds['look']} standing in a locker room in the same kit, arms crossed or celebrating, teammates behind him, photorealistic live-action photo", dog_line, "the other star throws his arms up and spins toward the camera while teammates clap", ds["voice"]),
-        _soccer_scene(f"{dc['look']} standing in the locker room holding a water bottle, funny serious face, photorealistic live-action photo", f"{dc['name']} said: We had a plan. The plan was to score more goals than the other team. It did not work.", "the coach takes a slow sip of water and stares at the camera while players laugh", dc["voice"]),
+        _soccer_scene(f"{dc['look']} standing in the locker room holding a water bottle, funny serious face, photorealistic live-action photo", dc_line, "the coach takes a slow sip of water and stares at the camera while players laugh", dc["voice"]),
         _soccer_scene(f"{c['dog_fan']['look']} standing outside the stadium holding a scarf above his head, real human fans celebrating or complaining behind him, photorealistic live-action photo", fan_line, "the fan waves the scarf wildly and jumps while other fans cheer around him", c["dog_fan"]["voice"]),
         _soccer_scene(f"wide shot of a bright football stadium tunnel with real human players and staff walking past, glowing scoreboard in the distance, photorealistic live-action photo", f"The result is official: {c['result_line']}. No replays can change it now.", "players walk past the camera while the scoreboard glows in the distance", None),
-        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a stadium tunnel, both smiling or arguing, photorealistic live-action photo", f"{fs['name']} pointed at {ds['name']} and said: Enjoy the flight home. {ds['name']} replied: Enjoy your highlight reel.", "the two stars point at each other and laugh while staff walk past behind them", fs["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a stadium tunnel, both smiling or arguing, photorealistic live-action photo", duel_line, "the two stars point at each other and laugh while staff walk past behind them", fs["voice"]),
         _soccer_scene(f"{dc['look']} holding a pizza box or a small trophy in a locker room, players in the background laughing, photorealistic live-action photo", f"{dc['name']} opened a pizza box and said: Forget the tactics. Who ordered the pepperoni?", "the coach opens the pizza box and the whole locker room leans in while the camera zooms closer", dc["voice"]),
-        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright locker room pointing at the camera, photorealistic live-action photo", f"Did {c['winner'] or c['team_a']} deserve it, or was {c['loser'] or c['team_b']} robbed? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the lights flash behind them", fs["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright locker room pointing at the camera, photorealistic live-action photo", question, "both stars point at the camera and grin while the lights flash behind them", fs["voice"]),
     ]
 
 
@@ -1173,24 +1323,27 @@ def _soccer_press(c):
         dc_line = f"{dc['name']} said: We held {fav}. I am putting this result on my business card."
         fs_line = f"{fs['name']} said: We had chances. I had chances. The post is now my enemy."
         ds_line = f"{ds['name']} said: {c['result_short']}. Read it again. Slowly."
+        tactics_line = f"{fc['name']} said: The tactics were fine. Both teams just forgot how to finish."
     elif c["fav_won"]:
         fc_line = f"{fc['name']} said: {c['result_short']}. We were calm, professional, and only panicked a little."
         dc_line = f"{dc['name']} said: We lost to {fav}, but our bus had air conditioning. Small wins."
         fs_line = f"{fs['name']} said: I told the lads we would win. Then I hid behind the goalkeeper until we did."
         ds_line = f"{ds['name']} said: We gave everything. They gave everything plus a better bench."
+        tactics_line = f"{fc['name']} said: The tactics were fine. The ball finally listened to me."
     else:
         fc_line = f"{fc['name']} said: {c['result_short']}. I have already asked the referee to check the scoreboard."
         dc_line = f"{dc['name']} said: We beat {fav}! I am not dreaming. Somebody pinch the referee."
         fs_line = f"{fs['name']} said: We lost to {dog}? I thought this was a friendly. Nobody told me."
         ds_line = f"{ds['name']} said: {c['result_short']}. I will be signing autographs until midnight."
+        tactics_line = f"{fc['name']} said: The tactics were fine. The ball just refused to listen to me."
     return [
-        _soccer_scene(f"wide shot of a bright football press conference room with a table and microphones, real human reporters sitting in front, cameras flashing, photorealistic live-action photo", f"Press conference time! {c['result_line']}. Let us hear the excuses.", "the camera pans across the flashing cameras and the empty chairs", None),
+        _soccer_scene(f"wide shot of a bright football press conference room with a table and microphones, real human reporters sitting in front, cameras flashing, photorealistic live-action photo", f"Press conference time! {c['result_line']}. {c['research_hook']} Let us hear the excuses.", "the camera pans across the flashing cameras and the empty chairs", None),
         _soccer_scene(f"{fc['look']} sitting at a press conference table with microphones, funny serious face, photorealistic live-action photo", fc_line, "the coach leans into the microphone and taps it twice while reporters laugh", fc["voice"]),
         _soccer_scene(f"{dc['look']} sitting at the same press table with microphones, smiling or shocked, photorealistic live-action photo", dc_line, "the other coach adjusts his tie and points at the microphone", dc["voice"]),
         _soccer_scene(f"{fs['look']} sitting at a press table with a microphone, smiling or holding his head, photorealistic live-action photo", fs_line, "the star leans back in his chair and shrugs at the reporters", fs["voice"]),
         _soccer_scene(f"{ds['look']} sitting at a press table with a microphone, laughing or serious, photorealistic live-action photo", ds_line, "the other star nods slowly and taps the table while cameras flash", ds["voice"]),
         _soccer_scene(f"a real human reporter in a suit holding a microphone and a notebook in the press room, raising a hand, photorealistic live-action photo", f"One reporter raised a hand and asked: {c['team_a']} versus {c['team_b']} finished {c['score'] or 'with a result'}. What happened to the tactics?", "the reporter stands up and pushes the microphone toward the coaches", None),
-        _soccer_scene(f"{fc['look']} leaning toward the microphone and pointing at a tactics board, photorealistic live-action photo", f"{fc['name']} said: The tactics were fine. The ball just refused to listen to me.", "the coach points at the tactics board and draws a big circle around the goal", fc["voice"]),
+        _soccer_scene(f"{fc['look']} leaning toward the microphone and pointing at a tactics board, photorealistic live-action photo", tactics_line, "the coach points at the tactics board and draws a big circle around the goal", fc["voice"]),
         _soccer_scene(f"{dc['look']} holding up a piece of paper and smiling at the press table, photorealistic live-action photo", f"{dc['name']} said: I wrote the score on my team sheet before the match. I just wrote it in invisible ink.", "the coach holds up the blank paper and turns it around for the cameras", dc["voice"]),
         _soccer_scene(f"{fs['look']} and {ds['look']} sitting next to each other at the press table, both laughing, microphones in front, photorealistic live-action photo", f"{fs['name']} whispered to {ds['name']}: Next time, let us just play rock paper scissors.", "the two stars lean together and laugh while the cameras keep flashing", fs["voice"]),
         _soccer_scene(f"{fc['look']} and {dc['look']} standing together at the press table pointing at the camera, photorealistic live-action photo", f"Who was right about {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football comedy!", "both coaches point at the camera while the reporters clap and laugh", fc["voice"]),
@@ -1203,21 +1356,36 @@ def _soccer_fan(c):
     if c["draw"]:
         fav_fan_line = f"{c['fav_fan']['name']} said: A draw with {dog}? I came here to celebrate, not to share points!"
         dog_fan_line = f"{c['dog_fan']['name']} said: We held {fav}! I am buying a lottery ticket tonight!"
+        fs_street_line = f"{fs['name']} walked past and said: {c['result_short']}. A point each. I am trying to look humble."
+        ds_street_line = f"{ds['name']} shouted back: {c['result_short']}! About right, I guess!"
+        fc_bus_line = f"{fc['name']} told the fans: We will watch the video, fix the mistakes, and pretend this never happened."
+        dc_bus_line = f"{dc['name']} told the fans: {c['result_short']}. I am framing the team sheet and hanging it in my kitchen."
+        fan_duel_line = f"{c['dog_fan']['name']} pointed at {c['fav_fan']['name']} and said: Scoreboard! {c['result_short']}! {c['fav_fan']['name']} replied: That is not even a win!"
     elif c["fav_won"]:
         fav_fan_line = f"{c['fav_fan']['name']} said: {c['result_short']}! I knew it. I absolutely knew it after the first goal."
         dog_fan_line = f"{c['dog_fan']['name']} said: We lost to {fav}, but the hot dogs were amazing. Ten out of ten."
+        fs_street_line = f"{fs['name']} walked past and said: {c['result_short']}. Keep the noise down, I am trying to look humble."
+        ds_street_line = f"{ds['name']} walked past and said: {c['result_short']}. Please delete this memory!"
+        fc_bus_line = f"{fc['name']} told the fans: We will watch the video, enjoy the good parts, and forget the mistakes."
+        dc_bus_line = f"{dc['name']} told the fans: We lost, but the bus had air conditioning. Small wins."
+        fan_duel_line = f"{c['fav_fan']['name']} pointed at {c['dog_fan']['name']} and said: Scoreboard! {c['result_short']}! {c['dog_fan']['name']} replied: Enjoy it before the next match."
     else:
         fav_fan_line = f"{c['fav_fan']['name']} said: {c['result_short']}? I am turning off my phone and moving to the countryside."
         dog_fan_line = f"{c['dog_fan']['name']} said: We beat {fav}! Somebody tell my boss I am not coming in tomorrow!"
+        fs_street_line = f"{fs['name']} walked past quietly. One fan shouted: Rough night, {fs['name']}! The star just kept walking."
+        ds_street_line = f"{ds['name']} shouted back: {c['result_short']}! Remember this day forever!"
+        fc_bus_line = f"{fc['name']} told the fans: We will watch the video, fix the mistakes, and pretend this never happened."
+        dc_bus_line = f"{dc['name']} told the fans: {c['result_short']}. I am framing the team sheet and hanging it in my kitchen."
+        fan_duel_line = f"{c['dog_fan']['name']} pointed at {c['fav_fan']['name']} and said: Scoreboard! {c['fav_fan']['name']} replied: Enjoy it before the next match."
     return [
-        _soccer_scene(f"busy real human city street outside a football stadium after a match, fans in {c['team_a']} and {c['team_b']} scarves walking and talking, evening lights, photorealistic live-action photo", f"Outside the stadium, everyone is talking about one result: {c['result_line']}.", "the camera moves through the crowd while fans wave scarves and cheer", None),
+        _soccer_scene(f"busy real human city street outside a football stadium after a match, fans in {c['team_a']} and {c['team_b']} scarves walking and talking, evening lights, photorealistic live-action photo", f"Outside the stadium, everyone is talking about one result: {c['result_line']}. {c['research_hook']}", "the camera moves through the crowd while fans wave scarves and cheer", None),
         _soccer_scene(f"{c['fav_fan']['look']} standing on a busy street holding a scarf and a phone, talking to the camera, fans behind, photorealistic live-action photo", fav_fan_line, "the fan waves the scarf and points at the phone screen while friends laugh", c["fav_fan"]["voice"]),
         _soccer_scene(f"{c['dog_fan']['look']} standing on the same street holding a scarf and a drink, smiling or complaining, photorealistic live-action photo", dog_fan_line, "the other fan raises the drink and laughs while fans around him cheer", c["dog_fan"]["voice"]),
-        _soccer_scene(f"{fs['look']} walking past real human fans on a stadium street, fans reaching out and cheering, photorealistic live-action photo", f"{fs['name']} walked past and said: {c['result_short']}. Keep the noise down, I am trying to look humble.", "the star waves at the fans and tries to keep a straight face while they cheer", fs["voice"]),
-        _soccer_scene(f"{ds['look']} walking past real human fans on a stadium street, smiling and pointing at them, photorealistic live-action photo", f"{ds['name']} shouted back: {c['result_short']}! Remember this day forever!", "the other star points at the fans and pumps his fist while they jump", ds["voice"]),
-        _soccer_scene(f"{fc['look']} standing near a team bus outside the stadium talking to fans, photorealistic live-action photo", f"{fc['name']} told the fans: We will watch the video, fix the mistakes, and pretend this never happened.", "the coach nods at the fans and quickly steps onto the team bus", fc["voice"]),
-        _soccer_scene(f"{dc['look']} standing near the other team bus waving at fans, photorealistic live-action photo", f"{dc['name']} told the fans: {c['result_short']}. I am framing the team sheet and hanging it in my kitchen.", "the other coach waves both hands and laughs while fans cheer", dc["voice"]),
-        _soccer_scene(f"{c['fav_fan']['look']} and {c['dog_fan']['look']} arguing and laughing on a busy street, pointing at each other, photorealistic live-action photo", f"{c['dog_fan']['name']} pointed at {c['fav_fan']['name']} and said: Scoreboard! {c['fav_fan']['name']} replied: Enjoy it before the next match.", "the two fans point at each other and laugh while people walk past", c["dog_fan"]["voice"]),
+        _soccer_scene(f"{fs['look']} walking past real human fans on a stadium street, fans reaching out and cheering, photorealistic live-action photo", fs_street_line, "the star waves at the fans and tries to keep a straight face while they cheer", fs["voice"]),
+        _soccer_scene(f"{ds['look']} walking past real human fans on a stadium street, smiling and pointing at them, photorealistic live-action photo", ds_street_line, "the other star points at the fans and pumps his fist while they jump", ds["voice"]),
+        _soccer_scene(f"{fc['look']} standing near a team bus outside the stadium talking to fans, photorealistic live-action photo", fc_bus_line, "the coach nods at the fans and quickly steps onto the team bus", fc["voice"]),
+        _soccer_scene(f"{dc['look']} standing near the other team bus waving at fans, photorealistic live-action photo", dc_bus_line, "the other coach waves both hands and laughs while fans cheer", dc["voice"]),
+        _soccer_scene(f"{c['fav_fan']['look']} and {c['dog_fan']['look']} arguing and laughing on a busy street, pointing at each other, photorealistic live-action photo", fan_duel_line, "the two fans point at each other and laugh while people walk past", c["dog_fan"]["voice"]),
         _soccer_scene(f"wide shot of a glowing football stadium at night with real human fans leaving and celebrating outside, photorealistic live-action photo", f"One more time for the people at home: {c['result_line']}. That is the official result.", "the camera rises above the crowd while the stadium lights shine", None),
         _soccer_scene(f"{c['fav_fan']['look']} and {c['dog_fan']['look']} standing together pointing at the camera, photorealistic live-action photo", f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football fun!", "both fans point at the camera and laugh while the stadium glows behind them", c["fav_fan"]["voice"]),
     ]
@@ -1241,6 +1409,16 @@ def _soccer_commentary(c):
         ds_line = f"{ds['name']} said: {c['result_short']}! I have waited my whole life for this scoreline."
         fc_line = f"{fc['name']} said: We lost to {dog}. I have already called a meeting about calling a meeting."
         dc_line = f"{dc['name']} said: We beat {fav}! Somebody check if the stadium is still standing."
+    if c["draw"] or c["winner"] == c["small_team"]:
+        small_fan_line = f"{c['small_fan']['name']} said: {c['result_short']}. I am never taking this scarf off again!"
+    else:
+        small_fan_line = f"{c['small_fan']['name']} said: {c['result_short']}. I am keeping this scarf on, but I am not happy about it."
+    if c["draw"]:
+        studio_duel_line = f"{fs['name']} said: {c['result_short']}. {ds['name']} said: A fair draw, I guess."
+    elif c["fav_won"]:
+        studio_duel_line = f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Enjoy it while it lasts."
+    else:
+        studio_duel_line = f"{ds['name']} said: {c['result_short']}. {fs['name']} said: Enjoy it while it lasts."
     return [
         _soccer_scene(f"wide shot of a bright football TV studio with a big glowing screen showing {c['team_a']} versus {c['team_b']}, real human pundits at a desk, photorealistic live-action photo", f"Welcome to the football show! Today's big result: {c['result_line']}.", "the camera sweeps across the studio desk while the big screen glows", None),
         _soccer_scene(f"close-up of a glowing football tactics screen with {c['team_a']} and {c['team_b']} badges and a bright scoreboard, studio lights, photorealistic live-action photo", f"{c['result_short']}! Say it again for the fans in the back. {c['result_line']}!", "the screen flashes and the camera zooms in on the scoreboard", None),
@@ -1248,9 +1426,9 @@ def _soccer_commentary(c):
         _soccer_scene(f"{ds['look']} sitting in a bright locker room or studio, reacting to the result, photorealistic live-action photo", ds_line, "the other star claps his hands and points at the camera", ds["voice"]),
         _soccer_scene(f"{fc['look']} standing in front of a tactics board in a locker room, photorealistic live-action photo", fc_line, "the coach taps the tactics board and shrugs at the camera", fc["voice"]),
         _soccer_scene(f"{dc['look']} standing in front of a tactics board in a locker room, photorealistic live-action photo", dc_line, "the other coach draws a big smiley face on the tactics board", dc["voice"]),
-        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium holding a scarf above his head, photorealistic live-action photo", f"{c['small_fan']['name']} said: {c['result_short']}. I am never taking this scarf off again!", "the fan spins the scarf above his head and jumps while friends cheer", c["small_fan"]["voice"]),
-        _soccer_scene(f"close-up of a glowing scoreboard in a football studio showing {c['team_a']} versus {c['team_b']}, studio lights, photorealistic live-action photo", f"Here is the only stat that matters today: {c['result_line']}. Everything else is just noise.", "the camera zooms slowly into the glowing scoreboard", None),
-        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright studio pointing at the camera, photorealistic live-action photo", f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Enjoy it while it lasts.", "the two stars point at each other and laugh while the studio lights flash", fs["voice"]),
+        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium holding a scarf above his head, photorealistic live-action photo", small_fan_line, "the fan spins the scarf above his head and jumps while friends cheer", c["small_fan"]["voice"]),
+        _soccer_scene(f"close-up of a glowing scoreboard in a football studio showing {c['team_a']} versus {c['team_b']}, studio lights, photorealistic live-action photo", f"Here is the only stat that matters today: {c['result_line']}. {c['research_fact']}", "the camera zooms slowly into the glowing scoreboard", None),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright studio pointing at the camera, photorealistic live-action photo", studio_duel_line, "the two stars point at each other and laugh while the studio lights flash", fs["voice"]),
         _soccer_scene(f"{fs['look']} and {ds['look']} standing in front of a big glowing screen pointing at the camera, photorealistic live-action photo", f"Who was the best player in {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football comedy!", "both stars point at the camera and grin while the screen glows behind them", ds["voice"]),
     ]
 
@@ -1273,25 +1451,69 @@ def _soccer_tunnel(c):
         ds_line = f"{ds['name']} said: {c['result_short']}! I am never washing this jersey again!"
         fc_line = f"{fc['name']} said: We lost to {dog}. I have already called a meeting about calling a meeting."
         dc_line = f"{dc['name']} said: We beat {fav}! Somebody check if the stadium is still standing."
+    if c["draw"] or c["winner"] == c["small_team"]:
+        small_fan_line = f"{c['small_fan']['name']} shouted: {c['result_short']}! I am never taking this scarf off again!"
+    else:
+        small_fan_line = f"{c['small_fan']['name']} shouted: {c['result_short']}! Next time, please!"
+    if c["draw"] or c["fav_won"]:
+        referee_duel_line = f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Next time, we bring a better referee."
+    else:
+        referee_duel_line = f"{ds['name']} said: {c['result_short']}. {fs['name']} said: Next time, we bring a better referee."
+    if c["draw"]:
+        question = f"Was {c['team_a']} versus {c['team_b']} a fair draw? Tell us in the comments and follow for more football chaos!"
+    else:
+        question = f"Did {c['winner']} deserve it, or was {c['loser']} robbed? Tell us in the comments and follow for more football chaos!"
     return [
         _soccer_scene(f"wide shot of a bright football stadium tunnel with real human players and staff walking toward the pitch, glowing lights, photorealistic live-action photo", f"In the tunnel after the match, one result is on every phone: {c['result_line']}.", "the camera follows players walking down the tunnel while staff check their phones", None),
         _soccer_scene(f"{fs['look']} walking down a bright stadium tunnel, smiling or shocked, teammates behind him, photorealistic live-action photo", fs_line, "the star stops in the tunnel and turns to the camera while teammates walk past", fs["voice"]),
         _soccer_scene(f"{ds['look']} walking down a bright stadium tunnel, smiling or shocked, teammates behind him, photorealistic live-action photo", ds_line, "the other star stops and points at the camera while teammates laugh", ds["voice"]),
         _soccer_scene(f"{fc['look']} walking down a stadium tunnel holding a clipboard, photorealistic live-action photo", fc_line, "the coach taps the clipboard against his hand and keeps walking", fc["voice"]),
         _soccer_scene(f"{dc['look']} walking down a stadium tunnel holding a water bottle, photorealistic live-action photo", dc_line, "the other coach takes a sip and nods at the camera", dc["voice"]),
-        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium tunnel holding a scarf, photorealistic live-action photo", f"{c['small_fan']['name']} shouted: {c['result_short']}! I am never taking this scarf off again!", "the fan spins the scarf above his head while friends cheer", c["small_fan"]["voice"]),
-        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a bright stadium tunnel, both smiling, photorealistic live-action photo", f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Next time, we bring a better referee.", "the two stars point at each other and laugh while staff walk past", fs["voice"]),
-        _soccer_scene(f"wide shot of a glowing football stadium scoreboard at night showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action photo", f"The official result: {c['result_line']}. That one goes straight into the history books.", "the camera pans from the scoreboard down to the cheering crowd", None),
+        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium tunnel holding a scarf, photorealistic live-action photo", small_fan_line, "the fan spins the scarf above his head while friends cheer", c["small_fan"]["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a bright stadium tunnel, both smiling, photorealistic live-action photo", referee_duel_line, "the two stars point at each other and laugh while staff walk past", fs["voice"]),
+        _soccer_scene(f"wide shot of a glowing football stadium scoreboard at night showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action photo", f"The official result: {c['result_line']}. {c['research_fact']}", "the camera pans from the scoreboard down to the cheering crowd", None),
         _soccer_scene(f"{dc['look']} holding a pizza box in a stadium tunnel, players in the background laughing, photorealistic live-action photo", f"{dc['name']} opened a pizza box and said: Forget the tactics. Who ordered the pepperoni?", "the coach opens the pizza box and the players crowd around him", dc["voice"]),
-        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a stadium tunnel pointing at the camera, photorealistic live-action photo", f"Did {c['winner'] or c['team_a']} deserve it, or was {c['loser'] or c['team_b']} robbed? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the tunnel lights shine", fs["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a stadium tunnel pointing at the camera, photorealistic live-action photo", question, "both stars point at the camera and grin while the tunnel lights shine", fs["voice"]),
     ]
 
 
 def build_soccer_story(style, idea, variant=0):
-    """Build a funny 10-scene skit from a real match result, with a voice for each player."""
+    """Build a funny 10-scene skit from a FotMob-verified match result, with a voice for each player."""
     match = parse_soccer_match(idea)
     if not match:
         return None
+    research = style.get("research") if isinstance(style, dict) else None
+    if isinstance(research, dict):
+        home = research.get("home_club")
+        away = research.get("away_club")
+        hs = research.get("home_score")
+        as_ = research.get("away_score")
+        if home and away and isinstance(hs, int) and isinstance(as_, int):
+            # Use the exact score and teams checked on FotMob.
+            match["team_a"] = home
+            match["team_b"] = away
+            if hs > as_:
+                winner, loser, score = home, away, f"{hs}-{as_}"
+            elif as_ > hs:
+                winner, loser, score = away, home, f"{as_}-{hs}"
+            else:
+                winner, loser, score = "", "", f"{hs}-{as_}"
+            match["winner"] = winner
+            match["loser"] = loser
+            match["score"] = score
+            match["competition"] = research.get("competition") or match.get("competition") or ""
+            info_a = SOCCER_CLUB_INFO.get(home, {})
+            info_b = SOCCER_CLUB_INFO.get(away, {})
+            big_a, big_b = bool(info_a.get("big")), bool(info_b.get("big"))
+            if big_a and not big_b:
+                match["match_type"], match["big_team"], match["small_team"] = "big_small", home, away
+            elif big_b and not big_a:
+                match["match_type"], match["big_team"], match["small_team"] = "big_small", away, home
+            elif big_a and big_b:
+                match["match_type"], match["big_team"], match["small_team"] = "big_big", home, away
+            else:
+                match["match_type"], match["big_team"], match["small_team"] = "small_small", home, away
+        match["research"] = research
     c = _soccer_ctx(match)
     builders = (_soccer_locker, _soccer_press, _soccer_fan, _soccer_commentary, _soccer_tunnel)
     idx = abs(int(variant or 0)) % len(builders)
@@ -2003,12 +2225,12 @@ STYLE_PATCH = {
         "stories": [ROBLOX_GAG_BALD, ROBLOX_GAG_TINY, ROBLOX_GAG_INVISIBLE, ROBLOX_GAG_GREEN, ROBLOX_GAG_ROBOT],
         "music": "playful",
         "captions": {"size": 44, "chars": 18, "words": 2, "lower": True, "highlight": False},
-        # Deep male narrators with lively comedy pacing; rotates so every video sounds fresh.
+        # Natural human narrators with relaxed pace and no pitch distortion.
         "voices": [
-            {"voice": "en-US-ChristopherNeural", "edge_rate": "+46%", "edge_pitch": "+10Hz"},
-            {"voice": "en-US-GuyNeural", "edge_rate": "+44%", "edge_pitch": "+8Hz"},
-            {"voice": "en-US-EricNeural", "edge_rate": "+42%", "edge_pitch": "+10Hz"},
-            {"voice": "en-US-RogerNeural", "edge_rate": "+40%", "edge_pitch": "+6Hz"},
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+18%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+18%", "edge_pitch": "-1Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz"},
         ],
     },
     "soccer": {
@@ -2017,19 +2239,19 @@ STYLE_PATCH = {
         "stories": [SOCCER_CHAOS_1, SOCCER_CHAOS_2, SOCCER_CHAOS_3, SOCCER_CHAOS_4, SOCCER_CHAOS_5],
         "captions": {"size": 50, "chars": 42},
         "music": "epic",
-        # Excited football narrators with different accents and pace.
+        # Excited but natural football narrators: relaxed pace, no high-pitch robot sound.
         "voices": [
-            {"voice": "en-US-ChristopherNeural", "edge_rate": "+62%", "edge_pitch": "+15Hz"},
-            {"voice": "en-GB-RyanNeural", "edge_rate": "+58%", "edge_pitch": "+12Hz"},
-            {"voice": "en-US-GuyNeural", "edge_rate": "+60%", "edge_pitch": "+12Hz"},
-            {"voice": "en-GB-ThomasNeural", "edge_rate": "+56%", "edge_pitch": "+10Hz"},
-            {"voice": "en-US-EricNeural", "edge_rate": "+58%", "edge_pitch": "+14Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+14%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+14%", "edge_pitch": "-1Hz"},
+            {"voice": "en-US-EricNeural", "edge_rate": "+15%", "edge_pitch": "+0Hz"},
         ],
         "prompt": (
             "Vertical 9:16 photorealistic live-action football comedy skit like a viral Champions League chaos short. "
-            "Real human football superstars in club kits act out funny locker-room, tunnel and restaurant scenes. "
-            "Topic: {idea}. Natural comedy timing, expressive movements, no Roblox, no cartoon, no anime. "
-            "No text overlays, no watermarks."
+            "Real human football superstars in recognizable club kits act out funny locker-room, tunnel, street and stadium scenes. "
+            "Topic: {idea}. Funny exaggerated expressions, clear action, one single moment in each picture, real faces, natural stadium lighting, "
+            "no split panels, no collage, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
         "title": "{Idea} 😂🔥 #soccer #football #shorts",
         "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\n#soccer #football #footballcomedy #shorts #ai",
@@ -2044,11 +2266,11 @@ STYLE_PATCH = {
         "captions": {"size": 48, "chars": 42},
         # Natural, human-sounding narrators with relaxed conversational pacing.
         "voices": [
-            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+6%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-AvaMultilingualNeural", "edge_rate": "+8%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+5%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-EmmaMultilingualNeural", "edge_rate": "+8%", "edge_pitch": "+0Hz"},
-            {"voice": "en-AU-NatashaNeural", "edge_rate": "+6%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-AvaMultilingualNeural", "edge_rate": "+5%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-EmmaMultilingualNeural", "edge_rate": "+5%", "edge_pitch": "+0Hz"},
+            {"voice": "en-AU-NatashaNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
         ],
         "prompt": (
             "Vertical 9:16 realistic AI news explainer short with a strong viral hook about today's trending topic: {idea}. "

@@ -33,6 +33,7 @@ from pathlib import Path
 
 import channel
 import free_engine
+import soccer_research
 
 ROOT = Path(__file__).resolve().parent
 SETTINGS_PATH = ROOT / "settings.json"
@@ -62,9 +63,9 @@ STYLES = {
         "category_id": "20",
         "motion_art": "roblox",
         "image_prefix": ROBLOX_IMAGE_PREFIX,
-        "voice": "en-US-ChristopherNeural",
-        "edge_rate": "+60%",
-        "edge_pitch": "+15Hz",
+        "voice": "en-US-AndrewMultilingualNeural",
+        "edge_rate": "+18%",
+        "edge_pitch": "+0Hz",
         "music": "playful",
         "captions": {"size": 44, "chars": 18, "words": 2, "lower": True, "highlight": False},
         "prompt": (
@@ -100,9 +101,9 @@ STYLES = {
         "category_id": "17",
         "motion_art": "human",
         "image_prefix": HUMAN_IMAGE_PREFIX,
-        "voice": "en-US-ChristopherNeural",
-        "edge_rate": "+60%",
-        "edge_pitch": "+15Hz",
+        "voice": "en-GB-RyanNeural",
+        "edge_rate": "+16%",
+        "edge_pitch": "+0Hz",
         "prompt": (
             "Vertical 9:16 realistic AI football debate short in a meme style. Topic: {idea}. "
             "Real human football stars argue in a press room, then play in a packed stadium at night. "
@@ -135,9 +136,9 @@ STYLES = {
         "category_id": "25",
         "motion_art": "human",
         "image_prefix": HUMAN_IMAGE_PREFIX,
-        "voice": "en-US-ChristopherNeural",
-        "edge_rate": "+60%",
-        "edge_pitch": "+15Hz",
+        "voice": "en-US-AndrewMultilingualNeural",
+        "edge_rate": "+4%",
+        "edge_pitch": "+0Hz",
         "captions": {"size": 48, "chars": 42},
         "prompt": (
             "Vertical 9:16 realistic news explainer short about today's trending topic. Topic: {idea}. "
@@ -589,7 +590,7 @@ SOCCER_BAD_OPPONENT_WORDS = (
     "fifa", "uefa", "women", "youth", "academy", "reserves", "grades", "rankings", "ratings", "highlights",
     "video", "watch", "preview", "live", "draw", "qualify", "relegation", "promotion", "appoint", "sack",
 )
-_SOCCER_NEWS_CACHE = {"date": "", "items": []}
+_SOCCER_NEWS_CACHE = {"key": "", "items": []}
 
 
 def _extract_soccer_topic(title):
@@ -674,37 +675,17 @@ def _extract_soccer_topic(title):
     return idea, idx, result
 
 
-def fetch_soccer_topics(limit=12, timeout=20):
-    """Today's real football match results from free RSS feeds (no key)."""
-    import xml.etree.ElementTree as ET
-    out = []
-    seen = set()
-    for url in SOCCER_NEWS_RSS:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = resp.read()
-            root = ET.fromstring(data)
-        except Exception:
-            continue
-        for item in root.iter("item"):
-            title = " ".join((item.findtext("title") or "").split())
-            parsed = _extract_soccer_topic(title)
-            if parsed:
-                key = _topic_key(parsed[0])
-                if key and key not in seen:
-                    seen.add(key)
-                    out.append(parsed)
-            if len(out) >= limit:
-                break
-    return out
+def fetch_soccer_topics(limit=60, timeout=30):
+    """Recent finished football matches verified by FotMob (no RSS guesswork)."""
+    return soccer_research.recent_match_topics(limit=limit, timeout=timeout)
 
 
 def soccer_news_topics():
-    today = datetime.now().astimezone().strftime("%Y-%m-%d")
-    if _SOCCER_NEWS_CACHE["date"] != today:
+    now = datetime.now().astimezone()
+    key = now.strftime("%Y-%m-%d-") + str(now.hour // 4)
+    if _SOCCER_NEWS_CACHE.get("key") != key:
         _SOCCER_NEWS_CACHE["items"] = fetch_soccer_topics()
-        _SOCCER_NEWS_CACHE["date"] = today
+        _SOCCER_NEWS_CACHE["key"] = key
     return list(_SOCCER_NEWS_CACHE["items"])
 
 
@@ -727,18 +708,22 @@ def next_idea(cfg, style_name):
 
     if style_name == "soccer":
         topics = soccer_news_topics()
-        if topics:
-            fresh = [idea for idea, _club, _result in topics
-                     if idea not in used_set and cross_ok(idea)]
-            if fresh:
-                return fresh[0], False, "soccer_news"
-            # All of today's real results were used: start a fresh cycle with real matches,
-            # oldest-used first, so the same result does not repeat immediately.
-            cands = [idea for idea, _club, _result in topics if cross_ok(idea)]
-            if not cands:
-                cands = [idea for idea, _club, _result in topics]
-            pick = _least_recent_topic(cands, used_list) or topics[0][0]
-            return pick, True, "soccer_news"
+        if not topics:
+            raise channel.ChannelError(
+                "FotMob has no recent finished soccer matches right now. "
+                "No soccer video was made until the result can be checked."
+            )
+        fresh = [idea for idea, _club, _result in topics
+                 if idea not in used_set and cross_ok(idea)]
+        if fresh:
+            return fresh[0], False, "soccer_news"
+        # All recent verified results were used: start a fresh cycle with real matches,
+        # oldest-used first, so the same result does not repeat immediately.
+        cands = [idea for idea, _club, _result in topics if cross_ok(idea)]
+        if not cands:
+            cands = [idea for idea, _club, _result in topics]
+        pick = _least_recent_topic(cands, used_list) or topics[0][0]
+        return pick, True, "soccer_news"
 
     ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
@@ -958,6 +943,22 @@ def _story_variant(cfg, style_name, slot, idea):
     return sum(ord(c) for c in idea)
 
 
+def _log_soccer_research(research):
+    if not isinstance(research, dict):
+        return
+    channel.log(
+        f"FotMob verified {research.get('idea')} "
+        f"(match {research.get('match_id')}, {research.get('date')}, "
+        f"source: {research.get('url')})"
+    )
+    for field in ("goal_sentence", "pom_sentence", "stats_sentence"):
+        if research.get(field):
+            channel.log(f"FotMob research: {research[field]}")
+    ctx = research.get("context") or {}
+    if ctx.get("summary"):
+        channel.log(f"Match cross-check: {ctx['summary']}")
+
+
 def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None):
     """Generate one video, save it to queue with metadata, update state.
 
@@ -969,6 +970,18 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     name = style_name or cfg["style"]
     style = style_for(cfg, name)
     idea, new_cycle, source = next_idea(cfg, name)
+    research = None
+    if name == "soccer":
+        research = soccer_research.research_idea(idea)
+        if not research:
+            raise channel.ChannelError(
+                f"FotMob could not verify a recent finished match for '{idea}'. "
+                "No soccer video was made."
+            )
+        idea = research.get("idea") or idea
+        style = dict(style)
+        style["research"] = research
+        _log_soccer_research(research)
     prompt, title, description, tags = build_post(cfg, style, idea)
     # Different posting slots pick different story templates, so every video looks new.
     story_variant = _story_variant(cfg, name, slot, idea)
@@ -984,7 +997,23 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
             print("       (free AI pictures + Mac voice + ffmpeg, no API key)")
         else:
             print(f"Model: {cfg['model']}")
-        print(f"Idea:  {idea}  ({ {'custom': 'your prompt', 'trending': 'today trending topic'}.get(source, 'built-in') }" + (", new cycle" if new_cycle else "") + ")")
+        source_label = {
+            "custom": "your prompt",
+            "trending": "today trending topic",
+            "soccer_news": "FotMob verified match",
+        }.get(source, "built-in")
+        print(f"Idea:  {idea}  ({source_label}" + (", new cycle" if new_cycle else "") + ")")
+        if research:
+            print(f"FotMob: {research.get('idea')}  ({research.get('url')})")
+            if research.get("goal_sentence"):
+                print(f"Goals:  {research['goal_sentence']}")
+            if research.get("pom_sentence"):
+                print(f"POTM:   {research['pom_sentence']}")
+            if research.get("stats_sentence"):
+                print(f"Stats:  {research['stats_sentence']}")
+            ctx = research.get("context") or {}
+            if ctx.get("summary"):
+                print(f"Check:  {ctx['summary']}")
         print(f"Title: {title}")
         if engine == "free":
             lines, note = free_engine.planned_script(cfg, style, idea)
@@ -1027,6 +1056,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
     }
+    if research:
+        meta["research"] = research
     if cfg.get("playlist_id"):
         meta["playlist_id"] = cfg["playlist_id"]
     dest.with_name(dest.name + ".json").write_text(
@@ -1122,6 +1153,22 @@ def cmd_preview():
             pass
     style = style_for(cfg, name)
     idea, new_cycle, source = next_idea(cfg, name)
+    if name == "soccer":
+        research = soccer_research.research_idea(idea)
+        if not research:
+            raise channel.ChannelError(
+                f"FotMob could not verify a recent finished match for '{idea}'. "
+                "No soccer video can be made until the result is checked."
+            )
+        idea = research.get("idea") or idea
+        style = dict(style)
+        style["research"] = research
+        print(f"FotMob:     {idea} ({research.get('url')})")
+        if research.get("goal_sentence"):
+            print(f"Goals:      {research['goal_sentence']}")
+        ctx = research.get("context") or {}
+        if ctx.get("summary"):
+            print(f"Check:      {ctx['summary']}")
     prompt, title, description, tags = build_post(cfg, style, idea)
     print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
     print(f"Style:      {name} ({style['label']})")
