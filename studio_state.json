@@ -19,7 +19,8 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Hull beat Tottenham Hotspur 2-0 in the Premier League"
+      "Hull beat Tottenham Hotspur 2-0 in the Premier League",
+      "Real Madrid beat Osasuna 5-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -268,6 +269,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T06:44:26+00:00"
+    },
+    {
+      "file": "soccer-20261217-070240.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Osasuna 5-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T07:23:29+00:00"
     }
   ],
   "used_custom": {
