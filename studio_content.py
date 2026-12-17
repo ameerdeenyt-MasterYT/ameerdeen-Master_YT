@@ -1054,21 +1054,85 @@ def _soccer_research_star_names(team, research):
     return names
 
 
+PLAYER_FEATURES = {
+    "Kylian Mbappe": "a young Black French man with warm light-brown skin, a very short black buzz cut, clean-shaven round face and slim athletic build",
+    "Jude Bellingham": "a young Black British man with medium-brown skin, a short black fade with a slightly curly top, a light mustache and goatee and broad shoulders",
+    "Lamine Yamal": "a young Moroccan-Spanish man with olive-brown skin, short dark curly hair, a thin mustache and slim build",
+    "Raphinha": "a Brazilian man with light-brown skin, short dark hair, a goatee, arm tattoos and a lean build",
+    "Erling Haaland": "a very tall Norwegian man with fair skin, long blond hair tied back in a ponytail, light stubble, a sharp jaw and a powerful build",
+    "Phil Foden": "an English man with fair skin, short light-brown hair, a clean-shaven face and a stocky build",
+    "Mohamed Salah": "an Egyptian man with golden-brown skin, short dark curly hair, a full dark beard and an athletic build",
+    "Virgil van Dijk": "a Dutch-Surinamese man with dark brown skin, short black hair, a neat goatee and a tall powerful build",
+    "Bukayo Saka": "a young Black British man with dark brown skin, short black textured hair, a clean-shaven face and a strong stocky build",
+    "Declan Rice": "an English man with fair skin, short brown hair, light stubble and a tall athletic build",
+    "Bruno Fernandes": "a Portuguese man with fair skin, short dark hair, a trimmed dark beard and a lean build",
+    "Kobbie Mainoo": "a young Black British man with dark brown skin, short black hair with a fade, a clean-shaven face and an athletic build",
+    "Cole Palmer": "a young English man with fair skin, messy short light-brown hair, a clean-shaven face and a slim build",
+    "Enzo Fernandez": "an Argentine man with fair skin, short dark hair, a trimmed beard, arm tattoos and an athletic build",
+    "James Maddison": "an English man with fair skin, short brown hair, a clean-shaven face and a slim build",
+    "Cristian Romero": "an Argentine man with light-brown skin, short dark hair, a trimmed beard and a muscular build",
+    "Harry Kane": "an English man with fair skin, short light-brown hair, a short beard and stubble and a tall strong build",
+    "Jamal Musiala": "a young German-British-Nigerian man with medium-brown skin, short dark curly hair, a clean-shaven face and a slim build",
+    "Ousmane Dembele": "a Black French man with dark brown skin, short black hair, a trimmed beard and goatee and a lean build",
+    "Achraf Hakimi": "a Moroccan man with light-brown skin, short dark hair, a trimmed beard and an athletic build",
+    "Lautaro Martinez": "an Argentine man with light-brown skin, short dark hair, a short beard and a strong build",
+    "Nicolo Barella": "an Italian man with fair skin, short brown hair, a trimmed beard and an athletic build",
+    "Rafael Leao": "a Black Portuguese-Angolan man with dark brown skin, short dark hair, a trimmed beard and a tall athletic build",
+    "Christian Pulisic": "an American man with fair skin, short brown hair, a clean-shaven face and a lean build",
+    "Dusan Vlahovic": "a Serbian man with fair skin, short dark hair, a clean-shaven face and a tall strong build",
+    "Kenan Yildiz": "a young Turkish-German man with olive skin, short dark hair, a clean-shaven face and a lean build",
+    "Romelu Lukaku": "a Black Belgian-Congolese man with dark brown skin, very short black hair, a full dark beard and a large muscular build",
+    "Kevin De Bruyne": "a Belgian man with fair skin, short reddish-blond hair, light stubble and a lean build",
+    "Antoine Griezmann": "a French man with fair skin, short light-brown hair, a short beard and a lean build",
+    "Julian Alvarez": "an Argentine man with olive skin, short dark hair, light stubble and a stocky build",
+    "Serhou Guirassy": "a Guinean-French man with dark brown skin, short black hair, a trimmed beard and a tall lean build",
+    "Karim Adeyemi": "a young German-Nigerian man with medium-brown skin, short black hair, a clean-shaven face and a fast lean build",
+    "Vinicius Junior": "a Black Brazilian man with dark brown skin, short dark curly hair, a clean-shaven face and a lean athletic build",
+    "Rodrygo": "a Brazilian man with light-brown skin, short dark hair, a clean-shaven face and a lean build",
+    "Federico Valverde": "a Uruguayan man with fair skin, short light-brown hair, a short beard and an athletic build",
+    "Rodri": "a Spanish man with fair skin, short brown hair, light stubble and a tall strong build",
+    "Bernardo Silva": "a Portuguese man with fair skin, short dark hair, a trimmed beard and a small lean build",
+    "Joshua Kimmich": "a German man with fair skin, short brown hair, a short beard and a lean build",
+    "Alphonso Davies": "a Black Canadian-Ghanaian man with dark brown skin, short black curly hair, a clean-shaven face and a fast athletic build",
+    "Michael Olise": "a young Black French-British-Nigerian man with medium-brown skin, short dark hair, a clean-shaven face and a lean build",
+    "Alessandro Bastoni": "an Italian man with fair skin, short dark hair, a trimmed beard and a tall athletic build",
+    "Federico Dimarco": "an Italian man with fair skin, short dark hair, light stubble and a lean build",
+    "Marcus Thuram": "a Black French-Guadeloupean man with dark brown skin, short black hair, a trimmed beard and a tall strong build",
+    "Pedri": "a Spanish man with fair skin, short dark hair, a clean-shaven face and a lean build",
+    "Bradley Barcola": "a young Black French-Guadeloupean man with dark brown skin, short black hair, a clean-shaven face and a lean build",
+    "Vitinha": "a Portuguese man with fair skin, short dark hair, a trimmed beard and a small lean build",
+    "Marquinhos": "a Black Brazilian man with dark brown skin, short black hair, a clean-shaven face and an athletic build",
+    "Mason Greenwood": "a young English man with fair skin, short dark hair, a trimmed beard and an athletic build",
+    "Jean-Philippe Mateta": "a Black French man with dark brown skin, short black hair, a short beard and a tall strong athletic build",
+    "Bryan Mbeumo": "a Black French-Cameroonian man with dark brown skin, short black hair, a trimmed beard and a lean athletic build",
+    "Oli McBurnie": "a white Scottish man with fair skin, short light-brown hair and a short beard",
+}
+
+
+def _soccer_player_look(name, look):
+    feature = PLAYER_FEATURES.get(name)
+    if feature and ", a real human football star" in look:
+        return look.replace(", a real human football star", f", a real human football star, {feature}", 1)
+    return look
+
+
 def _soccer_cast(team, side="a", research=None):
     info = SOCCER_CLUB_INFO.get(team) or {}
     suffix = "" if side == "a" else "_b"
     kit = info.get("kit") or f"{team} jersey"
     stars = []
     for name in _soccer_research_star_names(team, research):
+        feature = PLAYER_FEATURES.get(name)
+        feature_part = f", {feature}" if feature else ""
         stars.append({
             "name": name,
-            "look": f"{name}, a real human football star wearing a {kit}, 26 years old, photorealistic live-action photo",
+            "look": f"{name}, a real human football star{feature_part}, wearing a {kit}, photorealistic live-action photo",
             "voice": "small_star" + suffix,
         })
     if info.get("stars"):
         for s in info["stars"]:
             if all(s[0].lower() != star["name"].lower() for star in stars):
-                stars.append({"name": s[0], "look": s[1], "voice": s[2]})
+                stars.append({"name": s[0], "look": _soccer_player_look(s[0], s[1]), "voice": s[2]})
     while len(stars) < 2:
         if not stars:
             stars.append({
@@ -1166,35 +1230,71 @@ def _soccer_ordinal(n):
     return f"{n}{suffix}"
 
 
-def _soccer_minute_phrase(goal):
+def _soccer_minute_number(goal):
     raw = str(goal.get("time") or "").strip().rstrip("'")
     m = re.match(r"(\d+)(?:\+(\d+))?", raw)
     if not m:
+        return None
+    return int(m.group(1)) + (int(m.group(2)) if m.group(2) else 0)
+
+
+def _soccer_minutes_phrase(numbers):
+    ords = [_soccer_ordinal(n) for n in numbers if n is not None]
+    if not ords:
         return ""
-    number = int(m.group(1)) + (int(m.group(2)) if m.group(2) else 0)
-    return f" in the {_soccer_ordinal(number)} minute"
+    if len(ords) == 1:
+        return f" in the {ords[0]} minute"
+    if len(ords) == 2:
+        return f" in the {ords[0]} and {ords[1]} minutes"
+    return " in the " + ", ".join(ords[:-1]) + f" and {ords[-1]} minutes"
 
 
 def _soccer_natural_goals(research):
     goals = research.get("goals") or []
     if not goals:
         return ""
-    parts = []
-    for goal in goals[:5]:
+    groups = []
+    for goal in goals[:8]:
         player = str(goal.get("player") or "").strip()
         team = str(goal.get("team") or "").strip()
         if not player or not team:
             continue
-        when = _soccer_minute_phrase(goal)
-        if goal.get("own_goal"):
-            parts.append(f"{team} scored from a {player} own goal{when}")
-        elif goal.get("penalty"):
-            parts.append(f"{player} scored a penalty for {team}{when}")
+        own = bool(goal.get("own_goal"))
+        penalty = bool(goal.get("penalty"))
+        key = (player, team, own, penalty)
+        for entry in groups:
+            if entry["key"] == key:
+                entry["times"].append(_soccer_minute_number(goal))
+                break
         else:
-            parts.append(f"{player} scored for {team}{when}")
+            groups.append({
+                "key": key, "player": player, "team": team,
+                "own": own, "penalty": penalty,
+                "times": [_soccer_minute_number(goal)],
+            })
+    parts = []
+    for entry in groups:
+        count = len(entry["times"])
+        when = _soccer_minutes_phrase(entry["times"])
+        if entry["own"]:
+            subject = f"{entry['team']} scored from an own goal by {entry['player']}"
+        elif entry["penalty"]:
+            if count == 1:
+                subject = f"{entry['player']} scored a penalty for {entry['team']}"
+            else:
+                subject = f"{entry['player']} scored {count} penalties for {entry['team']}"
+        elif count == 1:
+            subject = f"{entry['player']} scored for {entry['team']}"
+        elif count == 2:
+            subject = f"{entry['player']} scored twice for {entry['team']}"
+        elif count == 3:
+            subject = f"{entry['player']} scored a hat-trick for {entry['team']}"
+        else:
+            subject = f"{entry['player']} scored {count} goals for {entry['team']}"
+        parts.append(subject + when)
     if not parts:
         return ""
-    lead = "Here's how the goals went. " if len(goals) <= 5 else f"There were {len(goals)} goals. "
+    lead = "Here's how the goals went. " if len(goals) <= 8 else f"There were {len(goals)} goals. "
     return lead + ". ".join(parts) + "."
 
 

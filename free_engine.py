@@ -276,19 +276,23 @@ def agnes_image(prompt, dest, width, height, free_cfg):
 
 def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
     """Make the next moment of an existing picture with Agnes image editing (free).
-    Keeps the same character and background, and changes the pose or action."""
+    Keeps the same character and background, and changes the pose or action.
+    src_path can be one picture or a list of reference pictures."""
     key = agnes_api_key()
     if not key:
         raise channel.ChannelError("AGNES_API_KEY is not set in .env")
     model = str(free_cfg.get("agnes_image_model") or AGNES_DEFAULT_IMAGE_MODEL)
     url = f"{AGNES_BASE}/v1/images/generations"
-    raw = Path(src_path).read_bytes()
-    mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
-    data_uri = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+    sources = list(src_path) if isinstance(src_path, (list, tuple)) else [src_path]
+    data_uris = []
+    for source in sources:
+        raw = Path(source).read_bytes()
+        mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
+        data_uris.append(f"data:{mime};base64," + base64.b64encode(raw).decode("ascii"))
     last = "no response"
     for size in (f"{width}x{height}", "1024x1792", "1024x1024"):
         payload = {"model": model, "prompt": prompt, "n": 1, "size": size,
-                   "extra_body": {"image": [data_uri]}}
+                   "extra_body": {"image": data_uris}}
         status = 0
         data = {}
         for attempt in range(2):
@@ -333,6 +337,114 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
 
 
 POLLINATIONS_BASE = "https://image.pollinations.ai/prompt/"
+
+
+# Real player reference photos from Wikipedia/Wikimedia for accurate likeness.
+PLAYER_WIKI_TITLES = {
+    "Achraf Hakimi": "Achraf Hakimi",
+    "Alessandro Bastoni": "Alessandro Bastoni",
+    "Alphonso Davies": "Alphonso Davies",
+    "Antoine Griezmann": "Antoine Griezmann",
+    "Bernardo Silva": "Bernardo Silva",
+    "Bradley Barcola": "Bradley Barcola",
+    "Bruno Fernandes": "Bruno Fernandes",
+    "Bukayo Saka": "Bukayo Saka",
+    "Christian Pulisic": "Christian Pulisic",
+    "Cole Palmer": "Cole Palmer",
+    "Cristian Romero": "Cristian Romero",
+    "Declan Rice": "Declan Rice",
+    "Dusan Vlahovic": "Dušan Vlahović",
+    "Enzo Fernandez": "Enzo Fernández",
+    "Erling Haaland": "Erling Haaland",
+    "Federico Dimarco": "Federico Dimarco",
+    "Federico Valverde": "Federico Valverde",
+    "Harry Kane": "Harry Kane",
+    "Jamal Musiala": "Jamal Musiala",
+    "James Maddison": "James Maddison",
+    "Joshua Kimmich": "Joshua Kimmich",
+    "Jude Bellingham": "Jude Bellingham",
+    "Julian Alvarez": "Julián Álvarez",
+    "Karim Adeyemi": "Karim Adeyemi",
+    "Kenan Yildiz": "Kenan Yıldız",
+    "Kevin De Bruyne": "Kevin De Bruyne",
+    "Kobbie Mainoo": "Kobbie Mainoo",
+    "Kylian Mbappe": "Kylian Mbappé",
+    "Lamine Yamal": "Lamine Yamal",
+    "Lautaro Martinez": "Lautaro Martínez",
+    "Marcus Thuram": "Marcus Thuram",
+    "Marquinhos": "Marquinhos (footballer)",
+    "Mason Greenwood": "Mason Greenwood",
+    "Michael Olise": "Michael Olise",
+    "Mohamed Salah": "Mohamed Salah",
+    "Nicolo Barella": "Nicolò Barella",
+    "Ousmane Dembele": "Ousmane Dembélé",
+    "Pedri": "Pedri",
+    "Phil Foden": "Phil Foden",
+    "Rafael Leao": "Rafael Leão",
+    "Raphinha": "Raphinha (footballer, born 1996)",
+    "Rodri": "Rodri (footballer, born 1996)",
+    "Rodrygo": "Rodrygo",
+    "Romelu Lukaku": "Romelu Lukaku",
+    "Serhou Guirassy": "Serhou Guirassy",
+    "Vinicius Junior": "Vinícius Júnior",
+    "Virgil van Dijk": "Virgil van Dijk",
+    "Vitinha": "Vitinha (footballer, born 2000)",
+}
+
+
+def player_names_in_prompt(text):
+    """Find real player names written like 'Name, a real human football star'."""
+    names = []
+    pattern = r"([A-Z][A-Za-zÀ-ÿ'’.-]*(?:\s+[A-Za-zÀ-ÿ'’.-]*){0,3}),\s*a real human football star"
+    for match in re.finditer(pattern, str(text or "")):
+        name = " ".join(match.group(1).split())
+        if name not in names and name not in ("Leo", "Marco"):
+            names.append(name)
+    return names
+
+
+def wikipedia_player_photo(name, dest, timeout=25):
+    """Download one real player photo from Wikipedia for face likeness."""
+    title = PLAYER_WIKI_TITLES.get(name, name)
+    url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(
+        title.replace(" ", "_"), safe=""
+    )
+    headers = {"User-Agent": "MasterYTStudio/1.0 (free football video photo lookup)"}
+    data = None
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = json.loads(resp.read().decode("utf-8", "replace"))
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt == 0:
+                time.sleep(2.5)
+                continue
+            return None
+        except (urllib.error.URLError, OSError, TimeoutError, ValueError):
+            return None
+    if not isinstance(data, dict) or data.get("type") == "disambiguation":
+        return None
+    for key in ("originalimage", "thumbnail"):
+        source = (data.get(key) or {}).get("source")
+        if not source:
+            continue
+        try:
+            req = urllib.request.Request(source, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                length = resp.headers.get("Content-Length")
+                if length and int(length) > 9_000_000:
+                    continue
+                raw = resp.read(9_000_000)
+            if len(raw) < 2000:
+                continue
+            if raw[:8] == b"\x89PNG\r\n\x1a\n" or raw[:2] == b"\xff\xd8":
+                Path(dest).write_bytes(raw)
+                return Path(dest)
+        except (urllib.error.URLError, OSError, TimeoutError, ValueError):
+            continue
+    return None
 
 
 def _crop_watermark(ffmpeg, raw_path, dest):
@@ -1786,6 +1898,41 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     + ("Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
                        if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark.")
                 )
+                if human and key and bool(free_cfg.get("use_agnes_image", True)):
+                    ref_names = player_names_in_prompt(desc)
+                    ref_paths = []
+                    used_names = []
+                    for ref_name in ref_names[:2]:
+                        slug = re.sub(r"[^a-z0-9]+", "_", ref_name.lower()).strip("_")
+                        ref_path = work / f"ref_{slug}.jpg"
+                        if not ref_path.exists():
+                            try:
+                                got = wikipedia_player_photo(ref_name, ref_path)
+                                if got:
+                                    channel.log(f"Using real photo of {ref_name} for face likeness.")
+                            except Exception as e:
+                                channel.log(f"No real photo for {ref_name} ({e}).")
+                        if ref_path.exists():
+                            ref_paths.append(ref_path)
+                            used_names.append(ref_name)
+                    if ref_paths:
+                        likeness = (
+                            "Keep the real player likeness from the reference photo(s): "
+                            + ", ".join(used_names)
+                            + ". Their faces, eyes, eyebrows, nose, mouth, skin tones, hairstyles, hair colors, "
+                            "facial hair and body builds must look like the real footballers in the reference photos. "
+                            "Do not change their identity. Keep the same vertical 9:16 frame and the scene below. "
+                        )
+                        try:
+                            channel.log(f"Drawing scene {i + 1}/{len(descriptions)} with real photo reference for {', '.join(used_names)}...")
+                            agnes_image_edit(likeness + full_prompt, ref_paths, dest, img_w, img_h, free_cfg)
+                            if dest.exists() and dest.stat().st_size > 1000 and not looks_like_collage(ffmpeg, dest):
+                                channel.log(f"Scene scene{i + 1}: picked agnes with real player reference")
+                                images.append(dest)
+                                continue
+                            channel.log(f"Reference image for scene {i + 1} was empty or a collage; using standard image generation.")
+                        except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                            channel.log(f"Reference image edit failed for scene {i + 1} ({e}); using standard image generation.")
                 channel.log(f"Drawing scene {i + 1}/{len(descriptions)} from multiple websites...")
                 try:
                     generate_scene_image(
