@@ -63,6 +63,8 @@ jobs:
       - name: Write secret files
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          MAGICHOUR_API_KEY: ${{ secrets.MAGICHOUR_API_KEY }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
@@ -76,9 +78,17 @@ jobs:
                   key = line.split("=", 1)[1]
                   break
           key = key.strip().strip('"').strip("'")
-          with open(".env", "w", encoding="utf-8") as f:
-              f.write("AGNES_API_KEY=" + key + "\n")
+          parts = ["AGNES_API_KEY=" + key]
           print(f"AGNES_API_KEY prepared ({len(key)} chars)")
+          for name in ("ZHIPU_API_KEY", "MAGICHOUR_API_KEY"):
+              value = os.environ.get(name, "").replace("\r", "").strip().strip('"').strip("'")
+              if value:
+                  parts.append(name + "=" + value)
+                  print(f"{name} prepared ({len(value)} chars)")
+              else:
+                  print(f"{name} not set; provider skipped")
+          with open(".env", "w", encoding="utf-8") as f:
+              f.write("\n".join(parts) + "\n")
           EOF
           chmod 600 .env
           printf '%s' "$YOUTUBE_CLIENT_SECRET" > client_secret.json
