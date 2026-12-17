@@ -978,104 +978,237 @@ def magichour_animate(image_path, prompt, out_mp4, seconds, free_cfg):
 
 
 WAN_PUBLIC_SPACE = "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
+
+# Free public image-to-video demos (no API key needed). The runner tries each
+# one in order for every scene and uses the first one that returns a clip.
+PUBLIC_VIDEO_SPACES = (
+    WAN_PUBLIC_SPACE,
+    "Upsampler/wan-2-2-14b-image-to-video",
+    "linoyts/wan2-2-i2v-rCM",
+    "Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
+    "prashant-AI-ML/Wan-2.2-pro-Superb",
+    "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
+    "zai-org/CogVideoX-5B-Space",
+    "OpenKing/wan2-video-generation",
+    "mediasynthesismuseum/stable-video-diffusion",
+)
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
 
-def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
-    """Animate one picture with a free public Wan 2.2 image-to-video demo.
-    No API key needed. An optional free HF_TOKEN gives more daily ZeroGPU quota."""
-    base = str(free_cfg.get("public_video_url") or WAN_PUBLIC_SPACE).rstrip("/")
-    timeout = float(free_cfg.get("public_video_timeout_seconds", 240) or 240)
-    hf_token = os.environ.get("HF_TOKEN", "").strip()
-    auth = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
-    upload_cmd = ["curl", "-sS", "--max-time", "60"]
-    if hf_token:
-        upload_cmd += ["-H", f"Authorization: Bearer {hf_token}"]
-    upload_cmd += ["-F", f"files=@{image_path}", f"{base}/gradio_api/upload"]
-    try:
-        up = subprocess.run(upload_cmd, capture_output=True, text=True, timeout=90)
-    except (OSError, subprocess.SubprocessError) as e:
-        raise channel.ChannelError(f"public video upload error: {e}")
+def _space_host(space):
+    s = str(space or "").strip().rstrip("/")
+    if s.startswith("http"):
+        return s
+    name = s.lower().replace("_", "-").replace(".", "-").replace("/", "-")
+    return f"https://{name}.hf.space"
+
+
+def _pick_space_endpoint(info):
+    endpoints = info.get("named_endpoints") or {}
+    for name in ("/generate_video", "/image_to_video", "/generate", "/video"):
+        ep = endpoints.get(name)
+        if not isinstance(ep, dict):
+            continue
+        names = [str(p.get("parameter_name") or "").lower() for p in (ep.get("parameters") or [])]
+        has_image = any(n in ("input_image", "image", "image_input", "image_b64", "ref_img") for n in names)
+        if name == "/video" and has_image:
+            return name, ep
+        has_prompt = any(n == "prompt" for n in names)
+        if has_image and has_prompt:
+            return name, ep
+    return None, None
+
+
+def _build_space_payload(ep, image_path, remote_path, prompt, seconds, seed):
+    payload = []
+    for p in ep.get("parameters") or []:
+        name = str(p.get("parameter_name") or "").lower()
+        typ = p.get("type") or {}
+        tname = typ.get("type") if isinstance(typ, dict) else str(typ)
+        is_file = isinstance(typ, dict) and typ.get("title") == "ImageData"
+        if name in ("input_image", "image", "image_input", "ref_img") and (is_file or tname == "object"):
+            payload.append({"path": remote_path, "meta": {"_type": "gradio.FileData"}})
+        elif name == "image_b64":
+            raw = Path(image_path).read_bytes()
+            payload.append("data:image/jpeg;base64," + base64.b64encode(raw).decode("ascii"))
+        elif name in ("last_image", "end_image", "image_2", "video_input", "video_path", "last_frame"):
+            payload.append(None)
+        elif name == "prompt":
+            payload.append(prompt)
+        elif name == "negative_prompt":
+            payload.append(str(WAN_NEGATIVE_PROMPT))
+        elif name in ("steps", "num_inference_steps"):
+            payload.append(4)
+        elif name in ("duration_seconds", "duration_ui"):
+            payload.append(float(min(5.0, max(2.0, float(seconds)))))
+        elif name in ("guidance_scale", "guidance_scale_2", "ui_guidance_scale"):
+            payload.append(1.0)
+        elif name in ("seed", "seed_value", "seed_ui"):
+            payload.append(int(seed))
+        elif name == "randomize_seed":
+            payload.append(False)
+        elif name == "width":
+            payload.append(480)
+        elif name == "height":
+            payload.append(832)
+        elif name == "width_ui":
+            payload.append(480)
+        elif name == "height_ui":
+            payload.append(832)
+        elif name in ("num_frames", "ui_frames_to_use"):
+            payload.append(33)
+        elif name == "motion_bucket_id":
+            payload.append(127)
+        elif name == "fps_id":
+            payload.append(6)
+        elif name == "video_strength":
+            payload.append(1.0)
+        elif name in ("scale_status", "rife_status", "safe_mode", "video_component"):
+            payload.append(False)
+        elif name == "quality":
+            payload.append(6)
+        elif name == "scheduler":
+            payload.append("euler")
+        elif name == "flow_shift":
+            payload.append(5.0)
+        elif name == "frame_multiplier":
+            payload.append("1")
+        elif name == "mode":
+            payload.append("Image to Video")
+        else:
+            payload.append(p.get("default"))
+    return payload
+
+
+def _find_video_result(obj, host):
+    if isinstance(obj, dict):
+        url = obj.get("url") or obj.get("path")
+        if isinstance(url, str) and any(ext in url.lower() for ext in (".mp4", ".webm", ".mov", ".gif")):
+            if url.startswith("/"):
+                url = host + url
+            elif not url.startswith("http"):
+                url = host + "/gradio_api/file=" + url
+            return url
+    if isinstance(obj, list):
+        for item in obj:
+            found = _find_video_result(item, host)
+            if found:
+                return found
+    if isinstance(obj, dict):
+        for value in obj.values():
+            found = _find_video_result(value, host)
+            if found:
+                return found
+    return ""
+
+
+def _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth, deadline):
+    timeout = max(15.0, min(60.0, deadline - time.time()))
+    req = urllib.request.Request(host + "/gradio_api/info", headers={"User-Agent": USER_AGENT, **auth})
+    with urllib.request.urlopen(req, timeout=min(15, timeout)) as r:
+        info = json.loads(r.read().decode("utf-8", "replace"))
+    endpoint, ep = _pick_space_endpoint(info)
+    if not endpoint:
+        raise channel.ChannelError("no image-to-video endpoint")
+    upload_cmd = ["curl", "-sS", "--max-time", "40"]
+    if auth:
+        upload_cmd += ["-H", f"Authorization: Bearer {os.environ.get('HF_TOKEN', '').strip()}"]
+    upload_cmd += ["-F", f"files=@{image_path}", host + "/gradio_api/upload"]
+    up = subprocess.run(upload_cmd, capture_output=True, text=True, timeout=60)
     try:
         remote_path = json.loads((up.stdout or "").strip())[0]
     except Exception:
-        detail = (up.stderr or up.stdout or "no reply")[:150]
-        raise channel.ChannelError(f"public video upload failed: {detail}")
+        detail = (up.stderr or up.stdout or "no reply")[:130]
+        raise channel.ChannelError(f"upload failed: {detail}")
     seed = 1000 + int(time.time()) % 900000
-    payload = {"data": [
-        {"path": remote_path, "meta": {"_type": "gradio.FileData"}},
-        prompt,
-        6,
-        str(free_cfg.get("public_video_negative") or WAN_NEGATIVE_PROMPT),
-        3.5,
-        1,
-        1,
-        seed,
-        True,
-    ]}
-    req = urllib.request.Request(
-        f"{base}/gradio_api/call/generate_video",
-        data=json.dumps(payload).encode("utf-8"),
+    payload = _build_space_payload(ep, image_path, remote_path, prompt, seconds, seed)
+    call_req = urllib.request.Request(
+        host + f"/gradio_api/call{endpoint}",
+        data=json.dumps({"data": payload}).encode("utf-8"),
         headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **auth},
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=60) as r:
-            event_id = json.loads(r.read().decode("utf-8")).get("event_id")
+        with urllib.request.urlopen(call_req, timeout=min(30, max(8.0, deadline - time.time()))) as r:
+            event_id = json.loads(r.read().decode("utf-8", "replace")).get("event_id")
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")[:160]
-        raise channel.ChannelError(f"public video start failed (HTTP {e.code}): {body}")
-    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
-        raise channel.ChannelError(f"public video start failed: {e}")
+        body = e.read().decode("utf-8", "replace")[:140]
+        raise channel.ChannelError(f"start HTTP {e.code}: {body}")
     if not event_id:
-        raise channel.ChannelError("public video did not return a task id")
-    channel.log(f"Public video task {event_id} started; waiting for the clip...")
+        raise channel.ChannelError("no task id")
+    wait = max(8.0, min(timeout, deadline - time.time()))
     poll_req = urllib.request.Request(
-        f"{base}/gradio_api/call/generate_video/{urllib.parse.quote(str(event_id))}",
+        host + f"/gradio_api/call{endpoint}/{urllib.parse.quote(str(event_id))}",
         headers={"User-Agent": USER_AGENT, **auth},
     )
-    deadline = time.time() + timeout
     try:
-        with urllib.request.urlopen(poll_req, timeout=min(timeout + 10, 200)) as r:
+        with urllib.request.urlopen(poll_req, timeout=wait) as r:
             event = ""
             for raw in r:
+                if time.time() > deadline:
+                    raise channel.ChannelError("timed out")
                 line = raw.decode("utf-8", "replace").strip()
+                if not line:
+                    continue
                 if line.startswith("event:"):
                     event = line.split(":", 1)[1].strip()
                     continue
                 if not line.startswith("data:"):
                     continue
+                detail = line.split(":", 1)[1].strip()
                 if event == "error":
-                    detail = line.split(":", 1)[1].strip() if ":" in line else line
-                    try:
-                        parsed = json.loads(detail)
-                        if isinstance(parsed, dict) and parsed.get("error"):
-                            detail = parsed["error"]
-                    except Exception:
-                        pass
-                    raise channel.ChannelError(f"public video failed: {str(detail)[:240]}")
+                    raise channel.ChannelError(f"space error: {str(detail)[:140]}")
                 if event == "complete":
-                    result = json.loads(line.split(":", 1)[1].strip())
-                    clip = result[0] if isinstance(result, list) and result else {}
-                    url = clip.get("url") if isinstance(clip, dict) else ""
+                    try:
+                        result = json.loads(detail)
+                    except Exception:
+                        raise channel.ChannelError("bad result from video site")
+                    url = _find_video_result(result, host)
                     if not url:
-                        raise channel.ChannelError("public video returned no file")
+                        raise channel.ChannelError("video site returned no clip")
                     dl = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **auth})
-                    with urllib.request.urlopen(dl, timeout=120) as resp, open(out_mp4, "wb") as f:
+                    with urllib.request.urlopen(dl, timeout=min(120, max(20.0, deadline - time.time()))) as resp, open(out_mp4, "wb") as f:
                         shutil.copyfileobj(resp, f, 1024 * 1024)
                     if not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 1000:
-                        raise channel.ChannelError("public video download was empty")
+                        raise channel.ChannelError("clip download was empty")
                     return
-                if time.time() > deadline:
-                    raise channel.ChannelError("public video timed out")
     except channel.ChannelError:
         raise
     except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")[:160]
-        raise channel.ChannelError(f"public video error (HTTP {e.code}): {body}")
+        raise channel.ChannelError(f"poll HTTP {e.code}")
     except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
-        raise channel.ChannelError(f"public video error: {e}")
-    raise channel.ChannelError("public video stream ended without a clip")
+        raise channel.ChannelError(f"poll failed: {str(e)[:120]}")
+    raise channel.ChannelError("stream ended without a clip")
+
+
+def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
+    """Animate one picture with free public Wan/other image-to-video demos.
+    No API key needed. Tries several public Hugging Face Spaces in order until
+    one returns a clip. An optional free HF_TOKEN raises the free GPU quota."""
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    auth = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
+    spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
+    if isinstance(spaces, str):
+        spaces = [s.strip() for s in spaces.split(",") if s.strip()]
+    first = free_cfg.get("public_video_url")
+    if first and first not in spaces:
+        spaces = [first] + list(spaces)
+    total_timeout = float(free_cfg.get("public_video_timeout_seconds", 150) or 150)
+    deadline = time.time() + total_timeout
+    errors = []
+    for space in spaces:
+        if time.time() >= deadline:
+            break
+        host = _space_host(space)
+        try:
+            _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth, deadline)
+            channel.log(f"Public video clip made by {space}")
+            return
+        except Exception as e:
+            msg = str(e)[:110]
+            errors.append(f"{space}: {msg}")
+            channel.log(f"Public video site {space} failed ({msg}); trying the next one.")
+    raise channel.ChannelError("all public video sites failed: " + " | ".join(errors[:3]))
 
 
 # --------------------------------------------------------------------------
