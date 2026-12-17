@@ -1494,6 +1494,50 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False,
     return events
 
 
+def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
+    """Build a short seamless looping clip from 2-3 action poses.
+    The clip is rendered larger than the final frame so the main renderer can
+    add a continuous moving camera crop without losing sharpness."""
+    seq = list(poses) + [poses[0]]
+    seg = 0.55
+    fade = 0.30
+    total = (len(seq) - 1) * seg + fade
+    in_dur = total + 0.15
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
+    for p in seq:
+        cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{in_dur:.3f}", "-i", str(p)]
+    filters = []
+    for k in range(len(seq)):
+        filters.append(
+            f"[{k}:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={width}:{height},trim=duration={in_dur:.3f},setpts=PTS-STARTPTS,"
+            f"fps={fps},settb=AVTB,setsar=1,format=yuv420p[p{k}]"
+        )
+    cur = "p0"
+    for k in range(1, len(seq)):
+        off = k * seg
+        nxt = f"x{k}"
+        filters.append(
+            f"[{cur}][p{k}]xfade=transition=fade:duration={fade:.3f}:offset={off:.3f}[{nxt}]"
+        )
+        cur = nxt
+    filters.append(
+        f"[{cur}]trim=duration={total:.3f},setpts=PTS-STARTPTS,format=yuv420p[v]"
+    )
+    cmd += [
+        "-filter_complex", ";".join(filters), "-map", "[v]",
+        "-r", str(fps), "-t", f"{total:.3f}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "14",
+        "-pix_fmt", "yuv420p", str(out_path),
+    ]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except subprocess.TimeoutExpired:
+        raise channel.ChannelError("pose cycle timed out")
+    if proc.returncode != 0 or not Path(out_path).exists() or Path(out_path).stat().st_size < 1000:
+        raise channel.ChannelError(f"pose cycle failed: {(proc.stderr or '').strip()[:300]}")
+
+
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
                  caption_events=None, caption_size=66):
@@ -1506,102 +1550,80 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     if len(entries) != len(durations):
         raise channel.ChannelError("Scene list and duration list have different lengths.")
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
-    sw, sh = int(width * 1.25), int(height * 1.25)
+    sw = int(math.ceil(width * 1.16 / 2) * 2)
+    sh = int(math.ceil(height * 1.16 / 2) * 2)
     filters = []
     labels = []
+    cycle_files = []
     inp = 0
     for i, ((kind, path), dur) in enumerate(zip(entries, durations)):
+        dur = max(0.6, float(dur))
         if kind == "video":
-            cmd += ["-i", str(path)]
+            # Loop any short AI clip and slow it down a little, so the motion
+            # never stops before the scene ends.
+            cmd += ["-stream_loop", "-1", "-i", str(path)]
             clip_len = media_duration(ffmpeg, path)
             factor = 1.0
             if 0.2 < clip_len < dur:
-                factor = min(dur / clip_len, 1.6)
+                factor = min(dur / clip_len, 1.8)
             filters.append(
                 f"[{inp}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
-                f"scale={width}:{height}:force_original_aspect_ratio=increase,"
+                f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
                 f"crop={width}:{height},fps={fps},"
-                f"tpad=stop_mode=clone:stop_duration={dur:.3f},"
                 f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
-        elif kind == "pair":
-            # Moving character: alternate the first picture and the "next
-            # pose" picture several times, so the character visibly moves
-            # during the whole scene instead of slowly fading once.
-            img_a, img_b = path
-            dur = max(0.6, float(dur))
-            fade = min(0.24, max(0.14, dur * 0.05))
-            interval = 0.84
-            lead = min(0.65, max(0.22, dur * 0.25))
-            offsets = []
-            pos = lead
-            while pos + fade <= dur - 0.18 and len(offsets) < 8:
-                offsets.append(pos)
-                pos += interval
-            if not offsets:
-                offsets = [max(0.12, dur * 0.32)]
-                fade = min(fade, max(0.1, dur - offsets[0] - 0.04))
-            ntrans = len(offsets)
-            count_a = 1 + ntrans // 2
-            count_b = (ntrans + 1) // 2
-            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.2:.3f}", "-i", str(img_a)]
-            idx_a = inp
-            inp += 1
-            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.2:.3f}", "-i", str(img_b)]
-            idx_b = inp
-            inp += 1
-
-            def split_pose(idx_x, count, tag):
-                base = (
-                    f"[{idx_x}:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
-                    f"crop={width}:{height},unsharp=5:5:0.5:3:3:0.0,fps={fps},setsar=1,format=yuv420p"
-                )
-                if count <= 1:
-                    filters.append(base + f"[{tag}0]")
-                else:
-                    filters.append(base + f",split={count}" +
-                                   "".join(f"[{tag}{k}]" for k in range(count)))
-
-            split_pose(idx_a, count_a, f"qa{i}_")
-            split_pose(idx_b, count_b, f"qb{i}_")
-            cur = f"qa{i}_0"
-            next_a, next_b = 1, 0
-            for k, off in enumerate(offsets):
-                if k % 2 == 0:
-                    nxt = f"qb{i}_{next_b}"
-                    next_b += 1
-                else:
-                    nxt = f"qa{i}_{next_a}"
-                    next_a += 1
-                lab = f"px{i}_{k}"
+        elif kind in ("pair", "poses"):
+            poses = [Path(p) for p in (path if isinstance(path, (list, tuple)) else [path])]
+            cycle = Path(out_path).parent / f"_cycle{i}.mp4"
+            cycle_ok = False
+            try:
+                _make_pose_cycle(ffmpeg, poses, sw, sh, fps, cycle)
+                cycle_files.append(cycle)
+                cycle_ok = True
+            except channel.ChannelError as e:
+                channel.log(f"Moving pose cycle failed for scene {i + 1} ({e}); using moving camera on a still picture.")
+            if cycle_ok:
+                theme_x = 2.7 + (i % 3) * 0.35
+                theme_y = 2.1 + (i % 4) * 0.27
+                phase = 0.6 + (i % 5) * 0.8
+                cmd += ["-stream_loop", "-1", "-i", str(cycle)]
                 filters.append(
-                    f"[{cur}][{nxt}]xfade=transition=fade:duration={fade:.3f}:"
-                    f"offset={off:.3f}[{lab}]"
+                    f"[{inp}:v]fps={fps},setpts=PTS-STARTPTS,"
+                    f"crop={width}:{height}:"
+                    f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{theme_x:.2f})':"
+                    f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{theme_y:.2f}+{phase:.2f})',"
+                    f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
+                    f"unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
                 )
-                cur = lab
-            filters.append(
-                f"[{cur}]trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
-                f"zoompan=z='min(1.0+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
-            )
+                inp += 1
+            else:
+                fallback = poses[0]
+                cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(fallback)]
+                pan_x = 3.1 + (i % 3) * 0.4
+                pan_y = 2.3 + (i % 4) * 0.3
+                phase = 0.4 + (i % 5) * 0.7
+                filters.append(
+                    f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={width}:{height}:"
+                    f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{pan_x:.2f})':"
+                    f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
+                    f"fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
+                )
+                inp += 1
         else:
+            # Still picture fallback: keep the frame moving all the time with
+            # a smooth camera sway instead of one short zoom that stops.
             cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
-            if i % 2 == 0:
-                zoom = "min(1.0+0.0012*on,1.18)"
-            else:
-                zoom = "max(1.18-0.0012*on,1.0)"
-            if i % 3 == 0:
-                pan_x = "iw/2-(iw/zoom/2)"
-            elif i % 3 == 1:
-                pan_x = "(iw-iw/zoom)*min(on/900,1)"
-            else:
-                pan_x = "(iw-iw/zoom)*(1-min(on/900,1))"
+            pan_x = 3.1 + (i % 3) * 0.4
+            pan_y = 2.3 + (i % 4) * 0.3
+            phase = 0.4 + (i % 5) * 0.7
             filters.append(
                 f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={sw}:{sh},"
-                f"zoompan=z='{zoom}':x='{pan_x}':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s={width}x{height}:fps={fps},unsharp=5:5:0.45:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
+                f"crop={width}:{height}:"
+                f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{pan_x:.2f})':"
+                f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
+                f"fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
         labels.append(f"[v{i}]")
@@ -1652,7 +1674,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     cmd += [
         "-filter_complex", ";".join(filters),
     ] + audio_args + [
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "18",
         "-pix_fmt", "yuv420p", "-r", str(fps),
         "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total:.3f}",
@@ -1660,11 +1682,18 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         str(out_path),
     ]
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=480)
-    except subprocess.TimeoutExpired:
-        raise channel.ChannelError("ffmpeg timed out while rendering")
-    if proc.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 1000:
-        raise channel.ChannelError(f"ffmpeg failed: {(proc.stderr or '').strip()[:400]}")
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=480)
+        except subprocess.TimeoutExpired:
+            raise channel.ChannelError("ffmpeg timed out while rendering")
+        if proc.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 1000:
+            raise channel.ChannelError(f"ffmpeg failed: {(proc.stderr or '').strip()[:400]}")
+    finally:
+        for cf in cycle_files:
+            try:
+                cf.unlink()
+            except OSError:
+                pass
 
 
 # --------------------------------------------------------------------------
@@ -1966,7 +1995,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         # Moving characters without waiting for the busy video queue:
         # ask Agnes image editing for a clearly different action pose of each scene.
         # The renderer alternates the two poses so the character keeps moving.
-        moved = [None] * n_scenes
+        moved = [[] for _ in range(n_scenes)]
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
             pose_hints_roblox = (
@@ -1982,31 +2011,37 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 "The person runs forward with one knee raised high, arms pumping wide and mouth open",
             )
             hints = pose_hints_human if human else pose_hints_roblox
-            noun = "real human person" if human else "Roblox character"
+            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 2) or 1)))
             for i in range(n_scenes):
                 action = (moves[i] if i < len(moves) else "") or (
                     "the main character makes a big movement and changes pose and facial expression"
                 )
-                hint = hints[(i + int(story_variant)) % len(hints)]
-                edit_prompt = (
-                    "Keep the same vertical 9:16 scene, same character identity, same face, hair and clothes, "
-                    "same background, same camera angle and same colours. "
-                    f"Show a BIG, clearly different action pose with large visible body movement: {action}. "
-                    f"{hint}. "
-                    "The arms, legs, head and body must be in clearly new positions, not the same pose. "
-                    "The new pose must be obvious and strong, not a small change. "
-                    + ("Keep the same real human people, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
-                       if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
-                    + "One single scene, high detail, no text, no captions, no watermark."
-                )
-                dest = work / f"move{i + 1}.jpg"
-                try:
-                    channel.log(f"Adding a new action pose to scene {i + 1}/{n_scenes} with Agnes image edit...")
-                    agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
-                    if dest.exists() and dest.stat().st_size > 1000:
-                        moved[i] = dest
-                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
-                    channel.log(f"Movement frame failed for scene {i + 1} ({e}); using still motion only.")
+                for v_idx in range(pose_variants):
+                    hint = hints[(i + int(story_variant) + v_idx) % len(hints)]
+                    next_note = (
+                        "" if v_idx == 0 else
+                        "This is another moment in the same action, with the body in a different position than before. "
+                    )
+                    edit_prompt = (
+                        "Keep the same vertical 9:16 scene, same character identity, same face, hair and clothes, "
+                        "same background, same camera angle and same colours. "
+                        f"Show a BIG, clearly different action pose with large visible body movement: {action}. "
+                        f"{hint}. {next_note}"
+                        "The arms, legs, head and body must be in clearly new positions, not the same pose. "
+                        "The new pose must be obvious and strong, not a small change. "
+                        + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
+                           if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
+                        + "One single scene, high detail, no text, no captions, no watermark."
+                    )
+                    dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
+                    try:
+                        channel.log(f"Adding action pose {v_idx + 1}/{pose_variants} to scene {i + 1}/{n_scenes} with Agnes image edit...")
+                        agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
+                        if (dest.exists() and dest.stat().st_size > 1000
+                                and not looks_like_collage(ffmpeg, dest)):
+                            moved[i].append(dest)
+                    except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                        channel.log(f"Action pose {v_idx + 1} failed for scene {i + 1} ({e}).")
 
         clips = [None] * n_scenes
         animated = 0
@@ -2056,7 +2091,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             if clips[i]:
                 entries.append(("video", clips[i]))
             elif moved[i]:
-                entries.append(("pair", (images[i], moved[i])))
+                entries.append(("poses", [images[i]] + list(moved[i])))
             else:
                 entries.append(("image", images[i]))
         out = work / "video.mp4"
@@ -2083,10 +2118,10 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
         except channel.ChannelError as e:
-            if any(kind == "pair" for kind, _ in entries):
-                channel.log(f"Moving render failed ({e}); using still pictures with zoom instead.")
+            if any(kind in ("pair", "poses") for kind, _ in entries):
+                channel.log(f"Moving render failed ({e}); using still pictures with moving camera instead.")
                 safe_entries = [
-                    ("image", images[i]) if entries[i][0] == "pair" else entries[i]
+                    ("image", images[i]) if entries[i][0] in ("pair", "poses") else entries[i]
                     for i in range(n_scenes)
                 ]
                 render_mixed(ffmpeg, safe_entries, durations, wav, out, out_w, out_h, fps, **render_args)

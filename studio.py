@@ -1055,6 +1055,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "idea": idea,
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
+        "motion_version": 2,
     }
     if research:
         meta["research"] = research
@@ -1374,6 +1375,16 @@ def cmd_batch(dry_run=False, hours=None):
     failed = False
     upload_blocked = False
     try:
+        # Drop waiting videos made before the constant-motion upgrade.
+        for pending_path in channel.scan_queue():
+            meta_path = pending_path.with_name(pending_path.name + ".json")
+            try:
+                pending_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if int(pending_meta.get("motion_version", 0) or 0) < 2:
+                channel.log(f"Removing old queued video without constant motion: {pending_path.name}")
+                channel.remove_from_queue(pending_path)
         try:
             result = channel.cmd_run()  # upload waiting videos one at a time
             if result == "limit":
