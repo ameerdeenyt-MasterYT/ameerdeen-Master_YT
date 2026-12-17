@@ -394,6 +394,57 @@ def _topic_key(text):
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
 
 
+SOCCER_TREND_WORDS = (
+    "soccer", "premier league", "champions league", "europa league", "conference league",
+    "la liga", "serie a", "bundesliga", "ligue 1", "coppa italia", "copa del rey",
+    "carabao cup", "fa cup", "world cup", "ballon d'or", "fc barcelona", "real madrid",
+    "manchester united", "man utd", "manchester city", "man city", "liverpool", "arsenal",
+    "chelsea", "tottenham", "spurs", "bayern munich", "paris saint-germain", "psg",
+    "inter milan", "ac milan", "juventus", "napoli", "football transfer",
+)
+
+
+def _looks_like_soccer_topic(title):
+    """True for soccer match or transfer stories, so Trending stays different from Soccer."""
+    low = str(title or "").lower()
+    if any(w in low for w in SOCCER_TREND_WORDS):
+        return True
+    try:
+        return bool(_extract_soccer_topic(title))
+    except Exception:
+        return False
+
+
+def _other_used_topic_keys(st, style_name):
+    """Topic keys already used by other styles, so no style repeats another style's topic."""
+    keys = set()
+    for name, vals in (st.get("used") or {}).items():
+        if name == style_name:
+            continue
+        for t in vals or []:
+            k = _topic_key(t)
+            if k:
+                keys.add(k)
+    for vals in (st.get("used_custom") or {}).values():
+        for t in vals or []:
+            k = _topic_key(t)
+            if k:
+                keys.add(k)
+    return keys
+
+
+def _least_recent_topic(candidates, used_list):
+    """Pick the topic used longest ago, so a repeated cycle does not repeat the same topic first."""
+    if not candidates:
+        return None
+    last = {}
+    for i, item in enumerate(used_list or []):
+        k = _topic_key(item)
+        if k:
+            last[k] = i
+    return min(candidates, key=lambda c: last.get(_topic_key(c), -1))
+
+
 def fetch_trending_topics(limit=40, timeout=25):
     """Fetch today's top story headlines from Google News RSS (free, no key).
     Reads several sections and mixes them, so the list has famous people,
@@ -419,6 +470,8 @@ def fetch_trending_topics(limit=40, timeout=25):
                 title = title.rsplit(" - ", 1)[0].strip()
             low = title.lower()
             if any(w in low for w in UNSAFE_TOPIC_WORDS):
+                continue
+            if _looks_like_soccer_topic(title):
                 continue
             if len(title) < 25 or len(title) > 110:
                 continue
@@ -475,7 +528,7 @@ def trending_topics(cfg, used=None):
                 pass
             channel.log(f"Trending news list refreshed: {len(merged[:80])} headlines ready")
     topics = cache.get("topics") if isinstance(cache, dict) else []
-    return [str(t) for t in (topics or []) if str(t).strip()]
+    return [str(t) for t in (topics or []) if str(t).strip() and not _looks_like_soccer_topic(t)]
 
 
 SOCCER_NEWS_RSS = (
@@ -658,31 +711,58 @@ def soccer_news_topics():
 def next_idea(cfg, style_name):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
-    next. For 'soccer', today's big European match result is used next. When those
-    run out, built-in ideas for the style are used."""
+    next. For 'soccer', today's real match result is used next. Each style also
+    avoids topics already used by the other styles, and old topics return only
+    after all fresh topics are gone."""
     left = custom_prompts_left(style_name)
     if left:
         return left[0], False, "custom"
+    st = load_studio_state()
+    used_list = list(st["used"].get(style_name, []))
+    used_set = set(used_list)
+    other_keys = _other_used_topic_keys(st, style_name)
+
+    def cross_ok(topic):
+        return _topic_key(topic) not in other_keys
+
     if style_name == "soccer":
-        used_set = set(load_studio_state()["used"].get(style_name, []))
         topics = soccer_news_topics()
         if topics:
-            for idea, _club, _result in topics:
-                if idea not in used_set:
-                    return idea, False, "soccer_news"
-            # All of today's real results were used: start a fresh cycle with real matches.
-            return topics[0][0], True, "soccer_news"
-    if style_name == "trending":
-        used_set = set(load_studio_state()["used"].get(style_name, []))
-        fresh = [t for t in trending_topics(cfg, used_set) if t not in used_set]
-        if fresh:
-            return fresh[0], False, "trending"
+            fresh = [idea for idea, _club, _result in topics
+                     if idea not in used_set and cross_ok(idea)]
+            if fresh:
+                return fresh[0], False, "soccer_news"
+            # All of today's real results were used: start a fresh cycle with real matches,
+            # oldest-used first, so the same result does not repeat immediately.
+            cands = [idea for idea, _club, _result in topics if cross_ok(idea)]
+            if not cands:
+                cands = [idea for idea, _club, _result in topics]
+            pick = _least_recent_topic(cands, used_list) or topics[0][0]
+            return pick, True, "soccer_news"
+
     ideas = load_ideas(cfg, style_name)
-    used_set = set(load_studio_state()["used"].get(style_name, []))
-    for idea in ideas:
-        if idea not in used_set:
-            return idea, False, "auto"
-    return ideas[0], True, "auto"
+    if style_name == "trending":
+        trend = trending_topics(cfg, used_set)
+        trend_set = set(trend)
+        combined = []
+        seen = set()
+        for t in trend + ideas:
+            if t and t not in seen:
+                seen.add(t)
+                combined.append(t)
+        fresh = [t for t in combined if t not in used_set and cross_ok(t)]
+        if fresh:
+            return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
+        cands = [t for t in combined if cross_ok(t)] or combined
+        pick = _least_recent_topic(cands, used_list) or combined[0]
+        return pick, True, ("trending" if pick in trend_set else "auto")
+
+    fresh = [idea for idea in ideas if idea not in used_set and cross_ok(idea)]
+    if fresh:
+        return fresh[0], False, "auto"
+    cands = [idea for idea in ideas if cross_ok(idea)] or ideas
+    pick = _least_recent_topic(cands, used_list) or ideas[0]
+    return pick, True, "auto"
 
 
 def short_title(idea):
@@ -959,15 +1039,16 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         if not isinstance(uc, dict):
             uc = {}
         used_custom = uc.setdefault(name, [])
-        if idea not in used_custom:
-            used_custom.append(idea)
+        if idea in used_custom:
+            used_custom.remove(idea)
+        used_custom.append(idea)
         st["used_custom"] = uc
-    elif new_cycle:
-        st["used"][name] = [idea]
     else:
         used = st["used"].setdefault(name, [])
-        if idea not in used:
-            used.append(idea)
+        if idea in used:
+            used.remove(idea)
+        used.append(idea)
+        del used[:-500]
     st["generated"].append({
         "file": fname,
         "style": name,

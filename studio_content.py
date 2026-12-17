@@ -1868,8 +1868,138 @@ def build_trending_story(style, idea, variant=0):
     return story
 
 
+_RBX_VILLAINS = (
+    ("the Paint King", "a tall Roblox villain in a white paint-splattered suit", "I know you buy your paint from the dollar store"),
+    ("Mega Bot", "a giant rusty robot Roblox villain with glowing red eyes and a jetpack", "I know your batteries are from the dollar store"),
+    ("the Fader", "a tall purple shadow Roblox villain with glowing white eyes and a purple cape", "I know your real name is Kevin"),
+    ("the Shrinker", "a green alien Roblox villain with big black eyes and a black UFO", "I know you sleep with a night light"),
+    ("Plus Power", "a green alien Roblox villain with big black eyes and a black UFO", "I know how old you are"),
+)
+
+
+def _rbx_sentence(text):
+    text = str(text or "").strip().strip(".")
+    return text[:1].upper() + text[1:] if text else text
+
+
+def _rbx_villain(variant):
+    return _RBX_VILLAINS[abs(int(variant or 0)) % len(_RBX_VILLAINS)]
+
+
+def _rbx_trait_story(text, kind, trait, variant):
+    villain, villain_look, secret = _rbx_villain(variant)
+    if kind == "has":
+        danny_line = f"Danny has {trait}. He shows it to everyone on the street every morning."
+        mia_line = f"Mia has {trait}. She says hers is bigger and shinier than Danny's."
+        zap = "Zap! Danny got one. Zap! Mia got one. Zap! Even my normal gene got one."
+    else:
+        danny_line = f"Danny is {trait}. He acts like it all day, even at breakfast."
+        mia_line = f"Mia is {trait}. She says she is the best one in town."
+        zap = "Zap! Danny changed. Zap! Mia changed. Zap! Even my normal gene changed."
+    state = ("has " + trait) if kind == "has" else ("is " + trait)
+    now_text = (text[0].lower() + text[1:]) if text.lower().startswith(("everybody ", "nobody ")) else text
+    first_line = _rbx_sentence(text)
+    if first_line.lower().startswith("everybody "):
+        first_line = "In this town, " + first_line[0].lower() + first_line[1:]
+    first_line += "."
+    return [
+        _rbx(f"bright Roblox town street with simple brick buildings, green trees and blue sky, a crowd of classic blocky Roblox avatars where every single one {state}, and in the center a normal classic blocky Roblox narrator avatar with a yellow head, black jacket and a golden crown",
+             first_line,
+             "the narrator waves both arms while the crowd of Roblox avatars turns and stares at him"),
+        _rbx(f"classic blocky Roblox avatar Danny in a blue shirt who {state} standing on a bright Roblox town street, showing off and waving at the camera, other Roblox avatars behind him",
+             danny_line,
+             "Danny spins around and shows off with both arms up while the other avatars clap"),
+        _rbx(f"classic blocky Roblox avatar Mia in a pink shirt who {state} standing on the same bright Roblox town street, pointing at herself and laughing, Danny watching behind her",
+             mia_line,
+             "Mia points at herself and laughs while Danny rolls his eyes behind her"),
+        _rbx(f"normal classic blocky Roblox narrator avatar with a yellow head and golden crown sitting on a golden throne in a bright Roblox town square, classic blocky Roblox avatars who {state} bowing around him, gold coins on the ground",
+             "So in this town, being like everyone else is normal. I am the only one who is not. That makes me special. They treat me like royalty.",
+             "the narrator points at himself and laughs while the whole crowd bows lower"),
+        _rbx(f"red carpet on a bright Roblox town street, classic blocky Roblox avatars who {state} bowing on both sides, Danny in a blue shirt fanning the crowned narrator with a giant green leaf",
+             "They roll out the red carpet when I walk by. Danny fans me with a giant leaf.",
+             "the narrator struts down the red carpet while Danny fans him faster and the crowd bows"),
+        _rbx(f"classic blocky Roblox avatar Danny in a blue shirt holding a golden crown carefully above the head of the normal narrator sitting on a golden throne, bright Roblox town street",
+             "Danny holds my crown above my head so it does not fall.",
+             "Danny lowers the crown slowly with a worried face while the narrator holds one finger up"),
+        _rbx(f"giant glowing golden DNA double helix floating in the blue sky above a bright Roblox town, the normal classic blocky Roblox narrator with a golden crown standing below, classic blocky Roblox avatars who {state} watching from the street",
+             "You are probably wondering why I am different. I was born with a normal gene. It makes me stay exactly like this.",
+             "the narrator points at the glowing golden DNA helix while the crowd gasps"),
+        _rbx(f"{villain_look} flying a black UFO above a bright Roblox town street, firing a colorful ray gun, classic blocky Roblox avatars who {state} ducking below, a glowing golden DNA helix getting zapped",
+             f"Then {villain} flew in with a magic ray. {zap}",
+             f"{villain} fires three quick zaps across the street while the avatars duck and the golden DNA helix fades"),
+        _rbx(f"normal classic blocky Roblox narrator with a golden crown facing {villain_look} holding a ray gun on a bright Roblox town street, the villain looking nervous and hiding the ray behind his back",
+             f"Then he pointed the ray at me. But I knew his secret. I whispered: {secret}.",
+             "the narrator leans in and whispers while the villain freezes, sweats and slowly lowers the ray gun"),
+        _rbx(f"{villain_look} flying away in a black UFO dropping a woven fruit basket, the normal classic blocky Roblox narrator sitting on a golden throne catching the basket, classic blocky Roblox avatars who {state} bowing around him on a bright Roblox town street",
+             f"If that got out, nobody would be scared of him again. So he flew away and sends me a fruit basket every week. Now {now_text}.",
+             "the UFO zooms away while the narrator catches the fruit basket and the crowd cheers"),
+    ]
+
+
+def _rbx_rule_story(text, variant):
+    villain, villain_look, secret = _rbx_villain(variant)
+    now_text = (text[0].lower() + text[1:]) if text.lower().startswith(("everybody ", "nobody ")) else text
+    return [
+        _rbx("bright Roblox town street with simple brick buildings, green trees and blue sky, classic blocky Roblox avatars standing behind a giant wooden sign with a big clock on it, and in the center a normal classic blocky Roblox narrator avatar with a yellow head, black jacket and a golden crown",
+             "In this town, " + text[0].lower() + text[1:] + ".",
+             "the narrator points at the giant sign while the crowd of Roblox avatars nods and points at the clock"),
+        _rbx("classic blocky Roblox avatar Danny in a blue shirt and classic blocky Roblox avatar Mia in a pink shirt standing on a bright Roblox town street reading the giant rule sign, both nodding seriously",
+             "Danny follows the rule every day. Mia follows it too. They never break it.",
+             "Danny nods slowly at the sign while Mia taps her chin and gives a thumbs up"),
+        _rbx("classic blocky Roblox avatar Max in a green shirt painting a giant wooden rule sign on a bright Roblox town street, classic blocky Roblox avatar Zoe in a purple shirt taping paper copies on a brick wall behind him",
+             "Max painted the rule on a giant sign. Zoe put a copy on every wall in town.",
+             "Max brushes paint across the sign and Zoe sticks another paper on the wall"),
+        _rbx("normal classic blocky Roblox narrator avatar with a yellow head and golden crown sitting on a golden throne in a bright Roblox town square, classic blocky Roblox avatars bowing around him, gold coins on the ground",
+             "So in this town, the rule is worth more than gold. If you follow it, you get treated like royalty. And only one person breaks it. Me.",
+             "the narrator points at himself and grins while the whole crowd bows lower"),
+        _rbx("red carpet on a bright Roblox town street, classic blocky Roblox avatars bowing on both sides, classic blocky Roblox avatar Danny in a blue shirt fanning the crowned narrator with a giant green leaf",
+             "They cheer when I walk by. They roll out the red carpet. Danny fans me with a giant leaf.",
+             "the narrator struts down the red carpet while Danny fans him faster and the crowd cheers"),
+        _rbx("classic blocky Roblox avatar Danny in a blue shirt holding a golden crown carefully above the head of the normal narrator sitting on a golden throne, bright Roblox town street",
+             "Danny holds my crown above my head so it does not fall.",
+             "Danny lowers the crown slowly with a worried face while the narrator holds one finger up"),
+        _rbx("giant glowing golden DNA double helix floating in the blue sky above a bright Roblox town, the normal classic blocky Roblox narrator with a golden crown standing below, classic blocky Roblox avatars watching from the street",
+             "You are probably wondering why I break the rule. I was born with a rebel gene. It makes me do whatever I want.",
+             "the narrator points at the glowing golden DNA helix and spins around while the crowd gasps"),
+        _rbx(f"{villain_look} flying a black UFO above a bright Roblox town street, firing a colorful ray gun, classic blocky Roblox avatars ducking below, a glowing golden DNA helix getting zapped",
+             f"Then {villain} flew in with a rule ray. Zap! Danny obeyed. Zap! Mia obeyed. Zap! Even my rebel gene obeyed.",
+             f"{villain} fires three quick zaps across the street while the avatars duck and the golden DNA helix fades"),
+        _rbx(f"normal classic blocky Roblox narrator with a golden crown facing {villain_look} holding a ray gun on a bright Roblox town street, the villain looking nervous and hiding the ray behind his back",
+             f"Then he pointed the ray at me. But I knew his secret. I whispered: {secret}.",
+             "the narrator leans in and whispers while the villain freezes, sweats and slowly lowers the ray gun"),
+        _rbx(f"{villain_look} flying away in a black UFO dropping a woven fruit basket, the normal classic blocky Roblox narrator sitting on a golden throne catching the basket, classic blocky Roblox avatars bowing around him on a bright Roblox town street",
+             f"If that got out, nobody would be scared of him again. So he flew away and sends me a fruit basket every week. Now {now_text}.",
+             "the UFO zooms away while the narrator catches the fruit basket and the crowd cheers"),
+    ]
+
+
+def build_roblox_story(style, idea, variant=0):
+    """Build a Roblox In this town story for any idea. The five original gags use the
+    hand-made stories; new topics use a matching generic comedy story."""
+    text = _rbx_sentence(idea)
+    if not text:
+        return None
+    low = text.lower()
+    if "except me" in low:
+        if "bald" in low or "no hair" in low:
+            return [dict(s) for s in ROBLOX_GAG_BALD]
+        if "tiny" in low or "knee high" in low:
+            return [dict(s) for s in ROBLOX_GAG_TINY]
+        if "invisible" in low or "nobody is visible" in low:
+            return [dict(s) for s in ROBLOX_GAG_INVISIBLE]
+        if "green" in low:
+            return [dict(s) for s in ROBLOX_GAG_GREEN]
+        if "robot" in low or "machine" in low:
+            return [dict(s) for s in ROBLOX_GAG_ROBOT]
+        m = re.match(r"^everybody\s+(is|has)\s+(.+?)\s+except\s+me$", low)
+        if m:
+            return _rbx_trait_story(text, m.group(1), m.group(2).strip(), variant)
+    return _rbx_rule_story(text, variant)
+
+
 STYLE_PATCH = {
     "roblox_in_this_town": {
+        "story_builder": build_roblox_story,
         "stories": [ROBLOX_GAG_BALD, ROBLOX_GAG_TINY, ROBLOX_GAG_INVISIBLE, ROBLOX_GAG_GREEN, ROBLOX_GAG_ROBOT],
         "music": "playful",
         "captions": {"size": 44, "chars": 18, "words": 2, "lower": True, "highlight": False},
