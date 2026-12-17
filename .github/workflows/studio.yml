@@ -94,6 +94,8 @@ jobs:
             studio-queue-
 
       - name: Upload waiting videos and make new ones
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set -o pipefail
           python3 studio.py batch 2>&1 | tee run.log

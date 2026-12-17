@@ -825,15 +825,17 @@ WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subt
 
 def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     """Animate one picture with a free public Wan 2.2 image-to-video demo.
-    No API key needed. Raises ChannelError on failure."""
+    No API key needed. An optional free HF_TOKEN gives more daily ZeroGPU quota."""
     base = str(free_cfg.get("public_video_url") or WAN_PUBLIC_SPACE).rstrip("/")
     timeout = float(free_cfg.get("public_video_timeout_seconds", 240) or 240)
+    hf_token = os.environ.get("HF_TOKEN", "").strip()
+    auth = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
+    upload_cmd = ["curl", "-sS", "--max-time", "60"]
+    if hf_token:
+        upload_cmd += ["-H", f"Authorization: Bearer {hf_token}"]
+    upload_cmd += ["-F", f"files=@{image_path}", f"{base}/gradio_api/upload"]
     try:
-        up = subprocess.run(
-            ["curl", "-sS", "--max-time", "60", "-F", f"files=@{image_path}",
-             f"{base}/gradio_api/upload"],
-            capture_output=True, text=True, timeout=90,
-        )
+        up = subprocess.run(upload_cmd, capture_output=True, text=True, timeout=90)
     except (OSError, subprocess.SubprocessError) as e:
         raise channel.ChannelError(f"public video upload error: {e}")
     try:
@@ -856,7 +858,7 @@ def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     req = urllib.request.Request(
         f"{base}/gradio_api/call/generate_video",
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **auth},
         method="POST",
     )
     try:
@@ -872,7 +874,7 @@ def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     channel.log(f"Public video task {event_id} started; waiting for the clip...")
     poll_req = urllib.request.Request(
         f"{base}/gradio_api/call/generate_video/{urllib.parse.quote(str(event_id))}",
-        headers={"User-Agent": USER_AGENT},
+        headers={"User-Agent": USER_AGENT, **auth},
     )
     deadline = time.time() + timeout
     try:
@@ -886,14 +888,21 @@ def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
                 if not line.startswith("data:"):
                     continue
                 if event == "error":
-                    raise channel.ChannelError(f"public video failed: {line[:160]}")
+                    detail = line.split(":", 1)[1].strip() if ":" in line else line
+                    try:
+                        parsed = json.loads(detail)
+                        if isinstance(parsed, dict) and parsed.get("error"):
+                            detail = parsed["error"]
+                    except Exception:
+                        pass
+                    raise channel.ChannelError(f"public video failed: {str(detail)[:240]}")
                 if event == "complete":
                     result = json.loads(line.split(":", 1)[1].strip())
                     clip = result[0] if isinstance(result, list) and result else {}
                     url = clip.get("url") if isinstance(clip, dict) else ""
                     if not url:
                         raise channel.ChannelError("public video returned no file")
-                    dl = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                    dl = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **auth})
                     with urllib.request.urlopen(dl, timeout=120) as resp, open(out_mp4, "wb") as f:
                         shutil.copyfileobj(resp, f, 1024 * 1024)
                     if not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 1000:
