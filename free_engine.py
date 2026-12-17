@@ -819,6 +819,164 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     raise channel.ChannelError("Agnes video timed out")
 
 
+ZHIPU_BASE = "https://open.bigmodel.cn/api/paas/v4"
+MAGICHOUR_BASE = "https://api.magichour.ai"
+
+
+def zhipu_api_key():
+    _load_dotenv()
+    return (os.environ.get("ZHIPU_API_KEY") or "").strip()
+
+
+def magichour_api_key():
+    _load_dotenv()
+    return (os.environ.get("MAGICHOUR_API_KEY") or os.environ.get("MAGIC_HOUR_API_KEY") or "").strip()
+
+
+def _video_api_call(method, url, key, service, payload=None, timeout=120):
+    headers = {"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT}
+    data = None
+    if payload is not None:
+        data = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read()
+        try:
+            return resp.status, json.loads(body.decode("utf-8", "replace"))
+        except ValueError:
+            return resp.status, {"detail": body[:300].decode("utf-8", "replace")}
+    except urllib.error.HTTPError as e:
+        try:
+            body = e.read()
+        except Exception:
+            body = b""
+        try:
+            return e.code, json.loads(body.decode("utf-8", "replace"))
+        except ValueError:
+            return e.code, {"detail": body[:300].decode("utf-8", "replace")}
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        raise channel.ChannelError(f"{service} network error: {e}")
+
+
+def _download_clip(url, out_mp4, service, headers=None, timeout=300):
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r, open(out_mp4, "wb") as f:
+            shutil.copyfileobj(r, f, 1024 * 1024)
+    except (urllib.error.URLError, OSError, TimeoutError) as e:
+        raise channel.ChannelError(f"Could not download {service} clip: {e}")
+    if not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 1000:
+        raise channel.ChannelError(f"{service} clip download was empty")
+
+
+def zhipu_animate(image_path, prompt, out_mp4, seconds, free_cfg):
+    """Animate one picture with Zhipu's free CogVideoX-Flash model.
+    Needs a free ZHIPU_API_KEY. Raises ChannelError on failure."""
+    key = zhipu_api_key()
+    if not key:
+        raise channel.ChannelError("ZHIPU_API_KEY is not set in .env")
+    model = str(free_cfg.get("zhipu_video_model") or "cogvideox-flash")
+    image_url = _upload_public_image(image_path)
+    if not image_url:
+        raise channel.ChannelError("could not upload the picture to a free public host")
+    payload = {
+        "model": model,
+        "prompt": prompt[:512],
+        "image_url": image_url,
+        "size": str(free_cfg.get("zhipu_size") or "1080x1920"),
+        "quality": "speed",
+        "duration": 5,
+        "fps": 30,
+        "with_audio": False,
+    }
+    status, data = _video_api_call(
+        "POST", f"{ZHIPU_BASE}/videos/generations", key, "Zhipu video", payload, timeout=120,
+    )
+    if status not in (200, 201) or not isinstance(data, dict):
+        raise channel.ChannelError(f"Zhipu video start failed (HTTP {status}): {str(data)[:200]}")
+    task_id = str(data.get("id") or data.get("task_id") or data.get("request_id") or "")
+    if not task_id:
+        raise channel.ChannelError(f"Zhipu video gave no task id: {str(data)[:160]}")
+    channel.log(f"Zhipu video task {task_id} created; waiting for the clip...")
+    timeout = float(free_cfg.get("video_timeout_seconds", 600) or 600)
+    poll = max(2.0, float(free_cfg.get("video_poll_seconds", 3) or 3))
+    deadline = time.time() + timeout
+    poll_url = f"{ZHIPU_BASE}/async-result/{urllib.parse.quote(task_id)}"
+    while time.time() < deadline:
+        status, data = _video_api_call("GET", poll_url, key, "Zhipu video", timeout=60)
+        if status == 200 and isinstance(data, dict):
+            state = str(data.get("task_status") or data.get("status") or "").lower()
+            if state in ("success", "succeeded", "completed", "complete"):
+                results = data.get("video_result") or data.get("data") or []
+                first = results[0] if isinstance(results, list) and results and isinstance(results[0], dict) else {}
+                url = first.get("url") or first.get("video_url") or data.get("url") or ""
+                if not url:
+                    raise channel.ChannelError("Zhipu video completed but gave no url")
+                _download_clip(url, out_mp4, "Zhipu video")
+                return
+            if state in ("fail", "failed", "error"):
+                raise channel.ChannelError(f"Zhipu video failed: {str(data.get('error') or data)[:200]}")
+        elif status in (400, 401, 403, 404):
+            raise channel.ChannelError(f"Zhipu video status error (HTTP {status}): {str(data)[:160]}")
+        time.sleep(poll)
+    raise channel.ChannelError("Zhipu video timed out")
+
+
+def magichour_animate(image_path, prompt, out_mp4, seconds, free_cfg):
+    """Animate one picture with Magic Hour's free-credit Image-to-Video API.
+    Needs a free MAGICHOUR_API_KEY. Raises ChannelError on failure."""
+    key = magichour_api_key()
+    if not key:
+        raise channel.ChannelError("MAGICHOUR_API_KEY is not set in .env")
+    image_url = _upload_public_image(image_path)
+    if not image_url:
+        raise channel.ChannelError("could not upload the picture to a free public host")
+    payload = {
+        "name": "Master_YT scene",
+        "end_seconds": 5,
+        "model": str(free_cfg.get("magichour_video_model") or "ltx-2.5"),
+        "resolution": "480p",
+        "audio": False,
+        "style": {"prompt": prompt[:1500]},
+        "assets": {"image_file_path": image_url},
+    }
+    status, data = _video_api_call(
+        "POST", f"{MAGICHOUR_BASE}/v1/image-to-video", key, "Magic Hour video", payload, timeout=120,
+    )
+    if status not in (200, 201, 202) or not isinstance(data, dict):
+        raise channel.ChannelError(f"Magic Hour start failed (HTTP {status}): {str(data)[:200]}")
+    project_id = str(data.get("id") or "")
+    if not project_id:
+        raise channel.ChannelError(f"Magic Hour gave no project id: {str(data)[:160]}")
+    channel.log(f"Magic Hour task {project_id} created ({data.get('credits_charged', '?')} free credits); waiting for the clip...")
+    timeout = float(free_cfg.get("video_timeout_seconds", 900) or 900)
+    poll = max(3.0, float(free_cfg.get("video_poll_seconds", 5) or 5))
+    deadline = time.time() + timeout
+    poll_url = f"{MAGICHOUR_BASE}/v1/video-projects/{urllib.parse.quote(project_id)}"
+    while time.time() < deadline:
+        status, data = _video_api_call("GET", poll_url, key, "Magic Hour video", timeout=60)
+        if status == 200 and isinstance(data, dict):
+            state = str(data.get("status") or "").lower()
+            if state == "complete":
+                downloads = data.get("downloads") or []
+                first = downloads[0] if downloads and isinstance(downloads[0], dict) else {}
+                url = first.get("url") or ""
+                if not url:
+                    raise channel.ChannelError("Magic Hour completed but gave no download url")
+                _download_clip(url, out_mp4, "Magic Hour video")
+                return
+            if state in ("error", "canceled"):
+                err = data.get("error") or {}
+                detail = err.get("message") if isinstance(err, dict) else str(err)
+                raise channel.ChannelError(f"Magic Hour video failed: {detail or data.get('status')}")
+        elif status in (400, 401, 403, 404, 402):
+            raise channel.ChannelError(f"Magic Hour video status error (HTTP {status}): {str(data)[:160]}")
+        time.sleep(poll)
+    raise channel.ChannelError("Magic Hour video timed out")
+
+
 WAN_PUBLIC_SPACE = "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
@@ -1508,8 +1666,8 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
     The clip is rendered larger than the final frame so the main renderer can
     add a continuous moving camera crop without losing sharpness."""
     seq = list(poses) + [poses[0]]
-    seg = 0.46
-    fade = 0.10
+    seg = 0.38
+    fade = 0.07
     total = (len(seq) - 1) * seg + fade
     in_dur = total + 0.15
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
@@ -2002,43 +2160,48 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 images.append(dest)
 
         # Moving characters without waiting for the busy video queue:
-        # ask Agnes image editing for a clearly different action pose of each scene.
-        # The renderer alternates the two poses so the character keeps moving.
+        # ask Agnes image editing for clear full-body action keyframes of each scene.
+        # The renderer plays the action keyframes in a fast loop so the character keeps moving.
         moved = [[] for _ in range(n_scenes)]
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
             pose_hints_roblox = (
-                "Raise one arm high over the head with the hand open and open the mouth wide as if talking",
-                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
-                "Point forward with one arm and widen the eyes with the mouth open talking",
-                "Raise both arms to shoulder height, tilt the head and open the mouth wide talking",
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole blocky body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the blocky body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
             pose_hints_human = (
-                "Raise one arm high with the hand open and open the mouth as if talking",
-                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
-                "Point forward with one arm and widen the eyes with the mouth open talking",
-                "Raise both arms to shoulder height, tilt the head and open the mouth as if talking",
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
             hints = pose_hints_human if human else pose_hints_roblox
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 2) or 1)))
+            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
             for i in range(n_scenes):
                 action = (moves[i] if i < len(moves) else "") or (
-                    "the main character makes a big movement and changes pose and facial expression"
+                    "the main character makes a big full-body action movement and changes pose and facial expression"
                 )
                 for v_idx in range(pose_variants):
                     hint = hints[(i + int(story_variant) + v_idx) % len(hints)]
                     next_note = (
                         "" if v_idx == 0 else
-                        "This is another moment in the same action, with the body in a different position than before. "
+                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
                     )
                     edit_prompt = (
                         "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
-                        "exact character position and size in the frame. "
-                        "Only animate the character's arms, hands, head, face and mouth: "
+                        "exact framing and every background detail. "
+                        "Show the main character in a clear full-body action pose: "
                         f"{action}. {hint}. {next_note}"
-                        "Keep the same face, hair, clothes, other people and every background detail exactly the same. "
-                        "Do not change the scene, do not move the camera, do not zoom, do not change clothes or add new objects. "
-                        "The arms, head and mouth must clearly move into new positions, but stay in the same spot in the frame. "
+                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
+                        "The character must be in a clearly different action position from the input picture. "
+                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
+                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
                         + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
                            if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
                         + "One single scene, high detail, no text, no captions, no watermark."
@@ -2058,9 +2221,29 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
         max_clips = int(free_cfg.get("animation_max_scenes", 0) or 0)
         fail_streak = 0
-        use_public = bool(free_cfg.get("public_video", True))
-        if bool(free_cfg.get("animate", True)) and (key or use_public):
-            public_ok = use_public
+        zhipu_key = zhipu_api_key()
+        magichour_key = magichour_api_key()
+        order = free_cfg.get("video_providers") or ["public", "zhipu", "magichour", "agnes"]
+        if isinstance(order, str):
+            order = [p.strip() for p in order.split(",") if p.strip()]
+        video_providers = []
+        for name in order:
+            if name == "public" and bool(free_cfg.get("public_video", True)):
+                video_providers.append(name)
+            elif name == "zhipu" and zhipu_key and bool(free_cfg.get("use_zhipu_video", True)):
+                video_providers.append(name)
+            elif name == "magichour" and magichour_key and bool(free_cfg.get("use_magichour_video", True)):
+                video_providers.append(name)
+            elif name == "agnes" and key and bool(free_cfg.get("use_agnes_video", True)):
+                video_providers.append(name)
+        provider_labels = {
+            "public": "free public image-to-video",
+            "zhipu": "Zhipu CogVideoX-Flash video",
+            "magichour": "Magic Hour video",
+            "agnes": "Agnes AI video",
+        }
+        if bool(free_cfg.get("animate", True)) and video_providers:
+            channel.log("Video websites for this video: " + " + ".join(video_providers))
             for i in range(n_scenes):
                 if max_clips and animated >= max_clips:
                     break
@@ -2073,20 +2256,24 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 action = moves[i] if i < len(moves) else ""
                 prompt = motion_prompt(descriptions[i], human=human, action=action)
                 done = False
-                if public_ok:
+                for provider in video_providers:
+                    if done:
+                        break
                     try:
-                        channel.log(f"Animating scene {i + 1}/{n_scenes} with free image-to-video...")
-                        public_animate(images[i], prompt, clip, secs, free_cfg)
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with {provider_labels[provider]}...")
+                        if provider == "public":
+                            public_animate(images[i], prompt, clip, secs, free_cfg)
+                        elif provider == "zhipu":
+                            zhipu_animate(images[i], prompt, clip, secs, free_cfg)
+                        elif provider == "magichour":
+                            magichour_animate(images[i], prompt, clip, secs, free_cfg)
+                        else:
+                            agnes_animate(images[i], prompt, clip, secs, free_cfg)
                         done = True
                     except channel.ChannelError as e:
-                        channel.log(f"Public video failed for scene {i + 1} ({e}).")
-                if not done and key:
-                    try:
-                        channel.log(f"Animating scene {i + 1}/{n_scenes} with Agnes AI video...")
-                        agnes_animate(images[i], prompt, clip, secs, free_cfg)
-                        done = True
-                    except channel.ChannelError as e:
-                        channel.log(f"Agnes video failed for scene {i + 1} ({e}).")
+                        channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({e}).")
+                    if done:
+                        break
                 if done:
                     clips[i] = clip
                     animated += 1
