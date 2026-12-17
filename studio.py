@@ -250,6 +250,7 @@ def load_settings():
         "video_height": 1920,
         "fps": 30,
         "animate": True,
+        "pose_variants": 3,
         "public_video": True,
         "public_video_timeout_seconds": 240,
         "use_agnes_image": True,

@@ -51,7 +51,7 @@
     "animation_max_failures": 2,
     "animation_max_scenes": 7,
     "keyframe_motion": true,
-    "pose_variants": 2,
+    "pose_variants": 3,
     "use_agnes_image": true,
     "multi_site_images": true,
     "image_providers": ["agnes", "pollinations", "aihorde"],

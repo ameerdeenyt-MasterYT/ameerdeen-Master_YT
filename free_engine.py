@@ -1508,8 +1508,8 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
     The clip is rendered larger than the final frame so the main renderer can
     add a continuous moving camera crop without losing sharpness."""
     seq = list(poses) + [poses[0]]
-    seg = 0.46
-    fade = 0.10
+    seg = 0.38
+    fade = 0.07
     total = (len(seq) - 1) * seg + fade
     in_dur = total + 0.15
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
@@ -2002,43 +2002,48 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 images.append(dest)
 
         # Moving characters without waiting for the busy video queue:
-        # ask Agnes image editing for a clearly different action pose of each scene.
-        # The renderer alternates the two poses so the character keeps moving.
+        # ask Agnes image editing for clear full-body action keyframes of each scene.
+        # The renderer plays the action keyframes in a fast loop so the character keeps moving.
         moved = [[] for _ in range(n_scenes)]
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
             pose_hints_roblox = (
-                "Raise one arm high over the head with the hand open and open the mouth wide as if talking",
-                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
-                "Point forward with one arm and widen the eyes with the mouth open talking",
-                "Raise both arms to shoulder height, tilt the head and open the mouth wide talking",
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole blocky body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the blocky body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
             pose_hints_human = (
-                "Raise one arm high with the hand open and open the mouth as if talking",
-                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
-                "Point forward with one arm and widen the eyes with the mouth open talking",
-                "Raise both arms to shoulder height, tilt the head and open the mouth as if talking",
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
             hints = pose_hints_human if human else pose_hints_roblox
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 2) or 1)))
+            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
             for i in range(n_scenes):
                 action = (moves[i] if i < len(moves) else "") or (
-                    "the main character makes a big movement and changes pose and facial expression"
+                    "the main character makes a big full-body action movement and changes pose and facial expression"
                 )
                 for v_idx in range(pose_variants):
                     hint = hints[(i + int(story_variant) + v_idx) % len(hints)]
                     next_note = (
                         "" if v_idx == 0 else
-                        "This is another moment in the same action, with the body in a different position than before. "
+                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
                     )
                     edit_prompt = (
                         "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
-                        "exact character position and size in the frame. "
-                        "Only animate the character's arms, hands, head, face and mouth: "
+                        "exact framing and every background detail. "
+                        "Show the main character in a clear full-body action pose: "
                         f"{action}. {hint}. {next_note}"
-                        "Keep the same face, hair, clothes, other people and every background detail exactly the same. "
-                        "Do not change the scene, do not move the camera, do not zoom, do not change clothes or add new objects. "
-                        "The arms, head and mouth must clearly move into new positions, but stay in the same spot in the frame. "
+                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
+                        "The character must be in a clearly different action position from the input picture. "
+                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
+                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
                         + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
                            if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
                         + "One single scene, high detail, no text, no captions, no watermark."
