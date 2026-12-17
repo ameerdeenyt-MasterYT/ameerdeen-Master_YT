@@ -2295,43 +2295,64 @@ def _rbx_rule_story(text, variant):
     ]
 
 
+ROBLOX_RULE_STORIES = (ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5)
+
+
 def build_roblox_story(style, idea, variant=0):
-    """Build a Roblox In this town story for any idea. The five original gags use the
-    hand-made stories; new topics use a matching generic comedy story."""
+    """Build a dark Roblox 'In this town' night mystery story like the reference:
+    first-person narrator, a strange town rule, spooky night town and a twist.
+    Every topic rotates through the dark story templates, so no video repeats."""
     text = _rbx_sentence(idea)
     if not text:
         return None
-    low = text.lower()
-    if "except me" in low:
-        if "bald" in low or "no hair" in low:
-            return [dict(s) for s in ROBLOX_GAG_BALD]
-        if "tiny" in low or "knee high" in low:
-            return [dict(s) for s in ROBLOX_GAG_TINY]
-        if "invisible" in low or "nobody is visible" in low:
-            return [dict(s) for s in ROBLOX_GAG_INVISIBLE]
-        if "green" in low:
-            return [dict(s) for s in ROBLOX_GAG_GREEN]
-        if "robot" in low or "machine" in low:
-            return [dict(s) for s in ROBLOX_GAG_ROBOT]
-        m = re.match(r"^everybody\s+(is|has)\s+(.+?)\s+except\s+me$", low)
-        if m:
-            return _rbx_trait_story(text, m.group(1), m.group(2).strip(), variant)
-    return _rbx_rule_story(text, variant)
+    ctx = {"idea": text[0].lower() + text[1:], "Idea": text}
+    story = ROBLOX_RULE_STORIES[abs(int(variant or 0)) % len(ROBLOX_RULE_STORIES)]
+    out = []
+    for scene in story:
+        out.append({
+            "image": str(scene["image"]).format(**ctx),
+            "line": str(scene["line"]).format(**ctx),
+            "move": str(scene.get("move") or "").format(**ctx),
+        })
+    return out
 
 
 STYLE_PATCH = {
     "roblox_in_this_town": {
+        "label": "In this town (Roblox night mystery story)",
         "story_builder": build_roblox_story,
-        "stories": [ROBLOX_GAG_BALD, ROBLOX_GAG_TINY, ROBLOX_GAG_INVISIBLE, ROBLOX_GAG_GREEN, ROBLOX_GAG_ROBOT],
-        "music": "playful",
-        "captions": {"size": 44, "chars": 18, "words": 2, "lower": True, "highlight": False},
-        # Natural human narrators with relaxed pace and no pitch distortion.
+        "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
+        "music": "horror",
+        "music_volume": 0.20,
+        "music_twist_volume": 0.34,
+        "captions": {"size": 44, "chars": 22, "words": 3, "lower": True, "highlight": False},
+        # Calm young male storyteller, like the reference narrator: natural, unhurried, no robot pitch.
         "voices": [
-            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+18%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+20%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-GuyNeural", "edge_rate": "+18%", "edge_pitch": "-1Hz"},
-            {"voice": "en-GB-RyanNeural", "edge_rate": "+16%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+0%", "edge_pitch": "+0Hz"},
         ],
+        "image_prefix": "Vertical 9:16 Roblox Studio cinematic story scene, classic blocky Roblox avatars with classic yellow heads",
+        "image_style": (
+            "Roblox Studio night-time mystery story look, classic blocky Roblox avatars with classic yellow heads, "
+            "dark foggy town street at night, warm glowing street lamps, moody blue moonlight, old brick houses and dark trees, "
+            "cinematic spooky lighting, high detail, not bright daytime, not realistic humans, not a movie poster"
+        ),
+        "scene_suffix": "Single scene, Roblox Studio cinematic night lighting, moody fog, classic blocky Roblox avatars, high detail, no text, no captions, no watermark.",
+        "no_roblox": "Raw Roblox Studio cinematic night story style, classic blocky Roblox avatars, dark night town, not bright daylight.",
+        "prompt": (
+            "Vertical 9:16 Roblox Studio night mystery story short in the viral 'In this town' format. "
+            "First-person narrator tells a strange town rule: {idea}. At night, a dark foggy Roblox town with glowing street lamps, "
+            "classic yellow-head blocky Roblox avatars, and a twist at the end. Spooky cinematic lighting, clear action in every scene. "
+            "No text overlays, no watermarks."
+        ),
+        "title": "In this town... {short} 😱 #roblox #shorts",
+        "description": (
+            "In this town, {idea}\n\nA Roblox night story made with AI. It is a made-up fiction story.\n"
+            "More Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #inthistown #robloxstory #shorts #ai"
+        ),
+        "tags": ["roblox", "in this town", "roblox story", "roblox horror", "roblox shorts", "shorts"],
     },
     "soccer": {
         "label": "Real match football comedy (real humans, character voices)",

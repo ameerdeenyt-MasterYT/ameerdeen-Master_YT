@@ -2038,8 +2038,12 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         )
         no_roblox = (
             "Real human people only, photorealistic, no Roblox, no blocky body, no cartoon."
-            if human else "Raw Roblox gameplay screenshot style."
+            if human else str(style.get("no_roblox") or "Raw Roblox gameplay screenshot style.")
         )
+        scene_suffix = str(style.get("scene_suffix") or (
+            "Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
+            if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark."
+        ))
         images = []
         if images_dir:
             folder = Path(images_dir)
@@ -2089,11 +2093,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             for i, desc in enumerate(descriptions):
                 desc = desc[:1000]
                 dest = work / f"scene{i + 1}.jpg"
-                full_prompt = (
-                    f"{img_prefix}, {desc}. {img_style}. {no_roblox} "
-                    + ("Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
-                       if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark.")
-                )
+                full_prompt = f"{img_prefix}, {desc}. {img_style}. {no_roblox} {scene_suffix}"
                 if human and key and bool(free_cfg.get("use_agnes_image", True)):
                     ref_names = player_names_in_prompt(desc)
                     ref_paths = []
@@ -2324,9 +2324,22 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 render_mixed(ffmpeg, safe_entries, durations, wav, out, out_w, out_h, fps, **render_args)
             else:
                 raise
-        shutil.move(str(out), str(dest_path))
+        # Motion gate: never upload a video where the characters stand still.
+        # A scene counts as moving when it has a real video clip or at least
+        # two different full-body action poses.
+        strong_moving = sum(
+            1 for i in range(n_scenes)
+            if clips[i] is not None or len(moved[i]) >= 2
+        )
         moved_count = len([m for m in moved if m])
+        need_moving = max(1, n_scenes - max(1, n_scenes // 5))
+        if strong_moving < need_moving:
+            raise channel.ChannelError(
+                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have real "
+                f"character motion (need {need_moving}). Video skipped so a still video is not uploaded."
+            )
+        shutil.move(str(out), str(dest_path))
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
-                "moving_scenes": moved_count}
+                "moving_scenes": moved_count, "strong_moving_scenes": strong_moving}
     finally:
         shutil.rmtree(work, ignore_errors=True)
