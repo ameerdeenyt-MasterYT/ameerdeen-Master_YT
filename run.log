@@ -1,5 +1,32 @@
-[2026-12-17T08:56:31+00:00] Uploading trending-20261217-045207.mp4 -> publish at 2026-12-17T07:00:00-08:00 (America/Los_Angeles)
-[2026-12-17T08:56:32+00:00] Upload limit reached. Stopped cleanly. trending-20261217-045207.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
-YouTube upload limit reached. Waiting videos stay in queue/.
-YouTube upload limit reached. 8 waiting video(s) are already enough; skipping new generation.
-[2026-12-17T08:56:32+00:00] YouTube upload limit reached. 8 waiting video(s) are already enough; skipping new generation.
+Error: generation failed for trending: The 'say' voice command was not found. The free engine needs a Mac.
+[2026-12-17T09:53:50+00:00] Uploading trending-20261217-045207.mp4 -> publish at 2026-12-17T07:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:53:52+00:00] Scheduled trending-20261217-045207.mp4 as https://youtu.be/A5ymBo_FoKM at 2026-12-17T07:00:00-08:00
+[2026-12-17T09:53:52+00:00] Removed trending-20261217-045207.mp4 from queue to free repository space
+[2026-12-17T09:53:52+00:00] Uploading roblox_in_this_town-20261217-051029.mp4 -> publish at 2026-12-17T08:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:53:55+00:00] Scheduled roblox_in_this_town-20261217-051029.mp4 as https://youtu.be/K0vPRyrDzxc at 2026-12-17T08:00:00-08:00
+[2026-12-17T09:53:55+00:00] Removed roblox_in_this_town-20261217-051029.mp4 from queue to free repository space
+[2026-12-17T09:53:55+00:00] Uploading roblox_in_this_town-20261217-053221.mp4 -> publish at 2026-12-17T10:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:53:57+00:00] Scheduled roblox_in_this_town-20261217-053221.mp4 as https://youtu.be/FcCL2apwqPQ at 2026-12-17T10:00:00-08:00
+[2026-12-17T09:53:57+00:00] Removed roblox_in_this_town-20261217-053221.mp4 from queue to free repository space
+[2026-12-17T09:53:57+00:00] Uploading trending-20261217-055015.mp4 -> publish at 2026-12-17T12:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:54:00+00:00] Scheduled trending-20261217-055015.mp4 as https://youtu.be/Nk2zvZxFbFw at 2026-12-17T12:00:00-08:00
+[2026-12-17T09:54:00+00:00] Removed trending-20261217-055015.mp4 from queue to free repository space
+[2026-12-17T09:54:00+00:00] Uploading soccer-20261217-060837.mp4 -> publish at 2026-12-17T14:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:54:02+00:00] Scheduled soccer-20261217-060837.mp4 as https://youtu.be/lnPIAJtQb9A at 2026-12-17T14:00:00-08:00
+[2026-12-17T09:54:02+00:00] Removed soccer-20261217-060837.mp4 from queue to free repository space
+[2026-12-17T09:54:02+00:00] Uploading roblox_in_this_town-20261217-062526.mp4 -> publish at 2026-12-17T16:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:54:06+00:00] Scheduled roblox_in_this_town-20261217-062526.mp4 as https://youtu.be/PQEhXkUqr_s at 2026-12-17T16:00:00-08:00
+[2026-12-17T09:54:06+00:00] Removed roblox_in_this_town-20261217-062526.mp4 from queue to free repository space
+[2026-12-17T09:54:06+00:00] Uploading trending-20261217-080339.mp4 -> publish at 2026-12-17T18:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:54:09+00:00] Scheduled trending-20261217-080339.mp4 as https://youtu.be/VK-P2Q3ssV0 at 2026-12-17T18:00:00-08:00
+[2026-12-17T09:54:09+00:00] Removed trending-20261217-080339.mp4 from queue to free repository space
+[2026-12-17T09:54:09+00:00] Uploading soccer-20261217-070240.mp4 -> publish at 2026-12-17T20:00:00-08:00 (America/Los_Angeles)
+[2026-12-17T09:54:11+00:00] Scheduled soccer-20261217-070240.mp4 as https://youtu.be/lqiMjzDZeE0 at 2026-12-17T20:00:00-08:00
+[2026-12-17T09:54:11+00:00] Removed soccer-20261217-070240.mp4 from queue to free repository space
+Daily batch: making 1 video(s):
+  2026-12-17T22:00:00-08:00  trending
+[2026-12-17T09:54:11+00:00] Making free trending video: UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy
+[2026-12-17T09:54:12+00:00] Story (10 lines, 10 scenes): Three things you need to know about today's big story: UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy Number one. The headline says: UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy. Number two: uN chief’s farewell presser puts him on defensive is trending everywhere because people can't agree on what it means. Number three: UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy. That's the exact headline everyone is sharing right now. This is the story everyone is opening on their phones right now. It's trending across social media, and people can't stop sharing their opinions about it. On social media, the reaction is split. Some people say this is huge. Others say wait for the full facts. Here is what to watch next. More details about uN chief’s farewell presser puts him on defensive may come soon, and that could change the whole story. So don't just read one headline. Read the full story and check who's saying it. What's your take on this story? Tell us in the comments, and follow for more daily news in three points.
+[2026-12-17T09:54:12+00:00] Narrator: en-US-AndrewMultilingualNeural (+4%, +0Hz); music: viral
+[2026-12-17T09:56:10+00:00] Online voice failed (edge-tts failed: The service closed the connection before sending any audio (close code 1006, received: turn.start, response). This is usually a temporary problem with the voice on the service side, or rate limiting or blocking of your IP address; try again later, or use a different voice or network. See https://github.com/rany2/edge-tts/blob/master/TROUBLESHOOTING.md); using the Mac voice.
+[2026-12-17T09:56:10+00:00] Batch generation failed for trending: The 'say' voice command was not found. The free engine needs a Mac.
