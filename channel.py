@@ -55,6 +55,20 @@ class ChannelError(Exception):
     pass
 
 
+class UploadLimitReached(ChannelError):
+    """YouTube says no more uploads are allowed right now."""
+
+
+UPLOAD_LIMIT_MARKERS = (
+    "exceeded the number of videos they may upload",
+    "upload limit",
+    "uploadlimitexceeded",
+    "dailylimitexceeded",
+    "quotaexceeded",
+    "quota exceeded",
+)
+
+
 # --------------------------------------------------------------------------
 # Config, state, logging
 # --------------------------------------------------------------------------
@@ -430,10 +444,18 @@ def access_token():
 
 def _api_error(resp, body):
     text = body.decode("utf-8", "replace")
+    reason = ""
     try:
-        msg = json.loads(text)["error"]["message"]
+        err = json.loads(text)["error"]
+        msg = err["message"]
+        errors = err.get("errors") or []
+        if errors:
+            reason = str(errors[0].get("reason") or "")
     except Exception:
         msg = text
+    low = f"{msg} {reason}".lower()
+    if any(marker in low for marker in UPLOAD_LIMIT_MARKERS):
+        return UploadLimitReached(f"YouTube API error (HTTP {resp.status}): {msg}")
     return ChannelError(f"YouTube API error (HTTP {resp.status}): {msg}")
 
 
@@ -521,6 +543,15 @@ def add_to_playlist(token, video_id, playlist_id):
     }, method="POST")
 
 
+def remove_from_queue(path):
+    """Remove a video and its metadata after it is safely on YouTube."""
+    for cand in (path, path.with_name(path.name + ".json"), path.with_suffix(".json")):
+        try:
+            cand.unlink()
+        except OSError:
+            pass
+
+
 def _next_free_slot(cfg, taken, after):
     """First slot at or after `after` that is not in `taken`."""
     cursor = after
@@ -592,7 +623,11 @@ def cmd_run(dry_run=False, limit=None):
             "selfDeclaredMadeForKids": meta["selfDeclaredMadeForKids"],
         }
         log(f"Uploading {path.name} -> publish at {publish_at} ({tz})")
-        video_id = upload_video(token, path, meta["snippet"], status)
+        try:
+            video_id = upload_video(token, path, meta["snippet"], status)
+        except UploadLimitReached as e:
+            log(f"Upload limit reached. Stopped cleanly. {path.name} stays in queue. ({e})")
+            return "limit"
 
         warnings = []
         if meta["playlist_id"]:
@@ -614,8 +649,11 @@ def cmd_run(dry_run=False, limit=None):
         }
         save_state(state)
         log(f"Scheduled {path.name} as https://youtu.be/{video_id} at {publish_at}")
+        remove_from_queue(path)
+        log(f"Removed {path.name} from queue to free repository space")
         for w in warnings:
             log(f"Warning for {path.name}: {w}")
+    return "done"
 
 
 # --------------------------------------------------------------------------

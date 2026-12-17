@@ -229,6 +229,7 @@ def load_settings():
     cfg.setdefault("keep_ready", 1)
     cfg.setdefault("auto_window_hours", 5)
     cfg.setdefault("batch_horizon_hours", 34)
+    cfg.setdefault("repo_size_limit_mb", 1000)
     cfg.setdefault("made_for_kids", False)
     cfg.setdefault("playlist_id", "")
     cfg.setdefault("custom_style", {})
@@ -281,6 +282,8 @@ def load_settings():
         raise channel.ChannelError("settings.json: custom_style must be an object.")
     if int(cfg["keep_ready"]) < 0:
         raise channel.ChannelError("settings.json: keep_ready must be 0 or more.")
+    if int(cfg["repo_size_limit_mb"]) < 1:
+        raise channel.ChannelError("settings.json: repo_size_limit_mb must be 1 or more.")
     return cfg
 
 
@@ -1073,10 +1076,43 @@ def cmd_auto():
     return 1 if failed else 0
 
 
+def repo_size_bytes():
+    """Approximate size of the repository working files (queue, state, code).
+    Temporary install folders and .git (old history) are skipped, so space is
+    freed when an uploaded video is removed from queue/."""
+    skip = {".git", ".vendor", ".cloud-attachments", ".freebuff", "node_modules", "__pycache__"}
+    total = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in skip]
+        for fname in filenames:
+            try:
+                total += os.path.getsize(os.path.join(dirpath, fname))
+            except OSError:
+                pass
+    return total
+
+
+def next_video_size_estimate():
+    """Guess the size of the next video from the videos already in queue."""
+    sizes = []
+    try:
+        for p in channel.scan_queue():
+            try:
+                sizes.append(p.stat().st_size)
+            except OSError:
+                pass
+    except channel.ChannelError:
+        pass
+    if sizes:
+        return sum(sizes) // len(sizes)
+    return 12 * 1024 * 1024
+
+
 def cmd_batch(dry_run=False, hours=None):
-    """Daily batch: upload waiting videos, then make one video for every free slot
-    in the next `batch_horizon_hours` (default about 3 days), up to
-    `batch_max_videos` videos in one run."""
+    """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
+    limit), then make videos for free slots even if upload is blocked. New videos
+    stay in queue/ until YouTube accepts them. Stop making videos before the
+    repository reaches repo_size_limit_mb (default 1000 MB)."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
@@ -1085,12 +1121,13 @@ def cmd_batch(dry_run=False, hours=None):
     ch_cfg = channel.load_config()
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
+    repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
 
-    def plan():
-        return planned_free_slots(cfg, ch_cfg, horizon, max_videos)
+    def plan(plan_horizon):
+        return planned_free_slots(cfg, ch_cfg, plan_horizon, max_videos)
 
     if dry_run:
-        todo = plan()
+        todo = plan(horizon)
         print(f"Daily batch plan ({len(todo)} video(s)):")
         for s in todo:
             name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
@@ -1103,17 +1140,25 @@ def cmd_batch(dry_run=False, hours=None):
         print("Another studio run is still working. Skipping this run.")
         return 0
     failed = False
+    upload_blocked = False
     try:
         try:
-            channel.cmd_run()  # upload every waiting video first
+            result = channel.cmd_run()  # upload waiting videos one at a time
+            if result == "limit":
+                upload_blocked = True
+                print("YouTube upload limit reached. Waiting videos stay in queue/.")
         except channel.ChannelError as e:
-            print(f"Error: upload failed: {e}", file=sys.stderr)
+            print(f"Warning: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
-            return 1
-        todo = plan()
+            upload_blocked = True
+            failed = True
+
+        # While uploads are blocked, keep making videos for future hourly slots.
+        plan_horizon = 24 * 60 if upload_blocked else horizon
+        todo = plan(plan_horizon)
         if not todo:
             print("Nothing to make: every slot in the next %.0fh is already full." % horizon)
-            return 0
+            return 1 if failed else 0
         print(f"Daily batch: making {len(todo)} video(s):")
         for s in todo:
             name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
@@ -1122,6 +1167,14 @@ def cmd_batch(dry_run=False, hours=None):
             style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             if style_name not in STYLES:
                 raise channel.ChannelError(f"Unknown style '{style_name}' for slot {s.strftime('%H:%M')}.")
+            size_now = repo_size_bytes()
+            if size_now + next_video_size_estimate() > repo_limit:
+                msg = (f"Repository is about to reach the {repo_limit // 1000000} MB limit "
+                       f"({size_now // 1000000} MB now). Stop making new videos. "
+                       "Upload waiting videos to free space.")
+                print(msg)
+                channel.log(msg)
+                break
             try:
                 generate_one(cfg, style_name=style_name, slot=s)
             except channel.ChannelError as e:
@@ -1129,13 +1182,18 @@ def cmd_batch(dry_run=False, hours=None):
                 channel.log(f"Batch generation failed for {style_name}: {e}")
                 failed = True
                 continue
+            if upload_blocked:
+                continue
             try:
-                channel.cmd_run(limit=1)  # upload it right away when possible
+                result = channel.cmd_run(limit=1)  # upload it right away when possible
+                if result == "limit":
+                    upload_blocked = True
+                    print("YouTube upload limit reached. New video stays in queue/.")
             except channel.ChannelError as e:
-                print(f"Error: upload failed: {e}", file=sys.stderr)
+                print(f"Warning: upload failed: {e}", file=sys.stderr)
                 channel.log(f"Batch upload failed: {e}")
+                upload_blocked = True
                 failed = True
-                break  # do not pile up videos that cannot be uploaded now
     finally:
         release_lock()
     return 1 if failed else 0
