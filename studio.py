@@ -316,7 +316,8 @@ def style_for(cfg, style_name=None):
     style = dict(STYLES[name])
     custom = cfg.get("custom_style") or {}
     for key in ("prompt", "title", "description", "tags", "category_id",
-                "image_style", "narration", "script_prompt", "scenes", "story", "stories"):
+                "image_style", "narration", "script_prompt", "scenes", "story", "stories",
+                "story_builder", "music_volume", "music_twist_volume"):
         if key in custom:
             style[key] = custom[key]
     return style

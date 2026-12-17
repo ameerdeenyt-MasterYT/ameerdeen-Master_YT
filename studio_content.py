@@ -978,6 +978,283 @@ ROBLOX_GAG_ROBOT = [
          "Mega Bot flies away sparking while the narrator catches the fruit basket and the grey robots cheer"),
 ]
 
+# --------------------------------------------------------------------------
+# Trending stories: longer, topic-specific, varied viral video formats
+# --------------------------------------------------------------------------
+
+TRENDING_TEMPLATE_ORDER = {
+    "tech": ["pc", "pc", "list", "pov"],
+    "sports": ["reaction", "street", "list", "pov"],
+    "ent": ["street", "reaction", "pov", "list"],
+    "business": ["list", "pc", "reaction", "pov"],
+    "science": ["pov", "list", "pc", "street"],
+    "world": ["street", "list", "reaction", "pov"],
+    "general": ["pov", "pc", "street", "reaction", "list"],
+}
+
+TRENDING_CATEGORY_TAKES = {
+    "tech": "This is the kind of tech story that can change what you buy next, from your phone to your next PC. If you use a computer, a phone, or AI tools every day, this is worth watching closely.",
+    "sports": "For fans, this is not just one result. It changes the next game, the table, and the arguments online. Every supporter has an opinion, and the debate is already loud.",
+    "ent": "Fans online are already picking sides and sharing their favorite moments. This is the kind of story that fills every feed and starts a hundred conversations.",
+    "business": "This story can affect prices, jobs, and money in your pocket. People are watching closely to see what it means for their own bills and savings.",
+    "science": "Stories like this change what we know about the world around us. Researchers will keep checking the details, and people will keep watching for the next update.",
+    "world": "This story could affect real people, prices, and decisions in the coming days. Leaders, experts, and ordinary people are all watching what happens next.",
+    "general": "This is the story everyone is opening on their phones right now. It is trending across social media, and people cannot stop sharing their opinions about it.",
+}
+
+TRENDING_CATEGORY_VISUALS = {
+    "tech": "glowing computer screens and modern tech visuals",
+    "sports": "stadium lights and cheering sports fans on the screens",
+    "ent": "red carpet lights and colorful movie and music visuals",
+    "business": "city skyline and glowing stock charts on the screens",
+    "science": "space, planets, and science visuals on the screens",
+    "world": "world map and city skyline visuals on the screens",
+    "general": "busy city news visuals on the screens",
+}
+
+TRENDING_CATEGORY_QUESTIONS = {
+    "tech": "Would you buy it, or would you skip it?",
+    "sports": "Who is right about this one?",
+    "ent": "Are you excited about this, or tired of hearing about it?",
+    "business": "Does this affect you and your money?",
+    "science": "How big do you think this discovery is?",
+    "world": "What do you think should happen next?",
+    "general": "What is your take on this story?",
+}
+
+# Each template is a list of 10 scenes: (image prompt, narration line, movement).
+TRENDING_TEMPLATES = {
+    "pc": [
+        ("Noah, a real human tech creator, 24 years old, short dark hair, wearing a black hoodie, sitting at a glowing gaming desk in a cozy room at night, dual monitors glowing with colorful blurred news graphics, a clear RGB desktop PC tower with spinning colorful fans beside him, looking at the camera and smiling, photorealistic live-action photo, sharp focus, natural skin texture, professional lighting",
+         "Stop scrolling. Today's big story is this: {headline}",
+         "Noah leans toward the camera and points at the glowing monitors while the RGB fans spin faster"),
+        ("close-up of a clear RGB desktop PC tower with colorful spinning fans on a wooden gaming desk, Noah's real human hand pointing at the glass side panel, glowing monitors blurred behind, {visual_theme}, photorealistic live-action photo, sharp focus, high detail",
+         "Here is the key part: {angle_text}. I read the whole story so you do not have to.",
+         "Noah taps the glass side panel of the PC tower and the RGB lights change color"),
+        ("Noah, the real human tech creator in a black hoodie, leaning on his gaming desk explaining to the camera, one hand open, dual monitors glowing behind him, RGB PC tower on the side, photorealistic live-action photo, sharp focus, natural face",
+         "Here is the short version. {subject} is everywhere right now, and everyone has an opinion.",
+         "Noah counts on his fingers and leans closer to the camera while the monitors glow behind him"),
+        ("over-the-shoulder shot of Noah's real human hands typing fast on a mechanical keyboard with colorful lights, a monitor showing glowing blurred news graphics, a coffee mug steaming on the desk, photorealistic live-action photo, sharp focus",
+         "The full headline says: {headline}. That is the part people are sharing the most.",
+         "Noah's hands type faster on the keyboard and he reaches for the coffee mug"),
+        ("Noah, real human tech creator in a black hoodie, leaning back in a gaming chair with both hands on his head in surprise, RGB PC tower glowing behind him, {visual_theme}, photorealistic live-action photo, sharp focus",
+         "{category_take}",
+         "Noah drops his hands from his head and points at the monitor with his mouth open"),
+        ("top-down close-up of a real human hand scrolling a smartphone showing a glowing comment section, beside a glowing laptop and mechanical keyboard on a gaming desk, RGB lights reflecting on the wood, photorealistic live-action photo, sharp focus",
+         "I checked the comments under the story. Some people love it. Some people say it is a terrible idea.",
+         "the thumb scrolls down the glowing comment section and stops to tap a reply"),
+        ("Noah, real human tech creator in a black hoodie, holding up a computer graphics card and talking to the camera, RGB PC tower and glowing monitors behind him, {visual_theme}, photorealistic live-action photo, sharp focus",
+         "My PC, my phone, and every feed I opened are all talking about the same thing: {subject}.",
+         "Noah turns the graphics card in his hand and points at the glowing monitors behind him"),
+        ("Noah, real human tech creator in a black hoodie, standing beside a big glowing monitor showing colorful blurred charts, pointing at the screen with a serious face, dark room with RGB lights, photorealistic live-action photo, sharp focus",
+         "And here is the part to watch. What happens next with {subject} could change the whole conversation.",
+         "Noah steps closer to the monitor and traces a glowing line on the screen with his finger"),
+        ("Noah, real human tech creator in a black hoodie, sitting back in his gaming chair with a calm smile, talking to the camera, glowing RGB PC setup and monitors around him at night, photorealistic live-action photo, sharp focus, natural face",
+         "So here is my take. Do not believe every headline you see. Read the full story, then decide for yourself.",
+         "Noah nods slowly and taps the desk with one finger while looking straight at the camera"),
+        ("Noah, real human tech creator in a black hoodie, leaning toward the camera and pointing at the lens with a smile, glowing RGB PC setup and dual monitors behind him, {visual_theme}, photorealistic live-action photo, sharp focus",
+         "{question} Tell us in the comments, and follow for more daily news.",
+         "Noah points at the camera and grins while the RGB lights behind him pulse"),
+    ],
+    "street": [
+        ("Maya, a real human reporter, 28 years old, dark hair in a ponytail, wearing a yellow jacket, holding a microphone, standing on a busy city street in the daytime, real people walking past, {visual_theme} in the background, photorealistic live-action photo, sharp focus, natural skin texture",
+         "We asked real people on the street about the story everyone is talking about: {headline}",
+         "Maya lifts the microphone and turns to the camera while people walk past behind her"),
+        ("Maya holding a microphone out to a young real human man in a grey hoodie on a busy city street, the man laughing and talking, real people passing behind, photorealistic live-action photo, sharp focus",
+         "The first person said: I saw it on my phone this morning, and I could not stop reading about {subject}.",
+         "the young man gestures with both hands while Maya nods and holds the microphone closer"),
+        ("Maya interviewing a real human woman in a blue coat with a shopping bag on a city sidewalk, the woman looking surprised with one hand on her cheek, photorealistic live-action photo, sharp focus, natural faces",
+         "Then a woman told us: {angle_text}.",
+         "the woman points at her phone screen while Maya turns the microphone toward her"),
+        ("Maya standing in the middle of a busy city street surrounded by a small crowd of real human people talking and gesturing, some laughing, some shaking their heads, photorealistic live-action photo, sharp focus",
+         "Some people think this is good news. Others think it is a bad idea, and they are not shy about saying it.",
+         "the crowd splits into two groups gesturing at each other while Maya looks at the camera"),
+        ("Maya holding a microphone to an older real human man with grey hair and a dark jacket, arms crossed on a city street, serious face, people behind, photorealistic live-action photo, sharp focus, natural face",
+         "One man said: {subject} is everywhere. I just want to know what is really true.",
+         "the older man uncrosses his arms and points at the camera while Maya nods"),
+        ("Maya walking through a busy crowd of real human people on a city street, many people looking at their phones, bright shops behind, {visual_theme} in the background, photorealistic live-action photo, sharp focus",
+         "{category_take}",
+         "Maya walks forward through the crowd while people around her look up from their phones"),
+        ("wide shot of a busy city crosswalk with real human people crossing and looking at phones, a huge glowing billboard in the background, daytime, photorealistic live-action photo, sharp focus",
+         "We checked the story everyone is talking about: {headline}. That is why it is everywhere today.",
+         "the crowd moves across the crosswalk while the billboard behind them changes color"),
+        ("two real human friends standing on a city sidewalk arguing and pointing at a smartphone together, both laughing, Maya holding a microphone beside them, photorealistic live-action photo, sharp focus",
+         "Two friends even argued right here. One said it is a huge deal. The other said people are making too much noise.",
+         "the two friends lean toward each other pointing at the phone while Maya laughs"),
+        ("Maya, real human reporter in a yellow jacket, facing the camera with a microphone, city street and {visual_theme} behind her, warm sunlight, photorealistic live-action photo, sharp focus",
+         "{question}",
+         "Maya raises her eyebrows and points the microphone toward the camera"),
+        ("Maya smiling and waving at the camera on a busy city street, holding her microphone down, real people waving behind her, photorealistic live-action photo, sharp focus, natural face",
+         "Tell us in the comments what you think, and follow for more daily news.",
+         "Maya waves and takes a step toward the camera while the crowd behind her waves"),
+    ],
+    "reaction": [
+        ("Jake and Sam, two real human friends in their twenties, sitting at a wooden table in a cozy podcast studio with two microphones, laptops, and a big TV screen glowing with colorful blurred news graphics behind them, talking and smiling, photorealistic live-action photo, sharp focus, natural faces",
+         "Today we are reacting to the story blowing up everywhere: {headline}",
+         "Jake leans toward his microphone while Sam turns his laptop toward the camera"),
+        ("close-up of Jake, a real human man in his twenties with short brown hair in a green hoodie, staring at a laptop screen with a shocked face, podcast microphone beside him, photorealistic live-action photo, sharp focus, natural face",
+         "Wait, look at this: {angle_text}.",
+         "Jake leans back in his chair with wide eyes and points at the laptop screen"),
+        ("Sam, a real human man in his twenties with dark curly hair in a grey sweatshirt, leaning back in a chair with arms crossed and a skeptical smile, podcast studio behind, photorealistic live-action photo, sharp focus",
+         "I saw that too. {subject} is all over my feed today.",
+         "Sam uncrosses his arms and gestures toward Jake with an open hand"),
+        ("Jake and Sam leaning together over a laptop on a podcast table, both pointing at the glowing screen, microphones in front, photorealistic live-action photo, sharp focus",
+         "Here is the thing: {headline}. That is the story everyone is sharing right now.",
+         "both friends point at the laptop screen and nod at the same time"),
+        ("Jake with both hands on his head in shock while Sam laughs beside him at the podcast table, big TV glowing behind them, {visual_theme}, photorealistic live-action photo, sharp focus",
+         "{category_take}",
+         "Jake drops his hands onto the table while Sam slaps his knee laughing"),
+        ("Jake and Sam talking over each other at the podcast table, both gesturing strongly, microphones close to their mouths, photorealistic live-action photo, sharp focus",
+         "We do not even agree on this. One of us thinks it is huge, and the other thinks people are overreacting.",
+         "both lean toward each other arguing and pointing at the camera"),
+        ("close-up of a smartphone on a podcast table showing a glowing comment section, Jake and Sam's faces lit by the screen, blurry studio behind, photorealistic live-action photo, sharp focus",
+         "The comments are wild. People are picking sides fast, and every new update makes the debate bigger.",
+         "Sam scrolls the phone while Jake leans in to read the comments"),
+        ("Jake and Sam clinking coffee mugs together and laughing at the podcast table, laptops and microphones around them, warm lights, photorealistic live-action photo, sharp focus",
+         "But we can agree on one thing: {subject} is not going away anytime soon.",
+         "they clink the mugs and take a sip while nodding at the camera"),
+        ("Jake and Sam facing the camera with funny serious faces at the podcast table, microphones in front, big TV glowing with {visual_theme}, photorealistic live-action photo, sharp focus",
+         "{question}",
+         "Jake points at the camera while Sam raises one eyebrow"),
+        ("Jake and Sam smiling and pointing at the camera, podcast studio behind them, laptops and microphones on the table, photorealistic live-action photo, sharp focus",
+         "Tell us in the comments, and follow so you never miss the next big story.",
+         "both point at the camera and wave while the TV screen behind them glows"),
+    ],
+    "list": [
+        ("Ava, a real human host, 27 years old, short black hair, wearing a green blazer, standing at a bright modern studio desk with a big glowing screen behind her showing colorful blurred news graphics, {visual_theme}, photorealistic live-action photo, sharp focus, natural face",
+         "Three things you need to know about today's big story: {headline}",
+         "Ava holds up three fingers and walks toward the camera while the screen behind her glows"),
+        ("Ava pointing at a big glowing screen with a huge bright number one, modern studio, colorful lights, photorealistic live-action photo, sharp focus",
+         "Number one. The headline says: {angle_text}.",
+         "Ava taps the number one on the screen and turns back to the camera"),
+        ("close-up of a real human hand scrolling a tablet showing a glowing news feed, Ava in the background pointing at the tablet, modern studio, photorealistic live-action photo, sharp focus",
+         "Number two: {subject} is trending everywhere because people cannot agree on what it means.",
+         "Ava swipes across the tablet and the glowing feed scrolls quickly"),
+        ("Ava standing in the studio holding a card with three big colorful dots, big screen glowing behind her, {visual_theme}, photorealistic live-action photo, sharp focus",
+         "Number three: {headline}. That is the exact headline everyone is sharing right now.",
+         "Ava flips the card and points at the glowing screen behind her"),
+        ("Ava walking beside a big glowing screen showing colorful blurred images related to the story, modern studio, blue and purple lights, photorealistic live-action photo, sharp focus",
+         "{category_take}",
+         "Ava gestures toward the screen while the images on it change one by one"),
+        ("Ava touching a large glowing interactive screen with blurred comment bubbles and colorful icons, modern studio, photorealistic live-action photo, sharp focus",
+         "On social media, the reaction is split. Some people say this is huge. Others say wait for the full facts.",
+         "Ava swipes across the interactive screen and the comment bubbles light up"),
+        ("Ava sitting on a modern studio couch leaning forward toward the camera, holding a notebook, warm lights and a glowing screen behind, photorealistic live-action photo, sharp focus, natural face",
+         "Here is what to watch next. More details about {subject} may come soon, and that could change the whole story.",
+         "Ava opens the notebook and points at a page while nodding at the camera"),
+        ("Ava standing in the studio with a serious face, holding one finger up, big screen glowing behind her, photorealistic live-action photo, sharp focus",
+         "So do not just read one headline. Read the full story and check who is saying it.",
+         "Ava raises one finger and steps closer to the camera"),
+        ("Ava smiling at the camera in the modern studio, big glowing screen behind her, {visual_theme}, photorealistic live-action photo, sharp focus, natural face",
+         "{question}",
+         "Ava smiles wider and points at the camera with one hand"),
+        ("Ava waving at the camera in the bright studio, big glowing screen behind her, colorful lights, photorealistic live-action photo, sharp focus",
+         "Tell us in the comments, and follow for more daily news in three points.",
+         "Ava waves and points at the camera while the screen behind her flashes"),
+    ],
+    "pov": [
+        ("close-up of a real human hand holding a smartphone scrolling a glowing social media feed, blurred busy city street in the morning behind, cinematic natural light, photorealistic live-action photo, sharp focus",
+         "POV: you open your phone and everyone is talking about the same thing. {headline}",
+         "the thumb scrolls fast and stops on a glowing post while the city blurs behind"),
+        ("Ethan, a real human young man, 24 years old, messy brown hair, grey hoodie, walking down a busy city street with headphones around his neck, holding coffee and looking at his phone, golden morning light, photorealistic live-action photo, sharp focus, natural face",
+         "I thought it was just one post. Then I saw it again. And again. {subject} was everywhere.",
+         "Ethan stops walking and raises his phone closer to his face while people pass behind him"),
+        ("close-up of Ethan's real human hand holding a smartphone with a glowing comment section and colorful reaction icons, blurred city street behind, photorealistic live-action photo, sharp focus",
+         "Look at this part: {angle_text}. I read the whole story so you do not have to.",
+         "the thumb scrolls down the glowing comments and taps on a post"),
+        ("Ethan sitting on a city bench with a coffee cup in one hand and his phone in the other, surprised face, tree and busy street behind, soft sunlight, photorealistic live-action photo, sharp focus, natural face",
+         "Here is the short version. {subject} is everywhere, and people cannot stop arguing about it.",
+         "Ethan lowers the phone, looks up at the camera with wide eyes and takes a sip of coffee"),
+        ("wide shot of a busy city street with real human people walking and looking at their phones, big glowing billboards behind, {visual_theme}, cinematic light, photorealistic live-action photo, sharp focus",
+         "{category_take}",
+         "the crowd walks past while the glowing billboards change color behind them"),
+        ("Ethan sitting at a small coffee shop table with a laptop open showing glowing news graphics, other real human customers around him also looking at their phones, photorealistic live-action photo, sharp focus",
+         "The funny part? Everyone around me was reading the same story, and nobody was talking about anything else.",
+         "Ethan looks around the coffee shop and points at the other customers' phones while they nod"),
+        ("close-up of Ethan's face lit by the glow of his smartphone, shocked and amused expression, nighttime city lights blurred behind, photorealistic live-action photo, sharp focus, natural face",
+         "And the headline? {headline}. That is the line everyone is sharing.",
+         "Ethan's eyes go wide and he turns the phone toward the camera"),
+        ("Ethan walking on a city sidewalk at night, phone in his pocket, looking at the camera with a calm smile, city lights and glowing billboards behind, photorealistic live-action photo, sharp focus",
+         "My advice? Read the full story before you share it. Not every post online is the whole truth.",
+         "Ethan takes his phone out, puts it in his pocket and walks toward the camera"),
+        ("Ethan holding his phone up toward the camera on a busy city street at night, city lights glowing behind, {visual_theme}, photorealistic live-action photo, sharp focus, natural face",
+         "{question}",
+         "Ethan shakes the phone slightly and raises his eyebrows at the camera"),
+        ("Ethan smiling and walking toward the camera on a bright city street, phone in hand, real people and city lights behind him, photorealistic live-action photo, sharp focus, natural face",
+         "Tell us in the comments, and follow for more of what is blowing up today.",
+         "Ethan points at the camera and keeps walking as people pass behind him"),
+    ],
+}
+
+
+def _trend_clean(text):
+    import re
+    text = " ".join(str(text).split())
+    text = re.sub(r"[★☆⭐]+\s*$", "", text).strip()
+    text = re.sub(r"\s*[★☆⭐]+\s*$", "", text).strip()
+    return text.rstrip(" .")
+
+
+def _trend_category(text):
+    low = str(text).lower()
+    rules = (
+        ("tech", ("openai", "chatgpt", "gemini", "ai ", "artificial intelligence", "apple", "macos", "ios ", "iphone", "android", "vision pro", "nvidia", "gpu", "pc ", "laptop", "computer", "chip", "software", "robot", "headset", "app ", "phone", "tech", "internet", "social media")),
+        ("sports", ("football", "nfl", "nba", "mlb", "nhl", "soccer", "baseball", "basketball", "tennis", "olympic", "world cup", "premier league", "champions league", "playoff", "quarterback", "striker", "coach", "team", "sport", "boxing", "ufc", "cricket", "golf", "formula 1", " grand prix")),
+        ("ent", ("movie", "film", "actor", "actress", "singer", "album", "song", "concert", "celebrity", "netflix", "series", "tv show", "grammy", "oscar", "box office", "trailer", "marvel", "avengers", "music", "band", "tour", "video game", "anime")),
+        ("business", ("stock", "market", "price", "inflation", "economy", "business", "company", "sales", "trade", "bank", "tariff", "oil", "gold", "crypto", "bitcoin", "earnings", "billion", "million", "startup")),
+        ("science", ("study", "scientist", "research", "nasa", "space", "telescope", "asteroid", "planet", "fossil", "species", "animal", "climate", "ocean", "discovery", "medical", "health", "virus", "vaccine", "brain", "mars", "moon")),
+        ("world", ("president", "minister", "government", "war", "russia", "ukraine", "china", "trump", "putin", "election", "law", "court", "police", "global", "leader", "prisoner", "country", "city", "protest", "summit")),
+    )
+    for name, words in rules:
+        if any(w in low for w in words):
+            return name
+    return "general"
+
+
+def build_trending_story(style, idea, variant=0):
+    """Build a longer, topic-specific trending story with varied viral formats."""
+    headline = _trend_clean(idea)
+    if not headline:
+        headline = "today's top story"
+    if " - " in headline:
+        left, right = headline.rsplit(" - ", 1)
+        if 0 < len(right) <= 35:
+            headline = left.strip()
+    category = _trend_category(headline)
+    if ":" in headline:
+        subj, angle = headline.split(":", 1)
+        angle = angle.strip().strip(" .")
+    else:
+        subj, angle = headline, ""
+    if len(subj.split()) > 8:
+        subj = " ".join(subj.split()[:8])
+    angle_text = angle if angle else headline
+    if len(angle_text.split()) > 13:
+        angle_text = " ".join(angle_text.split()[:13])
+    subject = subj.strip(" .,-")
+    if subject:
+        subject = subject[:1].lower() + subject[1:]
+    ctx = {
+        "headline": headline,
+        "subject": subject,
+        "angle_text": angle_text,
+        "category_take": TRENDING_CATEGORY_TAKES[category],
+        "visual_theme": TRENDING_CATEGORY_VISUALS[category],
+        "question": TRENDING_CATEGORY_QUESTIONS[category],
+    }
+    ctx = {k: str(v).replace("{", "(").replace("}", ")") for k, v in ctx.items()}
+    order = TRENDING_TEMPLATE_ORDER[category]
+    name = order[abs(int(variant or 0)) % len(order)]
+    story = []
+    for image, line, move in TRENDING_TEMPLATES[name]:
+        story.append({
+            "image": image.format(**ctx),
+            "line": line.format(**ctx),
+            "move": move.format(**ctx),
+        })
+    return story
+
+
 STYLE_PATCH = {
     "roblox_in_this_town": {
         "stories": [ROBLOX_GAG_BALD, ROBLOX_GAG_TINY, ROBLOX_GAG_INVISIBLE, ROBLOX_GAG_GREEN, ROBLOX_GAG_ROBOT],
@@ -1015,14 +1292,27 @@ STYLE_PATCH = {
         "tags": ["soccer", "football", "champions league", "football comedy", "mbappe", "haaland", "shorts"],
     },
     "trending": {
-        "stories": [TRENDING_1, TRENDING_2, TRENDING_3],
-        "music": "news",
+        "label": "Daily trending topic (long viral explainers, real humans)",
+        "story_builder": build_trending_story,
+        "music": "viral",
+        "music_volume": 0.24,
+        "music_twist_volume": 0.32,
+        "captions": {"size": 48, "chars": 42},
+        # Natural, human-sounding narrators with relaxed conversational pacing.
         "voices": [
-            {"voice": "en-US-GuyNeural", "edge_rate": "+60%", "edge_pitch": "+12Hz"},
-            {"voice": "en-US-AriaNeural", "edge_rate": "+58%", "edge_pitch": "+10Hz"},
-            {"voice": "en-GB-RyanNeural", "edge_rate": "+58%", "edge_pitch": "+12Hz"},
-            {"voice": "en-US-JennyNeural", "edge_rate": "+56%", "edge_pitch": "+8Hz"},
-            {"voice": "en-US-ChristopherNeural", "edge_rate": "+62%", "edge_pitch": "+15Hz"},
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+6%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-AvaMultilingualNeural", "edge_rate": "+8%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+5%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-EmmaMultilingualNeural", "edge_rate": "+8%", "edge_pitch": "+0Hz"},
+            {"voice": "en-AU-NatashaNeural", "edge_rate": "+6%", "edge_pitch": "+0Hz"},
         ],
+        "prompt": (
+            "Vertical 9:16 realistic AI news explainer short with a strong viral hook about today's trending topic: {idea}. "
+            "Real human presenter, real people on the street, real screens and phone footage, clear natural light, specific details from the headline. "
+            "Photorealistic live-action, real humans only, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
+        ),
+        "title": "{short} 😳 #trending #news #shorts",
+        "description": "{idea}\n\nToday's top story, explained with the details that matter. Follow for daily trending news! 📰\n#trending #news #shorts #explained",
+        "tags": ["trending", "news", "today news", "explained", "viral", "shorts"],
     },
 }

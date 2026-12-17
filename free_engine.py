@@ -596,6 +596,11 @@ def build_story(style, idea, variant=0):
     """Build the scene list for a style that has a 7-scene story template.
     When the style has several templates (style["stories"]), `variant` picks one.
     Returns a list of {"image", "line", "move"} dicts, or None if the style has no story."""
+    builder = style.get("story_builder")
+    if callable(builder):
+        built = builder(style, idea, variant)
+        if built:
+            return built
     stories = style.get("stories")
     story = style.get("story")
     if isinstance(stories, list) and stories:
@@ -729,6 +734,51 @@ def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100, varia
             w.setsampwidth(2)
             w.setframerate(sample_rate)
             w.writeframes(pcm.tobytes())
+
+    if mood == "viral":
+        # Upbeat modern pop/news bed with kick, claps, bass pulse and bright plucks.
+        beat = (0.50, 0.47, 0.52, 0.45, 0.49, 0.48)[v]
+        eighth = beat / 2.0
+        bar_len = eighth * 8.0
+        kinds = [
+            (55.00, [110.00, 164.81, 220.00, 261.63, 329.63]),
+            (43.65, [87.31, 130.81, 174.61, 220.00, 261.63]),
+            (65.41, [130.81, 196.00, 261.63, 329.63, 392.00]),
+            (49.00, [98.00, 146.83, 196.00, 246.94, 293.66]),
+        ]
+        trans = 2 ** ((v % 4) / 12.0)
+        rot = v % len(kinds)
+        chords = [(bass * trans, [x * trans for x in tones])
+                  for bass, tones in (kinds[rot:] + kinds[:rot])]
+        arp = ([1, 2, 3, 2, 4, 3, 2, 1], [1, 3, 2, 4, 3, 2, 4, 3], [2, 3, 4, 3, 2, 1, 2, 3])[v % 3]
+        loop_len = bar_len * len(chords)
+        loops = int(math.ceil((duration + 1.0) / loop_len))
+        for loop in range(loops):
+            t0 = loop * loop_len
+            for bar, (bass, tones) in enumerate(chords):
+                bs = t0 + bar * bar_len
+                for k in range(4):
+                    add_note(bass, bs + k * beat, beat * 0.42, 0.11, decay=7.0,
+                             harmonics=((1, 1.0), (2, 0.25)))
+                for tone in tones[1:4]:
+                    add_note(tone, bs, bar_len, 0.038, decay=0.5,
+                             harmonics=((1, 1.0), (2, 0.15)))
+                for k in (0, 2):
+                    add_note(48.0, bs + k * beat, 0.16, 0.28, decay=20.0,
+                             harmonics=((1, 1.0), (2, 0.2)))
+                for k in (1, 3):
+                    add_note(190.0, bs + k * beat, 0.07, 0.05, decay=28.0,
+                             harmonics=((1, 1.0), (2, 0.6), (3, 0.3)))
+                for step, idx in enumerate(arp):
+                    add_note(tones[idx] * 2.0, bs + step * eighth, eighth * 1.3,
+                             0.085 if step % 2 == 0 else 0.055, decay=7.0,
+                             harmonics=((1, 1.0), (2, 0.35), (3, 0.1)))
+                for step in range(8):
+                    add_note(2000.0 + 400.0 * (step % 2), bs + step * eighth, 0.025,
+                             0.018 if step % 2 == 0 else 0.011, decay=45.0,
+                             harmonics=((1, 1.0),))
+        finish()
+        return
 
     if mood == "playful":
         # Bouncy, light comedy bed for the Roblox "In this town" stories.
@@ -1196,7 +1246,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     cmd += [
         "-filter_complex", ";".join(filters),
     ] + audio_args + [
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
         "-pix_fmt", "yuv420p", "-r", str(fps),
         "-c:a", "aac", "-b:a", "160k",
         "-t", f"{total:.3f}",
@@ -1562,8 +1612,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         channel.log("Rendering video with ffmpeg...")
         render_args = dict(
             music_path=music_path,
-            music_volume=float(free_cfg.get("music_volume", 0.16)),
-            music_twist_volume=float(free_cfg.get("music_twist_volume", 0.26)),
+            music_volume=float(style.get("music_volume", free_cfg.get("music_volume", 0.16))),
+            music_twist_volume=float(style.get("music_twist_volume", free_cfg.get("music_twist_volume", 0.26))),
             caption_events=caption_events, caption_size=caption_size,
         )
         try:
