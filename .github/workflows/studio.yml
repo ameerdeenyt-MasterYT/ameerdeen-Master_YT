@@ -64,7 +64,7 @@ jobs:
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
           ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-          MAGICHOUR_API_KEY: ${{ secrets.MAGICHOUR_API_KEY }}
+          MAGICHOUR_API_KEY: ${{ secrets.MAGICHOUR_API_KEY || secrets.API_MAGIC_HOUR }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |

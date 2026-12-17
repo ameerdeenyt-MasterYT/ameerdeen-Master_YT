@@ -261,7 +261,7 @@ def load_settings():
         "zhipu_video_model": "cogvideox-flash",
         "use_magichour_video": True,
         "magichour_video_model": "ltx-2.5",
-        "video_providers": ["public", "zhipu", "magichour", "agnes"],
+        "video_providers": ["public", "magichour", "agnes"],
         "video_poll_seconds": 3,
         "video_timeout_seconds": 900,
         "video_create_timeout_seconds": 900,

@@ -73,13 +73,12 @@
     "agnes_image_model": "agnes-image-2.5-flash",
     "agnes_video_model": "agnes-video-2.5-flash",
     "use_agnes_video": true,
-    "use_zhipu_video": true,
+    "use_zhipu_video": false,
     "zhipu_video_model": "cogvideox-flash",
     "use_magichour_video": true,
     "magichour_video_model": "ltx-2.5",
     "video_providers": [
       "public",
-      "zhipu",
       "magichour",
       "agnes"
     ],
