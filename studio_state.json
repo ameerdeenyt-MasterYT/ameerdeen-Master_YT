@@ -21,7 +21,8 @@
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
-      "Real Madrid beat Osasuna 5-0 in La Liga"
+      "Real Madrid beat Osasuna 5-0 in La Liga",
+      "Crystal Palace beat Manchester United 2-1 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -313,6 +314,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T12:36:59+00:00"
+    },
+    {
+      "file": "soccer-20261217-142706.mp4",
+      "style": "soccer",
+      "idea": "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T14:47:09+00:00"
     }
   ],
   "used_custom": {
