@@ -1499,8 +1499,8 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
     The clip is rendered larger than the final frame so the main renderer can
     add a continuous moving camera crop without losing sharpness."""
     seq = list(poses) + [poses[0]]
-    seg = 0.55
-    fade = 0.30
+    seg = 0.46
+    fade = 0.10
     total = (len(seq) - 1) * seg + fade
     in_dur = total + 0.15
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
@@ -1999,16 +1999,16 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
             pose_hints_roblox = (
-                "The Roblox character jumps or steps high with both arms thrown up, legs bent and lifted, moving closer to the camera",
-                "The Roblox character is turned to the side in a wide running stride, one arm reaching out and the other swinging back",
-                "The Roblox character twists their body and points or reaches strongly, moving closer to the camera",
-                "The Roblox character sprints forward with one leg lifted high, arms pumping wide and mouth open",
+                "Raise one arm high over the head with the hand open and open the mouth wide as if talking",
+                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
+                "Point forward with one arm and widen the eyes with the mouth open talking",
+                "Raise both arms to shoulder height, tilt the head and open the mouth wide talking",
             )
             pose_hints_human = (
-                "The person jumps or steps high with both arms thrown up, legs lifted and body leaning forward",
-                "The person is turned to the side in a wide running stride, one arm reaching out and the other swinging back",
-                "The person twists their body and points or reaches strongly, arms stretched out, moving closer to the camera",
-                "The person runs forward with one knee raised high, arms pumping wide and mouth open",
+                "Raise one arm high with the hand open and open the mouth as if talking",
+                "Turn the head slightly to the side, lift one arm forward and open the mouth as if speaking",
+                "Point forward with one arm and widen the eyes with the mouth open talking",
+                "Raise both arms to shoulder height, tilt the head and open the mouth as if talking",
             )
             hints = pose_hints_human if human else pose_hints_roblox
             pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 2) or 1)))
@@ -2023,12 +2023,13 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         "This is another moment in the same action, with the body in a different position than before. "
                     )
                     edit_prompt = (
-                        "Keep the same vertical 9:16 scene, same character identity, same face, hair and clothes, "
-                        "same background, same camera angle and same colours. "
-                        f"Show a BIG, clearly different action pose with large visible body movement: {action}. "
-                        f"{hint}. {next_note}"
-                        "The arms, legs, head and body must be in clearly new positions, not the same pose. "
-                        "The new pose must be obvious and strong, not a small change. "
+                        "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
+                        "exact character position and size in the frame. "
+                        "Only animate the character's arms, hands, head, face and mouth: "
+                        f"{action}. {hint}. {next_note}"
+                        "Keep the same face, hair, clothes, other people and every background detail exactly the same. "
+                        "Do not change the scene, do not move the camera, do not zoom, do not change clothes or add new objects. "
+                        "The arms, head and mouth must clearly move into new positions, but stay in the same spot in the frame. "
                         + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
                            if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
                         + "One single scene, high detail, no text, no captions, no watermark."
