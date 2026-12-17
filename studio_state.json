@@ -8,7 +8,8 @@
       "if you hear three knocks, do not open the door",
       "the mayor has been missing for ten years",
       "everybody is bald except me",
-      "everybody is tiny except me"
+      "everybody is tiny except me",
+      "everybody is invisible except me"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -35,7 +36,8 @@
       "‘Avengers: Doomsday’ Sinks to MCU’s Lowest Rotten Tomatoes Score Ever at 45% on Night Before First Showtimes",
       "CFP says Texas Tech will forfeit playoff game if Thomas Castellanos plays",
       "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
-      "No Trump Official Has Faced the Grilling Lutnick Is About to Get"
+      "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
+      "UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy"
     ]
   },
   "generated": [
@@ -286,6 +288,22 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T08:23:39+00:00"
+    },
+    {
+      "file": "trending-20261217-104936.mp4",
+      "style": "trending",
+      "idea": "UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T11:09:45+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261217-110947.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everybody is invisible except me",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T11:27:48+00:00"
     }
   ],
   "used_custom": {
