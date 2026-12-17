@@ -23,7 +23,8 @@
       "Inter lose to Torino",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Real Madrid beat Osasuna 5-0 in La Liga",
-      "Crystal Palace beat Manchester United 2-1 in the Premier League"
+      "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -340,6 +341,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T18:32:05+00:00"
+    },
+    {
+      "file": "soccer-20261217-201606.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T20:34:56+00:00"
     }
   ],
   "used_custom": {
