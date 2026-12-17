@@ -6,7 +6,8 @@
       "the ice cream man only comes when it rains",
       "every house has the same number",
       "if you hear three knocks, do not open the door",
-      "the mayor has been missing for ten years"
+      "the mayor has been missing for ten years",
+      "everybody is bald except me"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -29,7 +30,8 @@
       "Avengers: Doomsday review: 'Lazy' Marvel superhero mega-blockbuster gives 'fans just what they want' ★★★☆☆",
       "Texas Tech faces QB nightmare days before College Football Playoff opener",
       "‘Avengers: Doomsday’ Sinks to MCU’s Lowest Rotten Tomatoes Score Ever at 45% on Night Before First Showtimes",
-      "CFP says Texas Tech will forfeit playoff game if Thomas Castellanos plays"
+      "CFP says Texas Tech will forfeit playoff game if Thomas Castellanos plays",
+      "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores"
     ]
   },
   "generated": [
@@ -248,6 +250,22 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T05:10:03+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261217-053221.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everybody is bald except me",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T05:50:15+00:00"
+    },
+    {
+      "file": "trending-20261217-055015.mp4",
+      "style": "trending",
+      "idea": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T06:07:54+00:00"
     }
   ],
   "used_custom": {
