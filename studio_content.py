@@ -9,6 +9,8 @@ Each style has several 7-scene story templates. Every scene has:
 The studio rotates templates by posting hour, so videos look different.
 """
 
+import re
+
 # --------------------------------------------------------------------------
 # Roblox "In this town" stories
 # --------------------------------------------------------------------------
@@ -685,6 +687,617 @@ SOCCER_WIN_PSG = [
      "move": "Dembele screams with arms wide while Barcola and Hakimi jump on him"},
 ]
 
+# --------------------------------------------------------------------------
+# Real-match soccer comedy with character voices
+# --------------------------------------------------------------------------
+
+def _soccer_club(name, aliases, big=True, kit="", stars=(), coach=None):
+    if not coach:
+        coach = (f"the {name} coach", f"a real human football coach in a dark suit standing in the {name} locker room, photorealistic live-action photo", "coach_es")
+    return {
+        "name": name,
+        "aliases": tuple(a.lower() for a in aliases),
+        "big": bool(big),
+        "kit": kit or f"{name} jersey",
+        "stars": tuple(stars),
+        "coach": coach,
+    }
+
+
+SOCCER_CLUBS = [
+    _soccer_club("Barcelona", ("barcelona", "barca", "barça"), True, "blue and red Barcelona jersey", (
+        ("Lamine Yamal", "Lamine Yamal, a real human football star with short dark curly hair wearing a blue and red Barcelona jersey number 10", "yamal"),
+        ("Raphinha", "Raphinha, a real human football star with short dark hair wearing a blue and red Barcelona jersey number 11", "raphinha"),
+    ), ("the Barcelona coach", "a real human football coach in a black jacket standing in the Barcelona locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Real Madrid", ("real madrid",), True, "white Real Madrid jersey", (
+        ("Kylian Mbappe", "Kylian Mbappe, a real human football star with short dark hair wearing a white Real Madrid jersey number 9", "mbappe"),
+        ("Jude Bellingham", "Jude Bellingham, a real human football star with short dark hair wearing a white Real Madrid jersey number 5", "bellingham"),
+    ), ("the Real Madrid coach", "a real human football coach in a dark suit standing in the Real Madrid locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Manchester City", ("manchester city", "man city"), True, "sky blue Manchester City jersey", (
+        ("Erling Haaland", "Erling Haaland, a real human football star with long blond hair wearing a sky blue Manchester City jersey number 9", "haaland"),
+        ("Phil Foden", "Phil Foden, a real human football star with short hair wearing a sky blue Manchester City jersey number 47", "foden"),
+    ), ("the Manchester City coach", "a real human football coach in a dark suit and sky blue tie standing in the Manchester City locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Liverpool", ("liverpool",), True, "red Liverpool jersey", (
+        ("Mohamed Salah", "Mohamed Salah, a real human football star with short dark hair wearing a red Liverpool jersey number 11", "salah"),
+        ("Virgil van Dijk", "Virgil van Dijk, a real human football star with short dark hair wearing a red Liverpool jersey number 4", "vandijk"),
+    ), ("the Liverpool coach", "a real human football coach in a dark suit standing in the Liverpool locker room, photorealistic live-action photo", "coach_uk")),
+    _soccer_club("Arsenal", ("arsenal",), True, "red and white Arsenal jersey", (
+        ("Bukayo Saka", "Bukayo Saka, a real human football star with short dark hair wearing a red and white Arsenal jersey number 7", "saka"),
+        ("Declan Rice", "Declan Rice, a real human football star with short brown hair wearing a red and white Arsenal jersey number 41", "rice"),
+    ), ("the Arsenal coach", "a real human football coach in a dark suit standing in the Arsenal locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Manchester United", ("manchester united", "man utd", "man united"), True, "red Manchester United jersey", (
+        ("Bruno Fernandes", "Bruno Fernandes, a real human football star with short dark hair wearing a red Manchester United jersey number 8", "bruno"),
+        ("Kobbie Mainoo", "Kobbie Mainoo, a real human football star with short dark hair wearing a red Manchester United jersey number 37", "mainoo"),
+    ), ("the Manchester United coach", "a real human football coach in a dark suit standing in the Manchester United locker room, photorealistic live-action photo", "coach_uk")),
+    _soccer_club("Chelsea", ("chelsea",), True, "blue Chelsea jersey", (
+        ("Cole Palmer", "Cole Palmer, a real human football star with short brown hair wearing a blue Chelsea jersey number 20", "palmer"),
+        ("Enzo Fernandez", "Enzo Fernandez, a real human football star with short dark hair wearing a blue Chelsea jersey number 8", "enzo"),
+    ), ("the Chelsea coach", "a real human football coach in a dark suit standing in the Chelsea locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Tottenham Hotspur", ("tottenham", "spurs"), True, "white Tottenham jersey", (
+        ("James Maddison", "James Maddison, a real human football star with short brown hair wearing a white Tottenham jersey number 10", "maddison"),
+        ("Cristian Romero", "Cristian Romero, a real human football star with short dark hair wearing a white Tottenham jersey number 17", "romero"),
+    ), ("the Tottenham coach", "a real human football coach in a dark suit standing in the Tottenham locker room, photorealistic live-action photo", "coach_au")),
+    _soccer_club("Bayern Munich", ("bayern munich", "bayern"), True, "red Bayern Munich jersey", (
+        ("Harry Kane", "Harry Kane, a real human football star with short blond hair wearing a red Bayern Munich jersey number 9", "kane"),
+        ("Jamal Musiala", "Jamal Musiala, a real human football star with short dark hair wearing a red Bayern Munich jersey number 42", "musiala"),
+    ), ("the Bayern Munich coach", "a real human football coach in a dark suit standing in the Bayern Munich locker room, photorealistic live-action photo", "coach_de")),
+    _soccer_club("Paris Saint-Germain", ("paris saint-germain", "psg", "paris"), True, "navy blue PSG jersey", (
+        ("Ousmane Dembele", "Ousmane Dembele, a real human football star with short dark hair wearing a navy blue PSG jersey number 10", "dembele"),
+        ("Achraf Hakimi", "Achraf Hakimi, a real human football star with short dark hair wearing a navy blue PSG jersey number 2", "hakimi"),
+    ), ("the PSG coach", "a real human football coach in a dark suit standing in the PSG locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Inter Milan", ("inter milan", "inter"), True, "blue and black Inter jersey", (
+        ("Lautaro Martinez", "Lautaro Martinez, a real human football star with short dark hair wearing a blue and black Inter jersey number 10", "lautaro"),
+        ("Nicolo Barella", "Nicolo Barella, a real human football star with short brown hair wearing a blue and black Inter jersey number 23", "barella"),
+    ), ("the Inter coach", "a real human football coach in a dark suit standing in the Inter locker room, photorealistic live-action photo", "coach_it")),
+    _soccer_club("AC Milan", ("ac milan", "milan"), True, "red and black AC Milan jersey", (
+        ("Rafael Leao", "Rafael Leao, a real human football star with short dark hair wearing a red and black AC Milan jersey number 10", "leao"),
+        ("Christian Pulisic", "Christian Pulisic, a real human football star with short brown hair wearing a red and black AC Milan jersey number 11", "pulisic"),
+    ), ("the AC Milan coach", "a real human football coach in a dark suit standing in the AC Milan locker room, photorealistic live-action photo", "coach_it")),
+    _soccer_club("Juventus", ("juventus", "juve"), True, "black and white Juventus jersey", (
+        ("Dusan Vlahovic", "Dusan Vlahovic, a real human football star with short dark hair wearing a black and white Juventus jersey number 9", "vlahovic"),
+        ("Kenan Yildiz", "Kenan Yildiz, a real human football star with short dark hair wearing a black and white Juventus jersey number 10", "yildiz"),
+    ), ("the Juventus coach", "a real human football coach in a dark suit standing in the Juventus locker room, photorealistic live-action photo", "coach_it")),
+    _soccer_club("Napoli", ("napoli",), True, "sky blue Napoli jersey", (
+        ("Romelu Lukaku", "Romelu Lukaku, a real human football star with short dark hair wearing a sky blue Napoli jersey", "lukaku"),
+        ("Kevin De Bruyne", "Kevin De Bruyne, a real human football star with short reddish-blond hair wearing a sky blue Napoli jersey", "debruyne"),
+    ), ("the Napoli coach", "a real human football coach in a dark suit standing in the Napoli locker room, photorealistic live-action photo", "coach_it")),
+    _soccer_club("Atletico Madrid", ("atletico madrid", "atletico", "atleti"), True, "red and white Atletico Madrid jersey", (
+        ("Antoine Griezmann", "Antoine Griezmann, a real human football star with short hair wearing a red and white Atletico Madrid jersey number 7", "griezmann"),
+        ("Julian Alvarez", "Julian Alvarez, a real human football star with short brown hair wearing a red and white Atletico Madrid jersey number 19", "alvarez"),
+    ), ("the Atletico Madrid coach", "a real human football coach in a dark suit standing in the Atletico Madrid locker room, photorealistic live-action photo", "coach_es")),
+    _soccer_club("Borussia Dortmund", ("borussia dortmund", "dortmund"), True, "yellow and black Dortmund jersey", (
+        ("Serhou Guirassy", "Serhou Guirassy, a real human football star with short dark hair wearing a yellow and black Dortmund jersey number 9", "guirassy"),
+        ("Karim Adeyemi", "Karim Adeyemi, a real human football star with short dark hair wearing a yellow and black Dortmund jersey number 27", "adeyemi"),
+    ), ("the Dortmund coach", "a real human football coach in a dark suit standing in the Dortmund locker room, photorealistic live-action photo", "coach_de")),
+    _soccer_club("Benfica", ("benfica",), True),
+    _soccer_club("Porto", ("porto",), True),
+    _soccer_club("Ajax", ("ajax",), True),
+    _soccer_club("Roma", ("roma",), True),
+    _soccer_club("Lazio", ("lazio",), True),
+    _soccer_club("Sevilla", ("sevilla",), True),
+    _soccer_club("Newcastle United", ("newcastle united", "newcastle"), True),
+    _soccer_club("Aston Villa", ("aston villa",), True),
+    _soccer_club("Brighton", ("brighton",), False),
+    _soccer_club("West Ham", ("west ham",), False),
+    _soccer_club("Everton", ("everton",), False),
+    _soccer_club("Fiorentina", ("fiorentina",), False),
+    _soccer_club("Lyon", ("lyon",), True),
+    _soccer_club("Monaco", ("monaco",), True),
+    _soccer_club("Bayer Leverkusen", ("bayer leverkusen", "leverkusen"), True),
+    _soccer_club("RB Leipzig", ("rb leipzig", "leipzig"), True),
+    _soccer_club("Galatasaray", ("galatasaray",), True),
+    _soccer_club("Fenerbahce", ("fenerbahce", "fenerbahçe"), True),
+    _soccer_club("Celtic", ("celtic",), True),
+    _soccer_club("Rangers", ("rangers",), True),
+    _soccer_club("Al Nassr", ("al nassr",), True),
+    _soccer_club("Inter Miami", ("inter miami",), True),
+    _soccer_club("Sporting CP", ("sporting cp", "sporting lisbon"), True),
+]
+
+for _small_name in (
+    "Bournemouth", "Sunderland", "Bradford", "Elche", "Getafe", "Osasuna", "Celta Vigo", "Mallorca",
+    "Rayo Vallecano", "Alaves", "Espanyol", "Girona", "Valencia", "Real Betis", "Villarreal",
+    "Athletic Club", "Real Sociedad", "Lens", "Strasbourg", "Nantes", "Rennes", "Nice", "Lille",
+    "Brest", "Toulouse", "Auxerre", "Le Havre", "Metz", "Lorient", "Reims", "Angers", "Paris FC",
+    "Fulham", "Brentford", "Crystal Palace", "Wolves", "Nottingham Forest", "Leeds", "Burnley",
+    "Sheffield United", "Watford", "Norwich", "Southampton", "Leicester", "Ipswich", "Coventry",
+    "Middlesbrough", "West Brom", "Stoke", "Swansea", "Cardiff", "Hull", "QPR", "Millwall",
+    "Preston", "Blackburn", "Derby", "Portsmouth", "Oxford", "Wrexham", "Birmingham", "Torino",
+    "Lecce", "Como", "Udinese", "Genoa", "Cagliari", "Hellas Verona", "Parma", "Sassuolo",
+    "Cremonese", "Pisa", "Atalanta", "Bologna", "Augsburg", "Mainz 05", "Werder Bremen",
+    "Union Berlin", "St. Pauli", "Heidenheim", "Hoffenheim", "Wolfsburg", "Borussia Monchengladbach",
+    "FC Koln", "Stuttgart", "Freiburg", "Eintracht Frankfurt",
+):
+    _aliases = {
+        "Crystal Palace": ("crystal palace", "palace"),
+        "Hull": ("hull", "hull city"),
+        "Wolves": ("wolves", "wolverhampton"),
+        "Brighton": ("brighton", "brighton and hove albion"),
+        "Bournemouth": ("bournemouth", "afc bournemouth"),
+        "Nottingham Forest": ("nottingham forest", "forest"),
+        "Sheffield United": ("sheffield united", "sheffield utd"),
+        "West Brom": ("west brom", "west bromwich albion"),
+    }.get(_small_name, (_small_name,))
+    SOCCER_CLUBS.append(_soccer_club(_small_name, _aliases, False))
+
+SOCCER_CLUB_INFO = {c["name"]: c for c in SOCCER_CLUBS}
+
+SOCCER_COMPETITIONS = (
+    ("Champions League", ("champions league", "ucl")),
+    ("Europa League", ("europa league",)),
+    ("Conference League", ("conference league",)),
+    ("Premier League", ("premier league", "epl")),
+    ("Carabao Cup", ("carabao cup", "efl cup")),
+    ("FA Cup", ("fa cup",)),
+    ("La Liga", ("la liga", "laliga")),
+    ("Serie A", ("serie a",)),
+    ("Bundesliga", ("bundesliga",)),
+    ("Ligue 1", ("ligue 1",)),
+    ("Coppa Italia", ("coppa italia", "coppa")),
+    ("Copa del Rey", ("copa del rey",)),
+    ("DFB-Pokal", ("dfb-pokal", "dfb pokal")),
+    ("Coupe de France", ("coupe de france",)),
+    ("Club World Cup", ("club world cup",)),
+    ("Super Cup", ("super cup",)),
+    ("Community Shield", ("community shield",)),
+    ("MLS", ("mls",)),
+    ("Saudi Pro League", ("saudi pro league",)),
+)
+
+SOCCER_VOICES = {
+    "mbappe": {"voice": "en-GB-RyanNeural", "edge_rate": "+52%", "edge_pitch": "+10Hz"},
+    "bellingham": {"voice": "en-GB-ThomasNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "yamal": {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+55%", "edge_pitch": "+12Hz"},
+    "raphinha": {"voice": "en-US-EricNeural", "edge_rate": "+54%", "edge_pitch": "+8Hz"},
+    "haaland": {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+45%", "edge_pitch": "+2Hz"},
+    "foden": {"voice": "en-GB-OliverNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "salah": {"voice": "en-ZA-LukeNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "vandijk": {"voice": "en-CA-LiamNeural", "edge_rate": "+45%", "edge_pitch": "+2Hz"},
+    "saka": {"voice": "en-GB-RyanNeural", "edge_rate": "+54%", "edge_pitch": "+8Hz"},
+    "rice": {"voice": "en-IE-ConnorNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "bruno": {"voice": "en-AU-WilliamMultilingualNeural", "edge_rate": "+50%", "edge_pitch": "+8Hz"},
+    "mainoo": {"voice": "en-GB-OliverNeural", "edge_rate": "+52%", "edge_pitch": "+10Hz"},
+    "palmer": {"voice": "en-GB-OliverNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "enzo": {"voice": "en-US-GuyNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "maddison": {"voice": "en-GB-RyanNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "romero": {"voice": "en-US-GuyNeural", "edge_rate": "+48%", "edge_pitch": "+4Hz"},
+    "kane": {"voice": "en-GB-ThomasNeural", "edge_rate": "+48%", "edge_pitch": "+4Hz"},
+    "musiala": {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+54%", "edge_pitch": "+10Hz"},
+    "dembele": {"voice": "en-GB-RyanNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "hakimi": {"voice": "en-CA-LiamNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "lautaro": {"voice": "en-US-GuyNeural", "edge_rate": "+52%", "edge_pitch": "+10Hz"},
+    "barella": {"voice": "en-IE-ConnorNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "leao": {"voice": "en-US-EricNeural", "edge_rate": "+54%", "edge_pitch": "+10Hz"},
+    "pulisic": {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "vlahovic": {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+46%", "edge_pitch": "+2Hz"},
+    "yildiz": {"voice": "en-GB-OliverNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "lukaku": {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+46%", "edge_pitch": "+2Hz"},
+    "debruyne": {"voice": "en-GB-ThomasNeural", "edge_rate": "+48%", "edge_pitch": "+4Hz"},
+    "griezmann": {"voice": "en-GB-RyanNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "alvarez": {"voice": "en-US-GuyNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "guirassy": {"voice": "en-GB-ThomasNeural", "edge_rate": "+48%", "edge_pitch": "+4Hz"},
+    "adeyemi": {"voice": "en-GB-OliverNeural", "edge_rate": "+54%", "edge_pitch": "+10Hz"},
+    "coach_es": {"voice": "en-US-ChristopherNeural", "edge_rate": "+46%", "edge_pitch": "+4Hz"},
+    "coach_uk": {"voice": "en-US-RogerNeural", "edge_rate": "+44%", "edge_pitch": "+2Hz"},
+    "coach_it": {"voice": "en-US-SteffanNeural", "edge_rate": "+46%", "edge_pitch": "+4Hz"},
+    "coach_de": {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+44%", "edge_pitch": "+2Hz"},
+    "coach_au": {"voice": "en-AU-WilliamMultilingualNeural", "edge_rate": "+46%", "edge_pitch": "+4Hz"},
+    "small_captain": {"voice": "en-GB-OliverNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "small_star": {"voice": "en-US-EricNeural", "edge_rate": "+54%", "edge_pitch": "+10Hz"},
+    "small_coach": {"voice": "en-US-ChristopherNeural", "edge_rate": "+46%", "edge_pitch": "+4Hz"},
+    "small_fan": {"voice": "en-GB-SoniaNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+    "small_captain_b": {"voice": "en-AU-WilliamMultilingualNeural", "edge_rate": "+50%", "edge_pitch": "+6Hz"},
+    "small_star_b": {"voice": "en-GB-RyanNeural", "edge_rate": "+54%", "edge_pitch": "+10Hz"},
+    "small_coach_b": {"voice": "en-US-RogerNeural", "edge_rate": "+44%", "edge_pitch": "+2Hz"},
+    "small_fan_b": {"voice": "en-US-AriaNeural", "edge_rate": "+52%", "edge_pitch": "+8Hz"},
+}
+
+SOCCER_VERB_RE = re.compile(
+    r"\b(sweep aside|sweeps aside|see off|sees off|see past|sees past|get past|gets past|"
+    r"knock out|knocks out|dump out|dumps out|oust|ousts|eliminate|eliminates|"
+    r"rout|routs|routed|thrash|thrashes|thrashed|hammer|hammers|hammered|crush|crushes|crashed|"
+    r"beat|beats|defeat|defeats|stun|stuns|stunned|edge|edges|edged|sink|sinks|sunk|"
+    r"down|downs|downed|fell|fells|felled|draw|draws|drew|held|hold|holds|"
+    r"lose to|loses to|lost to|beaten by|fall to|falls to|fell to|slip to|slips to|slipped to|"
+    r"defeated by|stunned by|upset by|downed by|held by|win|wins|won|victory over|win over|wins over|win vs|wins vs)\b",
+    re.I,
+)
+
+
+def _soccer_find_clubs(text):
+    low = text.lower()
+    hits = []
+    for info in SOCCER_CLUBS:
+        for alias in info["aliases"]:
+            start = 0
+            while True:
+                pos = low.find(alias, start)
+                if pos < 0:
+                    break
+                before = low[pos - 1] if pos > 0 else " "
+                after = low[pos + len(alias)] if pos + len(alias) < len(low) else " "
+                if not (before.isalnum() or after.isalnum()):
+                    hits.append((pos, pos + len(alias), info["name"], len(alias)))
+                start = pos + 1
+    hits.sort(key=lambda h: (-h[3], h[0]))
+    chosen = []
+    for h in hits:
+        if any(not (h[1] <= c[0] or h[0] >= c[1]) for c in chosen):
+            continue
+        chosen.append(h)
+    chosen.sort(key=lambda h: h[0])
+    out = []
+    for h in chosen:
+        if not out or out[-1][2] != h[2]:
+            out.append(h)
+    return out
+
+
+def parse_soccer_match(idea):
+    """Read a real match idea and return teams, score, winner, competition and match type."""
+    text = " ".join(str(idea or "").split())
+    if not text:
+        return None
+    low = text.lower()
+    if any(w in low for w in ("can beat", "could beat", "will beat", "would beat", "mindset", "holding",
+                              "not surprised", "issues", "says", "claims", "admits", "wants", "target", "ahead")):
+        return None
+    clubs = _soccer_find_clubs(text)
+    if not clubs:
+        return None
+    team_a = clubs[0][2]
+    team_b = clubs[1][2] if len(clubs) > 1 else ""
+    score = ""
+    sm = re.search(r"(?<!\d)(\d{1,2})\s*[-–—]\s*(\d{1,2})(?!\d)", text)
+    if sm and int(sm.group(1)) <= 9 and int(sm.group(2)) <= 9:
+        score = f"{int(sm.group(1))}-{int(sm.group(2))}"
+    tail = text[clubs[0][1]:]
+    vm = SOCCER_VERB_RE.search(tail)
+    verb = vm.group(1).lower() if vm else ""
+    after_verb = tail[vm.end():].strip().lower() if vm else ""
+    if not team_b and vm:
+        rest = tail[vm.end():].strip(" :,-–—")
+        rest = re.split(r"\s+(?:to|in|as|after|and|at|with|on|for|from|into|vs\.?|against)\s+|[,;:.–—]", rest, maxsplit=1)[0]
+        rest = re.sub(r"^\d{1,2}\s*[-–—]\s*\d{1,2}\s*", "", rest)
+        rest = re.sub(r"^(?:the\s+)", "", rest, flags=re.I).strip(" '\"")
+        bad = ("league", "cup", "final", "semi", "title", "table", "europe", "playoff", "play-off",
+               "award", "trophy", "season", "window", "stadium", "manager", "coach", "contract",
+               "transfer", "injury", "news", "report", "gossip", "prediction", "odds", "stream",
+               "tv", "tickets", "fixture", "world cup", "afcon", "fifa", "uefa", "women", "youth",
+               "academy", "reserves", "grades", "rankings", "ratings", "highlights", "video", "watch",
+               "preview", "live", "draw", "qualify", "relegation", "promotion")
+        lead_bad = ("at ", "by ", "in ", "on ", "to ", "from ", "as ", "with ", "for ", "and ", "but ",
+                    "or ", "is ", "it ", "the ", "a ", "an ", "vs ", "against ", "after ", "before ",
+                    "over ", "under ", "into ", "out ", "off ", "up ", "down ")
+        if (rest and len(rest.split()) <= 4 and not re.search(r"[0-9?]", rest)
+                and not rest.lower().startswith(lead_bad)
+                and not any(w in rest.lower() for w in bad)):
+            team_b = rest
+    if not team_b or team_b.lower() == team_a.lower():
+        return None
+    loss_words = ("lose", "loses", "lost", "beaten by", "fall to", "falls to", "fell to", "slip to",
+                  "slips to", "slipped to", "defeated by", "stunned by", "upset by", "downed by")
+    draw_words = ("draw", "draws", "drew", "held", "hold", "holds")
+    winner = loser = ""
+    defeat_by = verb in ("defeat", "defeats") and after_verb.startswith(("by ", "at ", "against "))
+    if defeat_by or verb in loss_words or any(w in verb for w in ("lose", "beaten", "fall", "slip", "defeated", "stunned", "upset", "downed")):
+        winner, loser = team_b, team_a
+    elif verb in draw_words or any(w in verb for w in ("draw", "drew", "held", "hold")):
+        winner = loser = ""
+    elif verb:
+        winner, loser = team_a, team_b
+    elif score:
+        a, b = map(int, score.split("-"))
+        if a > b:
+            winner, loser = team_a, team_b
+        elif b > a:
+            winner, loser = team_b, team_a
+    else:
+        return None
+    if score:
+        a, b = map(int, score.split("-"))
+        if winner and loser:
+            if a == b:
+                winner = loser = ""
+            elif winner == team_b:
+                score = f"{b}-{a}"
+            else:
+                score = f"{a}-{b}"
+        elif not winner and a != b:
+            winner, loser = (team_a, team_b) if a > b else (team_b, team_a)
+            score = f"{max(a, b)}-{min(a, b)}"
+    comp = ""
+    for name, aliases in SOCCER_COMPETITIONS:
+        if any(a in low for a in aliases):
+            comp = name
+            break
+    info_a = SOCCER_CLUB_INFO.get(team_a, {})
+    info_b = SOCCER_CLUB_INFO.get(team_b, {})
+    big_a = bool(info_a.get("big"))
+    big_b = bool(info_b.get("big"))
+    if big_a and not big_b:
+        match_type, big_team, small_team = "big_small", team_a, team_b
+    elif big_b and not big_a:
+        match_type, big_team, small_team = "big_small", team_b, team_a
+    elif big_a and big_b:
+        match_type, big_team, small_team = "big_big", team_a, team_b
+    else:
+        match_type, big_team, small_team = "small_small", team_a, team_b
+    return {
+        "raw": text, "team_a": team_a, "team_b": team_b, "score": score,
+        "winner": winner, "loser": loser, "competition": comp,
+        "match_type": match_type, "big_team": big_team, "small_team": small_team,
+    }
+
+
+def _soccer_cast(team, side="a"):
+    info = SOCCER_CLUB_INFO.get(team)
+    suffix = "" if side == "a" else "_b"
+    if info and info.get("stars"):
+        stars = [{"name": s[0], "look": s[1], "voice": s[2]} for s in info["stars"]]
+        coach = {"name": info["coach"][0], "look": info["coach"][1], "voice": info["coach"][2]}
+    else:
+        stars = [
+            {"name": f"the {team} captain", "look": f"a real human football captain in a {team} jersey, 28 years old, short hair, photorealistic live-action photo", "voice": "small_captain" + suffix},
+            {"name": f"the {team} number 10", "look": f"a real human football star in a {team} jersey, 24 years old, short hair, photorealistic live-action photo", "voice": "small_star" + suffix},
+        ]
+        coach = {"name": f"the {team} coach", "look": f"a real human football coach in a {team} tracksuit, 50 years old, photorealistic live-action photo", "voice": "small_coach" + suffix}
+    fan = {"name": f"a {team} fan", "look": f"a real human {team} football fan wearing a {team} scarf, excited face, photorealistic live-action photo", "voice": "small_fan" + suffix}
+    return {"team": team, "star": stars[0], "star2": stars[1], "coach": coach, "fan": fan}
+
+
+def _soccer_scene(image, line, move, voice_key=None):
+    line = str(line or "").strip()
+    if line:
+        line = line[0].upper() + line[1:]
+        line = re.sub(r"(?<=[.!?]\s)([a-z])", lambda m: m.group(1).upper(), line)
+    if isinstance(voice_key, dict):
+        voice = dict(voice_key)
+    elif voice_key:
+        voice = SOCCER_VOICES.get(voice_key)
+    else:
+        voice = None
+    return {"image": image, "line": line, "move": move, "voice": voice}
+
+
+_SOCCER_VOICE_POOL = (
+    "en-US-ChristopherNeural", "en-US-RogerNeural", "en-US-SteffanNeural", "en-US-AndrewNeural",
+    "en-US-BrianNeural", "en-AU-WilliamNeural", "en-NZ-MitchellNeural", "en-IN-PrabhatNeural",
+    "en-SG-WayneNeural", "en-KE-ChilembaNeural", "en-NG-AbeoNeural", "en-TZ-ElimuNeural",
+    "en-HK-SamNeural", "en-PH-JamesNeural", "en-ZA-LukeNeural", "en-CA-LiamNeural",
+    "en-IE-ConnorNeural", "en-GB-RyanNeural", "en-GB-ThomasNeural", "en-GB-OliverNeural",
+    "en-US-GuyNeural", "en-US-EricNeural", "en-US-AndrewMultilingualNeural", "en-US-BrianMultilingualNeural",
+    "en-GB-SoniaNeural", "en-US-AriaNeural", "en-US-JennyNeural", "en-US-MichelleNeural",
+    "en-US-EmmaNeural", "en-US-AvaNeural", "en-GB-MaisieNeural", "en-GB-LibbyNeural",
+    "en-AU-NatashaNeural", "en-CA-ClaraNeural", "en-IE-EmilyNeural", "en-IN-NeerjaNeural",
+    "en-NZ-MollyNeural", "en-SG-LunaNeural", "en-ZA-LeahNeural", "en-KE-AsiliaNeural",
+    "en-NG-EzinneNeural", "en-TZ-ImaniNeural", "en-HK-YanNeural", "en-PH-RosaNeural",
+)
+
+
+def _soccer_make_unique(cast_a, cast_b):
+    """Give every player, coach and fan in one match a different voice."""
+    used = set()
+    for cast in (cast_a, cast_b):
+        for role in ("star", "star2", "coach", "fan"):
+            ch = cast[role]
+            key = ch.get("voice")
+            v = dict(key) if isinstance(key, dict) else dict(SOCCER_VOICES.get(key) or {})
+            if not v:
+                ch["voice"] = None
+                continue
+            if v.get("voice") in used:
+                for cand in _SOCCER_VOICE_POOL:
+                    if cand not in used:
+                        v["voice"] = cand
+                        break
+            used.add(v.get("voice"))
+            ch["voice"] = v
+
+
+def _soccer_ctx(match):
+    ta, tb = match["team_a"], match["team_b"]
+    winner, loser = match["winner"], match["loser"]
+    score, comp = match["score"], match["competition"]
+    if winner:
+        result_line = f"{winner} beat {loser}" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+        result_short = f"{winner} {score} {loser}" if score else f"{winner} beat {loser}"
+    else:
+        result_line = f"{ta} and {tb} drew" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+        result_short = f"{ta} {score} {tb}" if score else f"{ta} drew with {tb}"
+    big_small = match["match_type"] == "big_small"
+    big_big = match["match_type"] == "big_big"
+    if big_small:
+        fav, dog = match["big_team"], match["small_team"]
+    else:
+        fav, dog = (winner or ta), (loser or tb)
+    cast_a, cast_b = _soccer_cast(ta, "a"), _soccer_cast(tb, "b")
+    _soccer_make_unique(cast_a, cast_b)
+    fav_cast = cast_a if fav == ta else cast_b
+    dog_cast = cast_a if dog == ta else cast_b
+    big_cast = cast_a if match["big_team"] == ta else cast_b
+    small_cast = cast_a if match["small_team"] == ta else cast_b
+    draw = not winner
+    fav_won = bool(winner and fav == winner)
+    fav_lost = bool(loser and fav == loser)
+    return {
+        "raw": match["raw"], "team_a": ta, "team_b": tb, "score": score, "comp": comp,
+        "comp_phrase": f" in the {comp}" if comp else "", "score_phrase": f" {score}" if score else "",
+        "winner": winner, "loser": loser, "result_line": result_line, "result_short": result_short,
+        "draw": draw, "big_small": big_small, "big_big": big_big, "match_type": match["match_type"],
+        "fav": fav, "dog": dog, "fav_won": fav_won, "fav_lost": fav_lost,
+        "big_team": match["big_team"], "small_team": match["small_team"],
+        "fav_star": fav_cast["star"], "fav_star2": fav_cast["star2"], "fav_coach": fav_cast["coach"], "fav_fan": fav_cast["fan"],
+        "dog_star": dog_cast["star"], "dog_star2": dog_cast["star2"], "dog_coach": dog_cast["coach"], "dog_fan": dog_cast["fan"],
+        "big_star": big_cast["star"], "big_coach": big_cast["coach"], "big_fan": big_cast["fan"],
+        "small_star": small_cast["star"], "small_coach": small_cast["coach"], "small_fan": small_cast["fan"],
+        "big_won": big_small and fav_won, "big_lost": big_small and fav_lost, "big_drew": big_small and draw,
+        "underdog_won": big_small and fav_lost, "underdog_drew": big_small and draw,
+    }
+
+
+def _soccer_locker(c):
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    if c["draw"]:
+        fav_line = f"{fs['name']} looked at the scoreboard and said: A draw? I wanted a winner, not a group hug!"
+        dog_line = f"{ds['name']} laughed and said: A draw against {fav}? That feels like a trophy!"
+        fan_line = f"{c['dog_fan']['name']} shouted: We held {fav}! Somebody frame this scoreboard!"
+    elif c["fav_won"]:
+        fav_line = f"{fs['name']} shouted: {c['result_short']}! Did anybody really doubt us?"
+        dog_line = f"{ds['name']} said: We lost to {fav}, but at least we made them sweat for it!"
+        fan_line = f"{c['dog_fan']['name']} said: We lost, but I got a selfie with {fs['name']}. Best day ever!"
+    else:
+        fav_line = f"{fs['name']} stared at the scoreboard and said: {c['result_short']}? Somebody check that scoreboard twice!"
+        dog_line = f"{ds['name']} shouted: {c['result_short']}! I am never washing this jersey again!"
+        fan_line = f"{c['dog_fan']['name']} shouted: We beat {fav}! I am calling my grandmother right now!"
+    return [
+        _soccer_scene(f"wide shot of a packed modern football stadium at night, giant glowing scoreboard showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action sports photo", f"Stop everything! {c['result_line']}. Nobody predicted this script.", "the camera pans across the roaring crowd while the scoreboard glows", None),
+        _soccer_scene(f"{fs['look']} sitting on a bench in a bright locker room, holding his head or cheering, teammates in the same kit around him, photorealistic live-action photo", fav_line, "the star jumps up from the bench and points at the scoreboard while teammates react behind him", fs["voice"]),
+        _soccer_scene(f"{fc['look']} standing in the locker room with a clipboard, pointing at the players, photorealistic live-action photo", f"{fc['name']} walked in and said: {c['result_short']}. Now somebody explain the first half to me.", "the coach taps the clipboard and looks around while the players try not to laugh", fc["voice"]),
+        _soccer_scene(f"{ds['look']} standing in a locker room in the same kit, arms crossed or celebrating, teammates behind him, photorealistic live-action photo", dog_line, "the other star throws his arms up and spins toward the camera while teammates clap", ds["voice"]),
+        _soccer_scene(f"{dc['look']} standing in the locker room holding a water bottle, funny serious face, photorealistic live-action photo", f"{dc['name']} said: We had a plan. The plan was to score more goals than the other team. It did not work.", "the coach takes a slow sip of water and stares at the camera while players laugh", dc["voice"]),
+        _soccer_scene(f"{c['dog_fan']['look']} standing outside the stadium holding a scarf above his head, real human fans celebrating or complaining behind him, photorealistic live-action photo", fan_line, "the fan waves the scarf wildly and jumps while other fans cheer around him", c["dog_fan"]["voice"]),
+        _soccer_scene(f"wide shot of a bright football stadium tunnel with real human players and staff walking past, glowing scoreboard in the distance, photorealistic live-action photo", f"The result is official: {c['result_line']}. No replays can change it now.", "players walk past the camera while the scoreboard glows in the distance", None),
+        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a stadium tunnel, both smiling or arguing, photorealistic live-action photo", f"{fs['name']} pointed at {ds['name']} and said: Enjoy the flight home. {ds['name']} replied: Enjoy your highlight reel.", "the two stars point at each other and laugh while staff walk past behind them", fs["voice"]),
+        _soccer_scene(f"{dc['look']} holding a pizza box or a small trophy in a locker room, players in the background laughing, photorealistic live-action photo", f"{dc['name']} opened a pizza box and said: Forget the tactics. Who ordered the pepperoni?", "the coach opens the pizza box and the whole locker room leans in while the camera zooms closer", dc["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright locker room pointing at the camera, photorealistic live-action photo", f"Did {c['winner'] or c['team_a']} deserve it, or was {c['loser'] or c['team_b']} robbed? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the lights flash behind them", fs["voice"]),
+    ]
+
+
+def _soccer_press(c):
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    if c["draw"]:
+        fc_line = f"{fc['name']} said: A draw is like a cold pizza. Nobody is happy, but everybody eats it."
+        dc_line = f"{dc['name']} said: We held {fav}. I am putting this result on my business card."
+        fs_line = f"{fs['name']} said: We had chances. I had chances. The post is now my enemy."
+        ds_line = f"{ds['name']} said: {c['result_short']}. Read it again. Slowly."
+    elif c["fav_won"]:
+        fc_line = f"{fc['name']} said: {c['result_short']}. We were calm, professional, and only panicked a little."
+        dc_line = f"{dc['name']} said: We lost to {fav}, but our bus had air conditioning. Small wins."
+        fs_line = f"{fs['name']} said: I told the lads we would win. Then I hid behind the goalkeeper until we did."
+        ds_line = f"{ds['name']} said: We gave everything. They gave everything plus a better bench."
+    else:
+        fc_line = f"{fc['name']} said: {c['result_short']}. I have already asked the referee to check the scoreboard."
+        dc_line = f"{dc['name']} said: We beat {fav}! I am not dreaming. Somebody pinch the referee."
+        fs_line = f"{fs['name']} said: We lost to {dog}? I thought this was a friendly. Nobody told me."
+        ds_line = f"{ds['name']} said: {c['result_short']}. I will be signing autographs until midnight."
+    return [
+        _soccer_scene(f"wide shot of a bright football press conference room with a table and microphones, real human reporters sitting in front, cameras flashing, photorealistic live-action photo", f"Press conference time! {c['result_line']}. Let us hear the excuses.", "the camera pans across the flashing cameras and the empty chairs", None),
+        _soccer_scene(f"{fc['look']} sitting at a press conference table with microphones, funny serious face, photorealistic live-action photo", fc_line, "the coach leans into the microphone and taps it twice while reporters laugh", fc["voice"]),
+        _soccer_scene(f"{dc['look']} sitting at the same press table with microphones, smiling or shocked, photorealistic live-action photo", dc_line, "the other coach adjusts his tie and points at the microphone", dc["voice"]),
+        _soccer_scene(f"{fs['look']} sitting at a press table with a microphone, smiling or holding his head, photorealistic live-action photo", fs_line, "the star leans back in his chair and shrugs at the reporters", fs["voice"]),
+        _soccer_scene(f"{ds['look']} sitting at a press table with a microphone, laughing or serious, photorealistic live-action photo", ds_line, "the other star nods slowly and taps the table while cameras flash", ds["voice"]),
+        _soccer_scene(f"a real human reporter in a suit holding a microphone and a notebook in the press room, raising a hand, photorealistic live-action photo", f"One reporter raised a hand and asked: {c['team_a']} versus {c['team_b']} finished {c['score'] or 'with a result'}. What happened to the tactics?", "the reporter stands up and pushes the microphone toward the coaches", None),
+        _soccer_scene(f"{fc['look']} leaning toward the microphone and pointing at a tactics board, photorealistic live-action photo", f"{fc['name']} said: The tactics were fine. The ball just refused to listen to me.", "the coach points at the tactics board and draws a big circle around the goal", fc["voice"]),
+        _soccer_scene(f"{dc['look']} holding up a piece of paper and smiling at the press table, photorealistic live-action photo", f"{dc['name']} said: I wrote the score on my team sheet before the match. I just wrote it in invisible ink.", "the coach holds up the blank paper and turns it around for the cameras", dc["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} sitting next to each other at the press table, both laughing, microphones in front, photorealistic live-action photo", f"{fs['name']} whispered to {ds['name']}: Next time, let us just play rock paper scissors.", "the two stars lean together and laugh while the cameras keep flashing", fs["voice"]),
+        _soccer_scene(f"{fc['look']} and {dc['look']} standing together at the press table pointing at the camera, photorealistic live-action photo", f"Who was right about {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football comedy!", "both coaches point at the camera while the reporters clap and laugh", fc["voice"]),
+    ]
+
+
+def _soccer_fan(c):
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    if c["draw"]:
+        fav_fan_line = f"{c['fav_fan']['name']} said: A draw with {dog}? I came here to celebrate, not to share points!"
+        dog_fan_line = f"{c['dog_fan']['name']} said: We held {fav}! I am buying a lottery ticket tonight!"
+    elif c["fav_won"]:
+        fav_fan_line = f"{c['fav_fan']['name']} said: {c['result_short']}! I knew it. I absolutely knew it after the first goal."
+        dog_fan_line = f"{c['dog_fan']['name']} said: We lost to {fav}, but the hot dogs were amazing. Ten out of ten."
+    else:
+        fav_fan_line = f"{c['fav_fan']['name']} said: {c['result_short']}? I am turning off my phone and moving to the countryside."
+        dog_fan_line = f"{c['dog_fan']['name']} said: We beat {fav}! Somebody tell my boss I am not coming in tomorrow!"
+    return [
+        _soccer_scene(f"busy real human city street outside a football stadium after a match, fans in {c['team_a']} and {c['team_b']} scarves walking and talking, evening lights, photorealistic live-action photo", f"Outside the stadium, everyone is talking about one result: {c['result_line']}.", "the camera moves through the crowd while fans wave scarves and cheer", None),
+        _soccer_scene(f"{c['fav_fan']['look']} standing on a busy street holding a scarf and a phone, talking to the camera, fans behind, photorealistic live-action photo", fav_fan_line, "the fan waves the scarf and points at the phone screen while friends laugh", c["fav_fan"]["voice"]),
+        _soccer_scene(f"{c['dog_fan']['look']} standing on the same street holding a scarf and a drink, smiling or complaining, photorealistic live-action photo", dog_fan_line, "the other fan raises the drink and laughs while fans around him cheer", c["dog_fan"]["voice"]),
+        _soccer_scene(f"{fs['look']} walking past real human fans on a stadium street, fans reaching out and cheering, photorealistic live-action photo", f"{fs['name']} walked past and said: {c['result_short']}. Keep the noise down, I am trying to look humble.", "the star waves at the fans and tries to keep a straight face while they cheer", fs["voice"]),
+        _soccer_scene(f"{ds['look']} walking past real human fans on a stadium street, smiling and pointing at them, photorealistic live-action photo", f"{ds['name']} shouted back: {c['result_short']}! Remember this day forever!", "the other star points at the fans and pumps his fist while they jump", ds["voice"]),
+        _soccer_scene(f"{fc['look']} standing near a team bus outside the stadium talking to fans, photorealistic live-action photo", f"{fc['name']} told the fans: We will watch the video, fix the mistakes, and pretend this never happened.", "the coach nods at the fans and quickly steps onto the team bus", fc["voice"]),
+        _soccer_scene(f"{dc['look']} standing near the other team bus waving at fans, photorealistic live-action photo", f"{dc['name']} told the fans: {c['result_short']}. I am framing the team sheet and hanging it in my kitchen.", "the other coach waves both hands and laughs while fans cheer", dc["voice"]),
+        _soccer_scene(f"{c['fav_fan']['look']} and {c['dog_fan']['look']} arguing and laughing on a busy street, pointing at each other, photorealistic live-action photo", f"{c['dog_fan']['name']} pointed at {c['fav_fan']['name']} and said: Scoreboard! {c['fav_fan']['name']} replied: Enjoy it before the next match.", "the two fans point at each other and laugh while people walk past", c["dog_fan"]["voice"]),
+        _soccer_scene(f"wide shot of a glowing football stadium at night with real human fans leaving and celebrating outside, photorealistic live-action photo", f"One more time for the people at home: {c['result_line']}. That is the official result.", "the camera rises above the crowd while the stadium lights shine", None),
+        _soccer_scene(f"{c['fav_fan']['look']} and {c['dog_fan']['look']} standing together pointing at the camera, photorealistic live-action photo", f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football fun!", "both fans point at the camera and laugh while the stadium glows behind them", c["fav_fan"]["voice"]),
+    ]
+
+
+def _soccer_commentary(c):
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    if c["draw"]:
+        fs_line = f"{fs['name']} said: A draw? I wanted three points, not a friendship bracelet."
+        ds_line = f"{ds['name']} said: We held {fav}! Somebody give the goalkeeper a medal and a cake."
+        fc_line = f"{fc['name']} said: We dominated the game. The scoreboard did not watch the same match."
+        dc_line = f"{dc['name']} said: A point against {fav}? I will take it and run."
+    elif c["fav_won"]:
+        fs_line = f"{fs['name']} said: {c['result_short']}. We made it look easy, right until the last ten minutes."
+        ds_line = f"{ds['name']} said: We lost to {fav}, but I won the race to the dressing room."
+        fc_line = f"{fc['name']} said: The players followed the plan. The plan was mostly pass to {fs['name']}."
+        dc_line = f"{dc['name']} said: We gave {fav} a scare. A small scare. A very polite scare."
+    else:
+        fs_line = f"{fs['name']} said: {c['result_short']}? I am going to need a very long nap."
+        ds_line = f"{ds['name']} said: {c['result_short']}! I have waited my whole life for this scoreline."
+        fc_line = f"{fc['name']} said: We lost to {dog}. I have already called a meeting about calling a meeting."
+        dc_line = f"{dc['name']} said: We beat {fav}! Somebody check if the stadium is still standing."
+    return [
+        _soccer_scene(f"wide shot of a bright football TV studio with a big glowing screen showing {c['team_a']} versus {c['team_b']}, real human pundits at a desk, photorealistic live-action photo", f"Welcome to the football show! Today's big result: {c['result_line']}.", "the camera sweeps across the studio desk while the big screen glows", None),
+        _soccer_scene(f"close-up of a glowing football tactics screen with {c['team_a']} and {c['team_b']} badges and a bright scoreboard, studio lights, photorealistic live-action photo", f"{c['result_short']}! Say it again for the fans in the back. {c['result_line']}!", "the screen flashes and the camera zooms in on the scoreboard", None),
+        _soccer_scene(f"{fs['look']} sitting in a bright locker room or studio, reacting to the result, photorealistic live-action photo", fs_line, "the star shakes his head and laughs while pointing at the screen", fs["voice"]),
+        _soccer_scene(f"{ds['look']} sitting in a bright locker room or studio, reacting to the result, photorealistic live-action photo", ds_line, "the other star claps his hands and points at the camera", ds["voice"]),
+        _soccer_scene(f"{fc['look']} standing in front of a tactics board in a locker room, photorealistic live-action photo", fc_line, "the coach taps the tactics board and shrugs at the camera", fc["voice"]),
+        _soccer_scene(f"{dc['look']} standing in front of a tactics board in a locker room, photorealistic live-action photo", dc_line, "the other coach draws a big smiley face on the tactics board", dc["voice"]),
+        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium holding a scarf above his head, photorealistic live-action photo", f"{c['small_fan']['name']} said: {c['result_short']}. I am never taking this scarf off again!", "the fan spins the scarf above his head and jumps while friends cheer", c["small_fan"]["voice"]),
+        _soccer_scene(f"close-up of a glowing scoreboard in a football studio showing {c['team_a']} versus {c['team_b']}, studio lights, photorealistic live-action photo", f"Here is the only stat that matters today: {c['result_line']}. Everything else is just noise.", "the camera zooms slowly into the glowing scoreboard", None),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a bright studio pointing at the camera, photorealistic live-action photo", f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Enjoy it while it lasts.", "the two stars point at each other and laugh while the studio lights flash", fs["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing in front of a big glowing screen pointing at the camera, photorealistic live-action photo", f"Who was the best player in {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football comedy!", "both stars point at the camera and grin while the screen glows behind them", ds["voice"]),
+    ]
+
+
+def _soccer_tunnel(c):
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    if c["draw"]:
+        fs_line = f"{fs['name']} said: A draw? I wanted a winner, not a handshake club."
+        ds_line = f"{ds['name']} said: We held {fav}! I am going to tell this story at every birthday party."
+        fc_line = f"{fc['name']} said: We had chances. The goal was shy today."
+        dc_line = f"{dc['name']} said: A point against {fav}? I will take it and frame it."
+    elif c["fav_won"]:
+        fs_line = f"{fs['name']} said: {c['result_short']}. We were brilliant, obviously."
+        ds_line = f"{ds['name']} said: We lost to {fav}, but I got their shirt after the match."
+        fc_line = f"{fc['name']} said: {c['result_short']}. Now nobody touch the tactics board."
+        dc_line = f"{dc['name']} said: We lost, but the bus is air conditioned. Small wins."
+    else:
+        fs_line = f"{fs['name']} said: {c['result_short']}? I am going to need a very long nap."
+        ds_line = f"{ds['name']} said: {c['result_short']}! I am never washing this jersey again!"
+        fc_line = f"{fc['name']} said: We lost to {dog}. I have already called a meeting about calling a meeting."
+        dc_line = f"{dc['name']} said: We beat {fav}! Somebody check if the stadium is still standing."
+    return [
+        _soccer_scene(f"wide shot of a bright football stadium tunnel with real human players and staff walking toward the pitch, glowing lights, photorealistic live-action photo", f"In the tunnel after the match, one result is on every phone: {c['result_line']}.", "the camera follows players walking down the tunnel while staff check their phones", None),
+        _soccer_scene(f"{fs['look']} walking down a bright stadium tunnel, smiling or shocked, teammates behind him, photorealistic live-action photo", fs_line, "the star stops in the tunnel and turns to the camera while teammates walk past", fs["voice"]),
+        _soccer_scene(f"{ds['look']} walking down a bright stadium tunnel, smiling or shocked, teammates behind him, photorealistic live-action photo", ds_line, "the other star stops and points at the camera while teammates laugh", ds["voice"]),
+        _soccer_scene(f"{fc['look']} walking down a stadium tunnel holding a clipboard, photorealistic live-action photo", fc_line, "the coach taps the clipboard against his hand and keeps walking", fc["voice"]),
+        _soccer_scene(f"{dc['look']} walking down a stadium tunnel holding a water bottle, photorealistic live-action photo", dc_line, "the other coach takes a sip and nods at the camera", dc["voice"]),
+        _soccer_scene(f"{c['small_fan']['look']} standing outside the stadium tunnel holding a scarf, photorealistic live-action photo", f"{c['small_fan']['name']} shouted: {c['result_short']}! I am never taking this scarf off again!", "the fan spins the scarf above his head while friends cheer", c["small_fan"]["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} facing each other in a bright stadium tunnel, both smiling, photorealistic live-action photo", f"{fs['name']} said: {c['result_short']}. {ds['name']} said: Next time, we bring a better referee.", "the two stars point at each other and laugh while staff walk past", fs["voice"]),
+        _soccer_scene(f"wide shot of a glowing football stadium scoreboard at night showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, photorealistic live-action photo", f"The official result: {c['result_line']}. That one goes straight into the history books.", "the camera pans from the scoreboard down to the cheering crowd", None),
+        _soccer_scene(f"{dc['look']} holding a pizza box in a stadium tunnel, players in the background laughing, photorealistic live-action photo", f"{dc['name']} opened a pizza box and said: Forget the tactics. Who ordered the pepperoni?", "the coach opens the pizza box and the players crowd around him", dc["voice"]),
+        _soccer_scene(f"{fs['look']} and {ds['look']} standing together in a stadium tunnel pointing at the camera, photorealistic live-action photo", f"Did {c['winner'] or c['team_a']} deserve it, or was {c['loser'] or c['team_b']} robbed? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the tunnel lights shine", fs["voice"]),
+    ]
+
+
+def build_soccer_story(style, idea, variant=0):
+    """Build a funny 10-scene skit from a real match result, with a voice for each player."""
+    match = parse_soccer_match(idea)
+    if not match:
+        return None
+    c = _soccer_ctx(match)
+    builders = (_soccer_locker, _soccer_press, _soccer_fan, _soccer_commentary, _soccer_tunnel)
+    idx = abs(int(variant or 0)) % len(builders)
+    return builders[idx](c)
+
+
 SOCCER_CHAOS_1 = [
     {"image": "Kylian Mbappe, a real human football star with short dark hair wearing a white Real Madrid jersey number 9, and Vinicius Junior, a real human football star with short dark curly hair wearing a white Real Madrid jersey number 7, hugging and laughing in a bright Real Madrid locker room with white jerseys hanging behind them, photorealistic live-action photo",
      "line": "{Idea}. Champions League matchday was absolute chaos! Look who is finally back together.",
@@ -1269,7 +1882,8 @@ STYLE_PATCH = {
         ],
     },
     "soccer": {
-        "label": "Champions League chaos comedy (real humans)",
+        "label": "Real match football comedy (real humans, character voices)",
+        "story_builder": build_soccer_story,
         "stories": [SOCCER_CHAOS_1, SOCCER_CHAOS_2, SOCCER_CHAOS_3, SOCCER_CHAOS_4, SOCCER_CHAOS_5],
         "captions": {"size": 50, "chars": 42},
         "music": "epic",
@@ -1288,8 +1902,8 @@ STYLE_PATCH = {
             "No text overlays, no watermarks."
         ),
         "title": "{Idea} 😂🔥 #soccer #football #shorts",
-        "description": "{idea}\n\nChampions League chaos! More AI football comedy every day ⚽😂\nWhich moment was the craziest? Tell us in the comments!\n#soccer #football #championsleague #shorts #ai",
-        "tags": ["soccer", "football", "champions league", "football comedy", "mbappe", "haaland", "shorts"],
+        "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\n#soccer #football #footballcomedy #shorts #ai",
+        "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },
     "trending": {
         "label": "Daily trending topic (long viral explainers, real humans)",

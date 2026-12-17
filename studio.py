@@ -482,60 +482,147 @@ SOCCER_NEWS_RSS = (
     "https://www.theguardian.com/football/rss",
     "https://feeds.bbci.co.uk/sport/football/rss.xml",
     "https://www.espn.com/espn/rss/soccer/news",
+    "https://www.skysports.com/rss/11095",
 )
-SOCCER_CLUB_MAP = (
-    ("Manchester City", 0, ("manchester city", "man city")),
-    ("Real Madrid", 1, ("real madrid",)),
-    ("Inter", 2, ("inter milan", "inter")),
-    ("Bayern Munich", 3, ("bayern munich", "bayern")),
-    ("PSG", 4, ("paris saint-germain", "psg")),
+SOCCER_CLUB_MAP = tuple(
+    (club["name"], idx, club["aliases"])
+    for idx, club in enumerate(studio_content.SOCCER_CLUBS)
 )
-SOCCER_RESULT_RE = re.compile(
-    r"^(routs?|beats?|defeats?|thrashes?|stuns?|edges?|sees?\s+off|sinks?|hammers?|crushes?|"
-    r"draws?|held|loses?\s+to|beaten\s+by|falls?\s+to|slips?\s+to|shocks?|wins?)\s+(.+)",
-    re.I,
+SOCCER_SKIP_WORDS = (
+    "women", "women's", "uwcl", "wcl", "lyonnes", "yohannes", "u21", "u19", "u17", "u20", "u23",
+    "youth", "academy", "reserves", "girls", "friendly", "friendlies", "preview", "how to watch",
+    "live stream", "live blog", "odds", "prediction", "picks", "betting", "tickets", "gossip",
+    "transfer", "stadium", "owner", "appoint", "sack", "injury", "award", "grades", "rankings",
+    "power rankings", "report card", "talking points", "takeaways", "what we learned", "things we learned",
+    "highlights", "podcast", "interview", "quiz", "crossword", "fantasy", "world cup", "afcon", "fifa",
+    "uefa", "ballon", "puskas", "golden boot", "charity", "horse racing", "leaked", "mascot", "sprinkler",
+    "can beat", "could beat", "will beat", "would beat", "to beat", "mindset", "holding", "not surprised",
+    "issues", "says", "said", "claims", "admits", "wants", "target", "ahead", "career goals", "reaches",
+    "reaction", "ratings", "verdict", "analysis", "opinion", "column", "exclusive", "interview", "quiz",
+    "tips", "best bets", "parlay", "spread", "moneyline", "favorites", "underdogs", "expert", "simulation",
+    "projection", "ranking", "report card", "confirmed", "lineup", "line-up", "starting xi", "squad",
+    "fitness", "suspension", "red card", "referee", "controversy", "apology", "statement", "fine",
+    "charge", "investigation", "trial", "court", "police", "arrest", "jail", "prison", "death", "dies",
+    "hospital", "health", "cancer", "surgery", "illness", "injured", "out for", "ruled out", "doubt",
+    "doubtful", "return", "returns", "debut", "farewell", "retire", "retirement", "contract", "extension",
+    "sign", "signs", "signed", "signing", "loan", "fee", "bid", "offer", "move", "moves", "exit",
+    "leave", "leaves", "join", "joins", "appoint", "appointed", "sack", "sacked", "fire", "fired",
+    "dismiss", "dismissed", "manager", "coach", "head coach", "boss", "owner", "takeover", "sale", "sold",
+    "buy", "buys", "plan", "plans", "build", "capacity", "ticket", "tickets", "price", "prices", "tv",
+    "broadcast", "streaming", "channel", "kick-off", "kickoff", "date", "fixture", "fixtures", "schedule",
+    "calendar", "draw made", "qualify", "qualification", "qualified",
+    "europe", "european", "relegation", "promotion", "race", "standings", "points", "goal difference",
+    "form", "stats", "statistics", "record", "records", "history", "award", "awards", "prize", "trophy",
+    "semis", "semi-final", "semifinal", "quarter-final", "quarterfinal", "last 16", "last 32",
+    "group", "group stage", "league phase", "play-off", "playoff", "play-offs", "playoffs", "barrage",
+    "replay", "extra time", "penalties", "shootout", "aggregate", "first leg", "second leg",
+    "return leg", "matchday", "gameweek", "weekend", "boxing day", "festive", "christmas", "new year",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+    "november", "december", "today", "tonight", "yesterday", "tomorrow", "sunday", "monday", "tuesday",
+    "wednesday", "thursday", "friday", "saturday", "latest", "breaking", "update", "updates", "claim",
+    "rumour", "rumor", "deadline", "summer", "winter", "pre-season", "preseason", "tour", "tournament",
+    "euro", "euros", "copa", "asian cup", "gold cup", "nations league", "olympic", "olympics", "ladies",
+    "girls", "b team", "under-21", "under-19", "under-17", "under-20", "under-23", "concacaf", "conmebol",
+    "afc", "caf", "ofc", "club world cup", "intercontinental", "super cup", "community shield", "shield",
+    "foundation", "campaign", "initiative", "ceremony", "ballon d'or", "golden glove",
+    "player of the month", "manager of the month", "team of the year", "team of the week", "takeaways",
+    "things we learned", "what we learned", "match report", "as it happened", "live updates", "team news",
+    "first", "last", "back",
+)
+SOCCER_BAD_OPPONENT_WORDS = (
+    "league", "cup", "final", "semi", "title", "table", "europe", "playoff", "play-off", "award",
+    "trophy", "season", "window", "stadium", "manager", "coach", "contract", "transfer", "injury", "news",
+    "report", "gossip", "prediction", "odds", "stream", "tv", "tickets", "fixture", "world cup", "afcon",
+    "fifa", "uefa", "women", "youth", "academy", "reserves", "grades", "rankings", "ratings", "highlights",
+    "video", "watch", "preview", "live", "draw", "qualify", "relegation", "promotion", "appoint", "sack",
 )
 _SOCCER_NEWS_CACHE = {"date": "", "items": []}
 
 
 def _extract_soccer_topic(title):
-    """Turn a football news headline into a short match topic for our big clubs.
-    Returns (idea, club_index, result) or None."""
+    """Turn a real football match headline into an accurate match idea.
+    Returns (idea, club_index, result) or None. Only real match results pass."""
     text = " ".join(str(title).split())
     low = text.lower()
-    for canonical, idx, aliases in SOCCER_CLUB_MAP:
-        for alias in aliases:
-            pos = low.find(alias)
-            if pos < 0:
-                continue
-            before = low[pos - 1] if pos > 0 else " "
-            after_pos = pos + len(alias)
-            after_ch = low[after_pos] if after_pos < len(low) else " "
-            if before.isalnum() or after_ch.isalnum():
-                continue
-            tail = text[after_pos:].strip()
-            m = SOCCER_RESULT_RE.match(tail)
-            if not m:
-                continue
-            verb = m.group(1).lower()
-            rest = m.group(2)
-            rest = re.split(r"\s+(?:to|in|as|after|and|at|with|on|for)\s+|[,;:.–—]", rest, maxsplit=1)[0]
-            rest = re.sub(r"^(?:\d+-man|ten-man|nine-man)\s+", "", rest.strip(), flags=re.I)
-            opponent = " ".join(rest.split()[:3]).strip(" '\"")
-            if len(opponent) < 2:
-                continue
-            if verb.startswith(("draw", "held")):
-                result = "draw"
-            elif verb.startswith(("lose", "beaten", "fall", "slip")):
-                result = "loss"
+    if any(w in low for w in SOCCER_SKIP_WORDS):
+        return None
+    clubs = studio_content._soccer_find_clubs(text)
+    if not clubs:
+        return None
+    team_a = clubs[0][2]
+    team_b = clubs[1][2] if len(clubs) > 1 else ""
+    tail = text[clubs[0][1]:]
+    vm = studio_content.SOCCER_VERB_RE.search(tail)
+    verb = vm.group(1).lower() if vm else ""
+    score = ""
+    sm = re.search(r"(?<!\d)(\d{1,2})\s*[-–—]\s*(\d{1,2})(?!\d)", text)
+    if sm and int(sm.group(1)) <= 9 and int(sm.group(2)) <= 9:
+        score = f"{int(sm.group(1))}-{int(sm.group(2))}"
+    after_verb = tail[vm.end():].strip().lower() if vm else ""
+    if not team_b:
+        if not vm:
+            return None
+        rest = tail[vm.end():].strip(" :,-–—")
+        rest = re.split(r"\s+(?:to|in|as|after|and|at|with|on|for|from|into|vs\.?|against)\s+|[,;:.–—]", rest, maxsplit=1)[0]
+        rest = re.sub(r"^\d{1,2}\s*[-–—]\s*\d{1,2}\s*", "", rest)
+        rest = re.sub(r"^(?:the\s+)", "", rest, flags=re.I).strip(" '\"")
+        lead_bad = ("at ", "by ", "in ", "on ", "to ", "from ", "as ", "with ", "for ", "and ", "but ",
+                    "or ", "is ", "it ", "the ", "a ", "an ", "vs ", "against ", "after ", "before ",
+                    "over ", "under ", "into ", "out ", "off ", "up ", "down ")
+        if (not rest or len(rest.split()) > 4 or re.search(r"[0-9?]", rest)
+                or rest.lower().startswith(lead_bad)
+                or any(w in rest.lower() for w in SOCCER_BAD_OPPONENT_WORDS)):
+            return None
+        team_b = rest
+    if not team_b or team_b.lower() == team_a.lower():
+        return None
+    loss_words = ("lose", "loses", "lost", "beaten by", "fall to", "falls to", "fell to", "slip to",
+                  "slips to", "slipped to", "defeated by", "stunned by", "upset by", "downed by")
+    draw_words = ("draw", "draws", "drew", "held", "hold", "holds")
+    winner = loser = ""
+    defeat_by = verb in ("defeat", "defeats") and after_verb.startswith(("by ", "at ", "against "))
+    if defeat_by or verb in loss_words or any(w in verb for w in ("lose", "beaten", "fall", "slip", "defeated", "stunned", "upset", "downed")):
+        winner, loser = team_b, team_a
+    elif verb in draw_words or any(w in verb for w in ("draw", "drew", "held", "hold")):
+        winner = loser = ""
+    elif verb:
+        winner, loser = team_a, team_b
+    elif score:
+        a, b = map(int, score.split("-"))
+        if a > b:
+            winner, loser = team_a, team_b
+        elif b > a:
+            winner, loser = team_b, team_a
+    else:
+        return None
+    if score:
+        a, b = map(int, score.split("-"))
+        if winner and loser:
+            if a == b:
+                score = ""
+            elif winner == team_b:
+                score = f"{b}-{a}"
             else:
-                result = "win"
-            return f"{canonical} {verb} {opponent}", idx, result
-    return None
+                score = f"{a}-{b}"
+        elif not winner and a != b:
+            winner, loser = (team_a, team_b) if a > b else (team_b, team_a)
+            score = f"{max(a, b)}-{min(a, b)}"
+    comp = ""
+    for name, aliases in studio_content.SOCCER_COMPETITIONS:
+        if any(a in low for a in aliases):
+            comp = name
+            break
+    if winner:
+        idea = f"{winner} beat {loser}" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+    else:
+        idea = f"{team_a} draw {team_b}" + (f" {score}" if score else "") + (f" in the {comp}" if comp else "")
+    result = "draw" if not winner else ("win" if winner == team_a else "loss")
+    idx = next((i for i, c in enumerate(studio_content.SOCCER_CLUBS) if c["name"] == team_a), 0)
+    return idea, idx, result
 
 
-def fetch_soccer_topics(limit=8, timeout=20):
-    """Today's European football headlines from free RSS feeds (no key)."""
+def fetch_soccer_topics(limit=12, timeout=20):
+    """Today's real football match results from free RSS feeds (no key)."""
     import xml.etree.ElementTree as ET
     out = []
     seen = set()
@@ -578,9 +665,13 @@ def next_idea(cfg, style_name):
         return left[0], False, "custom"
     if style_name == "soccer":
         used_set = set(load_studio_state()["used"].get(style_name, []))
-        for idea, _club, _result in soccer_news_topics():
-            if idea not in used_set:
-                return idea, False, "soccer_news"
+        topics = soccer_news_topics()
+        if topics:
+            for idea, _club, _result in topics:
+                if idea not in used_set:
+                    return idea, False, "soccer_news"
+            # All of today's real results were used: start a fresh cycle with real matches.
+            return topics[0][0], True, "soccer_news"
     if style_name == "trending":
         used_set = set(load_studio_state()["used"].get(style_name, []))
         fresh = [t for t in trending_topics(cfg, used_set) if t not in used_set]
@@ -773,18 +864,6 @@ def _story_variant(cfg, style_name, slot, idea):
             (2, ("invisible", "visible", "seen")),
             (3, ("green",)),
             (4, ("robot", "machine")),
-        ):
-            if any(w in low for w in words):
-                return idx
-    if style_name == "soccer":
-        low = str(idea).lower()
-        # Prefer a skit that features the club in the headline; otherwise
-        # rotate through all skits by slot/day so every video feels fresh.
-        for idx, words in (
-            (0, ("real madrid", "mbappe", "bellingham")),
-            (1, ("manchester city", "man city", "haaland", "foden")),
-            (2, ("psg", "paris", "dembele", "barcola")),
-            (2, ("barcelona", "barca", "yamal", "raphinha", "pedri")),
         ):
             if any(w in low for w in words):
                 return idx

@@ -843,7 +843,7 @@ def build_story(style, idea, variant=0):
             move = str(scene.get("move") or "").format(**ctx)
         except (KeyError, ValueError, IndexError) as e:
             raise channel.ChannelError(f"custom_style story scene {i + 1} has a bad placeholder: {e}")
-        out.append({"image": image, "line": line, "move": move})
+        out.append({"image": image, "line": line, "move": move, "voice": scene.get("voice")})
     return out
 
 
@@ -1583,6 +1583,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             lines = [s["line"] for s in story]
             descriptions = [s["image"] for s in story]
             moves = [s.get("move", "") for s in story]
+            scene_voices = [s.get("voice") for s in story]
         else:
             moves = []
             lines = make_script(cfg, style, idea)
@@ -1595,16 +1596,22 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     raise channel.ChannelError(f"custom_style scenes has a bad placeholder: {e}")
             descriptions = scenes if scenes else [l[:140] for l in lines]
             moves = [""] * len(descriptions)
+            scene_voices = [None] * len(lines)
         n_scenes = len(descriptions)
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
         channel.log(f"Narrator: {voice} ({edge_rate}, {edge_pitch}); music: {style.get('music') or 'none'}")
 
         wav = work / "voice.wav"
 
-        def speak(text, part):
-            if is_edge_voice(voice):
+        def speak(text, part, voice_cfg=None):
+            v, r, p = voice, edge_rate, edge_pitch
+            if isinstance(voice_cfg, dict):
+                v = str(voice_cfg.get("voice") or v)
+                r = str(voice_cfg.get("edge_rate") or r)
+                p = str(voice_cfg.get("edge_pitch") or p)
+            if is_edge_voice(v):
                 try:
-                    edge_voice(text, part, voice, edge_rate, edge_pitch, ffmpeg)
+                    edge_voice(text, part, v, r, p, ffmpeg)
                     return
                 except channel.ChannelError as e:
                     channel.log(f"Online voice failed ({e}); using the Mac voice.")
@@ -1618,7 +1625,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             durations = []
             for i, line in enumerate(lines):
                 part = work / f"voice{i + 1}.wav"
-                speak(line, part)
+                vc = scene_voices[i] if i < len(scene_voices) else None
+                speak(line, part, vc)
                 gap_i = pause if i < len(lines) - 1 else tail
                 parts.append(part)
                 gaps.append(gap_i)
