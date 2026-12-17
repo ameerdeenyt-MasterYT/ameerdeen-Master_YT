@@ -363,10 +363,10 @@ def motion_prompt(description, human=False, action=""):
         )
     return (
         f"Animate this vertical Roblox 3D animated story scene: {description}.{act} "
-        "Show clear continuous full-body motion: the Roblox characters walk, run, turn, reach, wave or jump, "
+        "Show clear continuous full-body motion in raw Roblox gameplay style: the classic blocky Roblox avatars walk, run, turn, reach, wave or jump, "
         "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
         "Fog, lights and background move and the camera moves slightly. "
-        "Keep the same Roblox characters, blocky Roblox style, colours and setting as the picture. "
+        "Keep the same classic blocky Roblox avatars, raw Roblox game screenshot look, colours and setting as the picture. "
         "No text, no captions, no watermark, no still image."
     )
 
@@ -730,6 +730,41 @@ def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100, varia
             w.setframerate(sample_rate)
             w.writeframes(pcm.tobytes())
 
+    if mood == "playful":
+        # Bouncy, light comedy bed for the Roblox "In this town" stories.
+        beat = (0.40, 0.43, 0.38, 0.45, 0.41, 0.44)[v]
+        eighth = beat / 2.0
+        bar_len = eighth * 8.0
+        base = [
+            (65.41, [130.81, 164.81, 196.00, 261.63, 329.63]),
+            (49.00, [98.00, 146.83, 196.00, 246.94, 293.66]),
+            (55.00, [110.00, 164.81, 220.00, 261.63, 329.63]),
+            (43.65, [87.31, 130.81, 174.61, 220.00, 261.63]),
+        ]
+        trans = 2 ** ((v % 4) / 12.0)
+        rot = v % len(base)
+        chords = [(bass * trans, [x * trans for x in tones])
+                  for bass, tones in (base[rot:] + base[:rot])]
+        arp = ([1, 2, 3, 4, 3, 2], [1, 3, 2, 4, 2, 3, 4, 2], [2, 1, 3, 2, 4, 3, 2, 1])[v % 3]
+        eighth = beat / 2.0
+        bar_len = eighth * 8.0
+        loop_len = bar_len * len(chords)
+        loops = int(math.ceil((duration + 1.0) / loop_len))
+        for loop in range(loops):
+            t0 = loop * loop_len
+            for bar, (bass, tones) in enumerate(chords):
+                bs = t0 + bar * bar_len
+                add_note(bass, bs, beat * 0.85, 0.13, decay=4.5, harmonics=((1, 1.0), (2, 0.2)))
+                add_note(bass, bs + beat * 2, beat * 0.7, 0.09, decay=5.5, harmonics=((1, 1.0),))
+                for step, idx in enumerate(arp):
+                    add_note(tones[idx], bs + step * eighth, eighth * 1.2,
+                             0.075 if step % 2 == 0 else 0.05, decay=9.0,
+                             harmonics=((1, 1.0), (2, 0.25)))
+                for step in (1, 3, 5, 7):
+                    add_note(1600.0, bs + step * eighth, 0.02, 0.012, decay=40.0, harmonics=((1, 1.0),))
+        finish()
+        return
+
     if mood == "horror":
         # Low drone, slow heartbeat and sparse eerie piano for the Roblox story.
         shift = 2 ** ((v - 1) / 12.0)
@@ -951,7 +986,7 @@ def wrap_caption_lines(text, width=20):
     return best[1] + "\n" + best[2]
 
 
-def caption_chunks(lines, durations, max_chars=42, max_words=8):
+def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False, highlight=True):
     """Split each narration line into two-line subtitle phrases timed to its voice.
     Breaks on sentence punctuation first, then balances long sentences.
     Returns a list of (start, end, upper_text, color)."""
@@ -980,7 +1015,9 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8):
                     cur.append(w)
             if cur:
                 made.append(" ".join(cur))
-            if len(made) > 1 and len(made[-1].split()) <= 2 and len(made[-2]) + 1 + len(made[-1]) <= max_chars + 8:
+            if (len(made) > 1 and len(made[-1].split()) <= 2
+                    and len(made[-1].split()) + len(made[-2].split()) <= max_words
+                    and len(made[-2]) + 1 + len(made[-1]) <= max_chars + 8):
                 made[-2] = made[-2] + " " + made[-1]
                 made.pop()
             chunks.extend(made)
@@ -993,8 +1030,8 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8):
         cursor = t0
         for i, (c, w) in enumerate(zip(chunks, weights)):
             length = voice * w / total_w
-            color = "yellow" if i == len(chunks) - 1 and len(chunks) > 1 else "white"
-            shown = wrap_caption_lines(c.upper())
+            color = "yellow" if highlight and i == len(chunks) - 1 and len(chunks) > 1 else "white"
+            shown = wrap_caption_lines(c if lowercase else c.upper())
             events.append((cursor, cursor + length, shown, color))
             cursor += length
         t0 += float(dur)
@@ -1337,11 +1374,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         img_style = style.get("image_style", "")
         img_prefix = style.get("image_prefix") or (
             "Vertical 9:16 photorealistic live-action photo" if human
-            else "Vertical 9:16 Roblox 3D animation movie still"
+            else "Vertical 9:16 actual Roblox gameplay screenshot"
         )
         no_roblox = (
             "Real human people only, photorealistic, no Roblox, no blocky body, no cartoon."
-            if human else "Roblox 3D animation style."
+            if human else "Raw Roblox gameplay screenshot style."
         )
         images = []
         if images_dir:
@@ -1384,7 +1421,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         channel.log(f"Drawing image {i + 1}/{len(descriptions)} with Agnes AI...")
                         agnes_image(
                             f"{img_prefix}, {desc}. {img_style}. {no_roblox} "
-                            "Single scene, cinematic lighting, high detail, no text, no captions, no watermark.",
+                            + ("Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
+                               if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark."),
                             dest, img_w, img_h, free_cfg,
                         )
                         if dest.exists() and dest.stat().st_size > 1000:
@@ -1444,7 +1482,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     "The arms, legs, head and body must be in clearly new positions, not the same pose. "
                     "The new pose must be obvious and strong, not a small change. "
                     + ("Keep the same real human people, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
-                       if human else "Keep the same Roblox 3D animation style and the same blocky Roblox character. ")
+                       if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
                     + "One single scene, high detail, no text, no captions, no watermark."
                 )
                 dest = work / f"move{i + 1}.jpg"
@@ -1517,6 +1555,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 lines, durations,
                 max_chars=int(cap_cfg.get("chars", 42)),
                 max_words=int(cap_cfg.get("words", 8)),
+                lowercase=bool(cap_cfg.get("lower", False)),
+                highlight=bool(cap_cfg.get("highlight", True)),
             )
             channel.log(f"Adding {len(caption_events)} on-screen captions.")
         channel.log("Rendering video with ffmpeg...")

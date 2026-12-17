@@ -44,9 +44,13 @@ MAX_TITLE = 100
 
 API_BASE = "https://api.wavespeed.ai/api/v3"
 
-ROBLOX_IMAGE_PREFIX = "Vertical 9:16 Roblox 3D animation movie still"
+ROBLOX_IMAGE_PREFIX = "Vertical 9:16 actual Roblox gameplay screenshot"
 HUMAN_IMAGE_PREFIX = "Vertical 9:16 photorealistic live-action photo"
-ROBLOX_IMAGE_STYLE = "Roblox 3D animation, blocky Roblox characters, cinematic lighting, high detail"
+ROBLOX_IMAGE_STYLE = (
+    "Raw Roblox game screenshot look, classic blocky Roblox avatars with classic yellow heads and simple smiley faces, "
+    "colorful classic Roblox clothing, bright blue sky, low-poly Roblox town street with simple brick buildings and green trees, "
+    "flat bright Roblox lighting, saturated colors, slightly goofy in-game scene, not cinematic, not realistic, not a movie poster"
+)
 HUMAN_IMAGE_STYLE = (
     "Photorealistic live-action, real human people with realistic faces and bodies, natural skin, "
     "cinematic lighting, high detail, no Roblox, no blocky body, no cartoon, no anime"
@@ -54,25 +58,25 @@ HUMAN_IMAGE_STYLE = (
 
 STYLES = {
     "roblox_in_this_town": {
-        "label": "In this town (Roblox story)",
+        "label": "In this town (Roblox comedy)",
         "category_id": "20",
         "motion_art": "roblox",
         "image_prefix": ROBLOX_IMAGE_PREFIX,
         "voice": "en-US-ChristopherNeural",
         "edge_rate": "+60%",
         "edge_pitch": "+15Hz",
-        "music": "horror",
-        "captions": {"size": 48, "chars": 42},
+        "music": "playful",
+        "captions": {"size": 44, "chars": 18, "words": 2, "lower": True, "highlight": False},
         "prompt": (
-            "Vertical 9:16 Roblox-style animated story short in the viral 'In this town' format. "
-            "Blocky Roblox characters, bright colorful low-poly suburban town, dramatic plot twist. "
-            "A fast young male narrator says: \"In this town, {idea}\". "
-            "Fast pacing, expressive Roblox faces, cinematic Roblox camera angles, sound effects, "
-            "eerie horror music in the background. No text overlays, no watermarks."
+            "Vertical 9:16 raw Roblox gameplay-style comedy short in the viral 'In this town' format. "
+            "First-person narrator tells an absurd town rule like 'everybody is bald, except me'. "
+            "Classic yellow-head blocky Roblox avatars act out funny gags in a bright Roblox town, "
+            "the narrator is treated like royalty, a silly villain arrives with a ray, and the narrator wins with a funny secret. "
+            "Bright sky, simple brick buildings, goofy props, actual Roblox screenshot look. No text overlays, no watermarks."
         ),
-        "title": "In this town... {short} 😱 #roblox #shorts",
-        "description": "In this town, {idea}\n\nMore Roblox stories every day! Follow for part 2 🎮\n#roblox #shorts #robloxstories",
-        "tags": ["roblox", "in this town", "roblox shorts", "roblox stories", "shorts"],
+        "title": "In this town... {short} 😂 #roblox #shorts",
+        "description": "In this town, {idea}\n\nMore funny Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #intown #robloxstories #shorts",
+        "tags": ["roblox", "in this town", "roblox comedy", "roblox shorts", "roblox stories", "shorts"],
         "image_style": ROBLOX_IMAGE_STYLE,
         "story": [
             {"image": "wide shot of a quiet Roblox town at night, every house dark, fog on the empty street, moody blue lighting, Roblox 3D animation, cinematic",
@@ -760,6 +764,17 @@ def _soccer_is_win(idea):
 def _story_variant(cfg, style_name, slot, idea):
     """Pick a story template. Every slot of a style in the day gets its own
     template position, and the order rotates from day to day."""
+    if style_name == "roblox_in_this_town":
+        low = str(idea).lower()
+        for idx, words in (
+            (0, ("bald", "hair")),
+            (1, ("tiny", "knee high", "small", "short")),
+            (2, ("invisible", "visible", "seen")),
+            (3, ("green",)),
+            (4, ("robot", "machine")),
+        ):
+            if any(w in low for w in words):
+                return idx
     if style_name == "soccer":
         low = str(idea).lower()
         # Prefer a skit that features the club in the headline; otherwise
