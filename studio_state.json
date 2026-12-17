@@ -6,7 +6,8 @@
       "the ice cream man only comes when it rains",
       "every house has the same number",
       "if you hear three knocks, do not open the door",
-      "the mayor has been missing for ten years"
+      "the mayor has been missing for ten years",
+      "everybody is bald except me"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -239,6 +240,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T03:54:49+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261217-051029.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everybody is bald except me",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T05:26:53+00:00"
     }
   ],
   "used_custom": {
