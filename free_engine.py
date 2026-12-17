@@ -601,12 +601,14 @@ def edge_voice(text, out_wav, voice, rate_str, pitch_str, ffmpeg):
         raise channel.ChannelError(f"edge-tts audio convert failed: {(proc.stderr or '')[:200]}")
 
 
-def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100):
-    """Write a soft original piano-and-strings music bed (no copyright) as WAV.
+def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100, variant=0):
+    """Write an original music bed (no copyright) as WAV.
 
-    Calm minor key arpeggio with a quiet pad and bass, about 80 beats a minute.
+    mood: horror (Roblox story), epic (football), news (trending), classical.
+    variant changes key, tempo and melody so every video sounds different.
     """
     n = int(max(1.0, float(duration)) * sample_rate)
+    v = int(variant or 0) % 6
     buf = array("f", [0.0]) * n
     two_pi = 2.0 * math.pi
 
@@ -626,47 +628,116 @@ def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100):
                 v += hamp * math.sin(two_pi * freq * mult * t)
             buf[s + k] += amp * env * v
 
-    if mood == "horror":
-        # Low drone, slow heartbeat and sparse eerie piano for the Roblox story.
-        for k in range(n):
-            t = k / sample_rate
-            lfo = 0.75 + 0.25 * math.sin(two_pi * 0.11 * t)
-            buf[k] += 0.16 * lfo * math.sin(two_pi * 55.0 * t)
-            buf[k] += 0.05 * lfo * math.sin(two_pi * 82.5 * t)
-        b = 0.0
-        while b < duration:
-            add_note(48.0, b, 0.22, 0.22, decay=16.0, harmonics=((1, 1.0), (2, 0.4)))
-            add_note(44.0, b + 0.18, 0.18, 0.14, decay=18.0, harmonics=((1, 1.0),))
-            b += 1.15
-        eerie = [220.0, 261.63, 329.63, 196.0, 174.61, 220.0, 293.66, 261.63]
-        t0 = 0.4
-        i = 0
-        while t0 < duration:
-            add_note(eerie[i % len(eerie)], t0, 2.4, 0.05, decay=1.1,
-                     harmonics=((1, 1.0), (2, 0.25), (3, 0.1)))
-            t0 += 1.9
-            i += 1
-        add_note(880.0, duration * 0.55, 2.0, 0.012, decay=0.8, harmonics=((1, 1.0),))
-        peak = max((abs(v) for v in buf), default=1.0) or 1.0
+    def finish():
+        peak = max((abs(x) for x in buf), default=1.0) or 1.0
         scale = 0.7 / peak
-        pcm = array("h", (int(max(-1.0, min(1.0, v * scale)) * 32767) for v in buf))
+        pcm = array("h", (int(max(-1.0, min(1.0, x * scale)) * 32767) for x in buf))
         with wave.open(str(out_wav), "wb") as w:
             w.setnchannels(1)
             w.setsampwidth(2)
             w.setframerate(sample_rate)
             w.writeframes(pcm.tobytes())
+
+    if mood == "horror":
+        # Low drone, slow heartbeat and sparse eerie piano for the Roblox story.
+        shift = 2 ** ((v - 1) / 12.0)
+        root = 55.0 * shift
+        for k in range(n):
+            t = k / sample_rate
+            lfo = 0.75 + 0.25 * math.sin(two_pi * (0.09 + 0.01 * v) * t)
+            buf[k] += 0.16 * lfo * math.sin(two_pi * root * t)
+            buf[k] += 0.05 * lfo * math.sin(two_pi * root * 1.5 * t)
+        b = 0.0
+        beat_step = (1.15, 1.03, 1.26, 1.09, 1.19, 1.01)[v]
+        while b < duration:
+            add_note(48.0 * shift, b, 0.22, 0.22, decay=16.0, harmonics=((1, 1.0), (2, 0.4)))
+            add_note(44.0 * shift, b + 0.18, 0.18, 0.14, decay=18.0, harmonics=((1, 1.0),))
+            b += beat_step
+        eerie_base = [220.0, 261.63, 329.63, 196.0, 174.61, 220.0, 293.66, 261.63]
+        rotor = v % len(eerie_base)
+        eerie = [x * shift for x in eerie_base[rotor:] + eerie_base[:rotor]]
+        t0 = 0.4
+        i = 0
+        step = (1.9, 1.7, 2.1, 1.8, 1.6, 2.0)[v]
+        while t0 < duration:
+            add_note(eerie[i % len(eerie)], t0, 2.4, 0.05, decay=1.1,
+                     harmonics=((1, 1.0), (2, 0.25), (3, 0.1)))
+            t0 += step
+            i += 1
+        add_note(880.0 * shift, duration * 0.55, 2.0, 0.012, decay=0.8, harmonics=((1, 1.0),))
+        finish()
+        return
+
+    if mood in ("epic", "news"):
+        if mood == "epic":
+            # Fast, strong football pulse with kick hits and a bright lead.
+            beat = (0.455, 0.48, 0.43, 0.50, 0.46, 0.47)[v]
+            kinds = [
+                (55.00, [110.00, 220.00, 261.63, 329.63, 440.00]),
+                (43.65, [87.31, 174.61, 220.00, 261.63, 349.23]),
+                (65.41, [130.81, 261.63, 329.63, 392.00, 523.25]),
+                (49.00, [98.00, 196.00, 246.94, 293.66, 392.00]),
+            ]
+            arps = [[1, 2, 3, 4, 3, 2, 4, 2], [1, 3, 2, 4, 3, 4, 2, 3], [1, 2, 4, 3, 2, 4, 3, 2]]
+            lead_amp, bass_amp, pad_amp, kick_amp = 0.085, 0.15, 0.03, 0.22
+        else:
+            # Clean modern news bed with soft pulses and light ticks.
+            beat = (0.577, 0.55, 0.60, 0.53, 0.58, 0.56)[v]
+            kinds = [
+                (55.00, [110.00, 196.00, 261.63, 329.63, 392.00]),
+                (49.00, [98.00, 174.61, 220.00, 293.66, 349.23]),
+                (65.41, [130.81, 220.00, 261.63, 329.63, 440.00]),
+                (43.65, [87.31, 164.81, 220.00, 261.63, 329.63]),
+            ]
+            arps = [[1, 2, 3, 4, 2, 3, 4, 3], [1, 3, 2, 4, 1, 3, 4, 2], [1, 2, 4, 2, 3, 4, 2, 3]]
+            lead_amp, bass_amp, pad_amp, kick_amp = 0.045, 0.09, 0.028, 0.0
+        trans = 2 ** (((v // 2) % 4) / 12.0)
+        rot = v % len(kinds)
+        chords = [(bass * trans, [x * trans for x in tones])
+                  for bass, tones in (kinds[rot:] + kinds[:rot])]
+        arp = arps[v % len(arps)]
+        eighth = beat / 2.0
+        bar_len = eighth * 8.0
+        loop_len = bar_len * len(chords)
+        loops = int(math.ceil((duration + 1.0) / loop_len))
+        for loop in range(loops):
+            t0 = loop * loop_len
+            for bar, (bass, tones) in enumerate(chords):
+                bar_start = t0 + bar * bar_len
+                add_note(bass, bar_start, bar_len, bass_amp, decay=1.8,
+                         harmonics=((1, 1.0), (2, 0.2)))
+                for tone in tones[1:]:
+                    add_note(tone, bar_start, bar_len * 1.05, pad_amp, decay=0.2,
+                             harmonics=((1, 1.0),))
+                for step, idx in enumerate(arp):
+                    note_start = bar_start + step * eighth
+                    accent = 1.0 if step in (0, 4) else 0.7
+                    add_note(tones[idx], note_start, eighth * 2.2, lead_amp * accent, decay=4.2)
+                if mood == "epic":
+                    for k in range(int(bar_len / beat)):
+                        add_note(46.0, bar_start + k * beat, 0.16, kick_amp, decay=18.0,
+                                 harmonics=((1, 1.0), (2, 0.15)))
+                else:
+                    for step in range(8):
+                        add_note(1200.0 + 300.0 * (step % 2), bar_start + step * eighth,
+                                 0.03, 0.012, decay=35.0, harmonics=((1, 1.0),))
+        finish()
         return
 
     beat = 0.62
     eighth = beat / 2.0
     bar_len = eighth * 8.0
     # chord = (bass frequency, [chord tones from low to high])
-    chords = [
+    base_chords = [
         (55.00, [110.00, 220.00, 261.63, 329.63, 440.00]),   # A minor
         (43.65, [87.31, 174.61, 220.00, 261.63, 349.23]),    # F major
         (65.41, [130.81, 261.63, 329.63, 392.00, 523.25]),   # C major
         (49.00, [98.00, 196.00, 246.94, 293.66, 392.00]),    # G major
     ]
+    trans = 2 ** ((v % 4) / 12.0)
+    rot = v % len(base_chords)
+    chords = [(bass * trans, [x * trans for x in tones])
+              for bass, tones in (base_chords[rot:] + base_chords[:rot])]
     arp = [1, 2, 3, 4, 3, 2, 4, 3]
     loop_len = bar_len * len(chords)
     loops = int(math.ceil((duration + 1.0) / loop_len))
@@ -681,14 +752,7 @@ def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100):
                 note_start = bar_start + step * eighth
                 accent = 1.0 if step in (0, 4) else 0.72
                 add_note(tones[idx], note_start, eighth * 2.4, 0.085 * accent, decay=4.6)
-    peak = max((abs(v) for v in buf), default=1.0) or 1.0
-    scale = 0.7 / peak
-    pcm = array("h", (int(max(-1.0, min(1.0, v * scale)) * 32767) for v in buf))
-    with wave.open(str(out_wav), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(sample_rate)
-        w.writeframes(pcm.tobytes())
+    finish()
 
 
 def make_voice(voice, rate, text, out_wav):
@@ -1000,6 +1064,28 @@ def looks_like_collage(ffmpeg, path):
 # Main entry
 # --------------------------------------------------------------------------
 
+def pick_narrator(style, free_cfg, variant=0):
+    """Pick the narrator for this video. styles can give a list of voices/rates
+    so the narrator changes between videos instead of sounding the same."""
+    voices = style.get("voices") or []
+    choice = None
+    if isinstance(voices, (list, tuple)) and voices:
+        try:
+            choice = voices[int(variant) % len(voices)]
+        except (TypeError, ValueError, IndexError):
+            choice = voices[0]
+    voice = str(style.get("voice") or free_cfg.get("voice", "Daniel"))
+    edge_rate = str(style.get("edge_rate") or free_cfg.get("edge_rate", "+25%"))
+    edge_pitch = str(style.get("edge_pitch") or free_cfg.get("edge_pitch", "+5Hz"))
+    if isinstance(choice, dict):
+        voice = str(choice.get("voice") or voice)
+        edge_rate = str(choice.get("edge_rate") or edge_rate)
+        edge_pitch = str(choice.get("edge_pitch") or edge_pitch)
+    elif isinstance(choice, str) and choice.strip():
+        voice = choice.strip()
+    return voice, edge_rate, edge_pitch
+
+
 def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story_variant=0):
     """Make one free video and save it to dest_path. Returns info about it.
 
@@ -1009,10 +1095,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     free_cfg = cfg["free"]
     ffmpeg = ffmpeg_exe()
     human = style.get("motion_art") == "human"
-    voice = str(style.get("voice") or free_cfg.get("voice", "Daniel"))
+    narration_variant = int(story_variant or 0) + time.localtime().tm_yday
+    voice, edge_rate, edge_pitch = pick_narrator(style, free_cfg, narration_variant)
     rate = int(free_cfg.get("rate", 180))
-    edge_rate = str(style.get("edge_rate") or free_cfg.get("edge_rate", "+25%"))
-    edge_pitch = str(style.get("edge_pitch") or free_cfg.get("edge_pitch", "+5Hz"))
     img_w = int(free_cfg.get("image_width", 720))
     img_h = int(free_cfg.get("image_height", 1280))
     out_w = int(free_cfg.get("video_width", 1080))
@@ -1041,6 +1126,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             moves = [""] * len(descriptions)
         n_scenes = len(descriptions)
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
+        channel.log(f"Narrator: {voice} ({edge_rate}, {edge_pitch}); music: {style.get('music') or 'none'}")
 
         wav = work / "voice.wav"
 
@@ -1072,7 +1158,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             music_path = None
             if style.get("music"):
                 channel.log("Making the music bed...")
-                make_music_bed(total + 0.3, music, mood=str(style["music"]))
+                make_music_bed(total + 0.3, music, mood=str(style["music"]), variant=narration_variant)
                 music_path = music
         else:
             speak(" ".join(lines), wav)
@@ -1084,7 +1170,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             if style.get("music"):
                 channel.log("Making the music bed...")
                 music = work / "music.wav"
-                make_music_bed(total + 0.3, music, mood=str(style["music"]))
+                make_music_bed(total + 0.3, music, mood=str(style["music"]), variant=narration_variant)
                 music_path = music
 
         key = agnes_api_key()

@@ -689,6 +689,13 @@ STYLE_PATCH = {
     "roblox_in_this_town": {
         "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
         "music": "horror",
+        # Deep, fast male narrators; rotates so every video sounds fresh.
+        "voices": [
+            {"voice": "en-US-ChristopherNeural", "edge_rate": "+62%", "edge_pitch": "+15Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+60%", "edge_pitch": "+12Hz"},
+            {"voice": "en-US-EricNeural", "edge_rate": "+58%", "edge_pitch": "+14Hz"},
+            {"voice": "en-US-RogerNeural", "edge_rate": "+56%", "edge_pitch": "+10Hz"},
+        ],
     },
     "soccer": {
         "stories": [
@@ -696,12 +703,27 @@ STYLE_PATCH = {
             SOCCER_WIN_MANCITY, SOCCER_WIN_REAL, SOCCER_WIN_INTER, SOCCER_WIN_BAYERN, SOCCER_WIN_PSG,
         ],
         "captions": {"size": 72, "chars": 16},
-        "music": "classical",
+        "music": "epic",
+        # Excited football narrators with different accents and pace.
+        "voices": [
+            {"voice": "en-US-ChristopherNeural", "edge_rate": "+62%", "edge_pitch": "+15Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+58%", "edge_pitch": "+12Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+60%", "edge_pitch": "+12Hz"},
+            {"voice": "en-GB-ThomasNeural", "edge_rate": "+56%", "edge_pitch": "+10Hz"},
+            {"voice": "en-US-EricNeural", "edge_rate": "+58%", "edge_pitch": "+14Hz"},
+        ],
         "title": "{Idea} 😱 #soccer #football #shorts",
         "description": "{idea}\n\nDressing room reaction after the match! More AI football stories every day ⚽🔥\n#soccer #football #shorts #ai",
     },
     "trending": {
         "stories": [TRENDING_1, TRENDING_2, TRENDING_3],
-        "music": "classical",
+        "music": "news",
+        "voices": [
+            {"voice": "en-US-GuyNeural", "edge_rate": "+60%", "edge_pitch": "+12Hz"},
+            {"voice": "en-US-AriaNeural", "edge_rate": "+58%", "edge_pitch": "+10Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+58%", "edge_pitch": "+12Hz"},
+            {"voice": "en-US-JennyNeural", "edge_rate": "+56%", "edge_pitch": "+8Hz"},
+            {"voice": "en-US-ChristopherNeural", "edge_rate": "+62%", "edge_pitch": "+15Hz"},
+        ],
     },
 }
