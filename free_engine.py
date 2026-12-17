@@ -931,23 +931,59 @@ def caption_font():
     return ""
 
 
-def caption_chunks(lines, durations, max_chars=15, max_words=4):
-    """Split each narration line into short caption chunks timed to its voice.
+def wrap_caption_lines(text, width=20):
+    """Wrap one caption into at most two centered lines, like short-form subtitles."""
+    words = text.split()
+    if len(text) <= width or len(words) < 2:
+        return text
+    best = None
+    for cut in range(1, len(words)):
+        a = " ".join(words[:cut])
+        b = " ".join(words[cut:])
+        score = max(len(a), len(b))
+        if best is None or score < best[0]:
+            best = (score, a, b)
+    if not best:
+        return text
+    if best[0] > width + 4:
+        # Still long: show it as one compact block rather than many lines.
+        return best[1] + "\n" + best[2]
+    return best[1] + "\n" + best[2]
+
+
+def caption_chunks(lines, durations, max_chars=42, max_words=8):
+    """Split each narration line into two-line subtitle phrases timed to its voice.
+    Breaks on sentence punctuation first, then balances long sentences.
     Returns a list of (start, end, upper_text, color)."""
     events = []
     t0 = 0.0
     for line, dur in zip(lines, durations):
-        words = " ".join(str(line).split()).split(" ")
+        clean = " ".join(str(line).split())
+        if not clean:
+            t0 += dur
+            continue
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+|(?<=[:;])\s+", clean) if s.strip()]
         chunks = []
-        cur = ""
-        for w in words:
-            if cur and (len(cur) + 1 + len(w) > max_chars or len(cur.split(" ")) >= max_words):
-                chunks.append(cur)
-                cur = w
-            else:
-                cur = (cur + " " + w).strip()
-        if cur:
-            chunks.append(cur)
+        for sentence in sentences:
+            words = sentence.split(" ")
+            if len(sentence) <= max_chars and len(words) <= max_words:
+                chunks.append(sentence)
+                continue
+            cur = []
+            made = []
+            for w in words:
+                cand = " ".join(cur + [w])
+                if cur and (len(cand) > max_chars or len(cur) >= max_words):
+                    made.append(" ".join(cur))
+                    cur = [w]
+                else:
+                    cur.append(w)
+            if cur:
+                made.append(" ".join(cur))
+            if len(made) > 1 and len(made[-1].split()) <= 2 and len(made[-2]) + 1 + len(made[-1]) <= max_chars + 8:
+                made[-2] = made[-2] + " " + made[-1]
+                made.pop()
+            chunks.extend(made)
         if not chunks:
             t0 += dur
             continue
@@ -958,7 +994,8 @@ def caption_chunks(lines, durations, max_chars=15, max_words=4):
         for i, (c, w) in enumerate(zip(chunks, weights)):
             length = voice * w / total_w
             color = "yellow" if i == len(chunks) - 1 and len(chunks) > 1 else "white"
-            events.append((cursor, cursor + length, c.upper(), color))
+            shown = wrap_caption_lines(c.upper())
+            events.append((cursor, cursor + length, shown, color))
             cursor += length
         t0 += float(dur)
     return events
@@ -1091,9 +1128,9 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             nxt = f"capv{idx}"
             filters.append(
                 f"[{vlabel}]drawtext=fontfile='{safe_font}':textfile='{safe_tf}':"
-                f"fontsize={int(caption_size)}:fontcolor={color}:borderw=7:bordercolor=black:"
-                f"shadowx=3:shadowy=3:shadowcolor=black@0.55:"
-                f"x=(w-text_w)/2:y=(h-text_h)*0.58:line_spacing=8:text_align=C:"
+                f"fontsize={int(caption_size)}:fontcolor={color}:borderw=4:bordercolor=black@0.9:"
+                f"shadowx=2:shadowy=2:shadowcolor=black@0.5:"
+                f"x=(w-text_w)/2:y=h-text_h-205:line_spacing=5:text_align=C:"
                 f"enable='between(t,{start:.2f},{end:.2f})'[{nxt}]"
             )
             vlabel = nxt
@@ -1472,11 +1509,15 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 entries.append(("image", images[i]))
         out = work / "video.mp4"
         caption_events = None
-        caption_size = 66
+        caption_size = 48
         if style.get("captions"):
             cap_cfg = style["captions"] if isinstance(style["captions"], dict) else {}
-            caption_size = int(cap_cfg.get("size", 66))
-            caption_events = caption_chunks(lines, durations, max_chars=int(cap_cfg.get("chars", 15)))
+            caption_size = int(cap_cfg.get("size", 48))
+            caption_events = caption_chunks(
+                lines, durations,
+                max_chars=int(cap_cfg.get("chars", 42)),
+                max_words=int(cap_cfg.get("words", 8)),
+            )
             channel.log(f"Adding {len(caption_events)} on-screen captions.")
         channel.log("Rendering video with ffmpeg...")
         render_args = dict(

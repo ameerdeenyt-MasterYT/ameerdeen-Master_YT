@@ -685,6 +685,126 @@ SOCCER_WIN_PSG = [
      "move": "Dembele screams with arms wide while Barcola and Hakimi jump on him"},
 ]
 
+SOCCER_CHAOS_1 = [
+    {"image": "Kylian Mbappe, a real human football star with short dark hair wearing a white Real Madrid jersey number 9, and Vinicius Junior, a real human football star with short dark curly hair wearing a white Real Madrid jersey number 7, hugging and laughing in a bright Real Madrid locker room with white jerseys hanging behind them, photorealistic live-action photo",
+     "line": "{Idea}. Champions League matchday was absolute chaos! Look who is finally back together.",
+     "move": "Mbappe lifts Vinicius off his feet in a big hug while both laugh and the white jerseys sway behind them"},
+    {"image": "Jude Bellingham, a real human football star with short dark hair wearing a white Real Madrid jersey number 5, sitting in the locker room holding a golden football trophy close to his chest, eyes closed and smiling like he is dreaming, Mbappe and Vinicius laughing behind him, photorealistic live-action photo",
+     "line": "Jude Bellingham was not listening. He was too busy dreaming about the Puskas Award.",
+     "move": "Bellingham hugs the golden trophy and lifts it above his head with a huge smile while Mbappe and Vinicius shake their heads laughing"},
+    {"image": "a real human man in a dark military-style ceremonial uniform with gold medals holding a golden Ballon d'Or trophy in the Real Madrid locker room, Jude Bellingham in a white jersey looking up at it with wide eyes, Mbappe and Vinicius watching, photorealistic live-action photo",
+     "line": "Then the door opened. A man in uniform walked in carrying the Ballon d'Or like a treasure.",
+     "move": "the man in uniform lifts the golden trophy higher while Bellingham's mouth drops open and Mbappe points at it laughing"},
+    {"image": "Real Madrid players Kylian Mbappe, Vinicius Junior and Jude Bellingham standing together in a white locker room in white jerseys, laughing and hugging, one holding a golden trophy, camera flashes, photorealistic live-action photo",
+     "line": "Vinicius shouted: The reunion is back! Bellingham shouted: And the trophy is mine!",
+     "move": "Mbappe throws his arm around Vinicius and points at Bellingham while all three jump and laugh"},
+    {"image": "a young real human football star in a red and white striped jersey sitting alone on a bench in a locker room, arms crossed, jealous face, looking sideways at a golden trophy on a table, photorealistic live-action photo",
+     "line": "Across the room, one young star crossed his arms. He wanted that spotlight too.",
+     "move": "the young player rolls his eyes, turns his head away and sulks on the bench"},
+    {"image": "a real human football coach in a dark suit standing at the Real Madrid locker room door, pointing at the celebrating players with a serious face, players in white jerseys behind him, photorealistic live-action photo",
+     "line": "The coach walked in and said one thing: Celebrate tonight. Tomorrow, we work.",
+     "move": "the coach claps his hands twice and points at the door while the players jump and run out laughing"},
+    {"image": "close-up of Kylian Mbappe, Vinicius Junior and Jude Bellingham in white Real Madrid jerseys leaning toward the camera in the locker room, smiling and pointing at the camera, golden trophy in the middle, photorealistic live-action photo",
+     "line": "Real Madrid are the only team with a perfect record! Who can stop them? Tell us in the comments!",
+     "move": "the three stars point at the camera and laugh while the golden trophy shines in the middle"},
+]
+
+SOCCER_CHAOS_2 = [
+    {"image": "Erling Haaland, a real human football star with long blond hair tied back wearing a sky blue Manchester City jersey number 9, sitting alone on a bench in a locker room holding an open pizza box, sad face, one empty seat beside him, photorealistic live-action photo",
+     "line": "{Idea}. Champions League chaos! Erling Haaland sat alone with a pizza and an empty seat.",
+     "move": "Haaland opens the pizza box, looks at the empty seat beside him and sighs loudly"},
+    {"image": "Kevin De Bruyne, a real human football star with short reddish-blond hair wearing a dark blue and black Napoli jersey, standing in a stadium tunnel waving goodbye with a small suitcase, smiling, photorealistic live-action photo",
+     "line": "The empty seat belonged to Kevin De Bruyne. He was already in Italy waving goodbye.",
+     "move": "De Bruyne waves, turns and walks away down the tunnel while turning back for one last smile"},
+    {"image": "Erling Haaland in a sky blue jersey sitting in a locker room holding a slice of pizza near his mouth, eyes watery, real human teammates Phil Foden and Jeremy Doku in sky blue jerseys sitting beside him trying not to laugh, photorealistic live-action photo",
+     "line": "Haaland said: Who is going to pass to me now? Foden and Doku looked at the floor.",
+     "move": "Haaland bites the pizza dramatically and wipes a tear while Foden pats his shoulder and Doku hides a laugh"},
+    {"image": "Phil Foden in a sky blue jersey pointing at a tactics whiteboard in a locker room, Erling Haaland and Jeremy Doku in sky blue jerseys looking confused, pizza box on the table, photorealistic live-action photo",
+     "line": "Foden drew a new plan on the board. It was just one arrow to Haaland and a drawing of a pizza.",
+     "move": "Foden points at the pizza drawing, Haaland nods seriously and Doku laughs out loud"},
+    {"image": "Pep Guardiola, a real human football coach in a dark suit and sky blue tie, standing in a locker room holding his head with both hands, Haaland, Foden and Doku in sky blue kits smiling behind him, photorealistic live-action photo",
+     "line": "The coach walked in, looked at the drawing and held his head. That is not a tactic, he said.",
+     "move": "the coach slaps his forehead while Haaland lifts the pizza box and offers him a slice"},
+    {"image": "Erling Haaland in a sky blue jersey standing at the door of a locker room holding a pizza box, Phil Foden and Jeremy Doku in sky blue behind him making funny faces, photorealistic live-action photo",
+     "line": "Haaland took a selfie with the pizza and said: We will be fine. Trust me.",
+     "move": "Haaland grins, holds the pizza box high and takes the selfie while Foden and Doku pose behind him"},
+    {"image": "Erling Haaland in a sky blue jersey leaning toward the camera with a serious face, Phil Foden and Jeremy Doku in sky blue pointing at him behind, locker room background, photorealistic live-action photo",
+     "line": "Manchester City dropped points, and Haaland still missed De Bruyne! Who should replace him? Tell us in the comments!",
+     "move": "Haaland points at the camera, then bites the last slice of pizza while Foden and Doku laugh"},
+]
+
+SOCCER_CHAOS_3 = [
+    {"image": "Ousmane Dembele, a real human football star with short dark hair wearing a navy blue PSG jersey number 10, and Achraf Hakimi, a real human football star with short dark hair wearing a navy blue PSG jersey number 2, sitting at a restaurant table arguing and pointing at each other, team bus and stadium lights outside the window, photorealistic live-action photo",
+     "line": "{Idea}. Champions League chaos! PSG dropped points and the table went crazy.",
+     "move": "Dembele throws both hands up in the air while Hakimi leans across the table pointing back at him"},
+    {"image": "a real human football star in a white and yellow Roma jersey standing over a restaurant table holding a football and demanding with open hands, Dembele and Hakimi in navy blue PSG kits looking annoyed, photorealistic live-action photo",
+     "line": "Then a rival player walked over and demanded an apology. You took our points, he shouted.",
+     "move": "the player sets the ball on the table and points at Dembele while Hakimi stands up from his chair"},
+    {"image": "Luis Enrique, a real human football coach in a dark suit, standing at the restaurant door holding his forehead with both hands, Dembele and Hakimi in navy blue PSG kits behind him, photorealistic live-action photo",
+     "line": "The PSG coach walked in, turned around and walked straight back out. He had seen enough.",
+     "move": "the coach spins around and leaves through the door while Dembele and Hakimi wave their arms and argue on"},
+    {"image": "real human Barcelona players in turquoise away jerseys sitting on a bench in a locker room holding their stomachs and looking sick, one lying on the bench with a towel on his forehead, worried faces, photorealistic live-action photo",
+     "line": "Meanwhile, Barcelona arrived at their locker room and suddenly everyone felt sick.",
+     "move": "the Barcelona players hold their stomachs and lean forward while one slumps back on the bench with his mouth open"},
+    {"image": "Raphinha, a real human football star in a turquoise Barcelona jersey number 11, and Pedri, a real human football star in a turquoise Barcelona jersey number 8, sitting on a locker room bench holding their stomachs and groaning, other teammates suffering around them, photorealistic live-action photo",
+     "line": "Raphinha said: I cannot play. Pedri said: I cannot stand. The coach did not know what to do.",
+     "move": "Raphinha lies down on the bench while Pedri covers his mouth and waves for help"},
+    {"image": "Hansi Flick, a real human football coach in a black jacket holding a clipboard, standing at a Barcelona locker room door with a shocked face, players in turquoise jerseys holding their stomachs behind him, photorealistic live-action photo",
+     "line": "The coach looked at his clipboard, looked at his players, and said: We have eleven players, right?",
+     "move": "the coach lowers his clipboard and looks around as two players run past him holding their mouths"},
+    {"image": "real human Barcelona players in turquoise jerseys lying across a locker room floor and benches in funny sick poses, one hand on stomach and thumbs up at the camera, the coach shaking his head, photorealistic live-action photo",
+     "line": "Barcelona still scored four! PSG dropped points! Which moment was the craziest? Tell us in the comments!",
+     "move": "the players give weak thumbs up to the camera while the coach covers his face with one hand"},
+]
+
+SOCCER_CHAOS_4 = [
+    {"image": "wide shot of a bright Champions League stadium tunnel before a big match, real human players in white Real Madrid and blue-red Barcelona kits walking side by side with headphones and serious faces, photorealistic live-action photo",
+     "line": "{Idea}. Matchday was absolute chaos! Nobody was ready for what happened next.",
+     "move": "the players slow down and glance at each other as the bright tunnel lights shine overhead"},
+    {"image": "Kylian Mbappe in a white Real Madrid jersey number 9 and Lamine Yamal in a blue and red Barcelona jersey number 10 facing each other in a stadium tunnel, both smiling with arms crossed, photorealistic live-action photo",
+     "line": "Mbappe smiled at Yamal and said: Tonight, the king goes home happy.",
+     "move": "Mbappe points at the pitch and laughs while Yamal shakes his head with a confident smile"},
+    {"image": "Jude Bellingham in a white Real Madrid jersey number 5 standing in a stadium tunnel holding an imaginary golden trophy over his head, smiling, players in white around him, photorealistic live-action photo",
+     "line": "Bellingham heard it and lifted a golden imaginary trophy over his head.",
+     "move": "Bellingham lifts the imaginary trophy high and holds it with both hands while laughing"},
+    {"image": "two real human football stars in white Real Madrid and blue-red Barcelona kits slipping on a wet floor in a stadium tunnel, arms flying, funny shocked faces, teammates behind them covering their mouths, photorealistic live-action photo",
+     "line": "Then the lights flickered, and the tunnel floor became an ice rink!",
+     "move": "both players slide and spin with arms waving while teammates jump back and burst out laughing"},
+    {"image": "a real human referee in a black kit standing in a stadium tunnel with both hands on his head, Mbappe and Yamal pointing at each other, players laughing around them, photorealistic live-action photo",
+     "line": "The referee blew his whistle and said: No one moves until I find out who watered the floor.",
+     "move": "the referee points at everyone, then at the wet floor while Mbappe and Yamal laugh and shrug"},
+    {"image": "real human players in white Real Madrid and blue-red Barcelona kits helping each other up from a wet stadium tunnel floor, laughing, wet jerseys, referee shaking his head, photorealistic live-action photo",
+     "line": "Both teams helped each other up. Then they walked out laughing like nothing happened.",
+     "move": "Mbappe and Yamal pull each other up and pat each other on the back while the referee walks away"},
+    {"image": "Kylian Mbappe, Lamine Yamal and Jude Bellingham in white and blue-red kits standing together in a stadium tunnel pointing at the camera and laughing, bright stadium behind, photorealistic live-action photo",
+     "line": "Who are the kings of Europe? Mbappe or Yamal? Tell us in your comments!",
+     "move": "the three stars point at the camera and laugh while the stadium lights shine behind them"},
+]
+
+SOCCER_CHAOS_5 = [
+    {"image": "Erling Haaland in a sky blue Manchester City jersey number 9, Mohamed Salah in a red Liverpool jersey number 11 and Bukayo Saka in a red and white Arsenal jersey number 7 sitting at a press conference table with microphones, staring at each other with funny serious faces, photorealistic live-action photo",
+     "line": "{Idea}. Champions League chaos! Three Premier League stars sat in the press room and nobody smiled.",
+     "move": "Haaland leans forward and taps his microphone, Salah folds his arms and Saka sips water slowly"},
+    {"image": "Erling Haaland in a sky blue jersey pointing at a big screen with a goal replay, Mohamed Salah in red pointing at the same screen, Bukayo Saka in red and white covering his mouth and laughing, press room, photorealistic live-action photo",
+     "line": "Haaland said: I scored the best goal. Salah said: Mine was better.",
+     "move": "Haaland and Salah stand up and point at each other while Saka spits out his water laughing"},
+    {"image": "Bukayo Saka in a red and white Arsenal jersey holding a remote control and pointing at a TV screen with a funny replay, Haaland and Salah staring at the screen, press room, photorealistic live-action photo",
+     "line": "Saka pressed play and showed a replay of Haaland missing an empty goal. The room went silent.",
+     "move": "Saka replays the miss on the screen while Haaland drops his head on the table and Salah laughs out loud"},
+    {"image": "Pep Guardiola, a real human football coach in a dark suit and sky blue tie, sitting at a press table holding a microphone and laughing nervously, Haaland beside him in a sky blue jersey with a towel over his head, photorealistic live-action photo",
+     "line": "The coach took the microphone and said: Next question, please!",
+     "move": "the coach waves his hand quickly while Haaland peeks out from under the towel and Salah points and laughs"},
+    {"image": "a real human football coach in a red tie holding a golden manager of the month trophy at a press table, Bukayo Saka in a red and white Arsenal jersey clapping behind him, cameras flashing, photorealistic live-action photo",
+     "line": "Then another coach walked in with a golden trophy and the whole room stood up.",
+     "move": "the coach lifts the golden trophy and smiles while Saka claps and the cameras flash"},
+    {"image": "Erling Haaland, Mohamed Salah and Bukayo Saka in their club kits standing together in a press room taking a funny selfie, making faces, microphones on the table, photorealistic live-action photo",
+     "line": "In the end, all three agreed on one thing: the referee was the real star of the night.",
+     "move": "the three players lean in for a selfie and make funny faces while cameras keep flashing"},
+    {"image": "Erling Haaland, Mohamed Salah and Bukayo Saka in their club kits standing in front of a big glowing football tactics screen, pointing at the camera and smiling, press room, photorealistic live-action photo",
+     "line": "Which Premier League star will win the Champions League? Tell us in the comments!",
+     "move": "each player points at the camera in turn and laughs while the big screen glows behind them"},
+]
+
 STYLE_PATCH = {
     "roblox_in_this_town": {
         "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
@@ -698,11 +818,9 @@ STYLE_PATCH = {
         ],
     },
     "soccer": {
-        "stories": [
-            SOCCER_POST_MANCITY, SOCCER_POST_REAL, SOCCER_POST_INTER, SOCCER_POST_BAYERN, SOCCER_POST_PSG,
-            SOCCER_WIN_MANCITY, SOCCER_WIN_REAL, SOCCER_WIN_INTER, SOCCER_WIN_BAYERN, SOCCER_WIN_PSG,
-        ],
-        "captions": {"size": 72, "chars": 16},
+        "label": "Champions League chaos comedy (real humans)",
+        "stories": [SOCCER_CHAOS_1, SOCCER_CHAOS_2, SOCCER_CHAOS_3, SOCCER_CHAOS_4, SOCCER_CHAOS_5],
+        "captions": {"size": 50, "chars": 42},
         "music": "epic",
         # Excited football narrators with different accents and pace.
         "voices": [
@@ -712,8 +830,15 @@ STYLE_PATCH = {
             {"voice": "en-GB-ThomasNeural", "edge_rate": "+56%", "edge_pitch": "+10Hz"},
             {"voice": "en-US-EricNeural", "edge_rate": "+58%", "edge_pitch": "+14Hz"},
         ],
-        "title": "{Idea} 😱 #soccer #football #shorts",
-        "description": "{idea}\n\nDressing room reaction after the match! More AI football stories every day ⚽🔥\n#soccer #football #shorts #ai",
+        "prompt": (
+            "Vertical 9:16 photorealistic live-action football comedy skit like a viral Champions League chaos short. "
+            "Real human football superstars in club kits act out funny locker-room, tunnel and restaurant scenes. "
+            "Topic: {idea}. Natural comedy timing, expressive movements, no Roblox, no cartoon, no anime. "
+            "No text overlays, no watermarks."
+        ),
+        "title": "{Idea} 😂🔥 #soccer #football #shorts",
+        "description": "{idea}\n\nChampions League chaos! More AI football comedy every day ⚽😂\nWhich moment was the craziest? Tell us in the comments!\n#soccer #football #championsleague #shorts #ai",
+        "tags": ["soccer", "football", "champions league", "football comedy", "mbappe", "haaland", "shorts"],
     },
     "trending": {
         "stories": [TRENDING_1, TRENDING_2, TRENDING_3],

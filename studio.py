@@ -62,7 +62,7 @@ STYLES = {
         "edge_rate": "+60%",
         "edge_pitch": "+15Hz",
         "music": "horror",
-        "captions": {"size": 76, "chars": 15},
+        "captions": {"size": 48, "chars": 42},
         "prompt": (
             "Vertical 9:16 Roblox-style animated story short in the viral 'In this town' format. "
             "Blocky Roblox characters, bright colorful low-poly suburban town, dramatic plot twist. "
@@ -134,7 +134,7 @@ STYLES = {
         "voice": "en-US-ChristopherNeural",
         "edge_rate": "+60%",
         "edge_pitch": "+15Hz",
-        "captions": {"size": 70, "chars": 17},
+        "captions": {"size": 48, "chars": 42},
         "prompt": (
             "Vertical 9:16 realistic news explainer short about today's trending topic. Topic: {idea}. "
             "A real human news reporter in a TV studio and on the street, real people reading news on phones. "
@@ -762,10 +762,16 @@ def _story_variant(cfg, style_name, slot, idea):
     template position, and the order rotates from day to day."""
     if style_name == "soccer":
         low = str(idea).lower()
-        extra = 5 if _soccer_is_win(idea) else 0
-        for idx, words in SOCCER_LEAGUE_KEYS:
+        # Prefer a skit that features the club in the headline; otherwise
+        # rotate through all skits by slot/day so every video feels fresh.
+        for idx, words in (
+            (0, ("real madrid", "mbappe", "bellingham")),
+            (1, ("manchester city", "man city", "haaland", "foden")),
+            (2, ("psg", "paris", "dembele", "barcola")),
+            (2, ("barcelona", "barca", "yamal", "raphinha", "pedri")),
+        ):
             if any(w in low for w in words):
-                return idx + extra
+                return idx
     slot_styles = cfg.get("slot_styles") or {}
     same = sorted(t for t, s in slot_styles.items() if s == style_name)
     if slot is not None:
