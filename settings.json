@@ -28,6 +28,7 @@
   "auto_window_hours": 5,
   "batch_horizon_hours": 26,
   "batch_max_videos": 1,
+  "max_waiting_when_blocked": 2,
   "repo_size_limit_mb": 1000,
   "made_for_kids": false,
   "playlist_id": "",

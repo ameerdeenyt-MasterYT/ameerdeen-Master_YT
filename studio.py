@@ -1341,9 +1341,10 @@ def next_video_size_estimate():
 
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
-    limit), then make videos for free slots even if upload is blocked. New videos
-    stay in queue/ until YouTube accepts them. Stop making videos before the
-    repository reaches repo_size_limit_mb (default 1000 MB)."""
+    limit). If uploads are blocked, keep only a small number of waiting videos
+    (default 2) so the queue does not grow too large. New videos stay in queue/
+    until YouTube accepts them. Stop making videos before the repository reaches
+    repo_size_limit_mb (default 1000 MB)."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
@@ -1384,8 +1385,16 @@ def cmd_batch(dry_run=False, hours=None):
             upload_blocked = True
             failed = True
 
-        # While uploads are blocked, keep making videos for future hourly slots.
-        plan_horizon = 24 * 60 if upload_blocked else horizon
+        if upload_blocked:
+            waiting_cap = max(1, int(cfg.get("max_waiting_when_blocked", 2)))
+            waiting = pending_count()
+            if waiting >= waiting_cap:
+                msg = (f"YouTube upload limit reached. {waiting} waiting video(s) "
+                       f"are already enough; skipping new generation.")
+                print(msg)
+                channel.log(msg)
+                return 1 if failed else 0
+        plan_horizon = horizon
         todo = plan(plan_horizon)
         if not todo:
             print("Nothing to make: every slot in the next %.0fh is already full." % horizon)
