@@ -332,6 +332,230 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
     raise channel.ChannelError(f"Agnes image edit failed ({last})")
 
 
+POLLINATIONS_BASE = "https://image.pollinations.ai/prompt/"
+
+
+def _crop_watermark(ffmpeg, raw_path, dest):
+    """Crop off the small bottom watermark added by the free Pollinations image service."""
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw_path),
+             "-vf", "crop=iw:ih*0.92:0:0", "-q:v", "2", str(dest)],
+            capture_output=True, text=True, timeout=60,
+        )
+        if proc.returncode == 0 and dest.exists() and dest.stat().st_size > 1000:
+            return
+    except (OSError, subprocess.SubprocessError):
+        pass
+    shutil.copyfile(raw_path, dest)
+
+
+def pollinations_image(prompt, dest, width, height, seed, free_cfg):
+    """Free no-account image from Pollinations AI. Crops the small watermark."""
+    models = free_cfg.get("pollinations_image_models") or ["flux", "sana"]
+    if isinstance(models, str):
+        models = [m.strip() for m in models.split(",") if m.strip()]
+    last = "no response"
+    raw = Path(str(dest) + ".raw.jpg")
+    for model in models:
+        params = urllib.parse.urlencode({
+            "width": int(width), "height": int(height), "seed": int(seed),
+            "model": model, "nologo": "true",
+        })
+        url = f"{POLLINATIONS_BASE}{urllib.parse.quote(prompt, safe='')}?{params}"
+        try:
+            status, headers, body = _http_get(url, timeout=180)
+        except channel.ChannelError as e:
+            last = str(e)
+            continue
+        ctype = ""
+        if headers is not None:
+            try:
+                ctype = (headers.get("Content-Type") or "").lower()
+            except Exception:
+                ctype = ""
+        if status == 200 and ctype.startswith("image/") and len(body) > 5000:
+            raw.write_bytes(body)
+            _crop_watermark(ffmpeg_exe(), raw, dest)
+            try:
+                raw.unlink()
+            except OSError:
+                pass
+            if dest.exists() and dest.stat().st_size > 5000:
+                return
+        last = f"HTTP {status} {ctype}".strip()
+    raise channel.ChannelError(f"Pollinations image failed ({last})")
+
+
+def aihorde_image(prompt, dest, width, height, seed, free_cfg):
+    """Free AI Horde (aihorde.net) image. Skips fast when the free queue is long."""
+    max_wait = float(free_cfg.get("aihorde_max_wait_seconds", 12) or 0)
+    headers = {
+        "Content-Type": "application/json", "User-Agent": "mychannel/1.0:unknown:local",
+        "apikey": "0000000000", "Client-Agent": "mychannel:1.0:unknown",
+    }
+    payload = {
+        "prompt": prompt[:1000],
+        "params": {"width": 576, "height": 1024, "steps": 8, "cfg_scale": 1,
+                   "sampler_name": "k_euler", "karras": False},
+        "models": ["Flux.1-Schnell fp8 (Compact)", "SDXL 1.0"],
+        "nsfw": False, "censor_nsfw": True, "r2": True,
+    }
+    try:
+        req = urllib.request.Request(
+            "https://aihorde.net/api/v2/generate/async",
+            data=json.dumps(payload).encode("utf-8"), headers=headers, method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=25) as r:
+            jid = json.loads(r.read().decode("utf-8", "replace")).get("id")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:160]
+        raise channel.ChannelError(f"AI Horde HTTP {e.code}: {body}")
+    except Exception as e:
+        raise channel.ChannelError(f"AI Horde submit failed: {e}")
+    if not jid:
+        raise channel.ChannelError("AI Horde did not return a job id")
+
+    def cancel():
+        try:
+            req = urllib.request.Request(
+                f"https://aihorde.net/api/v2/generate/status/{jid}",
+                headers=headers, method="DELETE",
+            )
+            urllib.request.urlopen(req, timeout=10).read()
+        except Exception:
+            pass
+
+    deadline = time.time() + max(1.0, max_wait)
+    finished = False
+    try:
+        while time.time() < deadline:
+            time.sleep(2.0)
+            req = urllib.request.Request(
+                f"https://aihorde.net/api/v2/generate/check/{jid}", headers=headers,
+            )
+            chk = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
+            if chk.get("faulted"):
+                raise channel.ChannelError("AI Horde job faulted")
+            if chk.get("finished"):
+                finished = True
+                break
+            wait_left = float(chk.get("wait_time") or 0)
+            if wait_left > max(5.0, max_wait * 0.7):
+                raise channel.ChannelError(f"AI Horde queue busy (about {int(wait_left)}s wait)")
+    except channel.ChannelError:
+        cancel()
+        raise
+    except Exception as e:
+        cancel()
+        raise channel.ChannelError(f"AI Horde check failed: {e}")
+    if not finished:
+        cancel()
+        raise channel.ChannelError("AI Horde did not finish in time")
+    try:
+        req = urllib.request.Request(
+            f"https://aihorde.net/api/v2/generate/status/{jid}", headers=headers,
+        )
+        st = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
+        gens = st.get("generations") or []
+        url = gens[0].get("url") if gens else ""
+        if not url:
+            raise channel.ChannelError("AI Horde returned no image url")
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        data = urllib.request.urlopen(req, timeout=90).read()
+    except channel.ChannelError:
+        raise
+    except Exception as e:
+        raise channel.ChannelError(f"AI Horde download failed: {e}")
+    raw = Path(str(dest) + ".raw.webp")
+    raw.write_bytes(data)
+    try:
+        proc = subprocess.run(
+            [ffmpeg_exe(), "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw),
+             "-vf", f"scale={int(width)}:{int(height)}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={int(width)}:{int(height)},unsharp=5:5:0.5:3:3:0.0",
+             "-q:v", "2", str(dest)],
+            capture_output=True, text=True, timeout=60,
+        )
+        if proc.returncode != 0 or not dest.exists() or dest.stat().st_size < 5000:
+            raise channel.ChannelError("AI Horde image convert failed")
+    finally:
+        try:
+            raw.unlink()
+        except OSError:
+            pass
+
+
+def image_quality_score(ffmpeg, path, provider=""):
+    """Score a picture for sharpness, resolution and detail so we can pick the best one."""
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-i", str(path), "-vf",
+             "scale=512:-1,blurdetect=block_width=32:block_height=32,metadata=print",
+             "-f", "null", "-"],
+            capture_output=True, text=True, timeout=40,
+        )
+        text = proc.stderr or ""
+        m = re.search(r"blur mean:\s*([0-9.]+)", text)
+        blur = float(m.group(1)) if m else 8.0
+        dims = re.search(r"Video:.*?(\d{2,5})x(\d{2,5})", text)
+        pixels = (int(dims.group(1)) * int(dims.group(2))) if dims else 0
+        size = path.stat().st_size
+        score = max(0.0, 16.0 - blur) * 2.0
+        score += min(pixels, 2000000) / 2000000.0 * 8.0
+        score += min(6.0, math.log10(max(1000, size)) * 1.5)
+        # Slight bonus for the strongest studio model, so we only replace it when another site beats it clearly.
+        score += {"agnes": 1.5, "pollinations": 0.5, "aihorde": 0.0}.get(provider, 0.0)
+        return round(score, 2)
+    except Exception:
+        return 0.0
+
+
+def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, providers, state=None):
+    """Ask several free image websites for the same scene, score each picture, keep the best."""
+    state = state if state is not None else {}
+    candidates = []
+    for prov in providers:
+        if (state.get("disabled") or {}).get(prov):
+            continue
+        cand = dest.with_name(f"{dest.stem}_{prov}.jpg")
+        started = time.time()
+        try:
+            if prov == "agnes":
+                channel.log(f"  {dest.stem}: asking Agnes AI...")
+                agnes_image(prompt, cand, width, height, free_cfg)
+            elif prov == "pollinations":
+                channel.log(f"  {dest.stem}: asking Pollinations...")
+                pollinations_image(prompt, cand, width, height, seed, free_cfg)
+            elif prov == "aihorde":
+                channel.log(f"  {dest.stem}: asking AI Horde...")
+                aihorde_image(prompt, cand, width, height, seed, free_cfg)
+            else:
+                continue
+            if not cand.exists() or cand.stat().st_size < 5000:
+                raise channel.ChannelError("empty image")
+            if looks_like_collage(ffmpeg, cand):
+                raise channel.ChannelError("picture looks like a collage")
+            score = image_quality_score(ffmpeg, cand, prov)
+            candidates.append((score, prov, cand))
+            channel.log(f"  {dest.stem}: {prov} done in {round(time.time() - started, 1)}s, quality {score}")
+        except Exception as e:
+            fails = (state.setdefault("failures", {}).get(prov, 0) or 0) + 1
+            state["failures"][prov] = fails
+            if prov == "aihorde" or fails >= 2 or (prov == "pollinations" and ("402" in str(e) or "FREE_LIMIT" in str(e))):
+                state.setdefault("disabled", {})[prov] = True
+            channel.log(f"  {dest.stem}: {prov} failed ({str(e)[:150]})")
+    if not candidates:
+        raise channel.ChannelError("every picture website failed")
+    candidates.sort(key=lambda item: item[0], reverse=True)
+    best_score, best_provider, best_path = candidates[0]
+    shutil.copyfile(best_path, dest)
+    others = ", ".join(f"{p}={s}" for s, p, _ in candidates[1:])
+    note = f" (other scores: {others})" if others else ""
+    channel.log(f"Scene {dest.stem}: picked {best_provider} (quality {best_score}){note}")
+    return best_provider
+
+
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
@@ -1148,8 +1372,8 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
 
             def split_pose(idx_x, count, tag):
                 base = (
-                    f"[{idx_x}:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
-                    f"crop={width}:{height},fps={fps},setsar=1,format=yuv420p"
+                    f"[{idx_x}:v]scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+                    f"crop={width}:{height},unsharp=5:5:0.5:3:3:0.0,fps={fps},setsar=1,format=yuv420p"
                 )
                 if count <= 1:
                     filters.append(base + f"[{tag}0]")
@@ -1192,10 +1416,10 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             else:
                 pan_x = "(iw-iw/zoom)*(1-min(on/900,1))"
             filters.append(
-                f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
+                f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
                 f"crop={sw}:{sh},"
                 f"zoompan=z='{zoom}':x='{pan_x}':y='ih/2-(ih/zoom/2)':"
-                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
+                f"d=1:s={width}x{height}:fps={fps},unsharp=5:5:0.45:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
         labels.append(f"[v{i}]")
@@ -1246,9 +1470,9 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     cmd += [
         "-filter_complex", ";".join(filters),
     ] + audio_args + [
-        "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19",
         "-pix_fmt", "yuv420p", "-r", str(fps),
-        "-c:a", "aac", "-b:a", "160k",
+        "-c:a", "aac", "-b:a", "192k",
         "-t", f"{total:.3f}",
         "-movflags", "+faststart",
         str(out_path),
@@ -1453,7 +1677,20 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             images = files[:len(descriptions)]
             channel.log(f"Using {len(images)} pictures from {folder} (no web picture service)")
         else:
-            use_agnes_img = bool(key) and bool(free_cfg.get("use_agnes_image", True))
+            configured = free_cfg.get("image_providers") or ["agnes", "pollinations", "aihorde"]
+            if isinstance(configured, str):
+                configured = [p.strip() for p in configured.split(",") if p.strip()]
+            providers = []
+            if bool(key) and bool(free_cfg.get("use_agnes_image", True)) and "agnes" in configured:
+                providers.append("agnes")
+            if bool(free_cfg.get("use_pollinations_image", True)) and "pollinations" in configured:
+                providers.append("pollinations")
+            if bool(free_cfg.get("use_aihorde_image", True)) and "aihorde" in configured:
+                providers.append("aihorde")
+            if not bool(free_cfg.get("multi_site_images", True)):
+                providers = providers[:1]
+            provider_state = {}
+            channel.log("Image websites for this video: " + (" + ".join(providers) if providers else "none"))
             base_seed = int(time.time()) % 100000
             last_fetch = [0.0]
 
@@ -1464,22 +1701,24 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         time.sleep(remaining)
 
             for i, desc in enumerate(descriptions):
-                desc = desc[:200]
+                desc = desc[:1000]
                 dest = work / f"scene{i + 1}.jpg"
-                if use_agnes_img:
-                    try:
-                        channel.log(f"Drawing image {i + 1}/{len(descriptions)} with Agnes AI...")
-                        agnes_image(
-                            f"{img_prefix}, {desc}. {img_style}. {no_roblox} "
-                            + ("Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
-                               if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark."),
-                            dest, img_w, img_h, free_cfg,
-                        )
-                        if dest.exists() and dest.stat().st_size > 1000:
-                            images.append(dest)
-                            continue
-                    except (channel.ChannelError, OSError, urllib.error.URLError) as e:
-                        channel.log(f"Agnes image failed ({e}); using the free web picture service for scene {i + 1}.")
+                full_prompt = (
+                    f"{img_prefix}, {desc}. {img_style}. {no_roblox} "
+                    + ("Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
+                       if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark.")
+                )
+                channel.log(f"Drawing scene {i + 1}/{len(descriptions)} from multiple websites...")
+                try:
+                    generate_scene_image(
+                        ffmpeg, full_prompt, dest, img_w, img_h,
+                        base_seed + i * 17, free_cfg, providers, provider_state,
+                    )
+                    if dest.exists() and dest.stat().st_size > 1000:
+                        images.append(dest)
+                        continue
+                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    channel.log(f"All picture websites failed for scene {i + 1} ({e}); trying backup picture service...")
                 variants = [
                     f"{img_style}, {desc}, {no_roblox} single scene, one picture, vertical, high detail, no text",
                     f"{desc}, {img_style}, {no_roblox} one picture, vertical",
