@@ -98,7 +98,8 @@
       "zai-org/CogVideoX-5B-Space",
       "OpenKing/wan2-video-generation",
       "mediasynthesismuseum/stable-video-diffusion"
-    ]
+    ],
+    "coded_motion": true
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {

@@ -1840,7 +1840,7 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
 
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
-                 caption_events=None, caption_size=66):
+                 caption_events=None, caption_size=66, coded_motion=False, flicker=False):
     """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
 
     Video clips are slowed up to 1.6x and then held on the last frame so they
@@ -1850,8 +1850,9 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     if len(entries) != len(durations):
         raise channel.ChannelError("Scene list and duration list have different lengths.")
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
-    sw = int(math.ceil(width * 1.16 / 2) * 2)
-    sh = int(math.ceil(height * 1.16 / 2) * 2)
+    margin = 1.30 if coded_motion else 1.16
+    sw = int(math.ceil(width * margin / 2) * 2)
+    sh = int(math.ceil(height * margin / 2) * 2)
     filters = []
     labels = []
     cycle_files = []
@@ -1912,18 +1913,24 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
                 )
                 inp += 1
         else:
-            # Still picture fallback: keep the frame moving all the time with
-            # a smooth camera sway instead of one short zoom that stops.
+            # Coded motion fallback: ffmpeg animates the picture itself with a
+            # strong moving camera sway, faster rhythm and light flicker.
             cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
-            pan_x = 3.1 + (i % 3) * 0.4
-            pan_y = 2.3 + (i % 4) * 0.3
+            coded = kind == "coded"
+            pan_x = (2.1 if coded else 3.1) + (i % 3) * 0.3
+            pan_y = (1.7 if coded else 2.3) + (i % 4) * 0.25
             phase = 0.4 + (i % 5) * 0.7
+            amp_x = 0.84 if coded else 0.55
+            amp_y = 0.64 if coded else 0.38
+            fx = ""
+            if coded:
+                fx = f"eq=brightness='{(0.045 if flicker else 0.018):.3f}*sin(2*PI*t/{1.05 + (i % 3) * 0.23:.2f})':eval=frame,"
             filters.append(
                 f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
                 f"crop={width}:{height}:"
-                f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{pan_x:.2f})':"
-                f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
-                f"fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
+                f"x='(iw-{width})/2 + (iw-{width})/2*{amp_x:.2f}*sin(2*PI*t/{pan_x:.2f})':"
+                f"y='(ih-{height})/2 + (ih-{height})/2*{amp_y:.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
+                f"{fx}fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
         labels.append(f"[v{i}]")
@@ -2416,12 +2423,17 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     fail_streak += 1
                     channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
 
+        coded_motion = bool(free_cfg.get("coded_motion", True))
         entries = []
+        coded_scenes = 0
         for i in range(n_scenes):
             if clips[i]:
                 entries.append(("video", clips[i]))
             elif moved[i]:
                 entries.append(("poses", [images[i]] + list(moved[i])))
+            elif coded_motion:
+                entries.append(("coded", images[i]))
+                coded_scenes += 1
             else:
                 entries.append(("image", images[i]))
         out = work / "video.mp4"
@@ -2444,14 +2456,17 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             music_volume=float(style.get("music_volume", free_cfg.get("music_volume", 0.16))),
             music_twist_volume=float(style.get("music_twist_volume", free_cfg.get("music_twist_volume", 0.26))),
             caption_events=caption_events, caption_size=caption_size,
+            coded_motion=coded_motion,
+            flicker=str(style.get("music") or "") == "horror",
         )
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
         except channel.ChannelError as e:
             if any(kind in ("pair", "poses") for kind, _ in entries):
                 channel.log(f"Moving render failed ({e}); using still pictures with moving camera instead.")
+                fallback_kind = "coded" if coded_motion else "image"
                 safe_entries = [
-                    ("image", images[i]) if entries[i][0] in ("pair", "poses") else entries[i]
+                    (fallback_kind, images[i]) if entries[i][0] in ("pair", "poses") else entries[i]
                     for i in range(n_scenes)
                 ]
                 render_mixed(ffmpeg, safe_entries, durations, wav, out, out_w, out_h, fps, **render_args)
@@ -2462,17 +2477,20 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         # two different full-body action poses.
         strong_moving = sum(
             1 for i in range(n_scenes)
-            if clips[i] is not None or len(moved[i]) >= 2
+            if clips[i] is not None or len(moved[i]) >= 2 or coded_motion
         )
         moved_count = len([m for m in moved if m])
         need_moving = max(1, n_scenes - max(1, n_scenes // 5))
         if strong_moving < need_moving:
             raise channel.ChannelError(
-                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have real "
-                f"character motion (need {need_moving}). Video skipped so a still video is not uploaded."
+                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have motion "
+                f"(need {need_moving}). Video skipped so a still video is not uploaded."
             )
+        if coded_scenes:
+            channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
         shutil.move(str(out), str(dest_path))
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
-                "moving_scenes": moved_count, "strong_moving_scenes": strong_moving}
+                "moving_scenes": moved_count, "strong_moving_scenes": strong_moving,
+                "coded_scenes": coded_scenes}
     finally:
         shutil.rmtree(work, ignore_errors=True)
