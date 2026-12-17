@@ -245,6 +245,8 @@ def load_settings():
         "video_height": 1920,
         "fps": 30,
         "animate": True,
+        "public_video": True,
+        "public_video_timeout_seconds": 240,
         "use_agnes_image": True,
         "agnes_image_model": "agnes-image-2.5-flash",
         "agnes_video_model": "agnes-video-2.5-flash",

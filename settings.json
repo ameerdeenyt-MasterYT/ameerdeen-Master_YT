@@ -45,6 +45,8 @@
     "video_height": 1920,
     "fps": 30,
     "animate": true,
+    "public_video": true,
+    "public_video_timeout_seconds": 90,
     "animation_max_failures": 3,
     "animation_max_scenes": 7,
     "keyframe_motion": true,
@@ -53,7 +55,7 @@
     "agnes_video_model": "agnes-video-2.5-flash",
     "video_poll_seconds": 3,
     "video_timeout_seconds": 360,
-    "video_create_timeout_seconds": 30,
+    "video_create_timeout_seconds": 10,
     "video_create_gap_seconds": 62,
     "music_volume": 0.16,
     "music_twist_volume": 0.24

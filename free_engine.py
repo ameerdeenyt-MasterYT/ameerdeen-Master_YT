@@ -349,25 +349,25 @@ def _upload_public_image(path):
     return ""
 
 
-def motion_prompt(description, human=False):
+def motion_prompt(description, human=False, action=""):
     """Prompt that tells the video model how to move the characters in a scene."""
+    act = f" The main action: {action}." if action else ""
     if human:
         return (
-            f"Animate this vertical realistic live-action scene with real humans: {description}. "
-            "The real people move naturally and clearly: bodies shift, they walk or turn, "
-            "heads and arms move, faces change expression and mouths move as if talking. "
-            "Background, lights and camera move slightly. "
-            "Keep the same people, faces, clothes, realistic photo style, colours and setting as the picture. "
-            "Photorealistic real humans only. No Roblox, no blocky bodies, no cartoon, "
-            "no text, no captions, no watermark."
+            f"Animate this vertical realistic live-action scene with real humans: {description}.{act} "
+            "Show clear continuous full-body motion: the real people walk, run, turn, point, kick or jump, "
+            "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
+            "The camera moves slightly. Keep the same people, faces, clothes, realistic photo style, "
+            "colours and setting as the picture. Photorealistic real humans only. "
+            "No Roblox, no blocky bodies, no cartoon, no text, no captions, no watermark, no still image."
         )
     return (
-        f"Animate this vertical Roblox 3D animated story scene: {description}. "
-        "The Roblox characters move naturally and clearly: bodies shift, they walk or turn, "
-        "heads and arms move, faces change expression and mouths move as if talking. "
-        "Fog, lights and background move slightly and the camera pushes in slowly. "
+        f"Animate this vertical Roblox 3D animated story scene: {description}.{act} "
+        "Show clear continuous full-body motion: the Roblox characters walk, run, turn, reach, wave or jump, "
+        "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
+        "Fog, lights and background move and the camera moves slightly. "
         "Keep the same Roblox characters, blocky Roblox style, colours and setting as the picture. "
-        "No text, no captions, no watermark."
+        "No text, no captions, no watermark, no still image."
     )
 
 
@@ -481,6 +481,98 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
             raise channel.ChannelError(f"Agnes video status error (HTTP {status}): {str(data)[:160]}")
         time.sleep(poll)
     raise channel.ChannelError("Agnes video timed out")
+
+
+WAN_PUBLIC_SPACE = "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
+WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
+
+
+def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
+    """Animate one picture with a free public Wan 2.2 image-to-video demo.
+    No API key needed. Raises ChannelError on failure."""
+    base = str(free_cfg.get("public_video_url") or WAN_PUBLIC_SPACE).rstrip("/")
+    timeout = float(free_cfg.get("public_video_timeout_seconds", 240) or 240)
+    try:
+        up = subprocess.run(
+            ["curl", "-sS", "--max-time", "60", "-F", f"files=@{image_path}",
+             f"{base}/gradio_api/upload"],
+            capture_output=True, text=True, timeout=90,
+        )
+    except (OSError, subprocess.SubprocessError) as e:
+        raise channel.ChannelError(f"public video upload error: {e}")
+    try:
+        remote_path = json.loads((up.stdout or "").strip())[0]
+    except Exception:
+        detail = (up.stderr or up.stdout or "no reply")[:150]
+        raise channel.ChannelError(f"public video upload failed: {detail}")
+    seed = 1000 + int(time.time()) % 900000
+    payload = {"data": [
+        {"path": remote_path, "meta": {"_type": "gradio.FileData"}},
+        prompt,
+        6,
+        str(free_cfg.get("public_video_negative") or WAN_NEGATIVE_PROMPT),
+        3.5,
+        1,
+        1,
+        seed,
+        True,
+    ]}
+    req = urllib.request.Request(
+        f"{base}/gradio_api/call/generate_video",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            event_id = json.loads(r.read().decode("utf-8")).get("event_id")
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:160]
+        raise channel.ChannelError(f"public video start failed (HTTP {e.code}): {body}")
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
+        raise channel.ChannelError(f"public video start failed: {e}")
+    if not event_id:
+        raise channel.ChannelError("public video did not return a task id")
+    channel.log(f"Public video task {event_id} started; waiting for the clip...")
+    poll_req = urllib.request.Request(
+        f"{base}/gradio_api/call/generate_video/{urllib.parse.quote(str(event_id))}",
+        headers={"User-Agent": USER_AGENT},
+    )
+    deadline = time.time() + timeout
+    try:
+        with urllib.request.urlopen(poll_req, timeout=min(timeout + 10, 200)) as r:
+            event = ""
+            for raw in r:
+                line = raw.decode("utf-8", "replace").strip()
+                if line.startswith("event:"):
+                    event = line.split(":", 1)[1].strip()
+                    continue
+                if not line.startswith("data:"):
+                    continue
+                if event == "error":
+                    raise channel.ChannelError(f"public video failed: {line[:160]}")
+                if event == "complete":
+                    result = json.loads(line.split(":", 1)[1].strip())
+                    clip = result[0] if isinstance(result, list) and result else {}
+                    url = clip.get("url") if isinstance(clip, dict) else ""
+                    if not url:
+                        raise channel.ChannelError("public video returned no file")
+                    dl = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+                    with urllib.request.urlopen(dl, timeout=120) as resp, open(out_mp4, "wb") as f:
+                        shutil.copyfileobj(resp, f, 1024 * 1024)
+                    if not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 1000:
+                        raise channel.ChannelError("public video download was empty")
+                    return
+                if time.time() > deadline:
+                    raise channel.ChannelError("public video timed out")
+    except channel.ChannelError:
+        raise
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")[:160]
+        raise channel.ChannelError(f"public video error (HTTP {e.code}): {body}")
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
+        raise channel.ChannelError(f"public video error: {e}")
+    raise channel.ChannelError("public video stream ended without a clip")
 
 
 # --------------------------------------------------------------------------
@@ -904,33 +996,64 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             )
             inp += 1
         elif kind == "pair":
-            # Moving character: show the first picture, then blend into the
-            # "one moment later" picture of the same scene (pose changed).
+            # Moving character: alternate the first picture and the "next
+            # pose" picture several times, so the character visibly moves
+            # during the whole scene instead of slowly fading once.
             img_a, img_b = path
-            mid = max(0.7, dur * 0.40)
-            fade = min(0.55, max(0.25, dur * 0.16))
-            if mid + fade > dur - 0.2:
-                mid = max(0.4, dur - fade - 0.2)
-            len_a = mid + fade + 0.05
-            len_b = max(0.25, dur - mid)
-            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{len_a:.3f}", "-i", str(img_a)]
+            dur = max(0.6, float(dur))
+            fade = min(0.24, max(0.14, dur * 0.05))
+            interval = 0.84
+            lead = min(0.65, max(0.22, dur * 0.25))
+            offsets = []
+            pos = lead
+            while pos + fade <= dur - 0.18 and len(offsets) < 8:
+                offsets.append(pos)
+                pos += interval
+            if not offsets:
+                offsets = [max(0.12, dur * 0.32)]
+                fade = min(fade, max(0.1, dur - offsets[0] - 0.04))
+            ntrans = len(offsets)
+            count_a = 1 + ntrans // 2
+            count_b = (ntrans + 1) // 2
+            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.2:.3f}", "-i", str(img_a)]
             idx_a = inp
             inp += 1
-            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{len_b:.3f}", "-i", str(img_b)]
+            cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur + 0.2:.3f}", "-i", str(img_b)]
             idx_b = inp
             inp += 1
-            zoom_a = "min(1.0+0.0012*on,1.18)"
-            zoom_b = "min(1.06+0.0012*on,1.22)"
-            for idx_x, zoom_x, lab in ((idx_a, zoom_a, f"pa{i}"), (idx_b, zoom_b, f"pb{i}")):
-                filters.append(
-                    f"[{idx_x}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase,"
-                    f"crop={sw}:{sh},"
-                    f"zoompan=z='{zoom_x}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-                    f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[{lab}]"
+
+            def split_pose(idx_x, count, tag):
+                base = (
+                    f"[{idx_x}:v]scale={width}:{height}:force_original_aspect_ratio=increase,"
+                    f"crop={width}:{height},fps={fps},setsar=1,format=yuv420p"
                 )
+                if count <= 1:
+                    filters.append(base + f"[{tag}0]")
+                else:
+                    filters.append(base + f",split={count}" +
+                                   "".join(f"[{tag}{k}]" for k in range(count)))
+
+            split_pose(idx_a, count_a, f"qa{i}_")
+            split_pose(idx_b, count_b, f"qb{i}_")
+            cur = f"qa{i}_0"
+            next_a, next_b = 1, 0
+            for k, off in enumerate(offsets):
+                if k % 2 == 0:
+                    nxt = f"qb{i}_{next_b}"
+                    next_b += 1
+                else:
+                    nxt = f"qa{i}_{next_a}"
+                    next_a += 1
+                lab = f"px{i}_{k}"
+                filters.append(
+                    f"[{cur}][{nxt}]xfade=transition=fade:duration={fade:.3f}:"
+                    f"offset={off:.3f}[{lab}]"
+                )
+                cur = lab
             filters.append(
-                f"[pa{i}][pb{i}]xfade=transition=fade:duration={fade:.3f}:offset={mid:.3f},"
-                f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,format=yuv420p[v{i}]"
+                f"[{cur}]trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
+                f"zoompan=z='min(1.0+0.0009*on,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+                f"d=1:s={width}x{height}:fps={fps},setsar=1,format=yuv420p[v{i}]"
             )
         else:
             cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
@@ -1252,25 +1375,44 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 images.append(dest)
 
         # Moving characters without waiting for the busy video queue:
-        # ask Agnes image editing for "one moment later" frame of each scene.
+        # ask Agnes image editing for a clearly different action pose of each scene.
+        # The renderer alternates the two poses so the character keeps moving.
         moved = [None] * n_scenes
-        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key) and not images_dir
+        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
+            pose_hints_roblox = (
+                "The Roblox character jumps or steps high with both arms thrown up, legs bent and lifted, moving closer to the camera",
+                "The Roblox character is turned to the side in a wide running stride, one arm reaching out and the other swinging back",
+                "The Roblox character twists their body and points or reaches strongly, moving closer to the camera",
+                "The Roblox character sprints forward with one leg lifted high, arms pumping wide and mouth open",
+            )
+            pose_hints_human = (
+                "The person jumps or steps high with both arms thrown up, legs lifted and body leaning forward",
+                "The person is turned to the side in a wide running stride, one arm reaching out and the other swinging back",
+                "The person twists their body and points or reaches strongly, arms stretched out, moving closer to the camera",
+                "The person runs forward with one knee raised high, arms pumping wide and mouth open",
+            )
+            hints = pose_hints_human if human else pose_hints_roblox
+            noun = "real human person" if human else "Roblox character"
             for i in range(n_scenes):
                 action = (moves[i] if i < len(moves) else "") or (
-                    "the main character moves clearly, changes pose and changes facial expression"
+                    "the main character makes a big movement and changes pose and facial expression"
                 )
+                hint = hints[(i + int(story_variant)) % len(hints)]
                 edit_prompt = (
-                    "Same exact vertical 9:16 picture: keep the same character or characters, same faces, "
-                    "same clothes, same bodies, same background, same camera angle, same lighting and same colours. "
-                    f"One moment later in the same scene: {action}. "
+                    "Keep the same vertical 9:16 scene, same character identity, same face, hair and clothes, "
+                    "same background, same camera angle and same colours. "
+                    f"Show a BIG, clearly different action pose with large visible body movement: {action}. "
+                    f"{hint}. "
+                    "The arms, legs, head and body must be in clearly new positions, not the same pose. "
+                    "The new pose must be obvious and strong, not a small change. "
                     + ("Keep the same real human people, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
                        if human else "Keep the same Roblox 3D animation style and the same blocky Roblox character. ")
-                    + "Single scene, high detail, no text, no captions, no watermark."
+                    + "One single scene, high detail, no text, no captions, no watermark."
                 )
                 dest = work / f"move{i + 1}.jpg"
                 try:
-                    channel.log(f"Adding character movement to scene {i + 1}/{n_scenes} with Agnes image edit...")
+                    channel.log(f"Adding a new action pose to scene {i + 1}/{n_scenes} with Agnes image edit...")
                     agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
                     if dest.exists() and dest.stat().st_size > 1000:
                         moved[i] = dest
@@ -1282,29 +1424,43 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
         max_clips = int(free_cfg.get("animation_max_scenes", 0) or 0)
         fail_streak = 0
-        if bool(free_cfg.get("animate", True)):
-            if key:
-                for i in range(n_scenes):
-                    if max_clips and animated >= max_clips:
-                        break
-                    if max_fail and fail_streak >= max_fail:
-                        channel.log("Agnes video is not free right now; using still pictures with zoom for the rest of this video.")
-                        break
-                    need = durations[i] if i < len(durations) else 8.0
-                    secs = max(4, min(12, int(math.ceil(need))))
-                    clip = work / f"clip{i + 1}.mp4"
+        use_public = bool(free_cfg.get("public_video", True))
+        if bool(free_cfg.get("animate", True)) and (key or use_public):
+            public_ok = use_public
+            for i in range(n_scenes):
+                if max_clips and animated >= max_clips:
+                    break
+                if max_fail and fail_streak >= max_fail:
+                    channel.log("Video service is not free right now; using still movement for the rest of this video.")
+                    break
+                need = durations[i] if i < len(durations) else 8.0
+                secs = max(4, min(12, int(math.ceil(need))))
+                clip = work / f"clip{i + 1}.mp4"
+                action = moves[i] if i < len(moves) else ""
+                prompt = motion_prompt(descriptions[i], human=human, action=action)
+                done = False
+                if public_ok:
                     try:
-                        channel.log(f"Animating scene {i + 1}/{n_scenes} with Agnes AI video (this takes a few minutes)...")
-                        agnes_animate(images[i], motion_prompt(descriptions[i], human=human), clip, secs, free_cfg)
-                        clips[i] = clip
-                        animated += 1
-                        fail_streak = 0
-                        channel.log(f"Scene {i + 1}/{n_scenes} animated.")
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with free image-to-video...")
+                        public_animate(images[i], prompt, clip, secs, free_cfg)
+                        done = True
                     except channel.ChannelError as e:
-                        fail_streak += 1
-                        channel.log(f"Scene {i + 1} animation failed ({e}); using a still picture with zoom for it.")
-            else:
-                channel.log("AGNES_API_KEY is not set in .env: characters will not move (still pictures with zoom).")
+                        channel.log(f"Public video failed for scene {i + 1} ({e}).")
+                if not done and key:
+                    try:
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with Agnes AI video...")
+                        agnes_animate(images[i], prompt, clip, secs, free_cfg)
+                        done = True
+                    except channel.ChannelError as e:
+                        channel.log(f"Agnes video failed for scene {i + 1} ({e}).")
+                if done:
+                    clips[i] = clip
+                    animated += 1
+                    fail_streak = 0
+                    channel.log(f"Scene {i + 1}/{n_scenes} animated.")
+                else:
+                    fail_streak += 1
+                    channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
 
         entries = []
         for i in range(n_scenes):
