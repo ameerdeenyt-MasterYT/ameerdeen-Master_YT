@@ -1342,10 +1342,10 @@ def next_video_size_estimate():
 
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
-    limit). If uploads are blocked, keep only a small number of waiting videos
-    (default 2) so the queue does not grow too large. New videos stay in queue/
-    until YouTube accepts them. Stop making videos before the repository reaches
-    repo_size_limit_mb (default 1000 MB)."""
+    limit). If uploads are blocked, keep building a waiting queue up to
+    max_waiting_when_blocked (default 8) so videos are ready when the upload
+    limit resets. New videos stay in queue/ until YouTube accepts them. Stop
+    making videos before the repository reaches repo_size_limit_mb (default 1000 MB)."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
