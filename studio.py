@@ -30,7 +30,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import channel
@@ -1322,22 +1322,32 @@ def tuned_slot_styles(cfg):
     if not snapshots:
         return slot_styles
     latest = snapshots[-1]
-    prev = snapshots[-2] if len(snapshots) > 1 else None
     try:
         avg = float(latest.get("latest_100_avg_views") or 0)
     except (TypeError, ValueError):
         avg = 0.0
+    latest_date = str(latest.get("date") or "")[:10]
+    prev_day = None
+    try:
+        latest_day = datetime.strptime(latest_date, "%Y-%m-%d").date()
+        want_day = latest_day - timedelta(days=1)
+        for snap in reversed(snapshots[:-1]):
+            if str(snap.get("date") or "")[:10] == want_day.isoformat():
+                prev_day = snap
+                break
+    except ValueError:
+        prev_day = None
     prev_avg = None
-    if prev:
+    if prev_day:
         try:
-            prev_avg = float(prev.get("latest_100_avg_views") or 0)
+            prev_avg = float(prev_day.get("latest_100_avg_views") or 0)
         except (TypeError, ValueError):
             prev_avg = None
     try:
         target = float(cfg.get("views_target_avg", 30) or 30)
     except (TypeError, ValueError):
         target = 30.0
-    low = avg < target or (prev_avg is not None and avg < prev_avg)
+    low = avg < target
     if not low:
         return slot_styles
     free_cfg = cfg.get("free")
@@ -1349,13 +1359,15 @@ def tuned_slot_styles(cfg):
         if secs < 2.5:
             free_cfg["hook_caption_seconds"] = 2.5
             channel.log("Analytics tuning: hook caption extended to 2.5 seconds for the next videos.")
+    if prev_avg is None or avg >= prev_avg:
+        return slot_styles
     by_style = latest.get("latest_100_by_style")
     if not isinstance(by_style, dict) or not by_style:
         return slot_styles
     counts = {}
     for style_name in slot_styles.values():
         counts[style_name] = counts.get(style_name, 0) + 1
-    min_n = max(1, int(cfg.get("analytics_min_style_videos", 4) or 4))
+    min_n = max(1, int(cfg.get("analytics_min_style_videos", 7) or 7))
     best = ""
     best_avg = -1.0
     for style_name, stats in by_style.items():
