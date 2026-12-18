@@ -593,51 +593,66 @@ def upload_queued(limit: int = 1) -> str | None:
         return None
 
 
-def make_one(topic: str | None = None, passcode: str | None = None, name: str | None = None, upload: bool = False) -> Path:
+def make_one(topic: str | None = None, passcode: str | None = None, name: str | None = None,
+             upload: bool = False, attempts: int = 2) -> Path:
     passcode = passcode if passcode is not None else os.environ.get("REEL_MAKER_PASSCODE", "").strip()
     name = (name if name is not None else os.environ.get("REEL_MAKER_NAME", "")).strip() or DEFAULT_NAME
     name = re.sub(r"[^A-Za-z0-9 .'_-]", "", name)[:24] or DEFAULT_NAME
     if not passcode:
         raise RuntimeError("REEL_MAKER_PASSCODE is not set; cannot use Reel Maker.")
-    status = team_status(passcode, name)
-    limit = int(status.get("limit") or MAX_VIDEOS_PER_DAY)
-    used = int(status.get("usedToday") or 0)
+    if topic and not is_pc_topic(topic):
+        raise RuntimeError("Blocked non-PC topic: Reel Maker is for PC videos only.")
     day = datetime.now(timezone.utc).date().isoformat()
-    state = load_state()
-    local_today = int((state.get("days", {}).get(day) or {}).get("count") or 0)
-    cap = min(limit, MAX_VIDEOS_PER_DAY)
-    if used >= cap or local_today >= cap:
-        log(f"Reel Maker daily limit reached ({max(used, local_today)}/{cap}). Skipping PC video.")
-        return None  # type: ignore[return-value]
-    if topic:
-        if not is_pc_topic(topic):
-            raise RuntimeError("Blocked non-PC topic: Reel Maker is for PC videos only.")
-    else:
-        topic = pick_pc_topic(state)
-    start = time.time()
-    try:
-        video, ext, meta = make_reel(topic, passcode, name)
-    except Exception:
-        failed_list = [str(x) for x in state.get("failed", []) if str(x) != topic]
-        failed_list.append(topic)
-        state["failed"] = failed_list[-100:]
+    tried: list[str] = []
+    last_exc: Exception | None = None
+    for attempt in range(1, max(1, attempts) + 1):
+        status = team_status(passcode, name)
+        limit = int(status.get("limit") or MAX_VIDEOS_PER_DAY)
+        used = int(status.get("usedToday") or 0)
+        state = load_state()
+        local_today = int((state.get("days", {}).get(day) or {}).get("count") or 0)
+        cap = min(limit, MAX_VIDEOS_PER_DAY)
+        if used >= cap or local_today >= cap:
+            log(f"Reel Maker daily limit reached ({max(used, local_today)}/{cap}). Skipping PC video.")
+            if last_exc:
+                raise last_exc
+            return None  # type: ignore[return-value]
+        if attempt == 1 and topic:
+            chosen = topic
+        else:
+            chosen = pick_pc_topic(state, exclude=set(tried) or None)
+        tried.append(chosen)
+        start = time.time()
+        try:
+            video, ext, meta = make_reel(chosen, passcode, name, timeout=300)
+        except Exception as exc:
+            last_exc = exc
+            failed_list = [str(x) for x in state.get("failed", []) if str(x) != chosen]
+            failed_list.append(chosen)
+            state["failed"] = failed_list[-100:]
+            save_state(state)
+            log(f"Reel Maker: attempt {attempt}/{attempts} failed for '{chosen}': {exc}")
+            if attempt < attempts:
+                log("Reel Maker: trying another PC topic now.")
+            continue
+        path = save_to_queue(chosen, video, ext, meta)
+        day_rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "topics": []})
+        day_rec["count"] = int(day_rec.get("count") or 0) + 1
+        day_rec.setdefault("topics", []).append(chosen)
+        # Keep only the last 14 days of counters.
+        for old in sorted(state["days"])[:-14]:
+            state["days"].pop(old, None)
+        used_list = [str(x) for x in state.get("used", []) if str(x) != chosen]
+        used_list.append(chosen)
+        state["used"] = used_list[-300:]
         save_state(state)
-        raise
-    path = save_to_queue(topic, video, ext, meta)
-    day_rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "topics": []})
-    day_rec["count"] = int(day_rec.get("count") or 0) + 1
-    day_rec.setdefault("topics", []).append(topic)
-    # Keep only the last 14 days of counters.
-    for old in sorted(state["days"])[:-14]:
-        state["days"].pop(old, None)
-    used_list = [str(x) for x in state.get("used", []) if str(x) != topic]
-    used_list.append(topic)
-    state["used"] = used_list[-300:]
-    save_state(state)
-    log(f"Reel Maker: queued {path.name} in {round(time.time() - start)}s ({used + 1} of {cap} used today on the team).")
-    if upload:
-        upload_queued(limit=1)
-    return path
+        log(f"Reel Maker: queued {path.name} in {round(time.time() - start)}s ({used + 1} of {cap} used today on the team).")
+        if upload:
+            upload_queued(limit=1)
+        return path
+    if last_exc:
+        raise last_exc
+    return None  # type: ignore[return-value]
 
 
 def main(argv: list[str]) -> int:
