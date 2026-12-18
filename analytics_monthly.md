@@ -6,4 +6,4 @@ Daily views of the latest 100 videos.
 
 | Date | Latest 100 Views | Average Views | Public | Scheduled |
 | --- | ---: | ---: | ---: | ---: |
-| 2026-12-18 | 1853 | 18.5 | 82 | 18 |
+| 2026-12-17 | 1853 | 18.5 | 82 | 18 |

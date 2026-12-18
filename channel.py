@@ -735,8 +735,30 @@ def load_analytics_history():
     return data
 
 
+def analytics_tz():
+    """Timezone for daily analytics dates: the upload-day timezone (Pacific)."""
+    try:
+        cfg = load_config()
+    except ChannelError:
+        cfg = None
+    name = str((cfg or {}).get("timezone") or "America/Los_Angeles").strip()
+    try:
+        return ZoneInfo(name)
+    except Exception:
+        return ZoneInfo("America/Los_Angeles")
+
+
+def analytics_date(now=None):
+    """Return the YYYY-MM-DD upload day for an analytics snapshot."""
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    return now.astimezone(analytics_tz()).strftime("%Y-%m-%d")
+
+
 def analytics_due_today():
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = analytics_date()
     snaps = load_analytics_history().get("snapshots", [])
     return not any(str(s.get("date")) == today for s in snaps if isinstance(s, dict))
 
@@ -887,14 +909,12 @@ def fetch_youtube_analytics(token=None):
     for bucket in by_style.values():
         bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
     now_utc = datetime.now(timezone.utc)
-    try:
-        tz = get_tz(load_config())
-    except ChannelError:
-        tz = timezone(timedelta(hours=-8))
+    tz = analytics_tz()
+    local_now = now_utc.astimezone(tz)
     return {
-        "date": now_utc.strftime("%Y-%m-%d"),
+        "date": local_now.strftime("%Y-%m-%d"),
         "captured_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "captured_at_pst": now_utc.astimezone(tz).isoformat(timespec="seconds"),
+        "captured_at_pst": local_now.isoformat(timespec="seconds"),
         "channel_views": int(stats.get("viewCount") or 0),
         "video_views_sum": sum(v["views"] for v in videos),
         "likes": sum(v["likes"] for v in videos),
