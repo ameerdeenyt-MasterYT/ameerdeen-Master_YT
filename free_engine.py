@@ -41,6 +41,36 @@ TEXT_URL = "https://text.pollinations.ai/"
 IMAGE_URL = "https://image.pollinations.ai/prompt/"
 USER_AGENT = "mychannel/1.0"
 
+# Safety mode: only approved providers and HTTPS download hosts are used.
+SAFE_IMAGE_PROVIDERS = ("agnes", "pollinations", "aihorde")
+SAFE_VIDEO_PROVIDERS = ("agnes",)
+TRUSTED_DOMAINS = (
+    "agnes-ai.com", "pollinations.ai", "aihorde.net", "wavespeed.ai",
+    "wikipedia.org", "wikimedia.org", "fotmob.com", "news.google.com", "youtube.com",
+)
+
+
+def is_trusted_url(url, domains=None):
+    """True only for HTTPS URLs on an approved host (or its subdomains)."""
+    try:
+        parsed = urllib.parse.urlparse(str(url or "").strip())
+    except ValueError:
+        return False
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        return False
+    host = parsed.hostname.lower().rstrip(".")
+    allowed = tuple(domains or TRUSTED_DOMAINS)
+    return any(host == d or host.endswith("." + d) for d in allowed)
+
+
+def require_trusted_url(url, service="download", domains=None):
+    """Block any download or request outside the approved HTTPS hosts."""
+    if not is_trusted_url(url, domains):
+        raise channel.ChannelError(
+            f"Blocked unsafe {service} URL: only approved providers and secure HTTPS hosts are allowed."
+        )
+    return str(url).strip()
+
 
 # --------------------------------------------------------------------------
 # ffmpeg
@@ -265,7 +295,8 @@ def agnes_image(prompt, dest, width, height, free_cfg):
             continue
         item = items[0]
         if item.get("url"):
-            req = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
+            safe_url = require_trusted_url(item["url"], "Agnes image", ("agnes-ai.com",))
+            req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
                     dest.write_bytes(r.read())
@@ -333,7 +364,8 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
             continue
         item = items[0]
         if item.get("url"):
-            req = urllib.request.Request(item["url"], headers={"User-Agent": USER_AGENT})
+            safe_url = require_trusted_url(item["url"], "edited Agnes image", ("agnes-ai.com",))
+            req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
                     dest.write_bytes(r.read())
@@ -439,7 +471,8 @@ def wikipedia_player_photo(name, dest, timeout=25):
         return None
     for key in ("originalimage", "thumbnail"):
         source = (data.get(key) or {}).get("source")
-        if not source:
+        if not source or not is_trusted_url(source, ("wikipedia.org", "wikimedia.org")):
+            channel.log("Skipped a reference photo URL outside Wikipedia/Wikimedia.")
             continue
         try:
             req = urllib.request.Request(source, headers=headers)
@@ -584,7 +617,8 @@ def aihorde_image(prompt, dest, width, height, seed, free_cfg):
         url = gens[0].get("url") if gens else ""
         if not url:
             raise channel.ChannelError("AI Horde returned no image url")
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        safe_url = require_trusted_url(url, "AI Horde image", ("aihorde.net",))
+        req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
         data = urllib.request.urlopen(req, timeout=90).read()
     except channel.ChannelError:
         raise
@@ -680,31 +714,7 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
 
 
 def _upload_public_image(path):
-    """Put a local picture on a free public file host so Agnes can read it."""
-    for cmd in (
-        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
-         "-F", "reqtype=fileupload", "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
-        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
-         "-F", "reqtype=fileupload", "-F", "time=1h", "-F", f"fileToUpload=@{path}",
-         "https://litterbox.catbox.moe/resources/internals/api.php"],
-        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
-         "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
-    ):
-        try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
-        except (OSError, subprocess.SubprocessError):
-            continue
-        out = (proc.stdout or "").strip()
-        if "tmpfiles.org" in cmd[-1]:
-            try:
-                url = json.loads(out)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/")
-                if url.startswith("http"):
-                    return url
-            except Exception:
-                pass
-            continue
-        if out.startswith("http://") or out.startswith("https://"):
-            return out.splitlines()[0].strip()
+    """Disabled for safety: no local picture is uploaded to unknown public file hosts."""
     return ""
 
 
@@ -759,7 +769,7 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
             raise channel.ChannelError("could not upload the picture to a free public host")
         return public_url[0]
 
-    attempts = [("keyframe", False), ("keyframe", True)]
+    attempts = [("keyframe", False)]
     video_id = ""
     mode_used = attempts[0][0]
     last = "no response"
@@ -832,6 +842,7 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
                 url = data.get("url") or ""
                 if not url:
                     raise channel.ChannelError("Agnes video completed but gave no url")
+                url = require_trusted_url(url, "Agnes video", ("agnes-ai.com",))
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
                 try:
                     with urllib.request.urlopen(req, timeout=300) as r, open(out_mp4, "wb") as f:
@@ -891,6 +902,7 @@ def _video_api_call(method, url, key, service, payload=None, timeout=120):
 
 
 def _download_clip(url, out_mp4, service, headers=None, timeout=300):
+    url = require_trusted_url(url, service)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **(headers or {})})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r, open(out_mp4, "wb") as f:
@@ -902,8 +914,11 @@ def _download_clip(url, out_mp4, service, headers=None, timeout=300):
 
 
 def zhipu_animate(image_path, prompt, out_mp4, seconds, free_cfg):
-    """Animate one picture with Zhipu's free CogVideoX-Flash model.
-    Needs a free ZHIPU_API_KEY. Raises ChannelError on failure."""
+    """Disabled for safety: this provider needs an unsafe public file host."""
+    raise channel.ChannelError("Zhipu video is disabled for safety; only approved safe providers are used.")
+
+
+def _zhipu_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
     key = zhipu_api_key()
     if not key:
         raise channel.ChannelError("ZHIPU_API_KEY is not set in .env")
@@ -955,8 +970,11 @@ def zhipu_animate(image_path, prompt, out_mp4, seconds, free_cfg):
 
 
 def magichour_animate(image_path, prompt, out_mp4, seconds, free_cfg):
-    """Animate one picture with Magic Hour's free-credit Image-to-Video API.
-    Needs a free MAGICHOUR_API_KEY. Raises ChannelError on failure."""
+    """Disabled for safety: this provider needs an unsafe public file host."""
+    raise channel.ChannelError("Magic Hour video is disabled for safety; only approved safe providers are used.")
+
+
+def _magichour_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
     key = magichour_api_key()
     if not key:
         raise channel.ChannelError("MAGICHOUR_API_KEY is not set in .env")
@@ -1007,15 +1025,10 @@ def magichour_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     raise channel.ChannelError("Magic Hour video timed out")
 
 
-WAN_PUBLIC_SPACE = "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
+WAN_PUBLIC_SPACE = ""
 
-# Free public image-to-video demos (no API key needed). The runner tries each
-# one in order for every scene and uses the first one that returns a clip.
-PUBLIC_VIDEO_SPACES = (
-    "Upsampler/wan-2-2-14b-image-to-video",
-    "linoyts/wan2-2-i2v-rCM",
-    WAN_PUBLIC_SPACE,
-)
+# Disabled for safety. Only approved API providers are used, never unknown public demos.
+PUBLIC_VIDEO_SPACES = ()
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
 _HF_TOKEN_CHECK = {"key": None, "result": None}
@@ -1157,7 +1170,13 @@ def _probe_public_space(space, auth, timeout=10.0):
 
 
 def check_public_sites(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=True):
-    """Check each free video site first and return only the sites that are ready."""
+    """Public video sites are disabled for safety; use approved API providers only."""
+    if log:
+        log("Safety mode: public video sites are disabled; using approved API providers only.")
+    return []
+
+
+def _check_public_sites_disabled(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=True):
     names = []
     for space in spaces or []:
         name = str(space or "").strip()
@@ -1387,9 +1406,11 @@ def _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth
 
 
 def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
-    """Animate one picture with free public Wan/other image-to-video demos.
-    No API key needed. Tries checked public Hugging Face Spaces in order until
-    one returns a clip. An optional free HF_TOKEN raises the free GPU quota."""
+    """Disabled for safety: unknown public video demos are never used."""
+    raise channel.ChannelError("Public video sites are disabled for safety; only approved API providers are used.")
+
+
+def _public_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
     auth = hf_auth(free_cfg)
     spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
     if isinstance(spaces, str):
@@ -2800,9 +2821,10 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 channel.log(f"Scene {n_scenes} loops back to scene 1 picture.")
             channel.log(f"Using {len(images)} pictures from {folder} (no web picture service)")
         else:
-            configured = free_cfg.get("image_providers") or ["agnes", "pollinations", "aihorde"]
+            configured = free_cfg.get("image_providers") or list(SAFE_IMAGE_PROVIDERS)
             if isinstance(configured, str):
                 configured = [p.strip() for p in configured.split(",") if p.strip()]
+            configured = [p for p in configured if p in SAFE_IMAGE_PROVIDERS]
             providers = []
             if bool(key) and bool(free_cfg.get("use_agnes_image", True)) and "agnes" in configured:
                 providers.append("agnes")
@@ -2905,18 +2927,15 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         fail_streak = 0
         zhipu_key = zhipu_api_key()
         magichour_key = magichour_api_key()
-        order = free_cfg.get("video_providers") or ["public", "zhipu", "magichour", "agnes"]
+        order = free_cfg.get("video_providers") or list(SAFE_VIDEO_PROVIDERS)
         if isinstance(order, str):
             order = [p.strip() for p in order.split(",") if p.strip()]
         video_providers = []
         for name in order:
-            if name == "public" and bool(free_cfg.get("public_video", True)):
-                video_providers.append(name)
-            elif name == "zhipu" and zhipu_key and bool(free_cfg.get("use_zhipu_video", True)):
-                video_providers.append(name)
-            elif name == "magichour" and magichour_key and bool(free_cfg.get("use_magichour_video", True)):
-                video_providers.append(name)
-            elif name == "agnes" and key and bool(free_cfg.get("use_agnes_video", True)):
+            if name not in SAFE_VIDEO_PROVIDERS:
+                channel.log(f"Safety mode: skipped unapproved video provider '{name}'.")
+                continue
+            if name == "agnes" and key and bool(free_cfg.get("use_agnes_video", True)):
                 video_providers.append(name)
         provider_labels = {
             "public": "free public image-to-video",

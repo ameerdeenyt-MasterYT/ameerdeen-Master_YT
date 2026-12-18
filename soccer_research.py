@@ -41,7 +41,16 @@ _NEXT_DATA_RE = re.compile(
 _CACHE = {"matches_key": "", "matches_at": 0.0, "matches": [], "details": {}}
 
 
+_TRUSTED_RESEARCH_DOMAINS = ("fotmob.com", "news.google.com", "youtube.com")
+
+
 def _get(url, timeout=30):
+    parsed = urllib.parse.urlparse(str(url or ""))
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not any(
+        host == d or host.endswith("." + d) for d in _TRUSTED_RESEARCH_DOMAINS
+    ):
+        raise urllib.error.URLError("Blocked untrusted research URL")
     req = urllib.request.Request(
         url,
         headers={

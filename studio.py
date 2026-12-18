@@ -238,6 +238,32 @@ def get_api_key():
     return key
 
 
+def enforce_safe_free_settings(free_cfg):
+    """Use only approved providers and hosts, even if settings ask for others."""
+    raw_images = free_cfg.get("image_providers") or list(free_engine.SAFE_IMAGE_PROVIDERS)
+    if isinstance(raw_images, str):
+        raw_images = [p.strip() for p in raw_images.split(",") if p.strip()]
+    images = []
+    for name in raw_images:
+        if name in free_engine.SAFE_IMAGE_PROVIDERS and name not in images:
+            images.append(name)
+    free_cfg["image_providers"] = images or list(free_engine.SAFE_IMAGE_PROVIDERS)
+    raw_videos = free_cfg.get("video_providers") or list(free_engine.SAFE_VIDEO_PROVIDERS)
+    if isinstance(raw_videos, str):
+        raw_videos = [p.strip() for p in raw_videos.split(",") if p.strip()]
+    videos = []
+    for name in raw_videos:
+        if name in free_engine.SAFE_VIDEO_PROVIDERS and name not in videos:
+            videos.append(name)
+    free_cfg["video_providers"] = videos or list(free_engine.SAFE_VIDEO_PROVIDERS)
+    # These need unknown public file hosts or community demo sites, so turn them off.
+    free_cfg["public_video"] = False
+    free_cfg["public_video_spaces"] = []
+    free_cfg["use_magichour_video"] = False
+    free_cfg["use_zhipu_video"] = False
+    return free_cfg
+
+
 def load_settings():
     if not SETTINGS_PATH.exists():
         raise channel.ChannelError(f"Missing {SETTINGS_PATH.name}.")
@@ -282,30 +308,27 @@ def load_settings():
         "thumbnail_quality": False,
         "require_all_scenes_motion": False,
         "min_real_video_clips": 0,
-        "public_video": True,
+        "public_video": False,
         "public_video_timeout_seconds": 240,
         "clip_retry_pause_seconds": 5,
-        "animation_workers": 2,
+        "animation_workers": 1,
         "animation_max_scenes": 1,
         "animation_max_failures": 2,
         "video_min_seconds": 25,
         "video_max_seconds": 35,
-        "public_site_check": True,
+        "public_site_check": False,
         "public_site_probe_seconds": 10,
-        "public_video_spaces": [
-            "Upsampler/wan-2-2-14b-image-to-video",
-            "linoyts/wan2-2-i2v-rCM",
-            "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space",
-        ],
+        "public_video_spaces": [],
+        "image_providers": ["agnes", "pollinations", "aihorde"],
         "use_agnes_image": True,
         "agnes_image_model": "agnes-image-2.5-flash",
         "agnes_video_model": "agnes-video-2.5-flash",
         "use_agnes_video": True,
-        "use_zhipu_video": True,
+        "use_zhipu_video": False,
         "zhipu_video_model": "cogvideox-flash",
-        "use_magichour_video": True,
+        "use_magichour_video": False,
         "magichour_video_model": "ltx-2.5",
-        "video_providers": ["public", "magichour", "agnes"],
+        "video_providers": ["agnes"],
         "video_poll_seconds": 3,
         "video_timeout_seconds": 900,
         "video_create_timeout_seconds": 900,
@@ -316,7 +339,7 @@ def load_settings():
         raise channel.ChannelError("settings.json: free must be an object.")
     free_cfg = dict(free_defaults)
     free_cfg.update(user_free)
-    cfg["free"] = free_cfg
+    cfg["free"] = enforce_safe_free_settings(free_cfg)
 
     if cfg["engine"] not in ("free", "wavespeed"):
         raise channel.ChannelError(
@@ -573,6 +596,9 @@ def fetch_trending_topics(limit=40, timeout=25):
     import xml.etree.ElementTree as ET
     feeds = []
     for url in TRENDING_RSS:
+        if not free_engine.is_trusted_url(url, ("news.google.com",)):
+            channel.log("Safety mode: skipped a news feed URL outside the approved host.")
+            continue
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1074,6 +1100,7 @@ def wait_task(api_key, task_id, timeout=1500):
 
 
 def download_file(url, dest):
+    url = free_engine.require_trusted_url(url, "generated video")
     part = dest.with_name(dest.name + ".part")
     req = urllib.request.Request(url, headers={"User-Agent": "mychannel/1.0"})
     try:
@@ -1913,15 +1940,8 @@ def cmd_batch(dry_run=False, hours=None):
         trending_topics(cfg, used=set())  # refresh daily/nightly and save new popular topics
     except Exception as e:
         channel.log(f"Trending topic harvest skipped: {e}")
-    if cfg.get("engine", "free") == "free" and bool(cfg["free"].get("public_video", True)):
-        cfg["free"].setdefault("public_video_spaces", list(free_engine.PUBLIC_VIDEO_SPACES))
-        free_engine.check_hf_token(cfg["free"], channel.log)
-        if bool(cfg["free"].get("public_site_check", True)):
-            free_engine.check_public_sites(
-                cfg["free"].get("public_video_spaces") or list(free_engine.PUBLIC_VIDEO_SPACES),
-                cfg["free"], channel.log,
-                timeout=float(cfg["free"].get("public_site_probe_seconds", 10) or 10),
-            )
+    if cfg.get("engine", "free") == "free":
+        channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
     upload_blocked = False
     try:

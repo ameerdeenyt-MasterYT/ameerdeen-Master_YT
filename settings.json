@@ -133,7 +133,7 @@
     "video_height": 1920,
     "fps": 30,
     "animate": true,
-    "public_video": true,
+    "public_video": false,
     "public_video_timeout_seconds": 80,
     "clip_retry_pause_seconds": 5,
     "animation_max_failures": 2,
@@ -159,11 +159,9 @@
     "use_agnes_video": true,
     "use_zhipu_video": false,
     "zhipu_video_model": "cogvideox-flash",
-    "use_magichour_video": true,
+    "use_magichour_video": false,
     "magichour_video_model": "ltx-2.5",
     "video_providers": [
-      "public",
-      "magichour",
       "agnes"
     ],
     "video_poll_seconds": 3,
@@ -172,11 +170,7 @@
     "video_create_gap_seconds": 62,
     "music_volume": 0.16,
     "music_twist_volume": 0.24,
-    "public_video_spaces": [
-      "Upsampler/wan-2-2-14b-image-to-video",
-      "linoyts/wan2-2-i2v-rCM",
-      "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
-    ],
+    "public_video_spaces": [],
     "coded_motion": true,
     "pose_workers": 2,
     "agnes_image_gap_seconds": 1.0,
@@ -188,7 +182,7 @@
     "thumbnail_quality": false,
     "require_all_scenes_motion": false,
     "min_real_video_clips": 0,
-    "public_site_check": true,
+    "public_site_check": false,
     "public_site_probe_seconds": 10,
     "video_min_seconds": 25,
     "video_max_seconds": 35
