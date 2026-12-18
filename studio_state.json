@@ -14,7 +14,8 @@
       "every door on my street opens into the same room",
       "the streetlights go out when you say your own name",
       "the last bus of the night never stops at the last stop",
-      "our teacher has looked exactly the same for forty years"
+      "our teacher has looked exactly the same for forty years",
+      "every kid gets a key on their tenth birthday and nobody knows what it opens"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -397,6 +398,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-18T03:43:36+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261218-035444-062601.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every kid gets a key on their tenth birthday and nobody knows what it opens",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T03:59:07+00:00"
     }
   ],
   "used_custom": {
