@@ -580,7 +580,20 @@ def save_to_queue(topic: str, video: bytes, ext: str, meta: dict) -> Path:
     return path
 
 
-def make_one(topic: str | None = None, passcode: str | None = None, name: str | None = None) -> Path:
+def upload_queued(limit: int = 1) -> str | None:
+    """Try to upload one waiting video now. Never stops the normal batch on failure."""
+    try:
+        import channel
+        result = channel.cmd_run(limit=limit)
+        if result == "limit":
+            log("Reel Maker: YouTube upload limit reached; video stays in queue for the normal batch.")
+        return result
+    except Exception as exc:
+        log(f"Reel Maker: upload skipped for now ({exc}); video stays in queue for the normal batch.")
+        return None
+
+
+def make_one(topic: str | None = None, passcode: str | None = None, name: str | None = None, upload: bool = False) -> Path:
     passcode = passcode if passcode is not None else os.environ.get("REEL_MAKER_PASSCODE", "").strip()
     name = (name if name is not None else os.environ.get("REEL_MAKER_NAME", "")).strip() or DEFAULT_NAME
     name = re.sub(r"[^A-Za-z0-9 .'_-]", "", name)[:24] or DEFAULT_NAME
@@ -622,6 +635,8 @@ def make_one(topic: str | None = None, passcode: str | None = None, name: str | 
     state["used"] = used_list[-300:]
     save_state(state)
     log(f"Reel Maker: queued {path.name} in {round(time.time() - start)}s ({used + 1} of {cap} used today on the team).")
+    if upload:
+        upload_queued(limit=1)
     return path
 
 
@@ -642,8 +657,10 @@ def main(argv: list[str]) -> int:
         print(f"Reel Maker team: {d.get('group')} | you: {d.get('you')} | {d.get('usedToday')} of {d.get('limit')} used today | local count {((st.get('days') or {}).get(day) or {}).get('count', 0)}")
         return 0
     try:
-        topic = argv[2] if len(argv) > 2 else None
-        path = make_one(topic=topic, passcode=passcode, name=name)
+        args = [a for a in argv[2:] if a != "--upload"]
+        upload = "--upload" in argv[2:]
+        topic = args[0] if args else None
+        path = make_one(topic=topic, passcode=passcode, name=name, upload=upload)
         if not path:
             return 0
         print(path)

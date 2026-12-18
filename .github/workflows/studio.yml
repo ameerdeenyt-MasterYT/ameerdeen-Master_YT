@@ -103,7 +103,7 @@ jobs:
           REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
           REEL_MAKER_NAME: Master_YT
         run: |
-          python3 reel_maker.py once
+          python3 reel_maker.py once --upload
 
       - name: Upload waiting videos and make new ones
         run: |
