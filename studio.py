@@ -1114,7 +1114,7 @@ def _story_variant(cfg, style_name, slot, idea):
     if style_name == "roblox_in_this_town":
         day = slot.timetuple().tm_yday if slot is not None else 0
         hour = slot.hour if slot is not None else 0
-        return (sum(ord(c) for c in str(idea)) + day + hour) % 5
+        return (sum(ord(c) for c in str(idea)) + day + hour) % 30
     slot_styles = cfg.get("slot_styles") or {}
     same = sorted(t for t, s in slot_styles.items() if s == style_name)
     if slot is not None:
