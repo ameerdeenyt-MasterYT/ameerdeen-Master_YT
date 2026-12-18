@@ -941,7 +941,7 @@ def _trim_title_part(text, budget):
     return cut.rstrip(" .,!?:;-") + "…"
 
 
-def build_post(cfg, style, idea):
+def build_post(cfg, style, idea, variant=0):
     short = short_title(idea)
     idea_upper = idea[:1].upper() + idea[1:]
     try:
@@ -950,7 +950,7 @@ def build_post(cfg, style, idea):
         if isinstance(templates, str):
             templates = [templates]
         templates = [str(t) for t in templates if str(t).strip()] or [style["title"]]
-        seed = sum(ord(ch) for ch in str(idea))
+        seed = sum(ord(ch) for ch in str(idea)) + abs(int(variant or 0))
         template = templates[seed % len(templates)]
         vals = {"idea": idea, "short": short, "Idea": idea_upper}
         title = template.format(**vals)
@@ -1185,9 +1185,9 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         style = dict(style)
         style["research"] = research
         _log_soccer_research(research)
-    prompt, title, description, tags = build_post(cfg, style, idea)
-    # Different posting slots pick different story templates, so every video looks new.
+    # Different posting slots pick different story templates, hooks and title styles.
     story_variant = _story_variant(cfg, name, slot, idea)
+    prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
 
     payload = {"prompt": prompt}
     payload.update(cfg["model_options"])
