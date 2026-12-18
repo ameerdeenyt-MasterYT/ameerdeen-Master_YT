@@ -1,13 +1,50 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+Justin Timberlake doc director responds to backlash that singer is a ‘narcissist’
+USMNT in final stages of hiring Roberto Martínez as next coach
+Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen
+Ahead of Luigi Mangione's sentencing, Brian Thompson's family voices sorrow and loss
+Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido
+Live updates: Luigi Mangione sentenced to just over 35 years in prison
+Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates
+The Star of Bethlehem may not have been a star at all — or any other cosmic object
+‘Leanne’ Canceled at Netflix After Two Seasons
+NFL Week 15 bold predictions: Patrick Mahomes makes unwanted history, Giants silence Shedeur Sanders
+Smartphones have been two-handed devices for years—wide foldables make it official
+Commentary: Howard Lutnick just made the chips scandal look even worse
+Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says
+With Trump’s veto overridden, Epstein accusers sue Blanche over mishandling of files
+Howard Lutnick gives Jensen Huang a $300 billion day — and Trump more headaches in Congress
+How many gigantic sandworms exist in Dune? Seismology has an answer
+Haylie Duff Settles Secret Custody Battle With Ex Matthew Rosenberg
+Fantasy Football Start 'Em Sit 'Em: Justin Boone's Week 15 lineup advice
+Leaked specs reveal a better processor and battery life for the Google Pixel 11a
+Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it
+Drowned infants wash ashore as 15 migrants die off Lampedusa
+Arkansas Supreme Court chief justice challenges suspension amid bar exam scandal
+Theranos founder Elizabeth Holmes files motion to vacate conviction
+How are forests responding to global heating? Tree ring data has encouraging results
+Lily Collins Pulled Out of ‘Emily in Paris’ Event Over JD Vance’s Attendance
+49ers' Mike Evans, Deebo Samuel likely not out long term
+007: First Light 2 Is Officially In Development As James Bond Sequel Gets Greenlit
+Live Updates: Mamdani and Hochul Attend Jacky Liang’s Funeral in Brooklyn
+2 prisoners saw through cell bars and escape jail with bed sheets in Belgium
+Where did everyone go? Why Florida’s population growth has slowed
+Commerce Department adds dozens of foreign companies to blacklist
+Science in 2027: the discoveries to watch for in the coming year
+Lisa Marie Presley's Teen Daughter Is A Young Priscilla In New Photos
+College Football Playoff picks: Predictions against the spread, odds, betting lines for first round games
+Watch Astartes II on Warhammer TV right now
+U.N. chief António Guterres bids farewell 'deeply troubled by the state of our world'
+Judge halts Trump admin policy to hold ICE detainees at Guantanamo Bay
+Nike to Freeze Hiring, Cut Back on Travel in Effort to Offset Weak Sales
+Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy
+Global Gloomsday: Critics Worldwide Give New ‘Avengers’ Movie Franchise-Low Review Scores
 ‘Avengers: Doomsday’ Conquers All-Time U.S. Preview Record With $75M; ‘Dune 3’ Rises To $19M+
 Webblog: Jake Dickert Gets It – Why His Vision for Michigan Football Hits Home
-007: First Light 2 Is Officially In Development As James Bond Sequel Gets Greenlit
 Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing
 British PM Andy Burnham vows to work with King Charles to replace historic House of Lords
-Theranos founder Elizabeth Holmes files motion to vacate conviction
 Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
-Global Gloomsday: Critics Worldwide Give New ‘Avengers’ Movie Franchise-Low Review Scores
 Connelly: Breaking down all four CFP first-round games
 The Snap Specs are a disaster
 Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts
@@ -22,12 +59,10 @@ Luigi Mangione sentencing live updates: Feds seek life for UnitedHealthcare CEO 
 Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'
 Trump’s Nvidia problem grows as Senate seeks more Cabinet testimony
 Airlines bet on the rich like never before to fuel profits for years to come
-Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy
 Nick Cannon reveals what led to the demise of his marriage with ‘dream girl’ Mariah Carey
 Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like
 ChatGPT On The Apple Watch Gives You Access To OpenAI's Dots Personal Agents
 What smart people are saying about Howard Lutnick's Senate grilling over Nvidia chip smuggling
-Drowned infants wash ashore as 15 migrants die off Lampedusa
 Mourners gather at funeral to remember Chinese chef fatally beaten in subway station
 Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound
 Last supermoon of 2026 will be the closest full moon since 2018
@@ -35,7 +70,6 @@ Justin Timberlake recalls feeling 'abandoned' when Jessica Biel signed up for TV
 Trevor Lawrence ruled out for Week 15, Quinn Ewers to start vs. Texans
 Google is taking away a useful feature from third-party Android launchers
 Reading First was called flawed, upending literacy education. Turns out, it works
-Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says
 Arkansas Supreme Court suspends chief justice amid bar exam scandal
 NYC Council votes to overhaul Amazon's delivery model, defying threats of price hikes
 ‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos
@@ -61,7 +95,6 @@ Democrats Say Homeland Security Steered $1.4 Billion to Noem Supporter’s Firms
 Iran Is Blaming Israeli Strikes For Its Worsening Gas Crisis. But Its Gas Exports To Turkey Have Jumped 25%.
 Trump’s immigration crackdown is already reshaping America’s demography
 NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries
-Science in 2027: the discoveries to watch for in the coming year
 Justin Timberlake Responds to Britney Spears Abortion Memoir Reveal
 Panthers to face one of biggest challenges yet: Joe Burrow, Bengals
 OpenAI’s Skydive hailed as new breakthrough in consumer AI
