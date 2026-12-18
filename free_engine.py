@@ -2002,11 +2002,67 @@ def caption_font():
 
 
 HOOK_LAYOUTS = (
-    {"y": "h*0.15", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.45:boxborderw=20"},
-    {"y": "(h-text_h)/2", "color": "white", "box": "box=1:boxcolor=black@0.60:boxborderw=24"},
-    {"y": "h*0.70", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.52:boxborderw=20"},
-    {"y": "h*0.10", "color": "white", "box": "box=1:boxcolor=black@0.40:boxborderw=18"},
+    {"y": "h*0.15", "x": "(w-text_w)/2", "align": "C", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.45:boxborderw=20"},
+    {"y": "(h-text_h)/2", "x": "60", "align": "L", "color": "white", "box": "box=1:boxcolor=black@0.60:boxborderw=24"},
+    {"y": "h*0.70", "x": "w-text_w-60", "align": "R", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.52:boxborderw=20"},
+    {"y": "h*0.10", "x": "(w-text_w)/2", "align": "C", "color": "white", "box": "box=1:boxcolor=black@0.40:boxborderw=18"},
 )
+
+VIDEO_LAYOUTS = (
+    {"caption_y": "h-text_h-205", "caption_x": "(w-text_w)/2", "caption_align": "C", "caption_scale": 1.0,
+     "caption_box": "box=1:boxcolor=black@0.42:boxborderw=18", "motion": 0},
+    {"caption_y": "h*0.12", "caption_x": "55", "caption_align": "L", "caption_scale": 0.94,
+     "caption_box": "box=1:boxcolor=black@0.50:boxborderw=18", "motion": 1},
+    {"caption_y": "h*0.52-text_h/2", "caption_x": "(w-text_w)/2", "caption_align": "C", "caption_scale": 1.06,
+     "caption_box": "box=1:boxcolor=black@0.55:boxborderw=22", "motion": 2},
+    {"caption_y": "h-text_h-175", "caption_x": "w-text_w-55", "caption_align": "R", "caption_scale": 0.92,
+     "caption_box": "box=1:boxcolor=black@0.46:boxborderw=16", "motion": 3},
+    {"caption_y": "h*0.10", "caption_x": "(w-text_w)/2", "caption_align": "C", "caption_scale": 1.0,
+     "caption_box": "box=1:boxcolor=black@0.52:boxborderw=18", "motion": 4},
+    {"caption_y": "h*0.70", "caption_x": "55", "caption_align": "L", "caption_scale": 1.02,
+     "caption_box": "box=1:boxcolor=black@0.55:boxborderw=18", "motion": 5},
+    {"caption_y": "h*0.16", "caption_x": "w-text_w-55", "caption_align": "R", "caption_scale": 0.96,
+     "caption_box": "box=1:boxcolor=black@0.50:boxborderw=18", "motion": 6},
+)
+
+THUMB_LAYOUTS = (
+    {"y": "h-text_h-58", "x": "(w-text_w)/2", "align": "C", "color": "white",
+     "box": "box=1:boxcolor=black@0.58:boxborderw=22", "size": 64,
+     "grade": "eq=contrast=1.14:saturation=1.24:brightness=0.02"},
+    {"y": "48", "x": "(w-text_w)/2", "align": "C", "color": "0xFFE45C",
+     "box": "box=1:boxcolor=black@0.62:boxborderw=22", "size": 68,
+     "grade": "eq=contrast=1.16:saturation=1.26:brightness=0.02"},
+    {"y": "h-text_h-52", "x": "55", "align": "L", "color": "white",
+     "box": "box=1:boxcolor=black@0.72:boxborderw=24", "size": 60,
+     "grade": "eq=contrast=1.10:saturation=1.20:brightness=0.01"},
+    {"y": "(h-text_h)/2", "x": "w-text_w-55", "align": "R", "color": "0xFFE45C",
+     "box": "box=1:boxcolor=black@0.66:boxborderw=24", "size": 62,
+     "grade": "eq=contrast=1.18:saturation=1.28:brightness=0.02"},
+    {"y": "52", "x": "55", "align": "L", "color": "white",
+     "box": "box=1:boxcolor=0x7A0000@0.72:boxborderw=20", "size": 60,
+     "grade": "eq=contrast=1.12:saturation=1.22:brightness=0.01"},
+    {"y": "h-text_h-56", "x": "(w-text_w)/2", "align": "C", "color": "white",
+     "box": "box=1:boxcolor=black@0.40:boxborderw=14", "size": 70,
+     "grade": "eq=contrast=1.20:saturation=1.30:brightness=0.03"},
+)
+
+
+def video_layout_for(style_name, idea, variant=0):
+    seed = (
+        abs(int(variant or 0))
+        + sum(ord(ch) for ch in str(style_name)) * 3
+        + sum(ord(ch) for ch in str(idea))
+    )
+    return VIDEO_LAYOUTS[seed % len(VIDEO_LAYOUTS)]
+
+
+def thumb_layout_for(style_name, idea, variant=0):
+    seed = (
+        abs(int(variant or 0))
+        + sum(ord(ch) for ch in str(style_name)) * 2
+        + sum(ord(ch) for ch in str(idea))
+    )
+    return THUMB_LAYOUTS[seed % len(THUMB_LAYOUTS)]
 
 
 def hook_text_for(idea, lines, style_name="", variant=0):
@@ -2174,12 +2230,51 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
         raise channel.ChannelError(f"pose cycle failed: {(proc.stderr or '').strip()[:300]}")
 
 
+def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=1920):
+    """Return crop x/y expressions for this video's moving-camera style."""
+    mode = abs(int(mode or 0)) % 7
+    dur = max(0.6, float(dur or 0.6))
+    mx = f"(iw-{int(width)})"
+    my = f"(ih-{int(height)})"
+    pan_x = 2.6 + (i % 4) * 0.4
+    pan_y = 1.9 + (i % 5) * 0.3
+    phase = 0.4 + (i % 5) * 0.7
+    ramp = f"(0.5+0.5*sin(PI*t/{dur:.3f}-PI/2))"
+    back = f"(0.5-0.5*sin(PI*t/{dur:.3f}-PI/2))"
+    x_sway = f"{mx}/2+{mx}/2*{amp_x:.2f}*sin(2*PI*t/{pan_x:.2f})"
+    y_sway = f"{my}/2+{my}/2*{amp_y:.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})"
+    if mode == 1:
+        return f"{mx}*{ramp}", f"{my}/2+{my}/2*{min(amp_y, 0.25):.2f}*sin(2*PI*t/{pan_y:.2f})"
+    if mode == 2:
+        return f"{mx}*{back}", f"{my}/2+{my}/2*{min(amp_y, 0.25):.2f}*sin(2*PI*t/{pan_y:.2f})"
+    if mode == 3:
+        return f"{mx}/2+{mx}/2*{min(amp_x, 0.25):.2f}*sin(2*PI*t/{pan_x:.2f})", f"{my}*{ramp}"
+    if mode == 4:
+        return f"{mx}*{ramp}", f"{my}*{ramp}"
+    if mode == 5:
+        return (
+            f"{mx}/2-{mx}/2*{min(amp_x + 0.10, 0.85):.2f}*sin(2*PI*t/{pan_x:.2f})",
+            f"{my}/2-{my}/2*{min(amp_y + 0.10, 0.65):.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})",
+        )
+    if mode == 6:
+        return (
+            f"{mx}/2+{mx}/2*{min(amp_x + 0.10, 0.80):.2f}*cos(2*PI*t/{pan_x:.2f})",
+            f"{my}/2+{my}/2*{min(amp_y + 0.10, 0.60):.2f}*sin(2*PI*t/{pan_y:.2f})",
+        )
+    return x_sway, y_sway
+
+
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
                  caption_events=None, caption_size=66, coded_motion=False, flicker=False,
                  hook_lines=None, hook_caption_end=2.0, hook_size_max=72,
-                 hook_y="h*0.15", hook_color="0xFFE45C",
-                 hook_box="box=1:boxcolor=black@0.45:boxborderw=20"):
+                 hook_y="h*0.15", hook_x="(w-text_w)/2", hook_align="C",
+                 hook_color="0xFFE45C",
+                 hook_box="box=1:boxcolor=black@0.45:boxborderw=20",
+                 caption_y="h-text_h-205", caption_x="(w-text_w)/2",
+                 caption_align="C",
+                 caption_box="box=1:boxcolor=black@0.35:boxborderw=16",
+                 motion_variant=0):
     """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
 
     Video clips are slowed up to 1.6x and then held on the last frame so they
@@ -2196,6 +2291,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     labels = []
     cycle_files = []
     inp = 0
+    mv = abs(int(motion_variant or 0)) % 7
     for i, ((kind, path), dur) in enumerate(zip(entries, durations)):
         dur = max(0.6, float(dur))
         if kind == "video":
@@ -2224,15 +2320,11 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             except channel.ChannelError as e:
                 channel.log(f"Moving pose cycle failed for scene {i + 1} ({e}); using moving camera on a still picture.")
             if cycle_ok:
-                theme_x = 2.7 + (i % 3) * 0.35
-                theme_y = 2.1 + (i % 4) * 0.27
-                phase = 0.6 + (i % 5) * 0.8
+                mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.60, 0.42, width, height)
                 cmd += ["-stream_loop", "-1", "-i", str(cycle)]
                 filters.append(
                     f"[{inp}:v]fps={fps},setpts=PTS-STARTPTS,"
-                    f"crop={width}:{height}:"
-                    f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{theme_x:.2f})':"
-                    f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{theme_y:.2f}+{phase:.2f})',"
+                    f"crop={width}:{height}:x='{mx_expr}':y='{my_expr}',"
                     f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
                     f"unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
                 )
@@ -2240,14 +2332,10 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             else:
                 fallback = poses[0]
                 cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(fallback)]
-                pan_x = 3.1 + (i % 3) * 0.4
-                pan_y = 2.3 + (i % 4) * 0.3
-                phase = 0.4 + (i % 5) * 0.7
+                mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.55, 0.38, width, height)
                 filters.append(
                     f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
-                    f"crop={width}:{height}:"
-                    f"x='(iw-{width})/2 + (iw-{width})/2*0.55*sin(2*PI*t/{pan_x:.2f})':"
-                    f"y='(ih-{height})/2 + (ih-{height})/2*0.38*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
+                    f"crop={width}:{height}:x='{mx_expr}':y='{my_expr}',"
                     f"fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
                 )
                 inp += 1
@@ -2256,19 +2344,18 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             # strong moving camera sway, faster rhythm and light flicker.
             cmd += ["-loop", "1", "-framerate", str(fps), "-t", f"{dur:.3f}", "-i", str(path)]
             coded = kind == "coded"
-            pan_x = (2.1 if coded else 3.1) + (i % 3) * 0.3
-            pan_y = (1.7 if coded else 2.3) + (i % 4) * 0.25
-            phase = 0.4 + (i % 5) * 0.7
-            amp_x = 0.84 if coded else 0.55
-            amp_y = 0.64 if coded else 0.38
+            mx_expr, my_expr = _motion_crop_xy(
+                mv, i, dur,
+                0.84 if coded else 0.55,
+                0.64 if coded else 0.38,
+                width, height,
+            )
             fx = ""
             if coded:
                 fx = f"eq=brightness='{(0.045 if flicker else 0.018):.3f}*sin(2*PI*t/{1.05 + (i % 3) * 0.23:.2f})':eval=frame,"
             filters.append(
                 f"[{inp}:v]scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={width}:{height}:"
-                f"x='(iw-{width})/2 + (iw-{width})/2*{amp_x:.2f}*sin(2*PI*t/{pan_x:.2f})':"
-                f"y='(ih-{height})/2 + (ih-{height})/2*{amp_y:.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})',"
+                f"crop={width}:{height}:x='{mx_expr}':y='{my_expr}',"
                 f"{fx}fps={fps},unsharp=5:5:0.35:3:3:0.0,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
@@ -2297,7 +2384,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
                 f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
                 f"fontsize={int(caption_size)}:fontcolor={color}:borderw=4:bordercolor=black@0.9:"
                 f"shadowx=2:shadowy=2:shadowcolor=black@0.5:"
-                f"x=(w-text_w)/2:y=h-text_h-205:line_spacing=5:text_align=C:"
+                f"x={caption_x}:y={caption_y}:{caption_box}:line_spacing=5:text_align={caption_align}:"
                 f"enable='between(t,{start:.2f},{end:.2f})'[{nxt}]"
             )
             vlabel = nxt
@@ -2313,8 +2400,8 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         filters.append(
             f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
             f"fontsize={hook_size}:fontcolor={hook_color}:borderw=6:bordercolor=black@0.95:"
-            f"shadowx=3:shadowy=3:shadowcolor=black@0.65:line_spacing=10:text_align=C:"
-            f"x=(w-text_w)/2:y={hook_y}:{hook_box}:"
+            f"shadowx=3:shadowy=3:shadowcolor=black@0.65:line_spacing=10:text_align={hook_align}:"
+            f"x={hook_x}:y={hook_y}:{hook_box}:"
             f"enable='between(t,0,{hook_end_time:.2f})'[{nxt}]"
         )
         vlabel = nxt
@@ -2449,18 +2536,15 @@ def _thumbnail_text(hook, width=33):
     return textwrap.wrap(text, width=width)[:3]
 
 
-def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False):
-    """Make a bright 1280x720 thumbnail with the hook text."""
+def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0):
+    """Make a bright 1280x720 thumbnail with the hook text and varied layout."""
     out_path = Path(out_path)
+    layout = thumb_layout_for("", "", variant)
+    lines = _thumbnail_text(hook, width=28 if quality else 33)
+    vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+          f"{layout['grade']}")
     if quality:
-        vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
-              "eq=contrast=1.14:saturation=1.24:brightness=0.02,"
-              "unsharp=5:5:0.8:3:3:0.4")
-        lines = _thumbnail_text(hook, width=28)
-    else:
-        vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
-              "eq=contrast=1.08:saturation=1.14")
-        lines = _thumbnail_text(hook)
+        vf += ",unsharp=5:5:0.8:3:3:0.4"
     font = caption_font()
     tf = None
     if font and lines:
@@ -2468,20 +2552,15 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False):
         tf.write_text("\n".join(lines), encoding="utf-8")
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
-        if quality:
-            vf += (
-                f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-                "fontsize=64:fontcolor=white:borderw=7:bordercolor=black@1.0:"
-                "shadowx=3:shadowy=3:shadowcolor=black@0.7:line_spacing=10:"
-                "x=(w-text_w)/2:y=h-text_h-58:box=1:boxcolor=black@0.58:boxborderw=22"
-            )
-        else:
-            vf += (
-                f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-                "fontsize=46:fontcolor=white:borderw=5:bordercolor=black@0.95:"
-                "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
-                "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
-            )
+        size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
+        border = 7 if quality else 5
+        shadow = 3 if quality else 2
+        vf += (
+            f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+            f"fontsize={size}:fontcolor={layout['color']}:borderw={border}:bordercolor=black@0.98:"
+            f"shadowx={shadow}:shadowy={shadow}:shadowcolor=black@0.65:line_spacing=9:"
+            f"text_align={layout['align']}:x={layout['x']}:y={layout['y']}:{layout['box']}"
+        )
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
            "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
     try:
@@ -2548,6 +2627,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     require_all_motion = bool(free_cfg.get("require_all_scenes_motion") or quality_mode)
     thumb_quality = bool(free_cfg.get("thumbnail_quality") or quality_mode)
     hook_layout = hook_layout_for(style_name, idea, story_variant)
+    video_layout = video_layout_for(style_name, idea, story_variant)
     narration_variant = int(story_variant or 0) + time.localtime().tm_yday
     voice, edge_rate, edge_pitch = pick_narrator(style, free_cfg, narration_variant)
     rate = int(free_cfg.get("rate", 180))
@@ -3054,7 +3134,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         caption_size = 48
         if style.get("captions"):
             cap_cfg = style["captions"] if isinstance(style["captions"], dict) else {}
-            caption_size = int(cap_cfg.get("size", 48))
+            caption_size = int(round(int(cap_cfg.get("size", 48)) * float(video_layout.get("caption_scale", 1.0))))
             caption_events = caption_chunks(
                 lines, durations,
                 max_chars=int(cap_cfg.get("chars", 42)),
@@ -3086,7 +3166,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             flicker=str(style.get("music") or "") == "horror",
             hook_lines=hook_lines, hook_caption_end=hook_caption_end,
             hook_size_max=86 if quality_mode else 72,
-            hook_y=hook_layout["y"], hook_color=hook_layout["color"], hook_box=hook_layout["box"],
+            hook_y=hook_layout["y"], hook_x=hook_layout["x"], hook_align=hook_layout["align"],
+            hook_color=hook_layout["color"], hook_box=hook_layout["box"],
+            caption_y=video_layout["caption_y"], caption_x=video_layout["caption_x"],
+            caption_align=video_layout["caption_align"], caption_box=video_layout["caption_box"],
+            motion_variant=video_layout["motion"],
         )
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
@@ -3148,7 +3232,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     channel.log(f"Action thumbnail frame skipped ({e}); using scene picture.")
             elif moved[0]:
                 thumb_source = moved[0][0]
-            if make_thumbnail(ffmpeg, thumb_source, thumb_hook, thumb_path, quality=thumb_quality):
+            thumb_variant = (
+                abs(int(story_variant or 0))
+                + sum(ord(ch) for ch in str(style_name) * 2 + str(idea))
+            )
+            if make_thumbnail(ffmpeg, thumb_source, thumb_hook, thumb_path, quality=thumb_quality, variant=thumb_variant):
                 thumb_name = thumb_path.name
                 channel.log(f"Made thumbnail {thumb_name}" + (" (quality boost)" if thumb_quality else ""))
             else:
