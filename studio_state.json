@@ -39,7 +39,17 @@
       "Newcastle United beat Ipswich 3-0 in the Premier League",
       "Liverpool and Leeds drew 0-0 in the Premier League",
       "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
-      "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga"
+      "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
+      "Elche and Sevilla drew 0-0 in La Liga",
+      "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
+      "Juventus beat Udinese 4-0 in Serie A",
+      "AC Milan beat Parma 1-0 in Serie A",
+      "Brentford and Manchester City drew 1-1 in the Premier League",
+      "Lazio and Atalanta drew 2-2 in Serie A",
+      "Barcelona beat Celta Vigo 4-1 in La Liga",
+      "Lecce beat Napoli 1-0 in Serie A",
+      "Athletic Club and Real Madrid drew 1-1 in La Liga",
+      "Bologna beat Roma 1-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -478,6 +488,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-18T04:28:37+00:00"
+    },
+    {
+      "file": "soccer-20261218-044357-585167.mp4",
+      "style": "soccer",
+      "idea": "Elche and Sevilla drew 0-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:47:53+00:00"
+    },
+    {
+      "file": "soccer-20261218-044357-786701.mp4",
+      "style": "soccer",
+      "idea": "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:48:22+00:00"
+    },
+    {
+      "file": "soccer-20261218-044824-313954.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Udinese 4-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:52:46+00:00"
+    },
+    {
+      "file": "soccer-20261218-044755-917874.mp4",
+      "style": "soccer",
+      "idea": "AC Milan beat Parma 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:53:49+00:00"
+    },
+    {
+      "file": "soccer-20261218-045352-148818.mp4",
+      "style": "soccer",
+      "idea": "Brentford and Manchester City drew 1-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:58:55+00:00"
+    },
+    {
+      "file": "soccer-20261218-045248-836758.mp4",
+      "style": "soccer",
+      "idea": "Lazio and Atalanta drew 2-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T04:59:47+00:00"
+    },
+    {
+      "file": "soccer-20261218-045857-864643.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Celta Vigo 4-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:03:54+00:00"
+    },
+    {
+      "file": "soccer-20261218-045949-942964.mp4",
+      "style": "soccer",
+      "idea": "Lecce beat Napoli 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:05:39+00:00"
+    },
+    {
+      "file": "soccer-20261218-050542-158092.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club and Real Madrid drew 1-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:10:20+00:00"
+    },
+    {
+      "file": "soccer-20261218-050356-953573.mp4",
+      "style": "soccer",
+      "idea": "Bologna beat Roma 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:12:51+00:00"
     }
   ],
   "used_custom": {
