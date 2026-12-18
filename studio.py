@@ -1776,7 +1776,7 @@ def next_video_size_estimate():
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
     limit). If uploads are blocked, keep building a waiting queue up to
-    repo_size_limit_mb (5 GB queue) so videos are ready when the upload limit
+    repo_size_limit_mb (3 GB queue) so videos are ready when the upload limit
     resets. Set max_waiting_when_blocked to 0 to use the size limit alone.
     New videos stay in queue/ until YouTube accepts them."""
     cfg = load_settings()

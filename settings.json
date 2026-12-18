@@ -116,7 +116,7 @@
   "views_target_avg": 30,
   "analytics_min_style_videos": 7,
   "max_waiting_when_blocked": 0,
-  "repo_size_limit_mb": 5000,
+  "repo_size_limit_mb": 3000,
   "made_for_kids": false,
   "playlist_id": "",
   "custom_style": {},
