@@ -98,6 +98,7 @@ def ffmpeg_exe():
 # --------------------------------------------------------------------------
 
 def _http_get(url, timeout=90):
+    url = require_trusted_url(url, "image/text service", ("pollinations.ai",))
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -220,6 +221,7 @@ def agnes_api_key():
 
 
 def _agnes_call(method, url, key, payload=None, timeout=120, raw=False):
+    url = require_trusted_url(url, "Agnes AI", ("agnes-ai.com",))
     headers = {"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT}
     data = None
     if payload is not None:
@@ -452,6 +454,7 @@ def wikipedia_player_photo(name, dest, timeout=25):
     url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(
         title.replace(" ", "_"), safe=""
     )
+    url = require_trusted_url(url, "Wikipedia lookup", ("wikipedia.org",))
     headers = {"User-Agent": "MasterYTStudio/1.0 (free football video photo lookup)"}
     data = None
     for attempt in range(2):
@@ -860,18 +863,18 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     raise channel.ChannelError("Agnes video timed out")
 
 
-ZHIPU_BASE = "https://open.bigmodel.cn/api/paas/v4"
-MAGICHOUR_BASE = "https://api.magichour.ai"
+ZHIPU_BASE = ""
+MAGICHOUR_BASE = ""
 
 
 def zhipu_api_key():
-    _load_dotenv()
-    return (os.environ.get("ZHIPU_API_KEY") or "").strip()
+    """Disabled for safety."""
+    return ""
 
 
 def magichour_api_key():
-    _load_dotenv()
-    return (os.environ.get("MAGICHOUR_API_KEY") or os.environ.get("MAGIC_HOUR_API_KEY") or "").strip()
+    """Disabled for safety."""
+    return ""
 
 
 def _video_api_call(method, url, key, service, payload=None, timeout=120):
@@ -918,255 +921,29 @@ def zhipu_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     raise channel.ChannelError("Zhipu video is disabled for safety; only approved safe providers are used.")
 
 
-def _zhipu_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
-    key = zhipu_api_key()
-    if not key:
-        raise channel.ChannelError("ZHIPU_API_KEY is not set in .env")
-    model = str(free_cfg.get("zhipu_video_model") or "cogvideox-flash")
-    image_url = _upload_public_image(image_path)
-    if not image_url:
-        raise channel.ChannelError("could not upload the picture to a free public host")
-    payload = {
-        "model": model,
-        "prompt": prompt[:512],
-        "image_url": image_url,
-        "size": str(free_cfg.get("zhipu_size") or "1080x1920"),
-        "quality": "speed",
-        "duration": 5,
-        "fps": 30,
-        "with_audio": False,
-    }
-    status, data = _video_api_call(
-        "POST", f"{ZHIPU_BASE}/videos/generations", key, "Zhipu video", payload, timeout=120,
-    )
-    if status not in (200, 201) or not isinstance(data, dict):
-        raise channel.ChannelError(f"Zhipu video start failed (HTTP {status}): {str(data)[:200]}")
-    task_id = str(data.get("id") or data.get("task_id") or data.get("request_id") or "")
-    if not task_id:
-        raise channel.ChannelError(f"Zhipu video gave no task id: {str(data)[:160]}")
-    channel.log(f"Zhipu video task {task_id} created; waiting for the clip...")
-    timeout = float(free_cfg.get("video_timeout_seconds", 600) or 600)
-    poll = max(2.0, float(free_cfg.get("video_poll_seconds", 3) or 3))
-    deadline = time.time() + timeout
-    poll_url = f"{ZHIPU_BASE}/async-result/{urllib.parse.quote(task_id)}"
-    while time.time() < deadline:
-        status, data = _video_api_call("GET", poll_url, key, "Zhipu video", timeout=60)
-        if status == 200 and isinstance(data, dict):
-            state = str(data.get("task_status") or data.get("status") or "").lower()
-            if state in ("success", "succeeded", "completed", "complete"):
-                results = data.get("video_result") or data.get("data") or []
-                first = results[0] if isinstance(results, list) and results and isinstance(results[0], dict) else {}
-                url = first.get("url") or first.get("video_url") or data.get("url") or ""
-                if not url:
-                    raise channel.ChannelError("Zhipu video completed but gave no url")
-                _download_clip(url, out_mp4, "Zhipu video")
-                return
-            if state in ("fail", "failed", "error"):
-                raise channel.ChannelError(f"Zhipu video failed: {str(data.get('error') or data)[:200]}")
-        elif status in (400, 401, 403, 404):
-            raise channel.ChannelError(f"Zhipu video status error (HTTP {status}): {str(data)[:160]}")
-        time.sleep(poll)
-    raise channel.ChannelError("Zhipu video timed out")
-
-
 def magichour_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     """Disabled for safety: this provider needs an unsafe public file host."""
     raise channel.ChannelError("Magic Hour video is disabled for safety; only approved safe providers are used.")
 
 
-def _magichour_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
-    key = magichour_api_key()
-    if not key:
-        raise channel.ChannelError("MAGICHOUR_API_KEY is not set in .env")
-    image_url = _upload_public_image(image_path)
-    if not image_url:
-        raise channel.ChannelError("could not upload the picture to a free public host")
-    payload = {
-        "name": "Master_YT scene",
-        "end_seconds": 5,
-        "model": str(free_cfg.get("magichour_video_model") or "ltx-2.5"),
-        "resolution": "480p",
-        "audio": False,
-        "style": {"prompt": prompt[:1500]},
-        "assets": {"image_file_path": image_url},
-    }
-    status, data = _video_api_call(
-        "POST", f"{MAGICHOUR_BASE}/v1/image-to-video", key, "Magic Hour video", payload, timeout=120,
-    )
-    if status not in (200, 201, 202) or not isinstance(data, dict):
-        raise channel.ChannelError(f"Magic Hour start failed (HTTP {status}): {str(data)[:200]}")
-    project_id = str(data.get("id") or "")
-    if not project_id:
-        raise channel.ChannelError(f"Magic Hour gave no project id: {str(data)[:160]}")
-    channel.log(f"Magic Hour task {project_id} created ({data.get('credits_charged', '?')} free credits); waiting for the clip...")
-    timeout = float(free_cfg.get("video_timeout_seconds", 900) or 900)
-    poll = max(3.0, float(free_cfg.get("video_poll_seconds", 5) or 5))
-    deadline = time.time() + timeout
-    poll_url = f"{MAGICHOUR_BASE}/v1/video-projects/{urllib.parse.quote(project_id)}"
-    while time.time() < deadline:
-        status, data = _video_api_call("GET", poll_url, key, "Magic Hour video", timeout=60)
-        if status == 200 and isinstance(data, dict):
-            state = str(data.get("status") or "").lower()
-            if state == "complete":
-                downloads = data.get("downloads") or []
-                first = downloads[0] if downloads and isinstance(downloads[0], dict) else {}
-                url = first.get("url") or ""
-                if not url:
-                    raise channel.ChannelError("Magic Hour completed but gave no download url")
-                _download_clip(url, out_mp4, "Magic Hour video")
-                return
-            if state in ("error", "canceled"):
-                err = data.get("error") or {}
-                detail = err.get("message") if isinstance(err, dict) else str(err)
-                raise channel.ChannelError(f"Magic Hour video failed: {detail or data.get('status')}")
-        elif status in (400, 401, 403, 404, 402):
-            raise channel.ChannelError(f"Magic Hour video status error (HTTP {status}): {str(data)[:160]}")
-        time.sleep(poll)
-    raise channel.ChannelError("Magic Hour video timed out")
-
-
-WAN_PUBLIC_SPACE = ""
-
 # Disabled for safety. Only approved API providers are used, never unknown public demos.
 PUBLIC_VIDEO_SPACES = ()
-WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
-
-_HF_TOKEN_CHECK = {"key": None, "result": None}
-_HF_TOKEN_LOCK = threading.Lock()
-_PUBLIC_SITE_CHECK = {}
-_PUBLIC_SITE_LOCK = threading.Lock()
-_PUBLIC_SITE_TTL_SECONDS = 600
+WAN_PUBLIC_SPACE = ""
 
 
 def hf_token(free_cfg=None):
-    """Read the free Hugging Face token from the environment, .env or settings."""
-    _load_dotenv()
-    token = (os.environ.get("HF_TOKEN") or "").strip()
-    if not token and isinstance(free_cfg, dict):
-        token = str(free_cfg.get("hf_token") or "").strip()
-    return token
+    return ""
 
 
 def check_hf_token(free_cfg=None, log=None, timeout=10.0):
-    """Test the Hugging Face token once and log whether it is valid and free/paid."""
-    token = hf_token(free_cfg)
-    with _HF_TOKEN_LOCK:
-        if _HF_TOKEN_CHECK["key"] == token and _HF_TOKEN_CHECK["result"] is not None:
-            return _HF_TOKEN_CHECK["result"]
-        def say(msg):
-            if log:
-                log(msg)
-        if not token:
-            result = {"ok": False, "reason": "HF_TOKEN is not set"}
-            say("Hugging Face token check: HF_TOKEN is not set. Public video sites will use anonymous quota, which is small and often full.")
-        else:
-            req = urllib.request.Request(
-                "https://huggingface.co/api/whoami-v2",
-                headers={"Authorization": f"Bearer {token}", "User-Agent": USER_AGENT},
-            )
-            try:
-                with urllib.request.urlopen(req, timeout=timeout) as r:
-                    data = json.loads(r.read().decode("utf-8", "replace"))
-                name = data.get("name") or data.get("fullname") or "unknown"
-                if data.get("isPro"):
-                    plan = "pro"
-                elif data.get("canPay"):
-                    plan = "paid"
-                elif data.get("plan"):
-                    plan = str(data.get("plan"))
-                else:
-                    plan = "free"
-                auth = data.get("auth") if isinstance(data.get("auth"), dict) else {}
-                access = auth.get("accessToken") if isinstance(auth.get("accessToken"), dict) else {}
-                role = str(access.get("role") or "")
-                result = {"ok": True, "name": name, "plan": plan, "role": role}
-                say(f"Hugging Face token check: OK for {name} (plan: {plan}" + (f", token role: {role}" if role else "") + ").")
-            except urllib.error.HTTPError as e:
-                if e.code == 401:
-                    reason = "invalid or expired token (HTTP 401)"
-                elif e.code == 403:
-                    reason = "token has no read access (HTTP 403)"
-                else:
-                    reason = f"token check failed (HTTP {e.code})"
-                result = {"ok": False, "reason": reason}
-                say(f"Hugging Face token check: FAILED - {reason}. Public video sites will use anonymous quota.")
-            except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
-                reason = f"network error: {str(e)[:80]}"
-                result = {"ok": False, "reason": reason}
-                say(f"Hugging Face token check: FAILED - {reason}. Public video sites will use anonymous quota.")
-        _HF_TOKEN_CHECK["key"] = token
-        _HF_TOKEN_CHECK["result"] = result
-        return result
+    result = {"ok": False, "reason": "public video sites are disabled for safety"}
+    if log:
+        log("Safety mode: public video sites are disabled; using approved API providers only.")
+    return result
 
 
 def hf_auth(free_cfg=None, log=None):
-    """Send the HF token only when the token test passed."""
-    token = hf_token(free_cfg)
-    if not token:
-        return {}
-    if not check_hf_token(free_cfg, log).get("ok"):
-        return {}
-    return {"Authorization": f"Bearer {token}"}
-
-
-def _set_public_site_status(space, ok, reason="", ttl=None):
-    name = str(space or "").strip()
-    if not name:
-        return
-    with _PUBLIC_SITE_LOCK:
-        _PUBLIC_SITE_CHECK[name] = {
-            "ok": bool(ok), "reason": str(reason or "")[:140],
-            "time": time.time(), "ttl": _PUBLIC_SITE_TTL_SECONDS if ttl is None else ttl,
-        }
-
-
-def _public_site_cached(space):
-    name = str(space or "").strip()
-    with _PUBLIC_SITE_LOCK:
-        row = _PUBLIC_SITE_CHECK.get(name)
-        if row and time.time() - row.get("time", 0) < row.get("ttl", 0):
-            return dict(row)
-    return None
-
-
-def _public_site_is_down(space):
-    row = _public_site_cached(space)
-    return bool(row and not row.get("ok"))
-
-
-def _probe_public_space(space, auth, timeout=10.0):
-    """Check one free video site before using it: running state, API info, endpoint."""
-    name = str(space or "").strip()
-    if not name:
-        return False, "empty site name"
-    if "/" in name and not name.startswith("http"):
-        try:
-            meta_req = urllib.request.Request(
-                "https://huggingface.co/api/spaces/" + name,
-                headers={"User-Agent": USER_AGENT, **auth},
-            )
-            with urllib.request.urlopen(meta_req, timeout=min(8.0, timeout)) as r:
-                meta = json.loads(r.read().decode("utf-8", "replace"))
-            stage = str(((meta or {}).get("runtime") or {}).get("stage") or "").upper()
-            if stage and stage != "RUNNING":
-                return False, f"space is {stage.lower()}"
-        except Exception:
-            pass
-    host = _space_host(name)
-    req = urllib.request.Request(host + "/gradio_api/info", headers={"User-Agent": USER_AGENT, **auth})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            info = json.loads(r.read().decode("utf-8", "replace"))
-    except urllib.error.HTTPError as e:
-        if e.code in (401, 403) and not auth:
-            return False, f"HTTP {e.code} (needs a signed-in token)"
-        return False, f"HTTP {e.code}"
-    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
-        return False, f"offline: {str(e)[:80]}"
-    endpoint, _ep = _pick_space_endpoint(info or {})
-    if not endpoint:
-        return False, "no image-to-video endpoint"
-    return True, endpoint
+    return {}
 
 
 def check_public_sites(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=True):
@@ -1176,273 +953,9 @@ def check_public_sites(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=
     return []
 
 
-def _check_public_sites_disabled(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=True):
-    names = []
-    for space in spaces or []:
-        name = str(space or "").strip()
-        if name and name not in names:
-            names.append(name)
-    if not names:
-        return []
-    check_hf_token(free_cfg, log)
-    auth = hf_auth(free_cfg, log)
-    results = {}
-    to_probe = []
-    for name in names:
-        row = _public_site_cached(name) if use_cache else None
-        if row is not None:
-            results[name] = (row["ok"], row["reason"])
-        else:
-            to_probe.append(name)
-    if to_probe:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(to_probe))) as pool:
-            futs = {pool.submit(_probe_public_space, name, auth, timeout): name for name in to_probe}
-            for fut in concurrent.futures.as_completed(futs):
-                name = futs[fut]
-                try:
-                    ok, reason = fut.result()
-                except Exception as e:
-                    ok, reason = False, str(e)[:100]
-                results[name] = (ok, reason)
-                if use_cache:
-                    _set_public_site_status(name, ok, reason)
-    working = [name for name in names if results.get(name, (False, ""))[0]]
-    bad = [f"{name}: {results[name][1]}" for name in names if not results.get(name, (False, ""))[0]]
-    if log:
-        if working:
-            msg = "Public video site check OK: " + ", ".join(working) + "."
-            if bad:
-                msg += " Not ready: " + "; ".join(bad) + "."
-            log(msg)
-        else:
-            log("Public video site check: no site is ready" + (" (" + "; ".join(bad) + ")" if bad else "") + ".")
-    return working
-
-
-def _space_host(space):
-    s = str(space or "").strip().rstrip("/")
-    if s.startswith("http"):
-        return s
-    name = s.lower().replace("_", "-").replace(".", "-").replace("/", "-")
-    return f"https://{name}.hf.space"
-
-
-def _pick_space_endpoint(info):
-    endpoints = info.get("named_endpoints") or {}
-    for name in ("/generate_video", "/image_to_video", "/generate", "/video"):
-        ep = endpoints.get(name)
-        if not isinstance(ep, dict):
-            continue
-        names = [str(p.get("parameter_name") or "").lower() for p in (ep.get("parameters") or [])]
-        has_image = any(n in ("input_image", "image", "image_input", "image_b64", "ref_img") for n in names)
-        if name == "/video" and has_image:
-            return name, ep
-        has_prompt = any(n == "prompt" for n in names)
-        if has_image and has_prompt:
-            return name, ep
-    return None, None
-
-
-def _build_space_payload(ep, image_path, remote_path, prompt, seconds, seed):
-    payload = []
-    for p in ep.get("parameters") or []:
-        name = str(p.get("parameter_name") or "").lower()
-        typ = p.get("type") or {}
-        tname = typ.get("type") if isinstance(typ, dict) else str(typ)
-        is_file = isinstance(typ, dict) and typ.get("title") == "ImageData"
-        if name in ("input_image", "image", "image_input", "ref_img") and (is_file or tname == "object"):
-            payload.append({"path": remote_path, "meta": {"_type": "gradio.FileData"}})
-        elif name == "image_b64":
-            raw = Path(image_path).read_bytes()
-            payload.append("data:image/jpeg;base64," + base64.b64encode(raw).decode("ascii"))
-        elif name in ("last_image", "end_image", "image_2", "video_input", "video_path", "last_frame"):
-            payload.append(None)
-        elif name == "prompt":
-            payload.append(prompt)
-        elif name == "negative_prompt":
-            payload.append(str(WAN_NEGATIVE_PROMPT))
-        elif name in ("steps", "num_inference_steps"):
-            payload.append(4)
-        elif name in ("duration_seconds", "duration_ui"):
-            payload.append(float(min(5.0, max(2.0, float(seconds)))))
-        elif name in ("guidance_scale", "guidance_scale_2", "ui_guidance_scale"):
-            payload.append(1.0)
-        elif name in ("seed", "seed_value", "seed_ui"):
-            payload.append(int(seed))
-        elif name == "randomize_seed":
-            payload.append(False)
-        elif name == "width":
-            payload.append(480)
-        elif name == "height":
-            payload.append(832)
-        elif name == "width_ui":
-            payload.append(480)
-        elif name == "height_ui":
-            payload.append(832)
-        elif name in ("num_frames", "ui_frames_to_use"):
-            payload.append(33)
-        elif name == "motion_bucket_id":
-            payload.append(127)
-        elif name == "fps_id":
-            payload.append(6)
-        elif name == "video_strength":
-            payload.append(1.0)
-        elif name in ("scale_status", "rife_status", "safe_mode", "video_component"):
-            payload.append(False)
-        elif name == "quality":
-            payload.append(6)
-        elif name == "scheduler":
-            payload.append("euler")
-        elif name == "flow_shift":
-            payload.append(5.0)
-        elif name == "frame_multiplier":
-            payload.append("1")
-        elif name == "mode":
-            payload.append("Image to Video")
-        else:
-            payload.append(p.get("default"))
-    return payload
-
-
-def _find_video_result(obj, host):
-    if isinstance(obj, dict):
-        url = obj.get("url") or obj.get("path")
-        if isinstance(url, str) and any(ext in url.lower() for ext in (".mp4", ".webm", ".mov", ".gif")):
-            if url.startswith("/"):
-                url = host + url
-            elif not url.startswith("http"):
-                url = host + "/gradio_api/file=" + url
-            return url
-    if isinstance(obj, list):
-        for item in obj:
-            found = _find_video_result(item, host)
-            if found:
-                return found
-    if isinstance(obj, dict):
-        for value in obj.values():
-            found = _find_video_result(value, host)
-            if found:
-                return found
-    return ""
-
-
-def _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth, deadline):
-    timeout = max(15.0, min(60.0, deadline - time.time()))
-    req = urllib.request.Request(host + "/gradio_api/info", headers={"User-Agent": USER_AGENT, **auth})
-    with urllib.request.urlopen(req, timeout=min(15, timeout)) as r:
-        info = json.loads(r.read().decode("utf-8", "replace"))
-    endpoint, ep = _pick_space_endpoint(info)
-    if not endpoint:
-        raise channel.ChannelError("no image-to-video endpoint")
-    upload_cmd = ["curl", "-sS", "--max-time", "40"]
-    if auth.get("Authorization"):
-        upload_cmd += ["-H", f"Authorization: {auth['Authorization']}"]
-    upload_cmd += ["-F", f"files=@{image_path}", host + "/gradio_api/upload"]
-    up = subprocess.run(upload_cmd, capture_output=True, text=True, timeout=60)
-    try:
-        remote_path = json.loads((up.stdout or "").strip())[0]
-    except Exception:
-        detail = (up.stderr or up.stdout or "no reply")[:130]
-        raise channel.ChannelError(f"upload failed: {detail}")
-    seed = 1000 + int(time.time()) % 900000
-    payload = _build_space_payload(ep, image_path, remote_path, prompt, seconds, seed)
-    call_req = urllib.request.Request(
-        host + f"/gradio_api/call{endpoint}",
-        data=json.dumps({"data": payload}).encode("utf-8"),
-        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT, **auth},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(call_req, timeout=min(30, max(8.0, deadline - time.time()))) as r:
-            event_id = json.loads(r.read().decode("utf-8", "replace")).get("event_id")
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")[:140]
-        raise channel.ChannelError(f"start HTTP {e.code}: {body}")
-    if not event_id:
-        raise channel.ChannelError("no task id")
-    wait = max(8.0, min(timeout, deadline - time.time()))
-    poll_req = urllib.request.Request(
-        host + f"/gradio_api/call{endpoint}/{urllib.parse.quote(str(event_id))}",
-        headers={"User-Agent": USER_AGENT, **auth},
-    )
-    try:
-        with urllib.request.urlopen(poll_req, timeout=wait) as r:
-            event = ""
-            for raw in r:
-                if time.time() > deadline:
-                    raise channel.ChannelError("timed out")
-                line = raw.decode("utf-8", "replace").strip()
-                if not line:
-                    continue
-                if line.startswith("event:"):
-                    event = line.split(":", 1)[1].strip()
-                    continue
-                if not line.startswith("data:"):
-                    continue
-                detail = line.split(":", 1)[1].strip()
-                if event == "error":
-                    raise channel.ChannelError(f"space error: {str(detail)[:140]}")
-                if event == "complete":
-                    try:
-                        result = json.loads(detail)
-                    except Exception:
-                        raise channel.ChannelError("bad result from video site")
-                    url = _find_video_result(result, host)
-                    if not url:
-                        raise channel.ChannelError("video site returned no clip")
-                    dl = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, **auth})
-                    with urllib.request.urlopen(dl, timeout=min(120, max(20.0, deadline - time.time()))) as resp, open(out_mp4, "wb") as f:
-                        shutil.copyfileobj(resp, f, 1024 * 1024)
-                    if not Path(out_mp4).exists() or Path(out_mp4).stat().st_size < 1000:
-                        raise channel.ChannelError("clip download was empty")
-                    return
-    except channel.ChannelError:
-        raise
-    except urllib.error.HTTPError as e:
-        raise channel.ChannelError(f"poll HTTP {e.code}")
-    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
-        raise channel.ChannelError(f"poll failed: {str(e)[:120]}")
-    raise channel.ChannelError("stream ended without a clip")
-
-
 def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     """Disabled for safety: unknown public video demos are never used."""
     raise channel.ChannelError("Public video sites are disabled for safety; only approved API providers are used.")
-
-
-def _public_animate_disabled(image_path, prompt, out_mp4, seconds, free_cfg):
-    auth = hf_auth(free_cfg)
-    spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
-    if isinstance(spaces, str):
-        spaces = [s.strip() for s in spaces.split(",") if s.strip()]
-    first = free_cfg.get("public_video_url")
-    if first and first not in spaces:
-        spaces = [first] + list(spaces)
-    total_timeout = float(free_cfg.get("public_video_timeout_seconds", 150) or 150)
-    deadline = time.time() + total_timeout
-    errors = []
-    tried = 0
-    for space in spaces:
-        if time.time() >= deadline:
-            break
-        if _public_site_is_down(space):
-            errors.append(f"{space}: skipped (recent failure)")
-            continue
-        host = _space_host(space)
-        tried += 1
-        try:
-            _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth, deadline)
-            _set_public_site_status(space, True, "clip made")
-            channel.log(f"Public video clip made by {space}")
-            return
-        except Exception as e:
-            msg = str(e)[:110]
-            _set_public_site_status(space, False, msg)
-            errors.append(f"{space}: {msg}")
-            channel.log(f"Public video site {space} failed ({msg}); trying the next one.")
-    if not tried and errors:
-        raise channel.ChannelError("all public video sites are marked down: " + " | ".join(errors[:3]))
-    raise channel.ChannelError("all public video sites failed: " + " | ".join(errors[:3]))
 
 
 # --------------------------------------------------------------------------
@@ -2205,6 +1718,16 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False,
             cursor += length
         t0 += float(dur)
     return events
+
+
+def pose_variant_count(free_cfg, quality_mode=False):
+    """How many action poses to make per scene. Low-view quality mode allows 5+."""
+    try:
+        requested = int(free_cfg.get("pose_variants", 3) or 1)
+    except (TypeError, ValueError):
+        requested = 1
+    cap = 6 if quality_mode else 3
+    return max(1, min(cap, requested))
 
 
 def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
@@ -3077,7 +2600,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
                 "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
+            pose_variants = pose_variant_count(free_cfg, quality_mode)
             pose_workers = max(1, min(6, int(free_cfg.get("pose_workers", 4) or 4)))
             jobs = []
             for i in range(n_scenes):
