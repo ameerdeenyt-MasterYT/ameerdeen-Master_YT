@@ -553,13 +553,16 @@ def remove_from_queue(path):
 
 
 def _next_free_slot(cfg, taken, after):
-    """First slot at or after `after` that is not in `taken`."""
+    """First slot at or after `after` that is not in `taken`.
+    Prefer daytime and evening hours (11:00-23:00 local) for better views."""
+    tz = get_tz(cfg)
     cursor = after
     for _ in range(50):
         candidates = next_slots(cfg, cursor, 30)
-        for slot in candidates:
-            if slot not in taken:
-                return slot
+        free = [slot for slot in candidates if slot not in taken]
+        if free:
+            peak = [s for s in free if 11 <= s.astimezone(tz).hour < 23]
+            return (peak or free)[0]
         cursor = candidates[-1] + timedelta(seconds=1)
     raise ChannelError("Could not find a free posting slot.")
 
