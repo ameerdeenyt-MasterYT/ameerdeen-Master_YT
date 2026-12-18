@@ -416,6 +416,7 @@ TRENDING_RSS = (
     "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
 )
 TRENDING_CACHE_PATH = ROOT / "trending_cache.json"
+TRENDING_AUTO_PATH = IDEAS_DIR / "auto_trending.txt"
 
 
 UNSAFE_TOPIC_WORDS = (
@@ -480,6 +481,60 @@ def _least_recent_topic(candidates, used_list):
     return min(candidates, key=lambda c: last.get(_topic_key(c), -1))
 
 
+def load_auto_trending_topics():
+    """Popular topics found automatically by earlier runs."""
+    if not TRENDING_AUTO_PATH.exists():
+        return []
+    out = []
+    try:
+        lines = TRENDING_AUTO_PATH.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    for line in lines:
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def save_auto_trending_topics(topics, limit=250):
+    """Keep new popular topics in ideas/auto_trending.txt for video variety."""
+    existing = load_auto_trending_topics()
+    old_keys = {_topic_key(t) for t in existing}
+    merged = []
+    seen = set()
+    for raw in list(topics or []) + existing:
+        text = " ".join(str(raw or "").split())
+        if not text:
+            continue
+        if len(text) < 25 or len(text) > 110:
+            continue
+        low = text.lower()
+        if any(w in low for w in UNSAFE_TOPIC_WORDS):
+            continue
+        if _looks_like_soccer_topic(text):
+            continue
+        key = _topic_key(text)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        merged.append(text)
+        if len(merged) >= limit:
+            break
+    added = sum(1 for t in merged if _topic_key(t) not in old_keys)
+    if added or not TRENDING_AUTO_PATH.exists():
+        lines = [
+            "# Auto-found popular topics from Google News (newest first).",
+            "# These are added to trending videos automatically.",
+        ]
+        lines.extend(merged)
+        try:
+            TRENDING_AUTO_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+    return added
+
+
 def fetch_trending_topics(limit=40, timeout=25):
     """Fetch today's top story headlines from Google News RSS (free, no key).
     Reads several sections and mixes them, so the list has famous people,
@@ -531,8 +586,10 @@ def fetch_trending_topics(limit=40, timeout=25):
 
 def trending_topics(cfg, used=None):
     """Today's trending topics. Fetches fresh Google News lists during the day
-    when the cached list is old or has too few unused topics."""
-    today = datetime.now().astimezone().strftime("%Y-%m-%d")
+    and night, saves new popular topics to ideas/auto_trending.txt, and keeps
+    the list fresh so trending videos have variety."""
+    now = datetime.now().astimezone()
+    today = now.strftime("%Y-%m-%d")
     cache = {}
     if TRENDING_CACHE_PATH.exists():
         try:
@@ -542,26 +599,51 @@ def trending_topics(cfg, used=None):
     have = cache.get("topics") if isinstance(cache, dict) else None
     if not isinstance(have, list) or cache.get("date") != today:
         have = []
+    have = [str(t).strip() for t in have if str(t).strip()]
     used_keys = set(_topic_key(t) for t in (used or []))
     unused = [t for t in have if _topic_key(t) not in used_keys]
+    refresh_hours = float((cfg or {}).get("trending_refresh_hours", 4) or 4)
+    stale = False
     if len(have) < 8 or len(unused) < 10:
+        stale = True
+    fetched_at = cache.get("fetched_at") if isinstance(cache, dict) else None
+    if not stale and fetched_at:
+        try:
+            when = datetime.fromisoformat(str(fetched_at))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=now.tzinfo)
+            if (now - when.astimezone(now.tzinfo)).total_seconds() / 3600.0 >= refresh_hours:
+                stale = True
+        except ValueError:
+            stale = True
+    if not stale and not fetched_at:
+        stale = True
+    if stale:
         fresh = fetch_trending_topics(limit=40)
         if fresh:
-            merged = list(have)
-            seen = set(_topic_key(t) for t in merged)
-            for t in fresh:
+            merged = []
+            seen = set()
+            for t in list(fresh) + have:
                 k = _topic_key(t)
                 if k and k not in seen:
                     seen.add(k)
                     merged.append(t)
-            cache = {"date": today, "topics": merged[:80]}
+            cache = {
+                "date": today,
+                "fetched_at": now.isoformat(timespec="seconds"),
+                "topics": merged[:80],
+            }
             try:
                 TRENDING_CACHE_PATH.write_text(
                     json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8"
                 )
             except OSError:
                 pass
-            channel.log(f"Trending news list refreshed: {len(merged[:80])} headlines ready")
+            added = save_auto_trending_topics(fresh)
+            channel.log(
+                f"Trending news list refreshed: {len(merged[:80])} headlines ready; "
+                f"{added} new topic(s) added to ideas/auto_trending.txt"
+            )
     topics = cache.get("topics") if isinstance(cache, dict) else []
     return [str(t) for t in (topics or []) if str(t).strip() and not _looks_like_soccer_topic(t)]
 
@@ -764,12 +846,14 @@ def next_idea(cfg, style_name, exclude=None):
     ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
         trend = trending_topics(cfg, used_set)
-        trend_set = set(trend)
+        auto = load_auto_trending_topics()
+        trend_set = set(trend) | set(auto)
         combined = []
         seen = set()
-        for t in trend + ideas:
-            if t and t not in seen:
-                seen.add(t)
+        for t in trend + auto + ideas:
+            k = _topic_key(t)
+            if t and k and k not in seen:
+                seen.add(k)
                 combined.append(t)
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
         if fresh:
@@ -1489,6 +1573,10 @@ def cmd_batch(dry_run=False, hours=None):
     if not acquire_lock():
         print("Another studio run is still working. Skipping this run.")
         return 0
+    try:
+        trending_topics(cfg, used=set())  # refresh daily/nightly and save new popular topics
+    except Exception as e:
+        channel.log(f"Trending topic harvest skipped: {e}")
     if cfg.get("engine", "free") == "free" and bool(cfg["free"].get("public_video", True)):
         cfg["free"].setdefault("public_video_spaces", list(free_engine.PUBLIC_VIDEO_SPACES))
         free_engine.check_hf_token(cfg["free"], channel.log)

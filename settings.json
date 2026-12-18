@@ -112,6 +112,7 @@
   "daily_upload_goal": 100,
   "queue_build_videos_per_run": 4,
   "queue_build_workers": 1,
+  "trending_refresh_hours": 4,
   "max_waiting_when_blocked": 0,
   "repo_size_limit_mb": 5000,
   "made_for_kids": false,
