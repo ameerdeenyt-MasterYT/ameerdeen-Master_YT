@@ -75,7 +75,7 @@ STYLES = {
             "the narrator is treated like royalty, a silly villain arrives with a ray, and the narrator wins with a funny secret. "
             "Bright sky, simple brick buildings, goofy props, actual Roblox screenshot look. No text overlays, no watermarks."
         ),
-        "title": "In this town... {short} 😂 #roblox #shorts",
+        "title": "In this town: {short} 😱 #roblox",
         "description": "In this town, {idea}\n\nMore funny Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #intown #robloxstories #shorts",
         "tags": ["roblox", "in this town", "roblox comedy", "roblox shorts", "roblox stories", "shorts"],
         "image_style": ROBLOX_IMAGE_STYLE,
@@ -110,7 +110,7 @@ STYLES = {
             "Photorealistic live-action, real humans only, no Roblox, no cartoon, excited narrator. "
             "No text overlays, no watermarks."
         ),
-        "title": "{Idea} ⚽🔥 #soccer #shorts",
+        "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
         "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -146,7 +146,7 @@ STYLES = {
             "Photorealistic live-action, real humans only, neutral simple facts, no Roblox, no cartoon. "
             "No text overlays, no watermarks."
         ),
-        "title": "{short} 😳 #trending #shorts",
+        "title": "Wait... {short}! 😳 #trending #news #shorts",
         "description": "{idea}\n\nToday's top story, explained simply. Follow for daily trending news! 📰\n#trending #news #shorts",
         "tags": ["trending", "news", "today news", "explained", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -254,16 +254,12 @@ def load_settings():
         "pose_variants": 3,
         "public_video": True,
         "public_video_timeout_seconds": 240,
+        "clip_retry_pause_seconds": 5,
+        "animation_workers": 2,
         "public_video_spaces": [
             "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space",
             "Upsampler/wan-2-2-14b-image-to-video",
             "linoyts/wan2-2-i2v-rCM",
-            "Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
-            "prashant-AI-ML/Wan-2.2-pro-Superb",
-            "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
-            "zai-org/CogVideoX-5B-Space",
-            "OpenKing/wan2-video-generation",
-            "mediasynthesismuseum/stable-video-diffusion",
         ],
         "use_agnes_image": True,
         "agnes_image_model": "agnes-image-2.5-flash",
@@ -770,25 +766,47 @@ def next_idea(cfg, style_name):
 
 
 def short_title(idea):
-    text = idea.strip().rstrip(".")
-    for sep in [". ", ", ", " - ", ": ", "; "]:
-        idx = text.find(sep)
-        if 0 < idx <= 55:
-            return text[:idx].strip()
-    if len(text) <= 60:
+    return idea.strip().rstrip(".")
+
+
+def _trim_title_part(text, budget):
+    """Keep the full title and hashtags; shorten only the idea part at a word break."""
+    text = " ".join(str(text or "").split())
+    if budget <= 0:
+        return ""
+    if len(text) <= budget:
         return text
-    return text[:57].rstrip() + "..."
+    cut = text[: max(1, budget - 1)]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" .,!?:;-") + "…"
 
 
 def build_post(cfg, style, idea):
     short = short_title(idea)
+    idea_upper = idea[:1].upper() + idea[1:]
     try:
-        prompt = style["prompt"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
-        title = style["title"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
-        description = style["description"].format(idea=idea, short=short, Idea=idea[:1].upper() + idea[1:])
+        prompt = style["prompt"].format(idea=idea, short=short, Idea=idea_upper)
+        template = style["title"]
+        vals = {"idea": idea, "short": short, "Idea": idea_upper}
+        title = template.format(**vals)
+        if len(title) > MAX_TITLE:
+            used = [k for k in ("idea", "short", "Idea") if "{" + k + "}" in template]
+            fixed = template
+            for k in used:
+                fixed = fixed.replace("{" + k + "}", "")
+            budget = MAX_TITLE - len(fixed)
+            if used and budget > 0:
+                per = budget // len(used)
+                vals = dict(vals)
+                for k in used:
+                    vals[k] = _trim_title_part(vals[k], per)
+                title = template.format(**vals)
+        description = style["description"].format(idea=idea, short=short, Idea=idea_upper)
     except (KeyError, ValueError, IndexError) as e:
         raise channel.ChannelError(f"settings.json custom_style has a bad placeholder: {e}")
     title = title.replace("<", "").replace(">", "").strip()
+    title = re.sub(r"…[!?.,;:]+\s*", "… ", title).strip()
     if len(title) > MAX_TITLE:
         title = title[: MAX_TITLE - 1].rstrip() + "…"
     tags = style.get("tags", [])
@@ -1071,6 +1089,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     }
     if research:
         meta["research"] = research
+    if engine == "free" and info.get("thumbnail"):
+        meta["thumbnail"] = info["thumbnail"]
     if cfg.get("playlist_id"):
         meta["playlist_id"] = cfg["playlist_id"]
     dest.with_name(dest.name + ".json").write_text(

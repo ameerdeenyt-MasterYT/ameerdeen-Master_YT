@@ -545,7 +545,8 @@ def add_to_playlist(token, video_id, playlist_id):
 
 def remove_from_queue(path):
     """Remove a video and its metadata after it is safely on YouTube."""
-    for cand in (path, path.with_name(path.name + ".json"), path.with_suffix(".json")):
+    for cand in (path, path.with_name(path.name + ".json"), path.with_suffix(".json"),
+                 path.with_name(path.name + ".jpg")):
         try:
             cand.unlink()
         except OSError:
@@ -587,6 +588,21 @@ def cmd_run(dry_run=False, limit=None):
     items = [(p, load_video_meta(cfg, p)) for p in pending]
     # videos made for a planned slot go first, in slot order
     items.sort(key=lambda pm: (pm[1].get("slot") or "9999", pm[0].name))
+    # Never upload the same title twice, even if an old run was cancelled
+    # before it could save its used-topic state.
+    def title_key(text):
+        return " ".join(str(text or "").lower().split())
+    seen_titles = {title_key(v.get("title")) for v in state["scheduled"].values()}
+    unique_items = []
+    for path, meta in items:
+        k = title_key(meta["snippet"]["title"])
+        if k and k in seen_titles:
+            log(f"Skipping duplicate upload {path.name}: same title is already scheduled.")
+            remove_from_queue(path)
+            continue
+        seen_titles.add(k)
+        unique_items.append((path, meta))
+    items = unique_items
     plans = []
     for path, meta in items:
         slot = None

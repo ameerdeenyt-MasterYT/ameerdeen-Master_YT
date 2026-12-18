@@ -1,0 +1,20 @@
+{
+  "snapshots": [
+    {
+      "date": "2026-12-18",
+      "captured_at_utc": "2026-12-18T03:07:53Z",
+      "captured_at_pst": "2026-12-17T19:07:53-08:00",
+      "channel_views": 467446,
+      "video_views_sum": 467437,
+      "likes": 6219,
+      "comments": 164,
+      "subscribers": 351,
+      "uploads_total": 755,
+      "public_videos": 737,
+      "latest_100_views": 1853,
+      "latest_100_avg_views": 18.5,
+      "latest_100_public": 82,
+      "latest_100_scheduled": 18
+    }
+  ]
+}

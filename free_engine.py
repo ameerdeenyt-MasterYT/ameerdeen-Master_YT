@@ -15,6 +15,7 @@ The free image service adds a small watermark to each picture.
 
 import base64
 from array import array
+import concurrent.futures
 import json
 import math
 import os
@@ -671,15 +672,25 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
-        ["curl", "-sS", "--max-time", "90", "-F", "reqtype=fileupload",
+        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload",
          "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
-        ["curl", "-sS", "--max-time", "90", "-F", f"file=@{path}", "https://0x0.st"],
+        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload", "-F", "time=1h",
+         "-F", f"fileToUpload=@{path}", "https://litterbox.catbox.moe/resources/internals/api.php"],
+        ["curl", "-sS", "--max-time", "40", "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
     ):
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
         except (OSError, subprocess.SubprocessError):
             continue
         out = (proc.stdout or "").strip()
+        if "tmpfiles.org" in cmd[-1]:
+            try:
+                url = json.loads(out)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/")
+                if url.startswith("http"):
+                    return url
+            except Exception:
+                pass
+            continue
         if out.startswith("http://") or out.startswith("https://"):
             return out.splitlines()[0].strip()
     return ""
@@ -985,12 +996,6 @@ PUBLIC_VIDEO_SPACES = (
     WAN_PUBLIC_SPACE,
     "Upsampler/wan-2-2-14b-image-to-video",
     "linoyts/wan2-2-i2v-rCM",
-    "Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
-    "prashant-AI-ML/Wan-2.2-pro-Superb",
-    "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
-    "zai-org/CogVideoX-5B-Space",
-    "OpenKing/wan2-video-generation",
-    "mediasynthesismuseum/stable-video-diffusion",
 )
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
@@ -2075,6 +2080,90 @@ def pick_narrator(style, free_cfg, variant=0):
     return voice, edge_rate, edge_pitch
 
 
+def _thumbnail_text(hook):
+    """Short, ASCII-only hook text for the video thumbnail."""
+    import textwrap
+    text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
+    text = " ".join(text.split())
+    words = text.split()[:22]
+    text = " ".join(words).strip(" .,!?:;-")
+    if not text:
+        return []
+    return textwrap.wrap(text, width=33)[:3]
+
+
+def make_thumbnail(ffmpeg, image_path, hook, out_path):
+    """Make a bright 1280x720 thumbnail from the first scene image with the hook text."""
+    out_path = Path(out_path)
+    vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+          "eq=contrast=1.08:saturation=1.14")
+    font = caption_font()
+    lines = _thumbnail_text(hook)
+    tf = None
+    if font and lines:
+        tf = out_path.with_name(out_path.name + ".txt")
+        tf.write_text("\n".join(lines), encoding="utf-8")
+        safe_font = font.replace("\\", "/").replace(":", "\\:")
+        safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
+        vf += (
+            f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+            "fontsize=46:fontcolor=white:borderw=5:bordercolor=black@0.95:"
+            "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
+            "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
+        )
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
+           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
+    try:
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+        return proc.returncode == 0 and out_path.exists() and out_path.stat().st_size > 1000
+    finally:
+        if tf is not None:
+            try:
+                tf.unlink()
+            except OSError:
+                pass
+
+
+def _run_public_clip_jobs(indices, spaces, workers, pause_seconds, try_scene, log=None):
+    """Make public video clips in parallel. If a scene fails, retry it once
+    with the next free video site after a short pause, before using poses."""
+    indices = list(indices)
+    results = {}
+    if not indices:
+        return results
+
+    def first_shift(i):
+        return (i % len(spaces)) if spaces else 0
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(workers or 1))) as pool:
+        futs = {pool.submit(try_scene, i, first_shift(i)): i for i in indices}
+        for fut in concurrent.futures.as_completed(futs):
+            i = futs[fut]
+            try:
+                clip, err = fut.result()
+            except Exception as e:
+                clip, err = None, str(e)
+            results[i] = (clip, err)
+
+    if spaces:
+        pause = max(0.0, min(30.0, float(pause_seconds or 0)))
+        for i in sorted(indices):
+            clip, err = results.get(i, (None, ""))
+            if clip is not None:
+                continue
+            nxt = (first_shift(i) + 1) % len(spaces)
+            if pause:
+                time.sleep(pause)
+            if log:
+                log(f"Public clip failed for scene {i + 1}; retrying once with {spaces[nxt]} after a short pause.")
+            try:
+                rclip, rerr = try_scene(i, nxt)
+            except Exception as e:
+                rclip, rerr = None, str(e)
+            results[i] = (rclip, "") if rclip is not None else (None, rerr or err)
+    return results
+
+
 def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story_variant=0):
     """Make one free video and save it to dest_path. Returns info about it.
 
@@ -2299,63 +2388,6 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         channel.log("Warning: free picture still looks like a collage; using it.")
                 images.append(dest)
 
-        # Moving characters without waiting for the busy video queue:
-        # ask Agnes image editing for clear full-body action keyframes of each scene.
-        # The renderer plays the action keyframes in a fast loop so the character keeps moving.
-        moved = [[] for _ in range(n_scenes)]
-        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
-        if use_edits:
-            pose_hints_roblox = (
-                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole blocky body leaning forward, mouth open talking",
-                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
-                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
-                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
-                "Spin around with arms spread wide, one foot lifted off the ground, the blocky body tilted with the turn, eyes wide",
-                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
-            )
-            pose_hints_human = (
-                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
-                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
-                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
-                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
-                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
-                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
-            )
-            hints = pose_hints_human if human else pose_hints_roblox
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
-            for i in range(n_scenes):
-                action = (moves[i] if i < len(moves) else "") or (
-                    "the main character makes a big full-body action movement and changes pose and facial expression"
-                )
-                for v_idx in range(pose_variants):
-                    hint = hints[(i + int(story_variant) + v_idx) % len(hints)]
-                    next_note = (
-                        "" if v_idx == 0 else
-                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
-                    )
-                    edit_prompt = (
-                        "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
-                        "exact framing and every background detail. "
-                        "Show the main character in a clear full-body action pose: "
-                        f"{action}. {hint}. {next_note}"
-                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
-                        "The character must be in a clearly different action position from the input picture. "
-                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
-                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
-                        + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
-                           if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
-                        + "One single scene, high detail, no text, no captions, no watermark."
-                    )
-                    dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
-                    try:
-                        channel.log(f"Adding action pose {v_idx + 1}/{pose_variants} to scene {i + 1}/{n_scenes} with Agnes image edit...")
-                        agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
-                        if (dest.exists() and dest.stat().st_size > 1000
-                                and not looks_like_collage(ffmpeg, dest)):
-                            moved[i].append(dest)
-                    except (channel.ChannelError, OSError, urllib.error.URLError) as e:
-                        channel.log(f"Action pose {v_idx + 1} failed for scene {i + 1} ({e}).")
-
         clips = [None] * n_scenes
         animated = 0
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
@@ -2382,13 +2414,58 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             "magichour": "Magic Hour video",
             "agnes": "Agnes AI video",
         }
+        agnes_video_busy = False
         if bool(free_cfg.get("animate", True)) and video_providers:
             channel.log("Video websites for this video: " + " + ".join(video_providers))
+            # Try the free public video generators in parallel, spreading
+            # scenes across the working spaces (not all on one site).
+            if "public" in video_providers:
+                spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
+                if isinstance(spaces, str):
+                    spaces = [s.strip() for s in spaces.split(",") if s.strip()]
+                spaces = [s for s in spaces if s]
+                clip_limit = n_scenes if not max_clips else min(n_scenes, max_clips)
+                workers = max(1, min(4, int(free_cfg.get("animation_workers", 3) or 3)))
+
+                def _try_public_scene(i, shift):
+                    need = durations[i] if i < len(durations) else 8.0
+                    secs = max(4, min(12, int(math.ceil(need))))
+                    clip = work / f"clip{i + 1}.mp4"
+                    action = moves[i] if i < len(moves) else ""
+                    prompt = motion_prompt(descriptions[i], human=human, action=action)
+                    local_cfg = dict(free_cfg)
+                    if spaces:
+                        local_cfg["public_video_spaces"] = spaces[shift:] + spaces[:shift]
+                    local_cfg["public_video_url"] = ""
+                    try:
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with free public image-to-video...")
+                        public_animate(images[i], prompt, clip, secs, local_cfg)
+                        return clip, ""
+                    except channel.ChannelError as e:
+                        return None, str(e)
+
+                results = _run_public_clip_jobs(
+                    range(clip_limit), spaces, workers,
+                    free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
+                )
+                for i, (clip, err) in sorted(results.items()):
+                    if clip is not None:
+                        clips[i] = clip
+                        animated += 1
+                        channel.log(f"Scene {i + 1}/{n_scenes} got a public video clip.")
+                    else:
+                        channel.log(f"Public video failed for scene {i + 1} ({err[:120]}); using moving poses for it.")
+
+            # Other free providers (Magic Hour free credits, Agnes free video)
+            # only for scenes that did not get a public clip yet.
+            fallback_providers = [p for p in video_providers if p != "public"]
             for i in range(n_scenes):
+                if clips[i] is not None:
+                    continue
                 if max_clips and animated >= max_clips:
                     break
-                if max_fail and fail_streak >= max_fail:
-                    channel.log("Video service is not free right now; using still movement for the rest of this video.")
+                if fallback_providers and max_fail and fail_streak >= max_fail:
+                    channel.log("Free video services are busy; using moving poses for the rest of this video.")
                     break
                 need = durations[i] if i < len(durations) else 8.0
                 secs = max(4, min(12, int(math.ceil(need))))
@@ -2396,14 +2473,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 action = moves[i] if i < len(moves) else ""
                 prompt = motion_prompt(descriptions[i], human=human, action=action)
                 done = False
-                for provider in video_providers:
+                for provider in fallback_providers:
                     if done:
                         break
+                    if provider == "agnes" and agnes_video_busy:
+                        continue
                     try:
                         channel.log(f"Animating scene {i + 1}/{n_scenes} with {provider_labels[provider]}...")
-                        if provider == "public":
-                            public_animate(images[i], prompt, clip, secs, free_cfg)
-                        elif provider == "zhipu":
+                        if provider == "zhipu":
                             zhipu_animate(images[i], prompt, clip, secs, free_cfg)
                         elif provider == "magichour":
                             magichour_animate(images[i], prompt, clip, secs, free_cfg)
@@ -2411,7 +2488,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                             agnes_animate(images[i], prompt, clip, secs, free_cfg)
                         done = True
                     except channel.ChannelError as e:
-                        channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({e}).")
+                        msg = str(e)
+                        channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({msg}).")
+                        if provider == "agnes" and ("queue_full" in msg or "busy" in msg.lower()):
+                            agnes_video_busy = True
+                            channel.log("Agnes video queue is full; skipping it for the rest of this video.")
                     if done:
                         break
                 if done:
@@ -2420,8 +2501,77 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     fail_streak = 0
                     channel.log(f"Scene {i + 1}/{n_scenes} animated.")
                 else:
-                    fail_streak += 1
+                    if fallback_providers:
+                        fail_streak += 1
                     channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
+
+        # Moving characters for scenes that did not get a real video clip:
+        # ask Agnes for full-body action keyframes. Skip scenes that already
+        # have a real clip, and run the image edits in parallel so this step is
+        # fast enough for 100 uploads a day.
+        moved = [[] for _ in range(n_scenes)]
+        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
+        if use_edits:
+            pose_hints = (
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
+            )
+            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
+            pose_workers = max(1, min(6, int(free_cfg.get("pose_workers", 4) or 4)))
+            jobs = []
+            for i in range(n_scenes):
+                if clips[i] is not None:
+                    continue
+                action = (moves[i] if i < len(moves) else "") or (
+                    "the main character makes a big full-body action movement and changes pose and facial expression"
+                )
+                for v_idx in range(pose_variants):
+                    hint = pose_hints[(i + int(story_variant) + v_idx) % len(pose_hints)]
+                    next_note = (
+                        "" if v_idx == 0 else
+                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
+                    )
+                    edit_prompt = (
+                        "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
+                        "exact framing and every background detail. "
+                        "Show the main character in a clear full-body action pose: "
+                        f"{action}. {hint}. {next_note}"
+                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
+                        "The character must be in a clearly different action position from the input picture. "
+                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
+                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
+                        + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
+                           if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
+                        + "One single scene, high detail, no text, no captions, no watermark."
+                    )
+                    dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
+                    jobs.append((i, v_idx, edit_prompt, dest))
+
+            def _make_pose(job):
+                i, v_idx, edit_prompt, dest = job
+                try:
+                    channel.log(f"Adding action pose {v_idx + 1}/{pose_variants} to scene {i + 1}/{n_scenes} with Agnes image edit...")
+                    agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
+                    if (dest.exists() and dest.stat().st_size > 1000
+                            and not looks_like_collage(ffmpeg, dest)):
+                        return i, dest, ""
+                    return i, None, "bad image"
+                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    return i, None, str(e)
+
+            if jobs:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=pose_workers) as pool:
+                    futs = [pool.submit(_make_pose, job) for job in jobs]
+                    for fut in concurrent.futures.as_completed(futs):
+                        i, dest, err = fut.result()
+                        if dest is not None:
+                            moved[i].append(dest)
+                        elif err:
+                            channel.log(f"Action pose failed for scene {i + 1} ({err}).")
 
         coded_motion = bool(free_cfg.get("coded_motion", True))
         entries = []
@@ -2489,8 +2639,23 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
         shutil.move(str(out), str(dest_path))
+        thumb_name = ""
+        try:
+            thumb_path = Path(str(dest_path) + ".jpg")
+            thumb_hook = lines[0] if lines else idea
+            if "roblox" in str(style_name).lower() and idea:
+                # Show the town rule itself on the thumbnail, not the extra hook sentence.
+                rule = str(idea).strip().rstrip(".")
+                thumb_hook = rule if rule.lower().startswith("in this town") else "In this town, " + rule
+            if make_thumbnail(ffmpeg, images[0], thumb_hook, thumb_path):
+                thumb_name = thumb_path.name
+                channel.log(f"Made thumbnail {thumb_name}")
+            else:
+                channel.log("Thumbnail skipped (image step failed); YouTube will pick a frame.")
+        except Exception as e:
+            channel.log(f"Thumbnail skipped ({e}); YouTube will pick a frame.")
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
                 "moving_scenes": moved_count, "strong_moving_scenes": strong_moving,
-                "coded_scenes": coded_scenes}
+                "coded_scenes": coded_scenes, "thumbnail": thumb_name}
     finally:
         shutil.rmtree(work, ignore_errors=True)
