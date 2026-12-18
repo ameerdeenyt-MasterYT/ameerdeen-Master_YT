@@ -2469,10 +2469,20 @@ def _trend_clean(text):
     return text.rstrip(" .")
 
 
+def _trend_is_pc(text):
+    low = str(text or '').lower()
+    return bool(re.search(
+        r'\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|'
+        r'wifi|wi-fi|task manager|blue screen|driver|drivers|ssd|ram|cpu|motherboard|'
+        r'bios|file explorer|overheating|fps|gaming pc|startup|hard drive)\b',
+        low,
+    ))
+
+
 def _trend_category(text):
     low = str(text).lower()
     rules = (
-        ("tech", ("openai", "chatgpt", "gemini", "ai ", "artificial intelligence", "apple", "macos", "ios ", "iphone", "android", "vision pro", "nvidia", "gpu", "pc ", "laptop", "computer", "chip", "software", "robot", "headset", "app ", "phone", "tech", "internet", "social media")),
+        ("tech", ("openai", "chatgpt", "gemini", "ai ", "artificial intelligence", "apple", "macos", "ios ", "iphone", "android", "vision pro", "nvidia", "gpu", "graphics card", "pc", "laptop", "computer", "chip", "software", "robot", "headset", "app ", "phone", "tech", "internet", "social media", "windows", "keyboard", "monitor", "wifi", "wi-fi", "ssd", "ram", "cpu", "motherboard", "bios", "overheating", "fps", "startup", "hard drive")),
         ("sports", ("football", "nfl", "nba", "mlb", "nhl", "soccer", "baseball", "basketball", "tennis", "olympic", "world cup", "premier league", "champions league", "playoff", "quarterback", "striker", "coach", "team", "sport", "boxing", "ufc", "cricket", "golf", "formula 1", " grand prix")),
         ("ent", ("movie", "film", "actor", "actress", "singer", "album", "song", "concert", "celebrity", "netflix", "series", "tv show", "grammy", "oscar", "box office", "trailer", "marvel", "avengers", "music", "band", "tour", "video game", "anime")),
         ("business", ("stock", "market", "price", "inflation", "economy", "business", "company", "sales", "trade", "bank", "tariff", "oil", "gold", "crypto", "bitcoin", "earnings", "billion", "million", "startup")),
@@ -2518,6 +2528,9 @@ def build_trending_story(style, idea, variant=0):
     }
     ctx = {k: str(v).replace("{", "(").replace("}", ")") for k, v in ctx.items()}
     order = TRENDING_TEMPLATE_ORDER[category]
+    if _trend_is_pc(headline):
+        # PC stories always use the real PC desk / RGB tower / monitor setup.
+        order = ("pc",)
     name = order[abs(int(variant or 0)) % len(order)]
     full = []
     for image, line, move in TRENDING_TEMPLATES[name]:

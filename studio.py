@@ -455,7 +455,8 @@ def _is_pc_topic(text):
     low = str(text or "").lower()
     return bool(re.search(
         r"\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|"
-        r"wifi|wi-fi|task manager|blue screen|driver|drivers|update|updates)\b",
+        r"wifi|wi-fi|task manager|blue screen|driver|drivers|update|updates|"
+        r"ssd|ram|cpu|motherboard|bios|file explorer|overheating|fps|gaming pc|startup|hard drive)\b",
         low,
     ))
 
@@ -886,16 +887,26 @@ def next_idea(cfg, style_name, exclude=None):
                 seen.add(k)
                 combined.append(t)
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
+        # Keep PC videos in normal rotation: every third trending pick is a PC topic,
+        # and the PC list repeats on a least-recent cycle so it never runs out.
+        used_keys = {_topic_key(t) for t in used_list}
+        picked_count = sum(
+            1 for t in combined
+            if _topic_key(t) in excluded and _topic_key(t) not in used_keys
+        )
+        if (len(used_list) + picked_count) % 3 == 2:
+            pc_candidates = []
+            seen_pc = set()
+            for t in ideas + combined:
+                k = _topic_key(t)
+                if k and k not in seen_pc and _is_pc_topic(t) and cross_ok(t) and k not in excluded:
+                    seen_pc.add(k)
+                    pc_candidates.append(t)
+            if pc_candidates:
+                pc_fresh = [t for t in pc_candidates if t not in used_set]
+                pick = pc_fresh[0] if pc_fresh else (_least_recent_topic(pc_candidates, used_list) or pc_candidates[0])
+                return pick, False, ("trending" if pick in trend_set else "auto")
         if fresh:
-            pc_fresh = [t for t in fresh if _is_pc_topic(t)]
-            if pc_fresh:
-                used_keys = {_topic_key(t) for t in used_list}
-                picked_count = sum(
-                    1 for t in combined
-                    if _topic_key(t) in excluded and _topic_key(t) not in used_keys
-                )
-                if (len(used_list) + picked_count) % 4 == 3:
-                    return pc_fresh[0], False, "auto"
             return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
         cands = [t for t in combined if cross_ok(t)]
         if not cands:
