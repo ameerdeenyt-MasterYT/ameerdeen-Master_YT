@@ -179,7 +179,9 @@
     "hook_caption": true,
     "hook_caption_seconds": 2.0,
     "public_site_check": true,
-    "public_site_probe_seconds": 10
+    "public_site_probe_seconds": 10,
+    "video_min_seconds": 25,
+    "video_max_seconds": 35
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {

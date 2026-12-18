@@ -11,6 +11,24 @@ The studio rotates templates by posting hour, so videos look different.
 
 import re
 
+
+def _loop_scene(first_scene, line, move=None, voice=None):
+    """Final scene that loops back to scene 1: same picture and action, callback line."""
+    scene = dict(first_scene or {})
+    scene["line"] = str(line or "").strip()
+    scene["move"] = str(move if move is not None else scene.get("move") or "")
+    scene["voice"] = voice if voice is not None else scene.get("voice")
+    scene["loop"] = True
+    return scene
+
+
+def _sentence_end(text):
+    text = str(text or "").strip()
+    if not text:
+        return ""
+    return text if text[-1] in ".!?" else text + "."
+
+
 # --------------------------------------------------------------------------
 # Roblox "In this town" stories
 # --------------------------------------------------------------------------
@@ -1581,8 +1599,30 @@ def _soccer_tunnel(c):
     ]
 
 
+def _soccer_short_hook(c):
+    """Short first line with the verified result and one short verified fact."""
+    result = str(c.get("result_line") or "").strip().rstrip(" .")
+    line = (result + ".") if result else "What a match!"
+    fact = str(c.get("research_fact") or "").strip()
+    for sentence in re.split(r"(?<=[.!?])\s+", fact):
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+        low = sentence.lower()
+        if low.startswith(("here's how", "there were", "the final score is confirmed")):
+            continue
+        if result and result.lower() in low:
+            continue
+        if len(sentence.split()) <= 15:
+            line += " " + _sentence_end(sentence)
+        break
+    if len(line.split()) < 11:
+        line += " What a match!"
+    return line
+
+
 def build_soccer_story(style, idea, variant=0):
-    """Build a funny 10-scene skit from a FotMob-verified match result, with a voice for each player."""
+    """Build a funny 6-scene skit from a FotMob-verified match result, with a voice for each player."""
     match = parse_soccer_match(idea)
     if not match:
         return None
@@ -1621,7 +1661,27 @@ def build_soccer_story(style, idea, variant=0):
     c = _soccer_ctx(match)
     builders = (_soccer_locker, _soccer_press, _soccer_fan, _soccer_commentary, _soccer_tunnel)
     idx = abs(int(variant or 0)) % len(builders)
-    return builders[idx](c)
+    full = builders[idx](c)
+    # Short 6-scene cut: short verified hook + four funny beats + loop back to scene 1.
+    middle = {
+        0: (1, 3, 5, 7),
+        1: (1, 3, 5, 7),
+        2: (1, 3, 5, 7),
+        3: (2, 4, 6, 8),
+        4: (1, 3, 5, 6),
+    }[idx]
+    compact = []
+    hook = dict(full[0])
+    hook["line"] = _soccer_short_hook(c)
+    compact.append(hook)
+    for pos in middle:
+        if pos < len(full):
+            compact.append(dict(full[pos]))
+    compact.append(_loop_scene(
+        compact[0],
+        f"Back to the start: {c['result_short']}. Who was right? Tell us in the comments.",
+    ))
+    return compact
 
 
 SOCCER_CHAOS_1 = [
@@ -1931,6 +1991,16 @@ TRENDING_TEMPLATE_ORDER = {
     "general": ["pov", "pc", "street", "reaction", "list"],
 }
 
+TRENDING_SHORT_TAKES = {
+    "tech": "This story can change what you buy next.",
+    "sports": "This changes the next game and the arguments online.",
+    "ent": "Fans are already picking sides online.",
+    "business": "This can affect prices and money in your pocket.",
+    "science": "This changes what we know about the world.",
+    "world": "This could affect real people in the coming days.",
+    "general": "This is the story everyone is sharing right now.",
+}
+
 TRENDING_CATEGORY_TAKES = {
     "tech": "This is the kind of tech story that can change what you buy next, from your phone to your next PC. If you use a computer, a phone, or AI tools every day, this is worth watching closely.",
     "sports": "For fans, this is not just one result. It changes the next game, the table, and the arguments online. Every supporter has an opinion, and the debate is already loud.",
@@ -2184,14 +2254,36 @@ def build_trending_story(style, idea, variant=0):
     ctx = {k: str(v).replace("{", "(").replace("}", ")") for k, v in ctx.items()}
     order = TRENDING_TEMPLATE_ORDER[category]
     name = order[abs(int(variant or 0)) % len(order)]
-    story = []
+    full = []
     for image, line, move in TRENDING_TEMPLATES[name]:
-        story.append({
+        full.append({
             "image": image.format(**ctx),
             "line": line.format(**ctx),
             "move": move.format(**ctx),
         })
-    return story
+    # Short 6-scene cut: hook, key point, reaction, comments, take, loop to scene 1.
+    subject_clean = subj.strip(" .,-") or subject
+    key_text = angle_text if (angle and angle_text) else "the story is spreading fast online"
+    compact_lines = {
+        0: f"Stop scrolling. Today's big story: {_sentence_end(headline)}",
+        1: f"Here is the key part: {_sentence_end(key_text)} I read the whole story so you don't have to.",
+        4: TRENDING_SHORT_TAKES[category],
+        5: "The comments are already split. Some people love it. Some do not.",
+        8: "My take: read the full story before you share it.",
+    }
+    compact = []
+    for pos in (0, 1, 4, 5, 8):
+        if pos >= len(full):
+            continue
+        item = dict(full[pos])
+        item["line"] = compact_lines[pos]
+        compact.append(item)
+    if compact:
+        compact.append(_loop_scene(
+            compact[0],
+            f"Back to the top: {_sentence_end(headline)} What do you think? Tell us in the comments.",
+        ))
+    return compact
 
 
 _RBX_VILLAINS = (
@@ -2329,7 +2421,16 @@ def build_roblox_story(style, idea, variant=0):
             "line": line,
             "move": str(scene.get("move") or "").format(**ctx),
         })
-    return out
+    # Short 6-scene cut: hook, setup, key scare beats, then loop back to scene 1.
+    picks = (0, 1, 3, 4, 5)
+    compact = [dict(out[i]) for i in picks if i < len(out)]
+    if compact:
+        rule = text[0].lower() + text[1:]
+        compact.append(_loop_scene(
+            compact[0],
+            f"In this town, {rule}. Tomorrow night, it happens again.",
+        ))
+    return compact
 
 
 STYLE_PATCH = {

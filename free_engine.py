@@ -1474,6 +1474,15 @@ def humanize_narration(text):
     return " ".join(out.split())
 
 
+def shift_edge_rate(rate_str, delta_pct):
+    """Shift an edge-tts rate string like '+16%' by delta percent."""
+    text = str(rate_str or "+0%").strip()
+    m = re.match(r"^([+-]?\d+)\s*%?", text)
+    pct = int(m.group(1)) if m else 0
+    new_pct = max(-30, min(50, pct + int(round(delta_pct))))
+    return f"{new_pct:+d}%"
+
+
 def _humanize_story(story):
     out = []
     for scene in story:
@@ -2456,6 +2465,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             descriptions = [s["image"] for s in story]
             moves = [s.get("move", "") for s in story]
             scene_voices = [s.get("voice") for s in story]
+            loop_flags = [bool(s.get("loop")) for s in story]
         else:
             moves = []
             lines = make_script(cfg, style, idea)
@@ -2469,13 +2479,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             descriptions = scenes if scenes else [l[:140] for l in lines]
             moves = [""] * len(descriptions)
             scene_voices = [None] * len(lines)
+            loop_flags = [False] * len(descriptions)
         n_scenes = len(descriptions)
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
         channel.log(f"Narrator: {voice} ({edge_rate}, {edge_pitch}); music: {style.get('music') or 'none'}")
 
         wav = work / "voice.wav"
 
-        def speak(text, part, voice_cfg=None):
+        def speak(text, part, voice_cfg=None, allow_fallback=True):
             v, r, p = voice, edge_rate, edge_pitch
             if isinstance(voice_cfg, dict):
                 v = str(voice_cfg.get("voice") or v)
@@ -2486,6 +2497,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     edge_voice(text, part, v, r, p, ffmpeg)
                     return
                 except channel.ChannelError as e:
+                    if not allow_fallback:
+                        raise
                     channel.log(f"Online voice failed ({e}); using the Mac voice.")
             make_voice(free_cfg.get("voice_fallback", "Daniel"), rate, text, part)
 
@@ -2493,22 +2506,50 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             pause = max(0.0, float(free_cfg.get("scene_pause_seconds", 0.1)))
             tail = max(0.05, float(free_cfg.get("scene_tail_seconds", 0.3)))
             trim_silence = bool(free_cfg.get("trim_voice_silence", True))
-            parts = []
-            gaps = []
-            durations = []
-            for i, line in enumerate(lines):
-                part = work / f"voice{i + 1}.wav"
-                vc = scene_voices[i] if i < len(scene_voices) else None
-                speak(line, part, vc)
-                if trim_silence:
-                    trim_voice_silence(ffmpeg, part)
-                gap_i = pause if i < len(lines) - 1 else tail
-                parts.append(part)
-                gaps.append(gap_i)
-                durations.append(wav_duration(part) + gap_i)
-            concat_wavs(parts, gaps, wav)
-            music = work / "music.wav"
+
+            def build_voice_track(rate_delta=0, tag="", allow_fallback=True):
+                parts = []
+                gaps = []
+                durs = []
+                for i, line in enumerate(lines):
+                    part = work / f"voice{i + 1}{tag}.wav"
+                    vc = scene_voices[i] if i < len(scene_voices) else None
+                    if rate_delta:
+                        adjusted = dict(vc) if isinstance(vc, dict) else {}
+                        adjusted["edge_rate"] = shift_edge_rate(adjusted.get("edge_rate") or edge_rate, rate_delta)
+                        vc = adjusted
+                    speak(line, part, vc, allow_fallback=allow_fallback)
+                    if trim_silence:
+                        trim_voice_silence(ffmpeg, part)
+                    gap_i = pause if i < len(lines) - 1 else tail
+                    parts.append(part)
+                    gaps.append(gap_i)
+                    durs.append(wav_duration(part) + gap_i)
+                out_wav = work / (f"voice{tag}.wav" if tag else "voice.wav")
+                concat_wavs(parts, gaps, out_wav)
+                return durs, out_wav
+
+            durations, wav = build_voice_track()
             total = sum(durations)
+            min_sec = float(free_cfg.get("video_min_seconds", 25) or 25)
+            max_sec = float(free_cfg.get("video_max_seconds", 35) or 35)
+            target = (min_sec + max_sec) / 2.0
+            if (total > max_sec or total < min_sec) and target:
+                factor = total / target
+                delta = max(-20, min(35, int(round((factor - 1.0) * 100))))
+                if delta:
+                    try:
+                        adj_durs, adj_wav = build_voice_track(delta, "_adjust", allow_fallback=False)
+                        adj_total = sum(adj_durs)
+                        if abs(adj_total - target) < abs(total - target):
+                            durations, wav, total = adj_durs, adj_wav, adj_total
+                            channel.log(f"Voice speed adjusted by {delta:+d}% to keep the video near {target:.0f} seconds.")
+                        else:
+                            channel.log(f"Kept normal voice speed (length {total:.1f}s).")
+                    except channel.ChannelError as e:
+                        channel.log(f"Voice speed adjust failed ({e}); keeping normal voice speed.")
+            channel.log(f"Video length: {total:.1f} seconds, {n_scenes} scenes.")
+            music = work / "music.wav"
             music_path = None
             if style.get("music"):
                 channel.log("Making the music bed...")
@@ -2562,6 +2603,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     f"Name them scene1.jpg ... scene{len(descriptions)}.jpg"
                 )
             images = files[:len(descriptions)]
+            if loop_flags and len(images) > 1 and loop_flags[-1]:
+                images[-1] = images[0]
+                channel.log(f"Scene {n_scenes} loops back to scene 1 picture.")
             channel.log(f"Using {len(images)} pictures from {folder} (no web picture service)")
         else:
             configured = free_cfg.get("image_providers") or ["agnes", "pollinations", "aihorde"]
@@ -2588,6 +2632,10 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         time.sleep(remaining)
 
             for i, desc in enumerate(descriptions):
+                if loop_flags and i > 0 and i < len(loop_flags) and loop_flags[i] and images:
+                    images.append(images[0])
+                    channel.log(f"Scene {i + 1}/{n_scenes} loops back to scene 1 picture.")
+                    continue
                 desc = desc[:1000]
                 dest = work / f"scene{i + 1}.jpg"
                 full_prompt = f"{img_prefix}, {desc}. {img_style}. {no_roblox} {scene_suffix}"
@@ -2656,6 +2704,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         channel.log("Warning: free picture still looks like a collage; using it.")
                 images.append(dest)
 
+        if loop_flags and len(loop_flags) == n_scenes and loop_flags[-1] and len(images) == n_scenes:
+            images[-1] = images[0]
         clips = [None] * n_scenes
         animated = 0
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
