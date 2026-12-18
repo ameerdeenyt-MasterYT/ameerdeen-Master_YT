@@ -254,6 +254,8 @@ def load_settings():
         "pose_variants": 3,
         "public_video": True,
         "public_video_timeout_seconds": 240,
+        "clip_retry_pause_seconds": 5,
+        "animation_workers": 2,
         "public_video_spaces": [
             "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space",
             "Upsampler/wan-2-2-14b-image-to-video",

@@ -2124,6 +2124,46 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path):
                 pass
 
 
+def _run_public_clip_jobs(indices, spaces, workers, pause_seconds, try_scene, log=None):
+    """Make public video clips in parallel. If a scene fails, retry it once
+    with the next free video site after a short pause, before using poses."""
+    indices = list(indices)
+    results = {}
+    if not indices:
+        return results
+
+    def first_shift(i):
+        return (i % len(spaces)) if spaces else 0
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, int(workers or 1))) as pool:
+        futs = {pool.submit(try_scene, i, first_shift(i)): i for i in indices}
+        for fut in concurrent.futures.as_completed(futs):
+            i = futs[fut]
+            try:
+                clip, err = fut.result()
+            except Exception as e:
+                clip, err = None, str(e)
+            results[i] = (clip, err)
+
+    if spaces:
+        pause = max(0.0, min(30.0, float(pause_seconds or 0)))
+        for i in sorted(indices):
+            clip, err = results.get(i, (None, ""))
+            if clip is not None:
+                continue
+            nxt = (first_shift(i) + 1) % len(spaces)
+            if pause:
+                time.sleep(pause)
+            if log:
+                log(f"Public clip failed for scene {i + 1}; retrying once with {spaces[nxt]} after a short pause.")
+            try:
+                rclip, rerr = try_scene(i, nxt)
+            except Exception as e:
+                rclip, rerr = None, str(e)
+            results[i] = (rclip, "") if rclip is not None else (None, rerr or err)
+    return results
+
+
 def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story_variant=0):
     """Make one free video and save it to dest_path. Returns info about it.
 
@@ -2387,7 +2427,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 clip_limit = n_scenes if not max_clips else min(n_scenes, max_clips)
                 workers = max(1, min(4, int(free_cfg.get("animation_workers", 3) or 3)))
 
-                def _one_public_scene(i):
+                def _try_public_scene(i, shift):
                     need = durations[i] if i < len(durations) else 8.0
                     secs = max(4, min(12, int(math.ceil(need))))
                     clip = work / f"clip{i + 1}.mp4"
@@ -2395,27 +2435,26 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     prompt = motion_prompt(descriptions[i], human=human, action=action)
                     local_cfg = dict(free_cfg)
                     if spaces:
-                        shift = i % len(spaces)
                         local_cfg["public_video_spaces"] = spaces[shift:] + spaces[:shift]
                     local_cfg["public_video_url"] = ""
                     try:
                         channel.log(f"Animating scene {i + 1}/{n_scenes} with free public image-to-video...")
                         public_animate(images[i], prompt, clip, secs, local_cfg)
-                        return i, clip, ""
+                        return clip, ""
                     except channel.ChannelError as e:
-                        return i, None, str(e)
+                        return None, str(e)
 
-                if clip_limit > 0:
-                    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-                        futs = [pool.submit(_one_public_scene, i) for i in range(clip_limit)]
-                        for fut in concurrent.futures.as_completed(futs):
-                            i, clip, err = fut.result()
-                            if clip is not None:
-                                clips[i] = clip
-                                animated += 1
-                                channel.log(f"Scene {i + 1}/{n_scenes} got a public video clip.")
-                            else:
-                                channel.log(f"Public video failed for scene {i + 1} ({err[:120]}).")
+                results = _run_public_clip_jobs(
+                    range(clip_limit), spaces, workers,
+                    free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
+                )
+                for i, (clip, err) in sorted(results.items()):
+                    if clip is not None:
+                        clips[i] = clip
+                        animated += 1
+                        channel.log(f"Scene {i + 1}/{n_scenes} got a public video clip.")
+                    else:
+                        channel.log(f"Public video failed for scene {i + 1} ({err[:120]}); using moving poses for it.")
 
             # Other free providers (Magic Hour free credits, Agnes free video)
             # only for scenes that did not get a public clip yet.
