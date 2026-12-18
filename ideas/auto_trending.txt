@@ -1,0 +1,2 @@
+# Auto-found popular topics from Google News (newest first).
+# These are added to trending videos automatically.

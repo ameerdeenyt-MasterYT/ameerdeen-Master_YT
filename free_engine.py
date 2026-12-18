@@ -159,6 +159,8 @@ AGNES_BASE = "https://apihub.agnes-ai.com"
 AGNES_DEFAULT_IMAGE_MODEL = "agnes-image-2.5-flash"
 AGNES_DEFAULT_VIDEO_MODEL = "agnes-video-2.5-flash"
 _agnes_last_create = [0.0]
+_agnes_image_lock = threading.Lock()
+_agnes_last_image = [0.0]
 
 
 def _load_dotenv():
@@ -298,7 +300,13 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
                    "extra_body": {"image": data_uris}}
         status = 0
         data = {}
-        for attempt in range(2):
+        for attempt in range(3):
+            with _agnes_image_lock:
+                gap = max(0.0, float(free_cfg.get("agnes_image_gap_seconds", 1.0) or 0))
+                wait = gap - (time.time() - _agnes_last_image[0])
+                if _agnes_last_image[0] and wait > 0:
+                    time.sleep(wait)
+                _agnes_last_image[0] = time.time()
             try:
                 status, data = _agnes_call("POST", url, key, payload, timeout=75)
             except channel.ChannelError as e:
@@ -674,11 +682,13 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
-        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload",
-         "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
-        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload", "-F", "time=1h",
-         "-F", f"fileToUpload=@{path}", "https://litterbox.catbox.moe/resources/internals/api.php"],
-        ["curl", "-sS", "--max-time", "40", "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", "reqtype=fileupload", "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", "reqtype=fileupload", "-F", "time=1h", "-F", f"fileToUpload=@{path}",
+         "https://litterbox.catbox.moe/resources/internals/api.php"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
     ):
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
@@ -698,11 +708,16 @@ def _upload_public_image(path):
     return ""
 
 
-def motion_prompt(description, human=False, action=""):
+def motion_prompt(description, human=False, action="", quality=False):
     """Prompt that tells the video model how to move the characters in a scene."""
     act = f" The main action: {action}." if action else ""
     start = ("Start moving at the very first frame. Show a big clear movement in the first second, "
              "with no slow intro, no fade-in and no still opening. ")
+    if quality:
+        start += (
+            "Use accurate natural motion and correct body physics: faces, hands, arms, legs and "
+            "clothes move correctly. No warping, no extra limbs, no sliding, no morphing and no frozen frames. "
+        )
     if human:
         return (
             f"{start}Animate this vertical realistic live-action scene with real humans: {description}.{act} "
@@ -2137,7 +2152,7 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
                  caption_events=None, caption_size=66, coded_motion=False, flicker=False,
-                 hook_lines=None, hook_caption_end=2.0):
+                 hook_lines=None, hook_caption_end=2.0, hook_size_max=72):
     """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
 
     Video clips are slowed up to 1.6x and then held on the last frame so they
@@ -2266,7 +2281,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
         max_len = max(1, max(len(line) for line in hook_lines))
-        hook_size = max(40, min(72, int((width - 150) / max_len / 0.66)))
+        hook_size = max(40, min(int(hook_size_max), int((width - 150) / max_len / 0.66)))
         nxt = "hookcapv"
         filters.append(
             f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
@@ -2395,7 +2410,7 @@ def pick_narrator(style, free_cfg, variant=0):
     return voice, edge_rate, edge_pitch
 
 
-def _thumbnail_text(hook):
+def _thumbnail_text(hook, width=33):
     """Short, ASCII-only hook text for the video thumbnail."""
     import textwrap
     text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
@@ -2404,28 +2419,42 @@ def _thumbnail_text(hook):
     text = " ".join(words).strip(" .,!?:;-")
     if not text:
         return []
-    return textwrap.wrap(text, width=33)[:3]
+    return textwrap.wrap(text, width=width)[:3]
 
 
-def make_thumbnail(ffmpeg, image_path, hook, out_path):
-    """Make a bright 1280x720 thumbnail from the first scene image with the hook text."""
+def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False):
+    """Make a bright 1280x720 thumbnail with the hook text."""
     out_path = Path(out_path)
-    vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
-          "eq=contrast=1.08:saturation=1.14")
+    if quality:
+        vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+              "eq=contrast=1.14:saturation=1.24:brightness=0.02,"
+              "unsharp=5:5:0.8:3:3:0.4")
+        lines = _thumbnail_text(hook, width=28)
+    else:
+        vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+              "eq=contrast=1.08:saturation=1.14")
+        lines = _thumbnail_text(hook)
     font = caption_font()
-    lines = _thumbnail_text(hook)
     tf = None
     if font and lines:
         tf = out_path.with_name(out_path.name + ".txt")
         tf.write_text("\n".join(lines), encoding="utf-8")
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
-        vf += (
-            f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-            "fontsize=46:fontcolor=white:borderw=5:bordercolor=black@0.95:"
-            "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
-            "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
-        )
+        if quality:
+            vf += (
+                f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+                "fontsize=64:fontcolor=white:borderw=7:bordercolor=black@1.0:"
+                "shadowx=3:shadowy=3:shadowcolor=black@0.7:line_spacing=10:"
+                "x=(w-text_w)/2:y=h-text_h-58:box=1:boxcolor=black@0.58:boxborderw=22"
+            )
+        else:
+            vf += (
+                f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+                "fontsize=46:fontcolor=white:borderw=5:bordercolor=black@0.95:"
+                "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
+                "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
+            )
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
            "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
     try:
@@ -2488,6 +2517,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     free_cfg = cfg["free"]
     ffmpeg = ffmpeg_exe()
     human = style.get("motion_art") == "human"
+    quality_mode = bool(free_cfg.get("quality_mode") or free_cfg.get("motion_quality"))
+    require_all_motion = bool(free_cfg.get("require_all_scenes_motion") or quality_mode)
+    thumb_quality = bool(free_cfg.get("thumbnail_quality") or quality_mode)
     narration_variant = int(story_variant or 0) + time.localtime().tm_yday
     voice, edge_rate, edge_pitch = pick_narrator(style, free_cfg, narration_variant)
     rate = int(free_cfg.get("rate", 180))
@@ -2813,7 +2845,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     action = moves[i] if i < len(moves) else ""
                     if i == 0:
                         action = (action + " Start this action at the very first frame.").strip()
-                    prompt = motion_prompt(descriptions[i], human=human, action=action)
+                    prompt = motion_prompt(descriptions[i], human=human, action=action, quality=quality_mode)
                     local_cfg = dict(free_cfg)
                     if spaces:
                         local_cfg["public_video_spaces"] = spaces[shift:] + spaces[:shift]
@@ -2864,7 +2896,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 action = moves[i] if i < len(moves) else ""
                 if i == 0:
                     action = (action + " Start this action at the very first frame.").strip()
-                prompt = motion_prompt(descriptions[i], human=human, action=action)
+                prompt = motion_prompt(descriptions[i], human=human, action=action, quality=quality_mode)
                 done = False
                 for provider in fallback_providers:
                     if done:
@@ -2903,6 +2935,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         # have a real clip, and run the image edits in parallel so this step is
         # fast enough for 100 uploads a day.
         moved = [[] for _ in range(n_scenes)]
+        quality_pose_note = (
+            "Accurate natural body shape with correct arms, hands, legs and face; "
+            "no extra limbs, no warping and no blur. "
+            if quality_mode else ""
+        )
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
         if use_edits:
             pose_hints = (
@@ -2939,6 +2976,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
                         + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
                            if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
+                        + quality_pose_note
                         + "One single scene, high detail, no text, no captions, no watermark."
                     )
                     dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
@@ -3003,6 +3041,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             hook_lines = hook_caption_lines(idea or lines[0])
             if hook_lines:
                 want_end = max(0.6, float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0))
+                if quality_mode:
+                    want_end = max(3.0, want_end)
                 hook_caption_end = max(0.6, min(want_end, float(durations[0]) - 0.03)) if durations else want_end
                 channel.log(f"Hook caption: {len(hook_lines)} big line(s) for the first {hook_caption_end:.1f}s.")
         channel.log("Rendering video with ffmpeg...")
@@ -3014,6 +3054,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             coded_motion=coded_motion,
             flicker=str(style.get("music") or "") == "horror",
             hook_lines=hook_lines, hook_caption_end=hook_caption_end,
+            hook_size_max=86 if quality_mode else 72,
         )
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
@@ -3029,18 +3070,28 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             else:
                 raise
         # Motion gate: never upload a video where the characters stand still.
-        # A scene counts as moving when it has a real video clip or at least
-        # two different full-body action poses.
+        # A scene counts as moving only when it has a real video clip or at
+        # least two different full-body action poses. Moving a still picture
+        # with the camera (coded motion) does not count as real motion.
         strong_moving = sum(
             1 for i in range(n_scenes)
-            if clips[i] is not None or len(moved[i]) >= 2 or coded_motion
+            if clips[i] is not None or len(moved[i]) >= 2
         )
         moved_count = len([m for m in moved if m])
-        need_moving = max(1, n_scenes - max(1, n_scenes // 5))
+        if require_all_motion:
+            need_moving = n_scenes
+        else:
+            need_moving = max(1, n_scenes - max(1, n_scenes // 5))
         if strong_moving < need_moving:
             raise channel.ChannelError(
-                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have motion "
-                f"(need {need_moving}). Video skipped so a still video is not uploaded."
+                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have real character motion "
+                f"(need {need_moving}). Moving pictures alone are not enough, so the video is skipped."
+            )
+        min_clips = int(free_cfg.get("min_real_video_clips", 0) or 0)
+        if quality_mode and animated < max(1, min_clips):
+            raise channel.ChannelError(
+                f"Motion check failed: only {animated} real video clip(s), need "
+                f"{max(1, min_clips)}. Video skipped so moving pictures alone are not uploaded."
             )
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
@@ -3053,15 +3104,32 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 # Show the town rule itself on the thumbnail, not the extra hook sentence.
                 rule = str(idea).strip().rstrip(".")
                 thumb_hook = rule if rule.lower().startswith("in this town") else "In this town, " + rule
-            if make_thumbnail(ffmpeg, images[0], thumb_hook, thumb_path):
+            thumb_source = images[0]
+            if clips[0] is not None:
+                action_frame = work / "thumb_action.jpg"
+                try:
+                    proc = subprocess.run(
+                        [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+                         "-ss", "0.6", "-i", str(clips[0]), "-frames:v", "1",
+                         "-q:v", "2", str(action_frame)],
+                        capture_output=True, timeout=30,
+                    )
+                    if proc.returncode == 0 and action_frame.exists() and action_frame.stat().st_size > 1000:
+                        thumb_source = action_frame
+                except Exception as e:
+                    channel.log(f"Action thumbnail frame skipped ({e}); using scene picture.")
+            elif moved[0]:
+                thumb_source = moved[0][0]
+            if make_thumbnail(ffmpeg, thumb_source, thumb_hook, thumb_path, quality=thumb_quality):
                 thumb_name = thumb_path.name
-                channel.log(f"Made thumbnail {thumb_name}")
+                channel.log(f"Made thumbnail {thumb_name}" + (" (quality boost)" if thumb_quality else ""))
             else:
                 channel.log("Thumbnail skipped (image step failed); YouTube will pick a frame.")
         except Exception as e:
             channel.log(f"Thumbnail skipped ({e}); YouTube will pick a frame.")
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
                 "moving_scenes": moved_count, "strong_moving_scenes": strong_moving,
-                "coded_scenes": coded_scenes, "thumbnail": thumb_name}
+                "coded_scenes": coded_scenes, "thumbnail": thumb_name,
+                "quality_mode": quality_mode}
     finally:
         shutil.rmtree(work, ignore_errors=True)

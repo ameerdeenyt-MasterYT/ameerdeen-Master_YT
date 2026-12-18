@@ -3,6 +3,7 @@ name: Studio auto post
 on:
   schedule:
     - cron: "15,45 * * * *"   # every 30 minutes (UTC times; the script uses PST itself)
+    - cron: "0 8 * * *"        # midnight Pacific reset time (PST)
   workflow_dispatch:           # also lets you press "Run workflow" by hand
 
 permissions:
@@ -111,18 +112,62 @@ jobs:
           python3 studio.py batch 2>&1 | tee run.log
 
       - name: Save waiting videos
+        id: save_queue
         if: always()
         uses: actions/cache/save@v4
         with:
           path: queue
           key: studio-queue-${{ github.run_id }}
 
+      - name: Remove old queue caches
+        if: always() && steps.save_queue.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tok = os.environ["GH_TOKEN"]
+          current = "studio-queue-" + os.environ["GITHUB_RUN_ID"]
+          def call(url, method="GET"):
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"}, method=method)
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  body = r.read()
+                  return json.loads(body) if body else {}
+          try:
+              caches = []
+              page = 1
+              while True:
+                  data = call(f"https://api.github.com/repos/{repo}/actions/caches?per_page=100&page={page}")
+                  batch = data.get("actions_caches", [])
+                  caches.extend(batch)
+                  if len(batch) < 100:
+                      break
+                  page += 1
+              if not any(c.get("key") == current for c in caches):
+                  print("New queue cache is not listed yet; keeping old caches.")
+              else:
+                  removed = 0
+                  for c in caches:
+                      key = str(c.get("key") or "")
+                      if key.startswith("studio-queue-") and key != current and c.get("id"):
+                          try:
+                              call(f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}", "DELETE")
+                              removed += 1
+                          except Exception as e:
+                              print("Could not delete", key, e)
+                  print("Removed old queue cache entries:", removed)
+          except Exception as e:
+              print("Queue cache cleanup skipped:", e)
+          EOF
+
       - name: Save progress in the repository
         if: always()
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
-          git add -f state.json studio_state.json trending_cache.json ideas/custom_*.txt run.log || true
+          git add -f state.json studio_state.json trending_cache.json analytics_history.json analytics_monthly.md ideas/custom_*.txt ideas/auto_trending.txt run.log || true
           git add -u queue || true
           git commit -m "Update studio state" || echo "No state change"
           git pull --no-rebase -X ours || true

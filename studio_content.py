@@ -1346,6 +1346,31 @@ def _soccer_natural_facts(research):
     return natural_pom, natural_stats
 
 
+def _soccer_cameo_pool(team_a, team_b):
+    """Famous European players from other big clubs for crowded cameo skits."""
+    excluded = {str(team_a or '').lower(), str(team_b or '').lower()}
+    pool = []
+    seen = set()
+    for team_name, info in SOCCER_CLUB_INFO.items():
+        if team_name.lower() in excluded or not info.get('big'):
+            continue
+        for star in info.get('stars') or ():
+            if len(star) < 3:
+                continue
+            name, look, voice_key = star[0], star[1], star[2]
+            if name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            voice = dict(SOCCER_VOICES.get(voice_key) or {})
+            if not voice:
+                voice = {'voice': _SOCCER_VOICE_POOL[len(pool) % len(_SOCCER_VOICE_POOL)], 'edge_rate': '+7%', 'edge_pitch': '+0Hz'}
+            pool.append({
+                'name': name, 'look': _soccer_player_look(name, look), 'voice': voice,
+                'team': team_name, 'kit': info.get('kit') or f'{team_name} jersey',
+            })
+    return pool
+
+
 def _soccer_ctx(match):
     ta, tb = match["team_a"], match["team_b"]
     winner, loser = match["winner"], match["loser"]
@@ -1393,7 +1418,34 @@ def _soccer_ctx(match):
         "big_won": big_small and fav_won, "big_lost": big_small and fav_lost, "big_drew": big_small and draw,
         "underdog_won": big_small and fav_lost, "underdog_drew": big_small and draw,
         "research": research, "research_hook": research_hook, "research_fact": research_fact,
+        "cameo_pool": _soccer_cameo_pool(ta, tb),
     }
+
+
+def _soccer_cameos(c, variant=0, count=3):
+    """Pick a rotating group of famous European cameo players with unique voices."""
+    pool = list(c.get('cameo_pool') or [])
+    if not pool:
+        return []
+    v = abs(int(variant or 0))
+    used_voices = set()
+    for key in ('fav_star', 'fav_star2', 'dog_star', 'dog_star2', 'fav_coach', 'dog_coach'):
+        voice = (c.get(key) or {}).get('voice')
+        if isinstance(voice, dict) and voice.get('voice'):
+            used_voices.add(voice['voice'])
+    out = []
+    for k in range(min(max(1, count), len(pool))):
+        item = dict(pool[(v * 3 + k * 4) % len(pool)])
+        voice = dict(item.get('voice') or {})
+        if not voice.get('voice') or voice.get('voice') in used_voices:
+            for cand in _SOCCER_VOICE_POOL:
+                if cand not in used_voices:
+                    voice = {'voice': cand, 'edge_rate': '+8%', 'edge_pitch': '+0Hz'}
+                    break
+        used_voices.add(voice.get('voice'))
+        item['voice'] = voice
+        out.append(item)
+    return out
 
 
 def _soccer_locker(c):
@@ -1599,6 +1651,162 @@ def _soccer_tunnel(c):
     ]
 
 
+def _soccer_cast_short(who):
+    return str(who.get('look') or who.get('name') or '').replace(', photorealistic live-action photo', '')
+
+
+def _soccer_chaos_locker(c, variant=0):
+    """Crowded European locker-room chaos skit with many famous players."""
+    fav, dog = c['fav'], c['dog']
+    fs, fs2, fc = c['fav_star'], c['fav_star2'], c['fav_coach']
+    ds, ds2, dc = c['dog_star'], c['dog_star2'], c['dog_coach']
+    cameos = _soccer_cameos(c, variant, 4)
+    c1 = cameos[0] if len(cameos) > 0 else fs2
+    c2 = cameos[1] if len(cameos) > 1 else ds2
+    c3 = cameos[2] if len(cameos) > 2 else fs
+    c4 = cameos[3] if len(cameos) > 3 else ds
+    lk = _soccer_cast_short
+    rs = c['result_short']
+    if c['draw']:
+        star_react = f"{fs['name']} looked at the scoreboard and said: A draw? I wanted a win, not a group hug!"
+        dog_react = f"{ds['name']} laughed and said: A draw against {fav}? That feels like a trophy!"
+    elif c['fav_won']:
+        star_react = f"{fs['name']} shouted: {rs}! Did anybody really doubt us?"
+        dog_react = f"{ds['name']} said: We lost to {fav}, but at least we made them sweat!"
+    else:
+        star_react = f"{fs['name']} stared at the scoreboard and said: {rs}? Somebody check that scoreboard twice!"
+        dog_react = f"{ds['name']} shouted: {rs}! I am never washing this jersey again!"
+    return [
+        _soccer_scene(f"wild crowded European football locker room, {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(c1)} and {lk(c4)} in club kits standing together in front of a glowing screen showing {c['team_a']} versus {c['team_b']}, real human teammates and coaches behind them, camera flashes, photorealistic live-action photo",
+                     f"Locker room chaos! {c['result_line']}. {c['research_hook']} The whole squad is still shouting!", "the whole crowd of players jumps up and points at the glowing screen while camera flashes go off", fs['voice']),
+        _soccer_scene(f"{lk(fs)} and {lk(c1)} standing face to face in the middle of a packed locker room, laughing and pointing at each other, other real human players in kits around them, photorealistic live-action photo",
+                     star_react, f"{fs['name']} throws both arms up and spins around while {c1['name']} claps and laughs", fs['voice']),
+        _soccer_scene(f"{lk(ds)} and {lk(c2)} sitting on a bench in the crowded locker room with towels around their necks, {lk(ds2)} and {lk(fs2)} behind them making funny faces, photorealistic live-action photo",
+                     dog_react, f"{ds['name']} jumps off the bench and points at the camera while {c1['name']} shakes his head laughing", ds['voice']),
+        _soccer_scene(f"{lk(fc)} and {lk(dc)} standing in the crowded locker room holding a clipboard and a water bottle, {lk(fs2)}, {lk(ds2)} and {lk(c3)} arguing behind them, photorealistic live-action photo",
+                     f"{fc['name']} said: {rs}. Now somebody explain the tactics before I lose my voice. {dc['name']} replied: I was watching the pizza.", "the two coaches point at the tactics board while the players behind them argue and wave their arms", fc['voice']),
+        _soccer_scene(f"real human football players {lk(fs2)}, {lk(ds2)}, {lk(c3)} and {lk(c4)} dancing and singing in the middle of a crowded locker room, {lk(c1)} holding a phone like a microphone, jerseys and boots flying, photorealistic live-action photo",
+                     f"{fs2['name']} grabbed the phone and shouted: Who is the real star of {c['team_a']} versus {c['team_b']}? {c3['name']} said: Me, obviously!", f"{fs2['name']} sings into the phone while {c3['name']} poses and the other players clap and stomp", fs2['voice']),
+        _soccer_scene(f"a real human football coach in a dark suit standing in the crowded locker room holding a pizza box, {lk(fs)}, {lk(ds)} and {lk(c1)} leaning in with wide eyes, more real human players in kits around them, photorealistic live-action photo",
+                     f"{fc['name']} opened the pizza box and said: Forget the tactics. Who ordered the pepperoni? {c['research_fact']}", "the coach lifts the pizza box lid and the whole group of players leans in while the camera zooms closer", fc['voice']),
+        _soccer_scene(f"real human players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c4)} in club kits standing together in a big huddle in the locker room with arms around each other, laughing, {rs} on the screen behind, photorealistic live-action photo",
+                     f"{c['result_line']}! {ds['name']} shouted: Next match, we go again! {fs['name']} said: Only if you bring pizza.", "the whole huddle jumps together and roars while the big screen glows behind them", fs['voice']),
+        _soccer_scene(f"real human football players {lk(fs)}, {lk(ds)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits standing together pointing at the camera, big glowing scoreboard showing {c['team_a']} versus {c['team_b']} behind them, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more European football chaos!", "all the players point at the camera and laugh while the scoreboard shines behind them", ds['voice']),
+    ]
+
+
+def _soccer_chaos_press(c, variant=0):
+    """Crowded press-room skit with match stars and famous European cameos."""
+    fs, fs2, fc = c['fav_star'], c['fav_star2'], c['fav_coach']
+    ds, ds2, dc = c['dog_star'], c['dog_star2'], c['dog_coach']
+    cameos = _soccer_cameos(c, variant, 4)
+    c1 = cameos[0] if len(cameos) > 0 else fs2
+    c2 = cameos[1] if len(cameos) > 1 else ds2
+    c3 = cameos[2] if len(cameos) > 2 else ds
+    c4 = cameos[3] if len(cameos) > 3 else fs2
+    lk = _soccer_cast_short
+    rs, rl = c['result_short'], c['result_line']
+    if c['draw']:
+        react = f"{fs['name']} said: A draw is like cold pizza. Nobody is happy, but everybody eats it."
+    elif c['fav_won']:
+        react = f"{fs['name']} said: {rs}! I told the lads we would win, then I hid behind the goalkeeper."
+    else:
+        react = f"{fs['name']} said: {rs}? I thought this was a friendly. Nobody told me."
+    return [
+        _soccer_scene(f"packed European football press conference room, {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c4)} sitting together behind a long table full of microphones, {lk(fc)} and {lk(dc)} beside them, real human reporters and flashing cameras in front, photorealistic live-action photo",
+                     f"Press room chaos! {rl}. {c['research_hook']} Nobody in Europe expected this room to be so loud!", "the whole row of stars leans toward the microphones while cameras flash and reporters shout questions", fc['voice']),
+        _soccer_scene(f"{lk(fs)} and {lk(ds)} leaning across a press table pointing at each other, microphones shaking, {lk(fs2)} and {lk(ds2)} laughing behind them, photorealistic live-action photo",
+                     react, f"{fs['name']} taps the microphone twice while {ds['name']} folds his arms and grins at the cameras", fs['voice']),
+        _soccer_scene(f"{lk(c1)} and {lk(c2)} standing in front of a glowing tactics screen in the press room holding phones, {lk(c3)} and other real human players watching behind them, photorealistic live-action photo",
+                     f"{c1['name']} held up his phone and said: Look at this replay! {c2['name']} replied: Delete that before my coach sees it!", f"{c1['name']} turns the phone toward the cameras while {c2['name']} tries to grab it and the other players laugh", c1['voice']),
+        _soccer_scene(f"{lk(fc)} standing at the press table holding a pizza box and a clipboard, {lk(dc)} beside him with a water bottle, {lk(fs)}, {lk(ds)} and {lk(c3)} laughing behind them, photorealistic live-action photo",
+                     f"{fc['name']} said: The tactics were fine. The pizza just arrived late. {c['research_fact']}", "the coach opens the pizza box on the press table while the other coach shakes his head and the players lean in", fc['voice']),
+        _soccer_scene(f"{lk(fs2)} and {lk(ds2)} sitting in front of microphones holding up a small golden trophy between them, {lk(c1)}, {lk(c2)} and {lk(c4)} clapping behind, press room, photorealistic live-action photo",
+                     f"{fs2['name']} said: We are sharing the trophy. {ds2['name']} said: Only until the next match.", f"{fs2['name']} and {ds2['name']} pull the trophy from side to side while the others laugh", fs2['voice']),
+        _soccer_scene(f"real human football stars {lk(fs)}, {lk(ds)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} crowded together taking a funny group selfie in the press room, keyboards and microphones on the table, cameras flashing, photorealistic live-action photo",
+                     f"{c3['name']} shouted: Say cheese for the fans! {ds['name']} said: Only if I stand in front.", "all the players squeeze together for a selfie and make funny faces while the cameras flash", c3['voice']),
+        _soccer_scene(f"real human players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)} and {lk(c2)} in club kits holding up a giant white scoreboard card reading {rs} in the press room, photorealistic live-action photo",
+                     f"The official result: {rl}. {fs['name']} said: Put that score on the wall! {ds['name']} said: Put it in the bin!", "the players lift the big scoreboard card together and cheer while the cameras flash", ds['voice']),
+        _soccer_scene(f"crowd of real human football players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits pointing at the camera in the press room, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more European football chaos!", "all the players point at the camera in turn and laugh while the lights flash", fs['voice']),
+    ]
+
+
+def _soccer_chaos_tunnel(c, variant=0):
+    """Crowded stadium tunnel and team bus chaos with many European stars."""
+    fs, fs2, fc = c['fav_star'], c['fav_star2'], c['fav_coach']
+    ds, ds2, dc = c['dog_star'], c['dog_star2'], c['dog_coach']
+    cameos = _soccer_cameos(c, variant, 4)
+    c1 = cameos[0] if len(cameos) > 0 else fs2
+    c2 = cameos[1] if len(cameos) > 1 else ds2
+    c3 = cameos[2] if len(cameos) > 2 else fs
+    c4 = cameos[3] if len(cameos) > 3 else ds
+    lk = _soccer_cast_short
+    rs, rl = c['result_short'], c['result_line']
+    if c['draw']:
+        react_line = f"{fs['name']} said: A draw? I wanted a winner, not a handshake club. {ds['name']} replied: I will take it!"
+    elif c['fav_won']:
+        react_line = f"{fs['name']} shouted: {rs}! We made it look easy! {ds['name']} said: We made it look painful."
+    else:
+        react_line = f"{ds['name']} shouted: {rs}! I am never washing this jersey again! {fs['name']} said: I need a very long nap."
+    return [
+        _soccer_scene(f"crowded bright football stadium tunnel, {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits walking toward the pitch together, staff and fans behind them, photorealistic live-action photo",
+                     f"Chaos in the tunnel! {rl}. {c['research_hook']} Look at this crowd of stars!", "the whole group of players walks forward while pointing at each other and laughing", fs['voice']),
+        _soccer_scene(f"{lk(fs)}, {lk(ds)} and {lk(c1)} standing close together in the stadium tunnel, laughing and pointing at each other, {lk(fs2)} and {lk(ds2)} behind them, photorealistic live-action photo",
+                     react_line, f"{fs['name']} stops and points at the camera while {ds['name']} shakes his head and {c1['name']} laughs", fs['voice']),
+        _soccer_scene(f"{lk(c2)} and {lk(ds2)} standing outside the stadium near a team bus with real human fans in club scarves, {lk(c3)} taking a selfie with the fans behind them, photorealistic live-action photo",
+                     f"{ds2['name']} said: {rs} is going on my phone wallpaper! {c2['name']} said: Send it to me!", f"{ds2['name']} lifts his phone for a selfie while {c2['name']} and the fans cheer behind him", ds2['voice']),
+        _soccer_scene(f"{lk(fc)} and {lk(dc)} standing at the door of a team bus holding a clipboard and a pizza box, {lk(fs)}, {lk(ds)}, {lk(c1)} and {lk(c3)} crowding behind them, photorealistic live-action photo",
+                     f"{fc['name']} said: Next time, we score first. {dc['name']} said: Next time, we bring a bigger pizza. {c['research_fact']}", "the coaches argue in front of the bus while the players lean around them and grab pizza slices", dc['voice']),
+        _soccer_scene(f"{lk(fs2)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c4)} recreating the biggest moment of {c['team_a']} versus {c['team_b']} on the stadium tunnel floor with a football, funny dramatic poses, teammates cheering, photorealistic live-action photo",
+                     f"{fs2['name']} reenacted the whole match in the tunnel. {c2['name']} said: That is not how it happened! {fs2['name']} said: In my version it is.", "the players act out a dramatic slow-motion goal celebration while the others laugh and film on phones", fs2['voice']),
+        _soccer_scene(f"a big group of real human football players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c3)} in club kits dancing outside the stadium with fans waving scarves, team buses behind, photorealistic live-action photo",
+                     f"{rl}! {fs['name']} started a dance circle outside the stadium and even the fans joined in.", "the whole crowd of players and fans jumps together while scarves wave and phones film the dance circle", fs['voice']),
+        _soccer_scene(f"real human football players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c3)} crowded together taking a team selfie in front of a glowing stadium scoreboard showing {c['team_a']} versus {c['team_b']}, photorealistic live-action photo",
+                     f"{ds['name']} said: One photo before we go home! {fs['name']} said: Make sure the scoreboard is in the picture!", "all the players squeeze together for a selfie while the big glowing scoreboard shines behind them", ds['voice']),
+        _soccer_scene(f"real human players {lk(fs)}, {lk(ds)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits standing together in the stadium tunnel pointing at the camera, bright stadium lights behind, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more European football chaos!", "the players point at the camera and laugh while stadium lights flash behind them", fs['voice']),
+    ]
+
+
+def _soccer_chaos_pitch(c, variant=0):
+    """Post-match pitch party skit with many star players and fans."""
+    fs, fs2, fc = c['fav_star'], c['fav_star2'], c['fav_coach']
+    ds, ds2, dc = c['dog_star'], c['dog_star2'], c['dog_coach']
+    cameos = _soccer_cameos(c, variant, 4)
+    c1 = cameos[0] if len(cameos) > 0 else fs2
+    c2 = cameos[1] if len(cameos) > 1 else ds2
+    c3 = cameos[2] if len(cameos) > 2 else fs
+    c4 = cameos[3] if len(cameos) > 3 else ds
+    lk = _soccer_cast_short
+    rs, rl = c['result_short'], c['result_line']
+    if c['draw']:
+        pitch_line = f"{fs['name']} said: A draw? Somebody check the script! {ds['name']} said: I will take the point!"
+    elif c['fav_won']:
+        pitch_line = f"{fs['name']} shouted: {rs}! This is our night! {ds['name']} said: Enjoy it before the next match."
+    else:
+        pitch_line = f"{ds['name']} shouted: {rs}! Best night ever! {fs['name']} said: I am going home to sleep."
+    return [
+        _soccer_scene(f"packed football stadium at night after the final whistle, {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)} and {lk(c4)} in club kits running onto the pitch through a wall of real human fans with scarves and flags, floodlights shining, photorealistic live-action photo",
+                     f"Pitch chaos! {rl}. {c['research_hook']} The whole stadium is still singing!", "the group of stars sprints onto the pitch while the crowd roars and flags wave", fs['voice']),
+        _soccer_scene(f"{lk(fs)} and {lk(ds)} facing each other on the pitch with a football between them, smiling and pointing, {lk(fs2)}, {lk(ds2)} and {lk(c1)} laughing behind them, packed stadium, photorealistic live-action photo",
+                     pitch_line, f"{fs['name']} puts his arm around {ds['name']} while the other players clap and the crowd cheers", fs['voice']),
+        _soccer_scene(f"{lk(fs2)}, {lk(ds2)}, {lk(c1)} and {lk(c4)} sliding on their knees across the wet pitch in celebration, real human teammates and fans jumping behind them, floodlights, photorealistic live-action photo",
+                     f"{fs2['name']} slid across the pitch and shouted: {rs}! {c1['name']} shouted: Again!", f"{fs2['name']}, {ds2['name']} and {c1['name']} slide across the pitch while teammates run after them", fs2['voice']),
+        _soccer_scene(f"{lk(fc)} and {lk(dc)} standing on the edge of the pitch with a clipboard and a water bottle, {lk(fs)}, {lk(ds)} and {lk(c2)} talking around them, real human fans behind, photorealistic live-action photo",
+                     f"{fc['name']} said: I told you we had a plan. {dc['name']} said: My plan was pizza. {c['research_fact']}", "the two coaches shake hands and then point at the celebrating players while the crowd cheers", fc['voice']),
+        _soccer_scene(f"{lk(c2)} and {lk(c3)} standing on the pitch holding a microphone and interviewing {lk(fs)} and {lk(ds)}, real human fans and players cheering behind them, photorealistic live-action photo",
+                     f"{c2['name']} asked: Who was the best player tonight? {fs['name']} and {ds['name']} both pointed at themselves!", f"{c2['name']} holds the microphone between the two stars while they point at themselves and laugh", c2['voice']),
+        _soccer_scene(f"big group of real human football stars {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits posing for a group photo on the pitch with the stadium scoreboard showing {rs}, photorealistic live-action photo",
+                     f"{rl}! {c3['name']} shouted: Everybody look at the camera! {fs2['name']} said: Only if the scoreboard is in the photo!", "the whole group poses and jumps together for a photo while the big scoreboard glows behind them", c3['voice']),
+        _soccer_scene(f"crowd of real human players {lk(fs)}, {lk(fs2)}, {lk(ds)}, {lk(ds2)}, {lk(c1)} and {lk(c2)} in club kits doing a wave with real human fans in the packed stadium at night, photorealistic live-action photo",
+                     f"{ds['name']} started a stadium wave with the fans. Even {fs['name']} joined in!", "the players raise their arms with the fans while the wave circles the stadium and the lights shine", ds['voice']),
+        _soccer_scene(f"real human football players {lk(fs)}, {lk(ds)}, {lk(c1)}, {lk(c2)}, {lk(c3)} and {lk(c4)} in club kits standing on the pitch pointing at the camera, packed stadium lights behind, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more European football chaos!", "the players point at the camera and grin while stadium lights flash behind them", fs['voice']),
+    ]
+
+
 def _soccer_short_hook(c):
     """Short first line with the verified result and one short verified fact."""
     result = str(c.get("result_line") or "").strip().rstrip(" .")
@@ -1659,28 +1867,85 @@ def build_soccer_story(style, idea, variant=0):
                 match["match_type"], match["big_team"], match["small_team"] = "small_small", home, away
         match["research"] = research
     c = _soccer_ctx(match)
-    builders = (_soccer_locker, _soccer_press, _soccer_fan, _soccer_commentary, _soccer_tunnel)
-    idx = abs(int(variant or 0)) % len(builders)
-    full = builders[idx](c)
-    # Short 6-scene cut: short verified hook + four funny beats + loop back to scene 1.
-    middle = {
-        0: (1, 3, 5, 7),
-        1: (1, 3, 5, 7),
-        2: (1, 3, 5, 7),
-        3: (2, 4, 6, 8),
-        4: (1, 3, 5, 6),
-    }[idx]
-    compact = []
-    hook = dict(full[0])
-    hook["line"] = _soccer_short_hook(c)
-    compact.append(hook)
-    for pos in middle:
-        if pos < len(full):
+    v = abs(int(variant or 0))
+    builders = (
+        _soccer_chaos_locker,
+        _soccer_chaos_press,
+        _soccer_chaos_tunnel,
+        _soccer_chaos_pitch,
+    )
+    full = builders[v % len(builders)](c, v)
+    fs, ds, fc = c['fav_star'], c['dog_star'], c['fav_coach']
+    rs, rl = c['result_short'], c['result_line']
+
+    # Different opening formats, not the same hook line every time.
+    opening_lines = (
+        _soccer_short_hook(c),
+        f"Stop everything! {rs}! The whole stadium lost its mind.",
+        f"{fs['name']} could not believe it: {rs}!",
+        f"Who saw {rs} coming? Not {ds['name']}!",
+        f"{fc['name']} called the whole squad together after {rs}. Nobody was ready.",
+    )
+    opening_positions = (0, 3, 1, 2, 4)
+    opening_mode = (v + v // 4) % len(opening_lines)
+    open_pos = min(opening_positions[opening_mode], len(full) - 1)
+    open_scene = dict(full[open_pos])
+    open_scene['line'] = opening_lines[opening_mode]
+    compact = [open_scene]
+    used = {open_pos}
+    # Keep the verified result and checked fact when the opening is a cold open.
+    if opening_mode != 0 and 0 not in used:
+        hook = dict(full[0])
+        hook['line'] = _soccer_short_hook(c)
+        compact.append(hook)
+        used.add(0)
+
+    # Different middle lengths and scene picks so every skit has a new format.
+    patterns = (
+        (1, 2, 3, 4, 5),
+        (2, 3, 4, 5, 6),
+        (1, 3, 4, 6, 7),
+        (2, 4, 5, 6, 7),
+        (1, 2, 4, 5, 7),
+    )
+    pattern = patterns[(v // 2) % len(patterns)]
+    want_pre = 5 + (v % 2)
+    for pos in pattern:
+        if len(compact) >= want_pre:
+            break
+        if 0 <= pos < len(full) and pos not in used:
             compact.append(dict(full[pos]))
-    compact.append(_loop_scene(
-        compact[0],
-        f"Back to the start: {c['result_short']}. Who was right? Tell us in the comments.",
-    ))
+            used.add(pos)
+    for pos in range(len(full)):
+        if len(compact) >= want_pre:
+            break
+        if pos not in used:
+            compact.append(dict(full[pos]))
+            used.add(pos)
+
+    # Different ending formats: some loop, some ask a question, some tease the next match.
+    if c['draw']:
+        winner_question = f"Was {c['team_a']} versus {c['team_b']} a fair draw? Tell us in the comments and follow for more football chaos!"
+        loser_react = f"{ds['name']} said: Nobody talk to me until the next win. Who are you backing? Comment below!"
+    else:
+        winner_question = f"Did {c['winner']} deserve it, or was {c['loser']} robbed? Tell us in the comments and follow for more football chaos!"
+        loser_react = f"{c['loser']} fans, are you backing your team next time? Tell us in the comments!"
+    ending_lines = (
+        f"Back to the start: {rs}. Who was right? Tell us in the comments.",
+        winner_question,
+        "Next matchday, the chaos continues. Who will be the star? Tell us in the comments.",
+        loser_react,
+        f"One thing is sure: {rl}. What did you think of the game? Tell us in the comments!",
+    )
+    ending_positions = (0, 6, 7, 4, 5)
+    ending_mode = (v * 2 + v // 4) % len(ending_lines)
+    end_pos = min(ending_positions[ending_mode], len(full) - 1)
+    if ending_mode == 0:
+        ending = _loop_scene(compact[0], ending_lines[ending_mode])
+    else:
+        ending = dict(full[end_pos])
+        ending['line'] = ending_lines[ending_mode]
+    compact.append(ending)
     return compact
 
 
@@ -2204,10 +2469,20 @@ def _trend_clean(text):
     return text.rstrip(" .")
 
 
+def _trend_is_pc(text):
+    low = str(text or '').lower()
+    return bool(re.search(
+        r'\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|'
+        r'wifi|wi-fi|task manager|blue screen|driver|drivers|ssd|ram|cpu|motherboard|'
+        r'bios|file explorer|overheating|fps|gaming pc|startup|hard drive)\b',
+        low,
+    ))
+
+
 def _trend_category(text):
     low = str(text).lower()
     rules = (
-        ("tech", ("openai", "chatgpt", "gemini", "ai ", "artificial intelligence", "apple", "macos", "ios ", "iphone", "android", "vision pro", "nvidia", "gpu", "pc ", "laptop", "computer", "chip", "software", "robot", "headset", "app ", "phone", "tech", "internet", "social media")),
+        ("tech", ("openai", "chatgpt", "gemini", "ai ", "artificial intelligence", "apple", "macos", "ios ", "iphone", "android", "vision pro", "nvidia", "gpu", "graphics card", "pc", "laptop", "computer", "chip", "software", "robot", "headset", "app ", "phone", "tech", "internet", "social media", "windows", "keyboard", "monitor", "wifi", "wi-fi", "ssd", "ram", "cpu", "motherboard", "bios", "overheating", "fps", "startup", "hard drive")),
         ("sports", ("football", "nfl", "nba", "mlb", "nhl", "soccer", "baseball", "basketball", "tennis", "olympic", "world cup", "premier league", "champions league", "playoff", "quarterback", "striker", "coach", "team", "sport", "boxing", "ufc", "cricket", "golf", "formula 1", " grand prix")),
         ("ent", ("movie", "film", "actor", "actress", "singer", "album", "song", "concert", "celebrity", "netflix", "series", "tv show", "grammy", "oscar", "box office", "trailer", "marvel", "avengers", "music", "band", "tour", "video game", "anime")),
         ("business", ("stock", "market", "price", "inflation", "economy", "business", "company", "sales", "trade", "bank", "tariff", "oil", "gold", "crypto", "bitcoin", "earnings", "billion", "million", "startup")),
@@ -2253,6 +2528,9 @@ def build_trending_story(style, idea, variant=0):
     }
     ctx = {k: str(v).replace("{", "(").replace("}", ")") for k, v in ctx.items()}
     order = TRENDING_TEMPLATE_ORDER[category]
+    if _trend_is_pc(headline):
+        # PC stories always use the real PC desk / RGB tower / monitor setup.
+        order = ("pc",)
     name = order[abs(int(variant or 0)) % len(order)]
     full = []
     for image, line, move in TRENDING_TEMPLATES[name]:
@@ -2261,28 +2539,74 @@ def build_trending_story(style, idea, variant=0):
             "line": line.format(**ctx),
             "move": move.format(**ctx),
         })
-    # Short 6-scene cut: hook, key point, reaction, comments, take, loop to scene 1.
-    subject_clean = subj.strip(" .,-") or subject
+    # Vary the opening, middle scene picks and ending so videos do not share one format.
+    if not full:
+        return []
+    v = abs(int(variant or 0))
     key_text = angle_text if (angle and angle_text) else "the story is spreading fast online"
+    opening_lines = (
+        f"Stop scrolling. Today's big story: {_sentence_end(headline)}",
+        f"Did you see this yet? {_sentence_end(headline)} Here is what happened.",
+        f"Everyone is sending this story to their friends: {_sentence_end(headline)}",
+        f"Quick update: {_sentence_end(headline)} Here is the part people keep sharing.",
+        f"Wait until you hear this: {_sentence_end(headline)}",
+    )
+    opening_positions = (0, 1, 4, 0, 2)
+    opening_mode = (v + v // 3) % len(opening_lines)
+    open_pos = min(opening_positions[opening_mode], len(full) - 1)
+    open_scene = dict(full[open_pos])
+    open_scene["line"] = opening_lines[opening_mode]
+    compact = [open_scene]
+    used = {open_pos}
     compact_lines = {
-        0: f"Stop scrolling. Today's big story: {_sentence_end(headline)}",
         1: f"Here is the key part: {_sentence_end(key_text)} I read the whole story so you don't have to.",
         4: TRENDING_SHORT_TAKES[category],
         5: "The comments are already split. Some people love it. Some do not.",
         8: "My take: read the full story before you share it.",
     }
-    compact = []
-    for pos in (0, 1, 4, 5, 8):
-        if pos >= len(full):
-            continue
-        item = dict(full[pos])
-        item["line"] = compact_lines[pos]
-        compact.append(item)
-    if compact:
-        compact.append(_loop_scene(
-            compact[0],
-            f"Back to the top: {_sentence_end(headline)} What do you think? Tell us in the comments.",
-        ))
+    patterns = (
+        (1, 4, 5, 8),
+        (1, 3, 5, 7),
+        (2, 4, 6, 8),
+        (1, 2, 5, 8),
+        (1, 4, 6, 7),
+    )
+    pattern = patterns[(v // 2) % len(patterns)]
+    want_middle = 4 + (v % 2)
+    for pos in pattern:
+        if len(compact) >= 1 + want_middle:
+            break
+        if pos < len(full) and pos not in used:
+            item = dict(full[pos])
+            if pos in compact_lines:
+                item["line"] = compact_lines[pos]
+            compact.append(item)
+            used.add(pos)
+    for pos in range(1, len(full)):
+        if len(compact) >= 1 + want_middle:
+            break
+        if pos not in used:
+            item = dict(full[pos])
+            if pos in compact_lines:
+                item["line"] = compact_lines[pos]
+            compact.append(item)
+            used.add(pos)
+    ending_lines = (
+        f"Back to the top: {_sentence_end(headline)} What do you think? Tell us in the comments.",
+        "That is the story so far. Do you agree with it? Tell us in the comments and follow for the next update.",
+        "More details may come soon. Follow so you do not miss the next part of this story.",
+        "Some people love this story. Some do not. What is your take? Comment below.",
+        "Before you share it, check the full story. What do you think will happen next? Tell us below.",
+    )
+    ending_positions = (8, 9, 8, 5, 7)
+    ending_mode = (v * 2 + v // 3) % len(ending_lines)
+    end_pos = min(ending_positions[ending_mode], len(full) - 1)
+    if ending_mode == 0:
+        ending = _loop_scene(compact[0], ending_lines[ending_mode])
+    else:
+        ending = dict(full[end_pos])
+        ending["line"] = ending_lines[ending_mode]
+    compact.append(ending)
     return compact
 
 
@@ -2402,7 +2726,9 @@ def build_roblox_story(style, idea, variant=0):
     if not text:
         return None
     ctx = {"idea": text[0].lower() + text[1:], "Idea": text}
-    story = ROBLOX_RULE_STORIES[abs(int(variant or 0)) % len(ROBLOX_RULE_STORIES)]
+    v = abs(int(variant or 0))
+    rule = text[0].lower() + text[1:]
+    story = ROBLOX_RULE_STORIES[v % len(ROBLOX_RULE_STORIES)]
     hook_endings = (
         "And tonight, someone broke it.",
         "But tonight, that rule was broken.",
@@ -2410,7 +2736,7 @@ def build_roblox_story(style, idea, variant=0):
         "And tonight, someone finally tested it.",
         "Wait until you see what happened tonight.",
     )
-    hook_end = hook_endings[abs(int(variant or 0)) % len(hook_endings)]
+    hook_end = hook_endings[(v // len(ROBLOX_RULE_STORIES)) % len(hook_endings)]
     out = []
     for idx, scene in enumerate(story):
         line = str(scene["line"]).format(**ctx)
@@ -2421,15 +2747,62 @@ def build_roblox_story(style, idea, variant=0):
             "line": line,
             "move": str(scene.get("move") or "").format(**ctx),
         })
-    # Short 6-scene cut: hook, setup, key scare beats, then loop back to scene 1.
-    picks = (0, 1, 3, 4, 5)
-    compact = [dict(out[i]) for i in picks if i < len(out)]
-    if compact:
-        rule = text[0].lower() + text[1:]
-        compact.append(_loop_scene(
-            compact[0],
-            f"In this town, {rule}. Tomorrow night, it happens again.",
-        ))
+    # Different opening formats and opening pictures.
+    opening_lines = (
+        f"In this town, {rule}. {hook_end}",
+        f"I never believed the rule in this town: {rule}. Tonight, I found out why everyone obeys it.",
+        f"Never go outside after midnight in this town. I did not listen. {rule}.",
+        f"Everyone here follows one strange rule: {rule}. Tonight, someone finally broke it.",
+        f"Wait until you hear what happened tonight. In this town, {rule}.",
+    )
+    opening_positions = (0, 1, 2, 3, 0)
+    opening_mode = (v + v // 5) % len(opening_lines)
+    open_pos = min(opening_positions[opening_mode], len(out) - 1)
+    open_scene = dict(out[open_pos])
+    open_scene["line"] = opening_lines[opening_mode]
+    open_scene["loop"] = False
+    compact = [open_scene]
+    used = {open_pos}
+    # Vary middle scene picks and length (6 or 7 scenes total).
+    patterns = (
+        (0, 1, 3, 4, 5),
+        (0, 2, 3, 5, 6),
+        (1, 0, 3, 4, 6),
+        (0, 1, 4, 5, 6),
+        (2, 0, 3, 5, 6),
+    )
+    pattern = patterns[(v // 2) % len(patterns)]
+    want_middle = 4 + (v % 2)
+    for idx in pattern:
+        if len(compact) >= 1 + want_middle:
+            break
+        if idx < len(out) and idx not in used:
+            compact.append(dict(out[idx]))
+            used.add(idx)
+    for idx in range(len(out)):
+        if len(compact) >= 1 + want_middle:
+            break
+        if idx not in used:
+            compact.append(dict(out[idx]))
+            used.add(idx)
+    # Different ending formats: loop, cliffhanger, question, morning twist or warning.
+    ending_lines = (
+        f"In this town, {rule}. Tomorrow night, it happens again.",
+        "The rule is still there. And tonight, someone else knocked on the door. Who was it? Tell us in the comments.",
+        "Would you follow the rule, or break it like I did? Tell us in the comments and follow for tomorrow night.",
+        "In the morning, the whole town acted like nothing happened. But I found one clue on my door...",
+        f"If you ever come to this town, remember one thing: {rule}. Do not test it after dark.",
+    )
+    ending_positions = (0, 6, 4, 6, 5)
+    ending_mode = (v * 2 + v // 5) % len(ending_lines)
+    end_pos = min(ending_positions[ending_mode], len(out) - 1)
+    if ending_mode == 0:
+        ending = _loop_scene(compact[0], ending_lines[ending_mode])
+    else:
+        ending = dict(out[end_pos])
+        ending["line"] = ending_lines[ending_mode]
+        ending["loop"] = False
+    compact.append(ending)
     return compact
 
 

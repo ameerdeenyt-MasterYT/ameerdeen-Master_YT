@@ -30,7 +30,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import channel
@@ -79,6 +79,11 @@ STYLES = {
             "Bright sky, simple brick buildings, goofy props, actual Roblox screenshot look. No text overlays, no watermarks."
         ),
         "title": "In this town: {short} 😱 #roblox",
+        "title_variants": [
+            "In this town: {short} 😱 #roblox #shorts",
+            "POV: in this town, {short} 😱 #roblox #shorts",
+            "You won't believe this town rule: {short} 😱 #roblox #shorts",
+        ],
         "description": "In this town, {idea}\n\nMore funny Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #intown #robloxstories #shorts",
         "tags": ["roblox", "in this town", "roblox comedy", "roblox shorts", "roblox stories", "shorts"],
         "image_style": ROBLOX_IMAGE_STYLE,
@@ -114,6 +119,12 @@ STYLES = {
             "No text overlays, no watermarks."
         ),
         "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+        "title_variants": [
+            "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+            "Full-time: {Idea}! ⚽🔥 #soccer #football #shorts",
+            "Final score: {Idea}! 😱⚽ #soccer #football #shorts",
+            "Look at this result: {Idea}! 😱⚽ #soccer #football #shorts",
+        ],
         "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -150,6 +161,12 @@ STYLES = {
             "No text overlays, no watermarks."
         ),
         "title": "Wait... {short}! 😳 #trending #news #shorts",
+        "title_variants": [
+            "Wait... {short}! 😳 #trending #news #shorts",
+            "Today's top story: {short}! 😳 #trending #news #shorts",
+            "Everyone is talking about this: {short}! 😳 #trending #news #shorts",
+            "In the news today: {short}! 😳 #trending #news #shorts",
+        ],
         "description": "{idea}\n\nToday's top story, explained simply. Follow for daily trending news! 📰\n#trending #news #shorts",
         "tags": ["trending", "news", "today news", "explained", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -262,6 +279,9 @@ def load_settings():
         "trim_voice_silence": True,
         "hook_caption": True,
         "hook_caption_seconds": 2.0,
+        "thumbnail_quality": False,
+        "require_all_scenes_motion": False,
+        "min_real_video_clips": 0,
         "public_video": True,
         "public_video_timeout_seconds": 240,
         "clip_retry_pause_seconds": 5,
@@ -416,6 +436,7 @@ TRENDING_RSS = (
     "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
 )
 TRENDING_CACHE_PATH = ROOT / "trending_cache.json"
+TRENDING_AUTO_PATH = IDEAS_DIR / "auto_trending.txt"
 
 
 UNSAFE_TOPIC_WORDS = (
@@ -427,6 +448,17 @@ UNSAFE_TOPIC_WORDS = (
 
 def _topic_key(text):
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
+
+
+def _is_pc_topic(text):
+    """True for PC tip or PC fix topics."""
+    low = str(text or "").lower()
+    return bool(re.search(
+        r"\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|"
+        r"wifi|wi-fi|task manager|blue screen|driver|drivers|update|updates|"
+        r"ssd|ram|cpu|motherboard|bios|file explorer|overheating|fps|gaming pc|startup|hard drive)\b",
+        low,
+    ))
 
 
 SOCCER_TREND_WORDS = (
@@ -480,6 +512,60 @@ def _least_recent_topic(candidates, used_list):
     return min(candidates, key=lambda c: last.get(_topic_key(c), -1))
 
 
+def load_auto_trending_topics():
+    """Popular topics found automatically by earlier runs."""
+    if not TRENDING_AUTO_PATH.exists():
+        return []
+    out = []
+    try:
+        lines = TRENDING_AUTO_PATH.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    for line in lines:
+        line = line.strip()
+        if line and not line.startswith("#"):
+            out.append(line)
+    return out
+
+
+def save_auto_trending_topics(topics, limit=250):
+    """Keep new popular topics in ideas/auto_trending.txt for video variety."""
+    existing = load_auto_trending_topics()
+    old_keys = {_topic_key(t) for t in existing}
+    merged = []
+    seen = set()
+    for raw in list(topics or []) + existing:
+        text = " ".join(str(raw or "").split())
+        if not text:
+            continue
+        if len(text) < 25 or len(text) > 110:
+            continue
+        low = text.lower()
+        if any(w in low for w in UNSAFE_TOPIC_WORDS):
+            continue
+        if _looks_like_soccer_topic(text):
+            continue
+        key = _topic_key(text)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        merged.append(text)
+        if len(merged) >= limit:
+            break
+    added = sum(1 for t in merged if _topic_key(t) not in old_keys)
+    if added or not TRENDING_AUTO_PATH.exists():
+        lines = [
+            "# Auto-found popular topics from Google News (newest first).",
+            "# These are added to trending videos automatically.",
+        ]
+        lines.extend(merged)
+        try:
+            TRENDING_AUTO_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
+    return added
+
+
 def fetch_trending_topics(limit=40, timeout=25):
     """Fetch today's top story headlines from Google News RSS (free, no key).
     Reads several sections and mixes them, so the list has famous people,
@@ -531,8 +617,10 @@ def fetch_trending_topics(limit=40, timeout=25):
 
 def trending_topics(cfg, used=None):
     """Today's trending topics. Fetches fresh Google News lists during the day
-    when the cached list is old or has too few unused topics."""
-    today = datetime.now().astimezone().strftime("%Y-%m-%d")
+    and night, saves new popular topics to ideas/auto_trending.txt, and keeps
+    the list fresh so trending videos have variety."""
+    now = datetime.now().astimezone()
+    today = now.strftime("%Y-%m-%d")
     cache = {}
     if TRENDING_CACHE_PATH.exists():
         try:
@@ -542,26 +630,51 @@ def trending_topics(cfg, used=None):
     have = cache.get("topics") if isinstance(cache, dict) else None
     if not isinstance(have, list) or cache.get("date") != today:
         have = []
+    have = [str(t).strip() for t in have if str(t).strip()]
     used_keys = set(_topic_key(t) for t in (used or []))
     unused = [t for t in have if _topic_key(t) not in used_keys]
+    refresh_hours = float((cfg or {}).get("trending_refresh_hours", 4) or 4)
+    stale = False
     if len(have) < 8 or len(unused) < 10:
+        stale = True
+    fetched_at = cache.get("fetched_at") if isinstance(cache, dict) else None
+    if not stale and fetched_at:
+        try:
+            when = datetime.fromisoformat(str(fetched_at))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=now.tzinfo)
+            if (now - when.astimezone(now.tzinfo)).total_seconds() / 3600.0 >= refresh_hours:
+                stale = True
+        except ValueError:
+            stale = True
+    if not stale and not fetched_at:
+        stale = True
+    if stale:
         fresh = fetch_trending_topics(limit=40)
         if fresh:
-            merged = list(have)
-            seen = set(_topic_key(t) for t in merged)
-            for t in fresh:
+            merged = []
+            seen = set()
+            for t in list(fresh) + have:
                 k = _topic_key(t)
                 if k and k not in seen:
                     seen.add(k)
                     merged.append(t)
-            cache = {"date": today, "topics": merged[:80]}
+            cache = {
+                "date": today,
+                "fetched_at": now.isoformat(timespec="seconds"),
+                "topics": merged[:80],
+            }
             try:
                 TRENDING_CACHE_PATH.write_text(
                     json.dumps(cache, indent=2, ensure_ascii=False), encoding="utf-8"
                 )
             except OSError:
                 pass
-            channel.log(f"Trending news list refreshed: {len(merged[:80])} headlines ready")
+            added = save_auto_trending_topics(fresh)
+            channel.log(
+                f"Trending news list refreshed: {len(merged[:80])} headlines ready; "
+                f"{added} new topic(s) added to ideas/auto_trending.txt"
+            )
     topics = cache.get("topics") if isinstance(cache, dict) else []
     return [str(t) for t in (topics or []) if str(t).strip() and not _looks_like_soccer_topic(t)]
 
@@ -764,14 +877,35 @@ def next_idea(cfg, style_name, exclude=None):
     ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
         trend = trending_topics(cfg, used_set)
-        trend_set = set(trend)
+        auto = load_auto_trending_topics()
+        trend_set = set(trend) | set(auto)
         combined = []
         seen = set()
-        for t in trend + ideas:
-            if t and t not in seen:
-                seen.add(t)
+        for t in trend + auto + ideas:
+            k = _topic_key(t)
+            if t and k and k not in seen:
+                seen.add(k)
                 combined.append(t)
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
+        # Keep PC videos in normal rotation: every third trending pick is a PC topic,
+        # and the PC list repeats on a least-recent cycle so it never runs out.
+        used_keys = {_topic_key(t) for t in used_list}
+        picked_count = sum(
+            1 for t in combined
+            if _topic_key(t) in excluded and _topic_key(t) not in used_keys
+        )
+        if (len(used_list) + picked_count) % 3 == 2:
+            pc_candidates = []
+            seen_pc = set()
+            for t in ideas + combined:
+                k = _topic_key(t)
+                if k and k not in seen_pc and _is_pc_topic(t) and cross_ok(t) and k not in excluded:
+                    seen_pc.add(k)
+                    pc_candidates.append(t)
+            if pc_candidates:
+                pc_fresh = [t for t in pc_candidates if t not in used_set]
+                pick = pc_fresh[0] if pc_fresh else (_least_recent_topic(pc_candidates, used_list) or pc_candidates[0])
+                return pick, False, ("trending" if pick in trend_set else "auto")
         if fresh:
             return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
         cands = [t for t in combined if cross_ok(t)]
@@ -812,7 +946,12 @@ def build_post(cfg, style, idea):
     idea_upper = idea[:1].upper() + idea[1:]
     try:
         prompt = style["prompt"].format(idea=idea, short=short, Idea=idea_upper)
-        template = style["title"]
+        templates = style.get("title_variants") or [style["title"]]
+        if isinstance(templates, str):
+            templates = [templates]
+        templates = [str(t) for t in templates if str(t).strip()] or [style["title"]]
+        seed = sum(ord(ch) for ch in str(idea))
+        template = templates[seed % len(templates)]
         vals = {"idea": idea, "short": short, "Idea": idea_upper}
         title = template.format(**vals)
         if len(title) > MAX_TITLE:
@@ -986,7 +1125,7 @@ def _story_variant(cfg, style_name, slot, idea):
     if style_name == "roblox_in_this_town":
         day = slot.timetuple().tm_yday if slot is not None else 0
         hour = slot.hour if slot is not None else 0
-        return (sum(ord(c) for c in str(idea)) + day + hour) % 5
+        return (sum(ord(c) for c in str(idea)) + day + hour) % 30
     slot_styles = cfg.get("slot_styles") or {}
     same = sorted(t for t, s in slot_styles.items() if s == style_name)
     if slot is not None:
@@ -1025,6 +1164,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     idea_override/source_override: topic already picked by the batch planner,
     so parallel videos never repeat the same topic.
     """
+    apply_low_views_quality_tuning(cfg)
     name = style_name or cfg["style"]
     style = style_for(cfg, name)
     if idea_override is not None:
@@ -1119,6 +1259,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
         "motion_version": 2,
+        "quality_mode": bool(cfg.get("quality_mode") or cfg.get("free", {}).get("quality_mode")),
     }
     if research:
         meta["research"] = research
@@ -1165,6 +1306,236 @@ def pending_count():
     return len([p for p in channel.scan_queue() if p.name not in state["scheduled"]])
 
 
+def uploads_today():
+    """Count videos uploaded today in the channel timezone."""
+    try:
+        cfg = channel.load_config()
+        tz = channel.get_tz(cfg)
+        state = channel.load_state()
+    except channel.ChannelError:
+        return 0
+    today = datetime.now(tz).date()
+    count = 0
+    for entry in state.get("scheduled", {}).values():
+        raw = entry.get("uploaded_at")
+        if not raw:
+            continue
+        try:
+            when = datetime.fromisoformat(raw)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=tz)
+            if when.astimezone(tz).date() == today:
+                count += 1
+        except ValueError:
+            continue
+    return count
+
+
+def capture_daily_analytics(force=False):
+    """Save one analytics snapshot per day for the latest 100 videos."""
+    if not force and not channel.analytics_due_today():
+        return None
+    snapshot = channel.save_analytics_snapshot(channel.fetch_youtube_analytics())
+    channel.log(
+        f"Daily analytics saved for {snapshot['date']}: latest 100 videos have "
+        f"{snapshot['latest_100_views']} views (average {snapshot['latest_100_avg_views']}), "
+        f"{snapshot['latest_100_public']} public, {snapshot['latest_100_scheduled']} scheduled."
+    )
+    return snapshot
+
+
+def apply_low_views_quality_tuning(cfg):
+    """When latest 100 views are low or lower than the day before, make the
+    next videos higher quality: real scene motion, stronger thumbnails and
+    longer, larger hooks. This runs automatically on every generation."""
+    if cfg.get("_quality_tuning_checked"):
+        return bool(cfg.get("quality_mode"))
+    cfg["_quality_tuning_checked"] = True
+    free_cfg = cfg.get("free")
+    if not isinstance(free_cfg, dict):
+        return False
+    snapshots = [
+        s for s in channel.load_analytics_history().get("snapshots", [])
+        if isinstance(s, dict)
+    ]
+    if not snapshots:
+        return False
+    latest = snapshots[-1]
+    try:
+        avg = float(latest.get("latest_100_avg_views") or 0)
+    except (TypeError, ValueError):
+        avg = 0.0
+    prev_avg = None
+    latest_date = str(latest.get("date") or "")[:10]
+    try:
+        latest_day = datetime.strptime(latest_date, "%Y-%m-%d").date()
+        want_day = latest_day - timedelta(days=1)
+        for snap in reversed(snapshots[:-1]):
+            if str(snap.get("date") or "")[:10] == want_day.isoformat():
+                try:
+                    prev_avg = float(snap.get("latest_100_avg_views") or 0)
+                except (TypeError, ValueError):
+                    prev_avg = None
+                break
+    except ValueError:
+        prev_avg = None
+    try:
+        target = float(cfg.get("views_target_avg", 30) or 30)
+    except (TypeError, ValueError):
+        target = 30.0
+    low = avg < target
+    dropped = prev_avg is not None and avg < prev_avg
+    if not (low or dropped):
+        return False
+
+    def _int(key, default):
+        try:
+            return int(free_cfg.get(key, default) or default)
+        except (TypeError, ValueError):
+            return default
+
+    cfg["quality_mode"] = True
+    free_cfg["quality_mode"] = True
+    free_cfg["motion_quality"] = True
+    free_cfg["require_all_scenes_motion"] = True
+    free_cfg["thumbnail_quality"] = True
+    free_cfg["hook_caption"] = True
+    # 12 covers every scene in every built-in story, so all scenes try real video.
+    free_cfg["animation_max_scenes"] = max(12, _int("animation_max_scenes", 0))
+    free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
+    free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
+    free_cfg["pose_variants"] = max(5, _int("pose_variants", 3))
+    free_cfg["min_real_video_clips"] = max(1, _int("min_real_video_clips", 0))
+    try:
+        hook_secs = float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0)
+    except (TypeError, ValueError):
+        hook_secs = 2.0
+    free_cfg["hook_caption_seconds"] = max(3.0, hook_secs)
+    channel.log(
+        f"Analytics quality boost: latest 100 avg views {avg:.1f} "
+        f"(target {target:.0f}, previous day "
+        f"{prev_avg if prev_avg is not None else 'none'}). "
+        "Next videos require real motion, a stronger thumbnail and a longer hook."
+    )
+    return True
+
+
+def tuned_slot_styles(cfg):
+    """When latest 100 views are low, use more of the best style and a
+    slightly longer hook caption for the next videos. All styles stay in use."""
+    apply_low_views_quality_tuning(cfg)
+    slot_styles = dict(cfg.get("slot_styles") or {})
+    if not slot_styles:
+        return slot_styles
+    snapshots = [
+        s for s in channel.load_analytics_history().get("snapshots", [])
+        if isinstance(s, dict)
+    ]
+    if not snapshots:
+        return slot_styles
+    latest = snapshots[-1]
+    try:
+        avg = float(latest.get("latest_100_avg_views") or 0)
+    except (TypeError, ValueError):
+        avg = 0.0
+    latest_date = str(latest.get("date") or "")[:10]
+    prev_day = None
+    try:
+        latest_day = datetime.strptime(latest_date, "%Y-%m-%d").date()
+        want_day = latest_day - timedelta(days=1)
+        for snap in reversed(snapshots[:-1]):
+            if str(snap.get("date") or "")[:10] == want_day.isoformat():
+                prev_day = snap
+                break
+    except ValueError:
+        prev_day = None
+    prev_avg = None
+    if prev_day:
+        try:
+            prev_avg = float(prev_day.get("latest_100_avg_views") or 0)
+        except (TypeError, ValueError):
+            prev_avg = None
+    try:
+        target = float(cfg.get("views_target_avg", 30) or 30)
+    except (TypeError, ValueError):
+        target = 30.0
+    low = avg < target
+    if not low:
+        return slot_styles
+    free_cfg = cfg.get("free")
+    if isinstance(free_cfg, dict) and bool(free_cfg.get("hook_caption", True)):
+        try:
+            secs = float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0)
+        except (TypeError, ValueError):
+            secs = 2.0
+        if secs < 2.5:
+            free_cfg["hook_caption_seconds"] = 2.5
+            channel.log("Analytics tuning: hook caption extended to 2.5 seconds for the next videos.")
+    if prev_avg is None or avg >= prev_avg:
+        return slot_styles
+    by_style = latest.get("latest_100_by_style")
+    if not isinstance(by_style, dict) or not by_style:
+        return slot_styles
+    counts = {}
+    for style_name in slot_styles.values():
+        counts[style_name] = counts.get(style_name, 0) + 1
+    min_n = max(1, int(cfg.get("analytics_min_style_videos", 7) or 7))
+    best = ""
+    best_avg = -1.0
+    for style_name, stats in by_style.items():
+        if style_name not in counts or not isinstance(stats, dict):
+            continue
+        try:
+            n = int(stats.get("count") or 0)
+            value = float(stats.get("avg_views") or 0)
+        except (TypeError, ValueError):
+            continue
+        if n < min_n:
+            continue
+        if value > best_avg:
+            best_avg = value
+            best = style_name
+    if not best:
+        return slot_styles
+    total = len(slot_styles)
+    floor = max(5, int(total * 0.15))
+    new_counts = dict(counts)
+    desired = min(int(total * 0.5), new_counts.get(best, 0) + max(5, int(total * 0.1)))
+    while new_counts.get(best, 0) < desired:
+        pool = [s for s in counts if s != best and new_counts.get(s, 0) > floor]
+        if not pool:
+            break
+
+        def other_score(name):
+            stats = by_style.get(name) if isinstance(by_style.get(name), dict) else {}
+            try:
+                value = float(stats.get("avg_views") or 0)
+            except (TypeError, ValueError):
+                value = 0.0
+            return (value, new_counts.get(name, 0))
+
+        victim = min(pool, key=other_score)
+        new_counts[victim] -= 1
+        new_counts[best] += 1
+    if new_counts == counts:
+        return slot_styles
+    styles = list(new_counts)
+    placed = {s: 0 for s in styles}
+    new_map = {}
+    for i, t in enumerate(sorted(slot_styles)):
+        pick = max(
+            styles,
+            key=lambda s: ((i + 1) * new_counts[s] / total - placed[s], new_counts[s]),
+        )
+        placed[pick] += 1
+        new_map[t] = pick
+    channel.log(
+        f"Analytics tuning: latest 100 avg views {avg:.1f}. "
+        f"Next style mix {new_counts} (best: {best})."
+    )
+    return new_map
+
+
 def online_check(timeout=8):
     """True when this computer can reach the internet."""
     try:
@@ -1175,6 +1546,81 @@ def online_check(timeout=8):
             return 200 <= resp.status < 400
     except Exception:
         return False
+
+
+def _spread_indices(count, picks):
+    """Evenly spread `picks` positions through a list of length `count`."""
+    if picks <= 0 or count <= 0:
+        return []
+    if picks >= count:
+        return list(range(count))
+    if picks == 1:
+        return [0]
+    out = []
+    used = set()
+    for i in range(picks):
+        idx = round(i * (count - 1) / (picks - 1))
+        while idx in used and idx + 1 < count:
+            idx += 1
+        while idx in used and idx > 0:
+            idx -= 1
+        used.add(idx)
+        out.append(idx)
+    return sorted(out)
+
+
+def _balanced_slot_pick(cfg, pool, max_videos):
+    """Pick free slots evenly by style, so a batch keeps all styles in play."""
+    slot_styles = cfg.get("slot_styles") or {}
+    if not isinstance(slot_styles, dict) or not slot_styles:
+        chosen = [pool[i] for i in _spread_indices(len(pool), max_videos)]
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+        return sorted(chosen)[:max_videos]
+    groups = {}
+    for s in pool:
+        name = slot_styles.get(s.strftime("%H:%M"))
+        if name:
+            groups.setdefault(name, []).append(s)
+    if len(groups) <= 1:
+        chosen = [pool[i] for i in _spread_indices(len(pool), max_videos)]
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+        return sorted(chosen)[:max_videos]
+    names = sorted(groups)
+    total = len(pool)
+    raw = {n: max_videos * len(groups[n]) / total for n in names}
+    counts = {n: min(len(groups[n]), int(raw[n])) for n in names}
+    if max_videos >= len(names):
+        for n in names:
+            if counts[n] == 0 and groups[n]:
+                counts[n] = 1
+    while sum(counts.values()) > max_videos:
+        n = max((x for x in names if counts[x] > 0), key=lambda x: (counts[x] - raw[x], counts[x]))
+        counts[n] -= 1
+    while sum(counts.values()) < max_videos:
+        room = [n for n in names if counts[n] < len(groups[n])]
+        if not room:
+            break
+        n = max(room, key=lambda x: (raw[x] - counts[x], len(groups[x]) - counts[x]))
+        counts[n] += 1
+    chosen = []
+    for n in names:
+        for idx in _spread_indices(len(groups[n]), counts[n]):
+            chosen.append(groups[n][idx])
+    if len(chosen) < max_videos:
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+    return sorted(chosen)[:max_videos]
 
 
 def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
@@ -1213,18 +1659,7 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
         return pool[:max_videos]
     if max_videos == 1:
         return [pool[0]]
-    chosen = []
-    for i in range(max_videos):
-        idx = round(i * (len(pool) - 1) / (max_videos - 1))
-        s = pool[idx]
-        if s not in chosen:
-            chosen.append(s)
-    for s in pool:
-        if len(chosen) >= max_videos:
-            break
-        if s not in chosen:
-            chosen.append(s)
-    return sorted(chosen)[:max_videos]
+    return _balanced_slot_pick(cfg, pool, max_videos)
 
 
 # --------------------------------------------------------------------------
@@ -1233,6 +1668,7 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
 
 def cmd_preview():
     cfg = load_settings()
+    apply_low_views_quality_tuning(cfg)
     slot_styles = cfg.get("slot_styles") or {}
     name = cfg["style"]
     next_slot_str = ""
@@ -1434,18 +1870,24 @@ def next_video_size_estimate():
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
     limit). If uploads are blocked, keep building a waiting queue up to
-    max_waiting_when_blocked (default 8) so videos are ready when the upload
-    limit resets. New videos stay in queue/ until YouTube accepts them. Stop
-    making videos before the repository reaches repo_size_limit_mb (default 1000 MB)."""
+    repo_size_limit_mb (3.5 GB queue) so videos are ready when the upload limit
+    resets. Set max_waiting_when_blocked to 0 to use the size limit alone.
+    New videos stay in queue/ until YouTube accepts them."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
         return 0
-    slot_styles = cfg.get("slot_styles") or {}
     ch_cfg = channel.load_config()
+    try:
+        slot_styles = tuned_slot_styles(cfg)
+    except Exception as e:
+        slot_styles = cfg.get("slot_styles") or {}
+        channel.log(f"Analytics tuning skipped: {e}")
+    cfg["slot_styles"] = slot_styles
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
+    daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
 
     def plan(plan_horizon):
         return planned_free_slots(cfg, ch_cfg, plan_horizon, max_videos)
@@ -1463,6 +1905,14 @@ def cmd_batch(dry_run=False, hours=None):
     if not acquire_lock():
         print("Another studio run is still working. Skipping this run.")
         return 0
+    try:
+        capture_daily_analytics()
+    except Exception as e:
+        channel.log(f"Daily analytics skipped: {e}")
+    try:
+        trending_topics(cfg, used=set())  # refresh daily/nightly and save new popular topics
+    except Exception as e:
+        channel.log(f"Trending topic harvest skipped: {e}")
     if cfg.get("engine", "free") == "free" and bool(cfg["free"].get("public_video", True)):
         cfg["free"].setdefault("public_video_spaces", list(free_engine.PUBLIC_VIDEO_SPACES))
         free_engine.check_hf_token(cfg["free"], channel.log)
@@ -1496,12 +1946,28 @@ def cmd_batch(dry_run=False, hours=None):
             upload_blocked = True
             failed = True
 
+        done_today = uploads_today()
+        slow_queue = upload_blocked or done_today >= daily_goal
+        if slow_queue:
+            max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
+            workers = max(1, min(2, int(cfg.get("queue_build_workers", 1) or 1)))
+            msg = (f"Upload limit reached or daily goal met ({done_today}/{daily_goal}). "
+                   f"Slow queue build: up to {max_videos} video(s) per run.")
+            print(msg)
+            channel.log(msg)
+        else:
+            workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
+
         if upload_blocked:
-            waiting_cap = max(1, int(cfg.get("max_waiting_when_blocked", 2)))
+            waiting_cap = int(cfg.get("max_waiting_when_blocked", 2) or 0)
             waiting = pending_count()
-            if waiting >= waiting_cap:
-                msg = (f"YouTube upload limit reached. {waiting} waiting video(s) "
-                       f"are already enough; skipping new generation.")
+            size_now = repo_size_bytes()
+            over_count = waiting_cap > 0 and waiting >= waiting_cap
+            over_size = size_now + next_video_size_estimate() > repo_limit
+            if over_count or over_size:
+                msg = (f"YouTube upload limit reached. Queue is full "
+                       f"({waiting} waiting video(s), {size_now // 1000000} MB of "
+                       f"{repo_limit // 1000000} MB); skipping new generation.")
                 print(msg)
                 channel.log(msg)
                 return 1 if failed else 0
@@ -1514,7 +1980,6 @@ def cmd_batch(dry_run=False, hours=None):
         for s in todo:
             name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             print(f"  {s.isoformat(timespec='seconds')}  {name}")
-        workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
         # Pick each topic once here, before workers start. This keeps two
         # videos in the same batch from choosing the same idea or title.
         jobs = []
@@ -1565,12 +2030,15 @@ def cmd_batch(dry_run=False, hours=None):
 
                 def fill_workers():
                     nonlocal stop_making
+                    if not slow_queue and upload_blocked:
+                        stop_making = True
+                        return
                     while not stop_making and next_job[0] < len(jobs) and len(active) < workers:
                         job = jobs[next_job[0]]
                         s, style_name, idea, source = job
                         size_now = repo_size_bytes()
                         if size_now + next_video_size_estimate() * (len(active) + 1) > repo_limit:
-                            msg = (f"Repository is about to reach the {repo_limit // 1000000} MB limit "
+                            msg = (f"Queue is about to reach the {repo_limit // 1000000} MB limit "
                                    f"({size_now // 1000000} MB now). Stop making new videos. "
                                    "Upload waiting videos to free space.")
                             print(msg)
@@ -1596,8 +2064,9 @@ def cmd_batch(dry_run=False, hours=None):
                             failed = True
                             fill_workers()
                             continue
-                        fill_workers()
                         _upload_one()
+                        if not stop_making and next_job[0] < len(jobs):
+                            fill_workers()
                     if not stop_making and next_job[0] < len(jobs):
                         fill_workers()
     finally:
