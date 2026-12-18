@@ -15,6 +15,7 @@ The free image service adds a small watermark to each picture.
 
 import base64
 from array import array
+import concurrent.futures
 import json
 import math
 import os
@@ -2343,63 +2344,6 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         channel.log("Warning: free picture still looks like a collage; using it.")
                 images.append(dest)
 
-        # Moving characters without waiting for the busy video queue:
-        # ask Agnes image editing for clear full-body action keyframes of each scene.
-        # The renderer plays the action keyframes in a fast loop so the character keeps moving.
-        moved = [[] for _ in range(n_scenes)]
-        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
-        if use_edits:
-            pose_hints_roblox = (
-                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole blocky body leaning forward, mouth open talking",
-                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
-                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
-                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
-                "Spin around with arms spread wide, one foot lifted off the ground, the blocky body tilted with the turn, eyes wide",
-                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
-            )
-            pose_hints_human = (
-                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
-                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
-                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
-                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
-                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
-                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
-            )
-            hints = pose_hints_human if human else pose_hints_roblox
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
-            for i in range(n_scenes):
-                action = (moves[i] if i < len(moves) else "") or (
-                    "the main character makes a big full-body action movement and changes pose and facial expression"
-                )
-                for v_idx in range(pose_variants):
-                    hint = hints[(i + int(story_variant) + v_idx) % len(hints)]
-                    next_note = (
-                        "" if v_idx == 0 else
-                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
-                    )
-                    edit_prompt = (
-                        "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
-                        "exact framing and every background detail. "
-                        "Show the main character in a clear full-body action pose: "
-                        f"{action}. {hint}. {next_note}"
-                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
-                        "The character must be in a clearly different action position from the input picture. "
-                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
-                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
-                        + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
-                           if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
-                        + "One single scene, high detail, no text, no captions, no watermark."
-                    )
-                    dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
-                    try:
-                        channel.log(f"Adding action pose {v_idx + 1}/{pose_variants} to scene {i + 1}/{n_scenes} with Agnes image edit...")
-                        agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
-                        if (dest.exists() and dest.stat().st_size > 1000
-                                and not looks_like_collage(ffmpeg, dest)):
-                            moved[i].append(dest)
-                    except (channel.ChannelError, OSError, urllib.error.URLError) as e:
-                        channel.log(f"Action pose {v_idx + 1} failed for scene {i + 1} ({e}).")
-
         clips = [None] * n_scenes
         animated = 0
         max_fail = int(free_cfg.get("animation_max_failures", 2) or 0)
@@ -2426,6 +2370,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             "magichour": "Magic Hour video",
             "agnes": "Agnes AI video",
         }
+        agnes_video_busy = False
         if bool(free_cfg.get("animate", True)) and video_providers:
             channel.log("Video websites for this video: " + " + ".join(video_providers))
             for i in range(n_scenes):
@@ -2443,6 +2388,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 for provider in video_providers:
                     if done:
                         break
+                    if provider == "agnes" and agnes_video_busy:
+                        continue
                     try:
                         channel.log(f"Animating scene {i + 1}/{n_scenes} with {provider_labels[provider]}...")
                         if provider == "public":
@@ -2455,7 +2402,11 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                             agnes_animate(images[i], prompt, clip, secs, free_cfg)
                         done = True
                     except channel.ChannelError as e:
-                        channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({e}).")
+                        msg = str(e)
+                        channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({msg}).")
+                        if provider == "agnes" and ("queue_full" in msg or "busy" in msg.lower()):
+                            agnes_video_busy = True
+                            channel.log("Agnes video queue is full; using public clips and moving poses for the rest of this video.")
                     if done:
                         break
                 if done:
@@ -2466,6 +2417,74 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 else:
                     fail_streak += 1
                     channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
+
+        # Moving characters for scenes that did not get a real video clip:
+        # ask Agnes for full-body action keyframes. Skip scenes that already
+        # have a real clip, and run the image edits in parallel so this step is
+        # fast enough for 100 uploads a day.
+        moved = [[] for _ in range(n_scenes)]
+        use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
+        if use_edits:
+            pose_hints = (
+                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
+                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
+                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
+            )
+            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
+            pose_workers = max(1, min(6, int(free_cfg.get("pose_workers", 4) or 4)))
+            jobs = []
+            for i in range(n_scenes):
+                if clips[i] is not None:
+                    continue
+                action = (moves[i] if i < len(moves) else "") or (
+                    "the main character makes a big full-body action movement and changes pose and facial expression"
+                )
+                for v_idx in range(pose_variants):
+                    hint = pose_hints[(i + int(story_variant) + v_idx) % len(pose_hints)]
+                    next_note = (
+                        "" if v_idx == 0 else
+                        "This is another moment in the same action, with the whole body in a clearly different position than before. "
+                    )
+                    edit_prompt = (
+                        "Keep this exact picture, the exact same camera angle, exact zoom, exact background, "
+                        "exact framing and every background detail. "
+                        "Show the main character in a clear full-body action pose: "
+                        f"{action}. {hint}. {next_note}"
+                        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
+                        "The character must be in a clearly different action position from the input picture. "
+                        "Keep the same character identity, face, hair, clothes, other people and every background detail exactly the same. "
+                        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
+                        + ("Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
+                           if human else "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox avatar. ")
+                        + "One single scene, high detail, no text, no captions, no watermark."
+                    )
+                    dest = work / f"move{i + 1}_{v_idx + 1}.jpg"
+                    jobs.append((i, v_idx, edit_prompt, dest))
+
+            def _make_pose(job):
+                i, v_idx, edit_prompt, dest = job
+                try:
+                    channel.log(f"Adding action pose {v_idx + 1}/{pose_variants} to scene {i + 1}/{n_scenes} with Agnes image edit...")
+                    agnes_image_edit(edit_prompt, images[i], dest, img_w, img_h, free_cfg)
+                    if (dest.exists() and dest.stat().st_size > 1000
+                            and not looks_like_collage(ffmpeg, dest)):
+                        return i, dest, ""
+                    return i, None, "bad image"
+                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    return i, None, str(e)
+
+            if jobs:
+                with concurrent.futures.ThreadPoolExecutor(max_workers=pose_workers) as pool:
+                    futs = [pool.submit(_make_pose, job) for job in jobs]
+                    for fut in concurrent.futures.as_completed(futs):
+                        i, dest, err = fut.result()
+                        if dest is not None:
+                            moved[i].append(dest)
+                        elif err:
+                            channel.log(f"Action pose failed for scene {i + 1} ({err}).")
 
         coded_motion = bool(free_cfg.get("coded_motion", True))
         entries = []

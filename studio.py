@@ -262,7 +262,6 @@ def load_settings():
             "prashant-AI-ML/Wan-2.2-pro-Superb",
             "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
             "zai-org/CogVideoX-5B-Space",
-            "OpenKing/wan2-video-generation",
             "mediasynthesismuseum/stable-video-diffusion",
         ],
         "use_agnes_image": True,

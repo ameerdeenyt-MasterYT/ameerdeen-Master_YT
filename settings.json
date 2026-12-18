@@ -127,9 +127,9 @@
     "fps": 30,
     "animate": true,
     "public_video": true,
-    "public_video_timeout_seconds": 150,
-    "animation_max_failures": 3,
-    "animation_max_scenes": 7,
+    "public_video_timeout_seconds": 80,
+    "animation_max_failures": 2,
+    "animation_max_scenes": 4,
     "keyframe_motion": true,
     "pose_variants": 3,
     "use_agnes_image": true,
@@ -160,7 +160,7 @@
     ],
     "video_poll_seconds": 3,
     "video_timeout_seconds": 360,
-    "video_create_timeout_seconds": 180,
+    "video_create_timeout_seconds": 75,
     "video_create_gap_seconds": 62,
     "music_volume": 0.16,
     "music_twist_volume": 0.24,
@@ -172,10 +172,10 @@
       "prashant-AI-ML/Wan-2.2-pro-Superb",
       "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
       "zai-org/CogVideoX-5B-Space",
-      "OpenKing/wan2-video-generation",
       "mediasynthesismuseum/stable-video-diffusion"
     ],
-    "coded_motion": true
+    "coded_motion": true,
+    "pose_workers": 4
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {
