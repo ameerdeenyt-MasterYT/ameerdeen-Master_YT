@@ -42,6 +42,7 @@ CLIENT_SECRET_PATH = ROOT / "client_secret.json"
 TOKEN_PATH = ROOT / "token.json"
 STATE_PATH = ROOT / "state.json"
 ANALYTICS_PATH = ROOT / "analytics_history.json"
+MONTHLY_ANALYTICS_PATH = ROOT / "analytics_monthly.md"
 LOG_PATH = ROOT / "upload_log.txt"
 UPLOAD_LOCK_PATH = ROOT / ".upload.lock"
 QUEUE_DIR = ROOT / "queue"
@@ -740,6 +741,49 @@ def analytics_due_today():
     return not any(str(s.get("date")) == today for s in snaps if isinstance(s, dict))
 
 
+def write_analytics_monthly_summary(data=None):
+    """Write a simple month-by-month table of daily latest-100 views."""
+    data = data if isinstance(data, dict) else load_analytics_history()
+    snaps = [s for s in data.get("snapshots", []) if isinstance(s, dict)]
+    by_month = {}
+    for snap in snaps:
+        date = str(snap.get("date") or "")[:10]
+        if len(date) < 7:
+            continue
+        by_month.setdefault(date[:7], []).append((date, snap))
+    lines = [
+        "# Monthly Analytics Summary",
+        "",
+        "Daily views of the latest 100 videos.",
+        "",
+    ]
+    if not by_month:
+        lines.append("No analytics yet.")
+    else:
+        for month in sorted(by_month, reverse=True):
+            lines.append(f"## {month}")
+            lines.append("")
+            lines.append("| Date | Latest 100 Views | Average Views | Public | Scheduled |")
+            lines.append("| --- | ---: | ---: | ---: | ---: |")
+            for date, snap in sorted(by_month[month], key=lambda item: item[0]):
+                views = int(snap.get("latest_100_views") or 0)
+                try:
+                    avg = float(snap.get("latest_100_avg_views") or 0)
+                except (TypeError, ValueError):
+                    avg = 0.0
+                public = int(snap.get("latest_100_public") or 0)
+                scheduled = int(snap.get("latest_100_scheduled") or 0)
+                lines.append(
+                    f"| {date} | {views} | {avg:.1f} | {public} | {scheduled} |"
+                )
+            lines.append("")
+    text = "\n".join(lines).rstrip() + "\n"
+    tmp = MONTHLY_ANALYTICS_PATH.with_name(MONTHLY_ANALYTICS_PATH.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, MONTHLY_ANALYTICS_PATH)
+    return text
+
+
 def save_analytics_snapshot(snapshot):
     data = load_analytics_history()
     snaps = data.setdefault("snapshots", [])
@@ -754,6 +798,7 @@ def save_analytics_snapshot(snapshot):
     tmp = ANALYTICS_PATH.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, ANALYTICS_PATH)
+    write_analytics_monthly_summary(data)
     return snapshot
 
 
