@@ -1144,7 +1144,9 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
                 merged["scheduled"]["__pending__" + p.name] = {"publish_at": meta["slot"]}
     except channel.ChannelError:
         pass
-    free = channel.plan_slots(ch_cfg, merged, max(60, max_videos * 6))
+    slots_per_day = max(1, len(ch_cfg.get("post_times") or []))
+    lookahead = int(slots_per_day * (horizon / 24.0) * 1.5) + max_videos * 2
+    free = channel.plan_slots(ch_cfg, merged, max(60, lookahead))
     free = [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon]
     if not free:
         return []
