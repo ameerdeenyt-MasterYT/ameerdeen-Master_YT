@@ -59,13 +59,12 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-dejavu-core
-          python -m pip install --quiet --target .vendor imageio-ffmpeg edge-tts gTTS
+          # Safety mode: install only exact pinned versions of the three approved tools.
+          python -m pip install --quiet --no-input --target .vendor imageio-ffmpeg==0.6.0 edge-tts==7.4.2 gTTS==2.5.4
 
       - name: Write secret files
         env:
           AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
-          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
-          MAGICHOUR_API_KEY: ${{ secrets.MAGICHOUR_API_KEY || secrets.API_MAGIC_HOUR }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
         run: |
@@ -81,13 +80,6 @@ jobs:
           key = key.strip().strip('"').strip("'")
           parts = ["AGNES_API_KEY=" + key]
           print(f"AGNES_API_KEY prepared ({len(key)} chars)")
-          for name in ("ZHIPU_API_KEY", "MAGICHOUR_API_KEY"):
-              value = os.environ.get(name, "").replace("\r", "").strip().strip('"').strip("'")
-              if value:
-                  parts.append(name + "=" + value)
-                  print(f"{name} prepared ({len(value)} chars)")
-              else:
-                  print(f"{name} not set; provider skipped")
           with open(".env", "w", encoding="utf-8") as f:
               f.write("\n".join(parts) + "\n")
           EOF
@@ -105,8 +97,6 @@ jobs:
             studio-queue-
 
       - name: Upload waiting videos and make new ones
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set -o pipefail
           python3 studio.py batch 2>&1 | tee run.log
