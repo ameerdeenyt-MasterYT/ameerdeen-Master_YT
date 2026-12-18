@@ -41,6 +41,7 @@ CONFIG_PATH = ROOT / "config.json"
 CLIENT_SECRET_PATH = ROOT / "client_secret.json"
 TOKEN_PATH = ROOT / "token.json"
 STATE_PATH = ROOT / "state.json"
+ANALYTICS_PATH = ROOT / "analytics_history.json"
 LOG_PATH = ROOT / "upload_log.txt"
 UPLOAD_LOCK_PATH = ROOT / ".upload.lock"
 QUEUE_DIR = ROOT / "queue"
@@ -716,6 +717,135 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     return "done"
 
 
+def api_get(token, resource, params):
+    url = f"{API_URL}/{resource}?{urllib.parse.urlencode(params)}"
+    return http_json(url, headers={"Authorization": f"Bearer {token}"})
+
+
+def load_analytics_history():
+    if not ANALYTICS_PATH.exists():
+        return {"snapshots": []}
+    try:
+        data = json.loads(ANALYTICS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"snapshots": []}
+    if not isinstance(data, dict) or not isinstance(data.get("snapshots"), list):
+        return {"snapshots": []}
+    return data
+
+
+def analytics_due_today():
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    snaps = load_analytics_history().get("snapshots", [])
+    return not any(str(s.get("date")) == today for s in snaps if isinstance(s, dict))
+
+
+def save_analytics_snapshot(snapshot):
+    data = load_analytics_history()
+    snaps = data.setdefault("snapshots", [])
+    replaced = False
+    for i, old in enumerate(snaps):
+        if isinstance(old, dict) and old.get("date") == snapshot.get("date"):
+            snaps[i] = snapshot
+            replaced = True
+            break
+    if not replaced:
+        snaps.append(snapshot)
+    tmp = ANALYTICS_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, ANALYTICS_PATH)
+    return snapshot
+
+
+def fetch_youtube_analytics(token=None):
+    """Read channel totals and the latest 100 uploads from YouTube."""
+    token = token or access_token()
+    chan = api_get(token, "channels", {
+        "part": "statistics,contentDetails",
+        "mine": "true",
+    })
+    items = chan.get("items") or []
+    if not items:
+        raise ChannelError("YouTube did not return channel data for analytics.")
+    info = items[0]
+    stats = info.get("statistics") or {}
+    uploads_playlist = ((info.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads") or ""
+    if not uploads_playlist:
+        raise ChannelError("YouTube did not return the uploads playlist for analytics.")
+
+    upload_ids = []
+    page_token = ""
+    while True:
+        params = {
+            "part": "contentDetails",
+            "playlistId": uploads_playlist,
+            "maxResults": 50,
+        }
+        if page_token:
+            params["pageToken"] = page_token
+        page = api_get(token, "playlistItems", params)
+        for item in page.get("items") or []:
+            vid = ((item.get("contentDetails") or {}).get("videoId") or "").strip()
+            if vid:
+                upload_ids.append(vid)
+        page_token = str(page.get("nextPageToken") or "")
+        if not page_token:
+            break
+
+    videos = []
+    for start in range(0, len(upload_ids), 50):
+        batch = upload_ids[start:start + 50]
+        data = api_get(token, "videos", {
+            "part": "statistics,status",
+            "id": ",".join(batch),
+            "maxResults": 50,
+        })
+        by_id = {str(v.get("id")): v for v in (data.get("items") or []) if isinstance(v, dict)}
+        for vid in batch:
+            item = by_id.get(vid, {})
+            st = item.get("statistics") or {}
+            status = item.get("status") or {}
+            privacy = str(status.get("privacyStatus") or "")
+            videos.append({
+                "id": vid,
+                "views": int(st.get("viewCount") or 0),
+                "likes": int(st.get("likeCount") or 0),
+                "comments": int(st.get("commentCount") or 0),
+                "privacy": privacy,
+                "scheduled": privacy != "public",
+            })
+
+    latest = videos[:100]
+    latest_views = sum(v["views"] for v in latest)
+    now_utc = datetime.now(timezone.utc)
+    try:
+        tz = get_tz(load_config())
+    except ChannelError:
+        tz = timezone(timedelta(hours=-8))
+    return {
+        "date": now_utc.strftime("%Y-%m-%d"),
+        "captured_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "captured_at_pst": now_utc.astimezone(tz).isoformat(timespec="seconds"),
+        "channel_views": int(stats.get("viewCount") or 0),
+        "video_views_sum": sum(v["views"] for v in videos),
+        "likes": sum(v["likes"] for v in videos),
+        "comments": sum(v["comments"] for v in videos),
+        "subscribers": int(stats.get("subscriberCount") or 0),
+        "uploads_total": len(videos),
+        "public_videos": sum(1 for v in videos if v["privacy"] == "public"),
+        "latest_100_views": latest_views,
+        "latest_100_avg_views": round(latest_views / len(latest), 1) if latest else 0.0,
+        "latest_100_public": sum(1 for v in latest if v["privacy"] == "public"),
+        "latest_100_scheduled": sum(1 for v in latest if v["scheduled"]),
+    }
+
+
+def cmd_analytics():
+    snapshot = save_analytics_snapshot(fetch_youtube_analytics())
+    print(json.dumps(snapshot, indent=2, ensure_ascii=False))
+    return snapshot
+
+
 # --------------------------------------------------------------------------
 # Status and cron
 # --------------------------------------------------------------------------
@@ -805,6 +935,7 @@ def main(argv=None):
     p_run.add_argument("--dry-run", action="store_true",
                        help="Show the plan without uploading.")
     sub.add_parser("status", help="Show setup, next slots and queue.")
+    sub.add_parser("analytics", help="Save a daily snapshot of the latest 100 videos.")
     sub.add_parser("install-cron", help="Run 'run' every 30 minutes with cron.")
     sub.add_parser("uninstall-cron", help="Remove the cron job.")
 
@@ -819,6 +950,8 @@ def main(argv=None):
             cmd_run(dry_run=args.dry_run)
         elif args.cmd == "status":
             cmd_status()
+        elif args.cmd == "analytics":
+            cmd_analytics()
         elif args.cmd == "install-cron":
             cmd_install_cron()
         elif args.cmd == "uninstall-cron":

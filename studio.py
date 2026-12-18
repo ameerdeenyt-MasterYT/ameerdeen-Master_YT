@@ -1274,6 +1274,19 @@ def uploads_today():
     return count
 
 
+def capture_daily_analytics(force=False):
+    """Save one analytics snapshot per day for the latest 100 videos."""
+    if not force and not channel.analytics_due_today():
+        return None
+    snapshot = channel.save_analytics_snapshot(channel.fetch_youtube_analytics())
+    channel.log(
+        f"Daily analytics saved for {snapshot['date']}: latest 100 videos have "
+        f"{snapshot['latest_100_views']} views (average {snapshot['latest_100_avg_views']}), "
+        f"{snapshot['latest_100_public']} public, {snapshot['latest_100_scheduled']} scheduled."
+    )
+    return snapshot
+
+
 def online_check(timeout=8):
     """True when this computer can reach the internet."""
     try:
@@ -1573,6 +1586,10 @@ def cmd_batch(dry_run=False, hours=None):
     if not acquire_lock():
         print("Another studio run is still working. Skipping this run.")
         return 0
+    try:
+        capture_daily_analytics()
+    except Exception as e:
+        channel.log(f"Daily analytics skipped: {e}")
     try:
         trending_topics(cfg, used=set())  # refresh daily/nightly and save new popular topics
     except Exception as e:
