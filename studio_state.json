@@ -45,7 +45,8 @@
       "UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy",
       "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement",
       "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
-      "Jimmy Kimmel renews contract with ABC, months after Trump demanded his firing"
+      "Jimmy Kimmel renews contract with ABC, months after Trump demanded his firing",
+      "Jimmy Kimmel’s New Deal Won’t Keep Late Night From Facing Twilight Years"
     ]
   },
   "generated": [
@@ -368,6 +369,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-18T01:57:54+00:00"
+    },
+    {
+      "file": "trending-20261218-024912.mp4",
+      "style": "trending",
+      "idea": "Jimmy Kimmel’s New Deal Won’t Keep Late Night From Facing Twilight Years",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T03:12:01+00:00"
     }
   ],
   "used_custom": {
