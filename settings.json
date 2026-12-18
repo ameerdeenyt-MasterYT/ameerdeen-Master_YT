@@ -108,6 +108,7 @@
   "auto_window_hours": 5,
   "batch_horizon_hours": 26,
   "batch_max_videos": 10,
+  "batch_workers": 2,
   "max_waiting_when_blocked": 100,
   "repo_size_limit_mb": 5000,
   "made_for_kids": false,

@@ -17,6 +17,7 @@ Needs WAVESPEED_API_KEY in the environment or in ./.env.
 """
 
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -24,6 +25,7 @@ import shlex
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -41,6 +43,7 @@ STUDIO_STATE_PATH = ROOT / "studio_state.json"
 IDEAS_DIR = ROOT / "ideas"
 QUEUE_DIR = ROOT / "queue"
 LOCK_PATH = ROOT / ".studio.lock"
+STATE_LOCK = threading.RLock()
 MAX_TITLE = 100
 
 API_BASE = "https://api.wavespeed.ai/api/v3"
@@ -234,6 +237,8 @@ def load_settings():
     cfg.setdefault("keep_ready", 1)
     cfg.setdefault("auto_window_hours", 5)
     cfg.setdefault("batch_horizon_hours", 34)
+    cfg.setdefault("batch_max_videos", 9)
+    cfg.setdefault("batch_workers", 2)
     cfg.setdefault("repo_size_limit_mb", 1000)
     cfg.setdefault("made_for_kids", False)
     cfg.setdefault("playlist_id", "")
@@ -322,9 +327,12 @@ def load_studio_state():
 
 
 def save_studio_state(st):
-    tmp = STUDIO_STATE_PATH.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(st, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, STUDIO_STATE_PATH)
+    with STATE_LOCK:
+        tmp = STUDIO_STATE_PATH.with_name(
+            STUDIO_STATE_PATH.name + f".{os.getpid()}.{threading.get_ident()}.tmp"
+        )
+        tmp.write_text(json.dumps(st, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, STUDIO_STATE_PATH)
 
 
 def style_for(cfg, style_name=None):
@@ -704,19 +712,21 @@ def soccer_news_topics():
     return list(_SOCCER_NEWS_CACHE["items"])
 
 
-def next_idea(cfg, style_name):
+def next_idea(cfg, style_name, exclude=None):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
     next. For 'soccer', today's real match result is used next. Each style also
     avoids topics already used by the other styles, and old topics return only
-    after all fresh topics are gone."""
-    left = custom_prompts_left(style_name)
+    after all fresh topics are gone. `exclude` holds topic keys already picked
+    by other videos being made at the same time."""
+    excluded = set(exclude or [])
+    left = [x for x in custom_prompts_left(style_name) if _topic_key(x) not in excluded]
     if left:
         return left[0], False, "custom"
     st = load_studio_state()
     used_list = list(st["used"].get(style_name, []))
     used_set = set(used_list)
-    other_keys = _other_used_topic_keys(st, style_name)
+    other_keys = _other_used_topic_keys(st, style_name) | excluded
 
     def cross_ok(topic):
         return _topic_key(topic) not in other_keys
@@ -736,8 +746,8 @@ def next_idea(cfg, style_name):
         # oldest-used first, so the same result does not repeat immediately.
         cands = [idea for idea, _club, _result in topics if cross_ok(idea)]
         if not cands:
-            cands = [idea for idea, _club, _result in topics]
-        pick = _least_recent_topic(cands, used_list) or topics[0][0]
+            raise channel.ChannelError("No unused soccer topics are left for this batch.")
+        pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "soccer_news"
 
     ideas = load_ideas(cfg, style_name)
@@ -753,15 +763,19 @@ def next_idea(cfg, style_name):
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
         if fresh:
             return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
-        cands = [t for t in combined if cross_ok(t)] or combined
-        pick = _least_recent_topic(cands, used_list) or combined[0]
+        cands = [t for t in combined if cross_ok(t)]
+        if not cands:
+            raise channel.ChannelError("No unused trending topics are left for this batch.")
+        pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, ("trending" if pick in trend_set else "auto")
 
     fresh = [idea for idea in ideas if idea not in used_set and cross_ok(idea)]
     if fresh:
         return fresh[0], False, "auto"
-    cands = [idea for idea in ideas if cross_ok(idea)] or ideas
-    pick = _least_recent_topic(cands, used_list) or ideas[0]
+    cands = [idea for idea in ideas if cross_ok(idea)]
+    if not cands:
+        raise channel.ChannelError(f"No unused {style_name} ideas are left for this batch.")
+    pick = _least_recent_topic(cands, used_list) or cands[0]
     return pick, True, "auto"
 
 
@@ -929,7 +943,7 @@ def download_file(url, dest):
 # --------------------------------------------------------------------------
 
 def queue_file_name(style_name):
-    base = f"{style_name}-{datetime.now().strftime('%Y%m%d-%H%M%S')}"
+    base = f"{style_name}-{datetime.now().strftime('%Y%m%d-%H%M%S-%f')}"
     name = base
     n = 2
     while (QUEUE_DIR / f"{name}.mp4").exists():
@@ -989,17 +1003,25 @@ def _log_soccer_research(research):
         channel.log(f"Match cross-check: {ctx['summary']}")
 
 
-def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None):
+def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None,
+                 idea_override=None, source_override=None):
     """Generate one video, save it to queue with metadata, update state.
 
     images_dir: optional folder with scene1.jpg ... sceneN.jpg pictures to use
     instead of the free web picture service (free engine only).
     slot: optional datetime this video is planned for (used by channel.py to
     upload it to the right posting slot).
+    idea_override/source_override: topic already picked by the batch planner,
+    so parallel videos never repeat the same topic.
     """
     name = style_name or cfg["style"]
     style = style_for(cfg, name)
-    idea, new_cycle, source = next_idea(cfg, name)
+    if idea_override is not None:
+        idea = str(idea_override)
+        source = source_override or "auto"
+        new_cycle = False
+    else:
+        idea, new_cycle, source = next_idea(cfg, name)
     research = None
     if name == "soccer":
         research = soccer_research.research_idea(idea)
@@ -1097,31 +1119,32 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
-    st = load_studio_state()
-    if source == "custom":
-        uc = st.get("used_custom")
-        if not isinstance(uc, dict):
-            uc = {}
-        used_custom = uc.setdefault(name, [])
-        if idea in used_custom:
-            used_custom.remove(idea)
-        used_custom.append(idea)
-        st["used_custom"] = uc
-    else:
-        used = st["used"].setdefault(name, [])
-        if idea in used:
-            used.remove(idea)
-        used.append(idea)
-        del used[:-500]
-    st["generated"].append({
-        "file": fname,
-        "style": name,
-        "idea": idea,
-        "model": cfg["model"],
-        "task_id": task_id,
-        "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-    })
-    save_studio_state(st)
+    with STATE_LOCK:
+        st = load_studio_state()
+        if source == "custom":
+            uc = st.get("used_custom")
+            if not isinstance(uc, dict):
+                uc = {}
+            used_custom = uc.setdefault(name, [])
+            if idea in used_custom:
+                used_custom.remove(idea)
+            used_custom.append(idea)
+            st["used_custom"] = uc
+        else:
+            used = st["used"].setdefault(name, [])
+            if idea in used:
+                used.remove(idea)
+            used.append(idea)
+            del used[:-500]
+        st["generated"].append({
+            "file": fname,
+            "style": name,
+            "idea": idea,
+            "model": cfg["model"],
+            "task_id": task_id,
+            "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+        })
+        save_studio_state(st)
     channel.log(f"Saved {fname} ({title})")
     return dest
 
@@ -1471,37 +1494,92 @@ def cmd_batch(dry_run=False, hours=None):
         for s in todo:
             name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             print(f"  {s.isoformat(timespec='seconds')}  {name}")
+        workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
+        # Pick each topic once here, before workers start. This keeps two
+        # videos in the same batch from choosing the same idea or title.
+        jobs = []
+        reserved = set()
         for s in todo:
             style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             if style_name not in STYLES:
                 raise channel.ChannelError(f"Unknown style '{style_name}' for slot {s.strftime('%H:%M')}.")
-            size_now = repo_size_bytes()
-            if size_now + next_video_size_estimate() > repo_limit:
-                msg = (f"Repository is about to reach the {repo_limit // 1000000} MB limit "
-                       f"({size_now // 1000000} MB now). Stop making new videos. "
-                       "Upload waiting videos to free space.")
-                print(msg)
-                channel.log(msg)
-                break
             try:
-                generate_one(cfg, style_name=style_name, slot=s)
+                idea, _new_cycle, source = next_idea(cfg, style_name, exclude=reserved)
             except channel.ChannelError as e:
-                print(f"Error: generation failed for {style_name}: {e}", file=sys.stderr)
-                channel.log(f"Batch generation failed for {style_name}: {e}")
+                print(f"Error: could not pick a topic for {style_name}: {e}", file=sys.stderr)
+                channel.log(f"Batch topic pick failed for {style_name}: {e}")
                 failed = True
                 continue
+            key = _topic_key(idea)
+            if key:
+                reserved.add(key)
+            jobs.append((s, style_name, idea, source))
+        channel.log(f"Batch: {len(jobs)} video(s) planned, making {workers} at the same time.")
+
+        def _generate_job(job):
+            s, style_name, idea, source = job
+            return generate_one(cfg, style_name=style_name, slot=s,
+                                idea_override=idea, source_override=source)
+
+        def _upload_one():
+            nonlocal upload_blocked, failed
             if upload_blocked:
-                continue
+                return
             try:
-                result = channel.cmd_run(limit=1)  # upload it right away when possible
+                result = channel.cmd_run(limit=1)  # uses the one safe upload lock
                 if result == "limit":
                     upload_blocked = True
                     print("YouTube upload limit reached. New video stays in queue/.")
+                    channel.log("YouTube upload limit reached. New video stays in queue/.")
             except channel.ChannelError as e:
                 print(f"Warning: upload failed: {e}", file=sys.stderr)
                 channel.log(f"Batch upload failed: {e}")
                 upload_blocked = True
                 failed = True
+
+        if jobs:
+            stop_making = False
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                active = {}
+                next_job = [0]
+
+                def fill_workers():
+                    nonlocal stop_making
+                    while not stop_making and next_job[0] < len(jobs) and len(active) < workers:
+                        job = jobs[next_job[0]]
+                        s, style_name, idea, source = job
+                        size_now = repo_size_bytes()
+                        if size_now + next_video_size_estimate() * (len(active) + 1) > repo_limit:
+                            msg = (f"Repository is about to reach the {repo_limit // 1000000} MB limit "
+                                   f"({size_now // 1000000} MB now). Stop making new videos. "
+                                   "Upload waiting videos to free space.")
+                            print(msg)
+                            channel.log(msg)
+                            stop_making = True
+                            break
+                        fut = pool.submit(_generate_job, job)
+                        active[fut] = job
+                        next_job[0] += 1
+
+                fill_workers()
+                while active:
+                    done, _pending = concurrent.futures.wait(
+                        active.keys(), return_when=concurrent.futures.FIRST_COMPLETED
+                    )
+                    for fut in done:
+                        s, style_name, idea, source = active.pop(fut)
+                        try:
+                            fut.result()
+                        except Exception as e:
+                            print(f"Error: generation failed for {style_name}: {e}", file=sys.stderr)
+                            channel.log(f"Batch generation failed for {style_name}: {e}")
+                            failed = True
+                            fill_workers()
+                            continue
+                        fill_workers()
+                        _upload_one()
+                    if not stop_making and next_job[0] < len(jobs):
+                        fill_workers()
     finally:
         release_lock()
     return 1 if failed else 0
