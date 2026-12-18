@@ -37,6 +37,30 @@ API_URL = "https://" + API_HOST
 ALLOWED_WORK_HOSTS = (SITE_HOST, API_HOST)
 MAX_VIDEOS_PER_DAY = 10
 DEFAULT_NAME = "Master_YT"
+# High-curiosity PC topics first. They are still practical and true PC help,
+# but they lead with a surprise, warning or strong benefit that travels well.
+VIRAL_PC_TOPICS = [
+    "Why your PC gets slower every month and how to stop it",
+    "5 signs your PC is about to fail and how to save it",
+    "The hidden Windows setting that makes an old PC feel new",
+    "How to get more FPS without buying a new graphics card",
+    "Why cheap gaming PCs fail so fast",
+    "How to tell if a used graphics card was mined or abused",
+    "Why your Wi-Fi is slow even when your internet is fast",
+    "What happens if you never shut down your PC",
+    "How to make your PC boot in seconds",
+    "This free Windows tool replaces paid apps",
+    "The biggest mistake people make when buying a laptop",
+    "How to see if your PC is secretly overheating",
+    "How to clean a dusty gaming PC without breaking it",
+    "How to double your storage space on Windows without buying a drive",
+    "Why your laptop battery dies so fast and how to fix it",
+    "What to do when your PC will not turn on",
+    "How to check if your PC can run any game before you buy it",
+    "How to stop pop-up ads on a Windows PC for free",
+    "How to make a slow laptop fast again without new parts",
+    "How to build a budget gaming PC that lasts for years",
+]
 BROWSER_UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
@@ -80,16 +104,23 @@ def save_state(state: dict) -> None:
 
 
 def pc_topics() -> list[str]:
-    """PC-only topics from the project's backup list, in file order."""
-    if not IDEAS_FILE.exists():
-        return []
+    """PC-only topics: strong curiosity topics first, then the backup list."""
     out = []
-    for line in IDEAS_FILE.read_text(encoding="utf-8").splitlines():
-        topic = line.strip()
-        if not topic or topic.startswith("#"):
-            continue
-        if is_pc_topic(topic):
+    seen = set()
+    for topic in VIRAL_PC_TOPICS:
+        key = topic.strip().lower()
+        if key and key not in seen and is_pc_topic(topic):
+            seen.add(key)
             out.append(topic)
+    if IDEAS_FILE.exists():
+        for line in IDEAS_FILE.read_text(encoding="utf-8").splitlines():
+            topic = line.strip()
+            if not topic or topic.startswith("#"):
+                continue
+            key = topic.strip().lower()
+            if key not in seen and is_pc_topic(topic):
+                seen.add(key)
+                out.append(topic)
     return out
 
 
