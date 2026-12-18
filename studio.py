@@ -1144,8 +1144,31 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
                 merged["scheduled"]["__pending__" + p.name] = {"publish_at": meta["slot"]}
     except channel.ChannelError:
         pass
-    free = channel.plan_slots(ch_cfg, merged, max_videos)
-    return [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon][:max_videos]
+    free = channel.plan_slots(ch_cfg, merged, max(60, max_videos * 6))
+    free = [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon]
+    if not free:
+        return []
+    # Prefer busy daytime and evening hours and spread uploads out, so each
+    # video has a better chance to get views.
+    tz = channel.get_tz(ch_cfg)
+    peak = [s for s in free if 11 <= s.astimezone(tz).hour < 23]
+    pool = peak if len(peak) >= max_videos else free
+    if len(pool) <= max_videos:
+        return pool[:max_videos]
+    if max_videos == 1:
+        return [pool[0]]
+    chosen = []
+    for i in range(max_videos):
+        idx = round(i * (len(pool) - 1) / (max_videos - 1))
+        s = pool[idx]
+        if s not in chosen:
+            chosen.append(s)
+    for s in pool:
+        if len(chosen) >= max_videos:
+            break
+        if s not in chosen:
+            chosen.append(s)
+    return sorted(chosen)[:max_videos]
 
 
 # --------------------------------------------------------------------------
