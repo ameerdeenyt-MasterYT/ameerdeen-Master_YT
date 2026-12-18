@@ -1434,9 +1434,9 @@ def next_video_size_estimate():
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
     limit). If uploads are blocked, keep building a waiting queue up to
-    max_waiting_when_blocked (default 8) so videos are ready when the upload
-    limit resets. New videos stay in queue/ until YouTube accepts them. Stop
-    making videos before the repository reaches repo_size_limit_mb (default 1000 MB)."""
+    repo_size_limit_mb (5 GB queue) so videos are ready when the upload limit
+    resets. Set max_waiting_when_blocked to 0 to use the size limit alone.
+    New videos stay in queue/ until YouTube accepts them."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
@@ -1497,11 +1497,15 @@ def cmd_batch(dry_run=False, hours=None):
             failed = True
 
         if upload_blocked:
-            waiting_cap = max(1, int(cfg.get("max_waiting_when_blocked", 2)))
+            waiting_cap = int(cfg.get("max_waiting_when_blocked", 2) or 0)
             waiting = pending_count()
-            if waiting >= waiting_cap:
-                msg = (f"YouTube upload limit reached. {waiting} waiting video(s) "
-                       f"are already enough; skipping new generation.")
+            size_now = repo_size_bytes()
+            over_count = waiting_cap > 0 and waiting >= waiting_cap
+            over_size = size_now + next_video_size_estimate() > repo_limit
+            if over_count or over_size:
+                msg = (f"YouTube upload limit reached. Queue is full "
+                       f"({waiting} waiting video(s), {size_now // 1000000} MB of "
+                       f"{repo_limit // 1000000} MB); skipping new generation.")
                 print(msg)
                 channel.log(msg)
                 return 1 if failed else 0
@@ -1570,7 +1574,7 @@ def cmd_batch(dry_run=False, hours=None):
                         s, style_name, idea, source = job
                         size_now = repo_size_bytes()
                         if size_now + next_video_size_estimate() * (len(active) + 1) > repo_limit:
-                            msg = (f"Repository is about to reach the {repo_limit // 1000000} MB limit "
+                            msg = (f"Queue is about to reach the {repo_limit // 1000000} MB limit "
                                    f"({size_now // 1000000} MB now). Stop making new videos. "
                                    "Upload waiting videos to free space.")
                             print(msg)

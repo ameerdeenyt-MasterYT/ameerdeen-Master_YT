@@ -109,7 +109,7 @@
   "batch_horizon_hours": 50,
   "batch_max_videos": 20,
   "batch_workers": 3,
-  "max_waiting_when_blocked": 100,
+  "max_waiting_when_blocked": 0,
   "repo_size_limit_mb": 5000,
   "made_for_kids": false,
   "playlist_id": "",
