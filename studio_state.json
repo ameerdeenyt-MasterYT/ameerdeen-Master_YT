@@ -15,7 +15,13 @@
       "the streetlights go out when you say your own name",
       "the last bus of the night never stops at the last stop",
       "our teacher has looked exactly the same for forty years",
-      "every kid gets a key on their tenth birthday and nobody knows what it opens"
+      "every kid gets a key on their tenth birthday and nobody knows what it opens",
+      "nobody in town has a reflection in a mirror",
+      "the radio plays a message from you at midnight",
+      "the library has a book with every kid's name in it",
+      "if you drop a coin in the fountain you hear a voice call your name",
+      "every house has a locked room that no one remembers building",
+      "children who go to the lake come back without their shadows"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -40,16 +46,8 @@
       "Liverpool and Leeds drew 0-0 in the Premier League",
       "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
       "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
-      "Elche and Sevilla drew 0-0 in La Liga",
       "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
-      "Juventus beat Udinese 4-0 in Serie A",
-      "AC Milan beat Parma 1-0 in Serie A",
-      "Brentford and Manchester City drew 1-1 in the Premier League",
-      "Lazio and Atalanta drew 2-2 in Serie A",
-      "Barcelona beat Celta Vigo 4-1 in La Liga",
-      "Lecce beat Napoli 1-0 in Serie A",
-      "Athletic Club and Real Madrid drew 1-1 in La Liga",
-      "Bologna beat Roma 1-0 in Serie A"
+      "Elche and Sevilla drew 0-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -69,7 +67,16 @@
       "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement",
       "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
       "Jimmy Kimmel renews contract with ABC, months after Trump demanded his firing",
-      "Jimmy Kimmel’s New Deal Won’t Keep Late Night From Facing Twilight Years"
+      "Jimmy Kimmel’s New Deal Won’t Keep Late Night From Facing Twilight Years",
+      "It wouldn't shock me if ... for NFL Week 15: Commanders overtake NFC East, Bucs fine without Bucky Irving",
+      "iOS 27.3 gives iCloud+ subscribers two new benefits",
+      "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+      "UK Leader Burnham Vows to Abolish House of Lords and Replace With Elected Senate",
+      "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+      "Micron CEO Sanjay Mehrotra Just Delivered Fantastic News to Shareholders. But the Stock Is Down Anyway.",
+      "49ers vs Chargers Predictions, Odds, Expert Thursday Night Football Picks & Props",
+      "Android 18 Beta 2 for Pixel rolling out"
     ]
   },
   "generated": [
@@ -490,84 +497,140 @@
       "created_at": "2026-12-18T04:28:37+00:00"
     },
     {
-      "file": "soccer-20261218-044357-585167.mp4",
-      "style": "soccer",
-      "idea": "Elche and Sevilla drew 0-0 in La Liga",
+      "file": "roblox_in_this_town-20261218-051351-468398.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "nobody in town has a reflection in a mirror",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:47:53+00:00"
+      "created_at": "2026-12-18T05:18:16+00:00"
     },
     {
-      "file": "soccer-20261218-044357-786701.mp4",
+      "file": "trending-20261218-051351-466644.mp4",
+      "style": "trending",
+      "idea": "It wouldn't shock me if ... for NFL Week 15: Commanders overtake NFC East, Bucs fine without Bucky Irving",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:19:09+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261218-051351-472877.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the radio plays a message from you at midnight",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:19:57+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261218-051816-936490.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the library has a book with every kid's name in it",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:24:20+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261218-051909-245645.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "if you drop a coin in the fountain you hear a voice call your name",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:24:21+00:00"
+    },
+    {
+      "file": "trending-20261218-051957-912502.mp4",
+      "style": "trending",
+      "idea": "iOS 27.3 gives iCloud+ subscribers two new benefits",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:24:59+00:00"
+    },
+    {
+      "file": "trending-20261218-052459-236008.mp4",
+      "style": "trending",
+      "idea": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:29:45+00:00"
+    },
+    {
+      "file": "trending-20261218-052420-310762.mp4",
+      "style": "trending",
+      "idea": "Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:30:04+00:00"
+    },
+    {
+      "file": "trending-20261218-052425-440523.mp4",
+      "style": "trending",
+      "idea": "UK Leader Burnham Vows to Abolish House of Lords and Replace With Elected Senate",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:30:39+00:00"
+    },
+    {
+      "file": "trending-20261218-053004-022693.mp4",
+      "style": "trending",
+      "idea": "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T05:35:03+00:00"
+    },
+    {
+      "file": "soccer-20261218-053042-615735.mp4",
       "style": "soccer",
       "idea": "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:48:22+00:00"
+      "created_at": "2026-12-18T05:36:19+00:00"
     },
     {
-      "file": "soccer-20261218-044824-313954.mp4",
-      "style": "soccer",
-      "idea": "Juventus beat Udinese 4-0 in Serie A",
+      "file": "trending-20261218-052945-253151.mp4",
+      "style": "trending",
+      "idea": "Micron CEO Sanjay Mehrotra Just Delivered Fantastic News to Shareholders. But the Stock Is Down Anyway.",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:52:46+00:00"
+      "created_at": "2026-12-18T05:36:36+00:00"
     },
     {
-      "file": "soccer-20261218-044755-917874.mp4",
-      "style": "soccer",
-      "idea": "AC Milan beat Parma 1-0 in Serie A",
+      "file": "roblox_in_this_town-20261218-053503-285601.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every house has a locked room that no one remembers building",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:53:49+00:00"
+      "created_at": "2026-12-18T05:39:25+00:00"
     },
     {
-      "file": "soccer-20261218-045352-148818.mp4",
+      "file": "soccer-20261218-053638-365052.mp4",
       "style": "soccer",
-      "idea": "Brentford and Manchester City drew 1-1 in the Premier League",
+      "idea": "Elche and Sevilla drew 0-0 in La Liga",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:58:55+00:00"
+      "created_at": "2026-12-18T05:49:10+00:00"
     },
     {
-      "file": "soccer-20261218-045248-836758.mp4",
-      "style": "soccer",
-      "idea": "Lazio and Atalanta drew 2-2 in Serie A",
+      "file": "trending-20261218-053925-126252.mp4",
+      "style": "trending",
+      "idea": "49ers vs Chargers Predictions, Odds, Expert Thursday Night Football Picks & Props",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T04:59:47+00:00"
+      "created_at": "2026-12-18T05:51:17+00:00"
     },
     {
-      "file": "soccer-20261218-045857-864643.mp4",
-      "style": "soccer",
-      "idea": "Barcelona beat Celta Vigo 4-1 in La Liga",
+      "file": "roblox_in_this_town-20261218-054717-576399.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "children who go to the lake come back without their shadows",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T05:03:54+00:00"
+      "created_at": "2026-12-18T05:57:55+00:00"
     },
     {
-      "file": "soccer-20261218-045949-942964.mp4",
-      "style": "soccer",
-      "idea": "Lecce beat Napoli 1-0 in Serie A",
+      "file": "trending-20261218-054910-531941.mp4",
+      "style": "trending",
+      "idea": "Android 18 Beta 2 for Pixel rolling out",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-18T05:05:39+00:00"
-    },
-    {
-      "file": "soccer-20261218-050542-158092.mp4",
-      "style": "soccer",
-      "idea": "Athletic Club and Real Madrid drew 1-1 in La Liga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-18T05:10:20+00:00"
-    },
-    {
-      "file": "soccer-20261218-050356-953573.mp4",
-      "style": "soccer",
-      "idea": "Bologna beat Roma 1-0 in Serie A",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-18T05:12:51+00:00"
+      "created_at": "2026-12-18T05:59:52+00:00"
     }
   ],
   "used_custom": {

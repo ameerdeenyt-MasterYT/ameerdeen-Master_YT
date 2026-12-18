@@ -2001,6 +2001,31 @@ def caption_font():
     return ""
 
 
+HOOK_LAYOUTS = (
+    {"y": "h*0.15", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.45:boxborderw=20"},
+    {"y": "(h-text_h)/2", "color": "white", "box": "box=1:boxcolor=black@0.60:boxborderw=24"},
+    {"y": "h*0.70", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.52:boxborderw=20"},
+    {"y": "h*0.10", "color": "white", "box": "box=1:boxcolor=black@0.40:boxborderw=18"},
+)
+
+
+def hook_text_for(idea, lines, style_name="", variant=0):
+    """Use the story's varied opening line as the hook, not the same topic line."""
+    opening = str(lines[0] if lines else "").strip()
+    if opening:
+        return opening
+    return str(idea or "").strip()
+
+
+def hook_layout_for(style_name, idea, variant=0):
+    seed = (
+        abs(int(variant or 0))
+        + sum(ord(ch) for ch in str(style_name))
+        + sum(ord(ch) for ch in str(idea))
+    )
+    return HOOK_LAYOUTS[seed % len(HOOK_LAYOUTS)]
+
+
 def hook_caption_lines(text, max_lines=3):
     """Big, short, ASCII-only hook for the first two seconds of the video."""
     clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
@@ -2152,7 +2177,9 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
                  caption_events=None, caption_size=66, coded_motion=False, flicker=False,
-                 hook_lines=None, hook_caption_end=2.0, hook_size_max=72):
+                 hook_lines=None, hook_caption_end=2.0, hook_size_max=72,
+                 hook_y="h*0.15", hook_color="0xFFE45C",
+                 hook_box="box=1:boxcolor=black@0.45:boxborderw=20"):
     """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
 
     Video clips are slowed up to 1.6x and then held on the last frame so they
@@ -2285,9 +2312,9 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         nxt = "hookcapv"
         filters.append(
             f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-            f"fontsize={hook_size}:fontcolor=0xFFE45C:borderw=6:bordercolor=black@0.95:"
+            f"fontsize={hook_size}:fontcolor={hook_color}:borderw=6:bordercolor=black@0.95:"
             f"shadowx=3:shadowy=3:shadowcolor=black@0.65:line_spacing=10:text_align=C:"
-            f"x=(w-text_w)/2:y=h*0.15:box=1:boxcolor=black@0.45:boxborderw=20:"
+            f"x=(w-text_w)/2:y={hook_y}:{hook_box}:"
             f"enable='between(t,0,{hook_end_time:.2f})'[{nxt}]"
         )
         vlabel = nxt
@@ -2520,6 +2547,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     quality_mode = bool(free_cfg.get("quality_mode") or free_cfg.get("motion_quality"))
     require_all_motion = bool(free_cfg.get("require_all_scenes_motion") or quality_mode)
     thumb_quality = bool(free_cfg.get("thumbnail_quality") or quality_mode)
+    hook_layout = hook_layout_for(style_name, idea, story_variant)
     narration_variant = int(story_variant or 0) + time.localtime().tm_yday
     voice, edge_rate, edge_pitch = pick_narrator(style, free_cfg, narration_variant)
     rate = int(free_cfg.get("rate", 180))
@@ -3035,14 +3063,17 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 highlight=bool(cap_cfg.get("highlight", True)),
             )
             channel.log(f"Adding {len(caption_events)} on-screen captions.")
+        hook_text = hook_text_for(idea, lines, style_name, story_variant)
         hook_lines = []
         hook_caption_end = 0.0
         if bool(free_cfg.get("hook_caption", True)) and (idea or lines):
-            hook_lines = hook_caption_lines(idea or lines[0])
+            hook_lines = hook_caption_lines(hook_text)
             if hook_lines:
                 want_end = max(0.6, float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0))
                 if quality_mode:
                     want_end = max(3.0, want_end)
+                else:
+                    want_end = max(want_end, (2.0, 2.3, 2.6)[abs(int(story_variant or 0)) % 3])
                 hook_caption_end = max(0.6, min(want_end, float(durations[0]) - 0.03)) if durations else want_end
                 channel.log(f"Hook caption: {len(hook_lines)} big line(s) for the first {hook_caption_end:.1f}s.")
         channel.log("Rendering video with ffmpeg...")
@@ -3055,6 +3086,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             flicker=str(style.get("music") or "") == "horror",
             hook_lines=hook_lines, hook_caption_end=hook_caption_end,
             hook_size_max=86 if quality_mode else 72,
+            hook_y=hook_layout["y"], hook_color=hook_layout["color"], hook_box=hook_layout["box"],
         )
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
@@ -3099,11 +3131,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         thumb_name = ""
         try:
             thumb_path = Path(str(dest_path) + ".jpg")
-            thumb_hook = lines[0] if lines else idea
-            if "roblox" in str(style_name).lower() and idea:
-                # Show the town rule itself on the thumbnail, not the extra hook sentence.
-                rule = str(idea).strip().rstrip(".")
-                thumb_hook = rule if rule.lower().startswith("in this town") else "In this town, " + rule
+            thumb_hook = hook_text or (lines[0] if lines else idea)
             thumb_source = images[0]
             if clips[0] is not None:
                 action_frame = work / "thumb_action.jpg"
