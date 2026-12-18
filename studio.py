@@ -447,6 +447,16 @@ def _topic_key(text):
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
 
 
+def _is_pc_topic(text):
+    """True for PC tip or PC fix topics."""
+    low = str(text or "").lower()
+    return bool(re.search(
+        r"\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|"
+        r"wifi|wi-fi|task manager|blue screen|driver|drivers|update|updates)\b",
+        low,
+    ))
+
+
 SOCCER_TREND_WORDS = (
     "soccer", "premier league", "champions league", "europa league", "conference league",
     "la liga", "serie a", "bundesliga", "ligue 1", "coppa italia", "copa del rey",
@@ -874,6 +884,15 @@ def next_idea(cfg, style_name, exclude=None):
                 combined.append(t)
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
         if fresh:
+            pc_fresh = [t for t in fresh if _is_pc_topic(t)]
+            if pc_fresh:
+                used_keys = {_topic_key(t) for t in used_list}
+                picked_count = sum(
+                    1 for t in combined
+                    if _topic_key(t) in excluded and _topic_key(t) not in used_keys
+                )
+                if (len(used_list) + picked_count) % 4 == 3:
+                    return pc_fresh[0], False, "auto"
             return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
         cands = [t for t in combined if cross_ok(t)]
         if not cands:
