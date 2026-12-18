@@ -3,6 +3,7 @@ name: Studio auto post
 on:
   schedule:
     - cron: "15,45 * * * *"   # every 30 minutes (UTC times; the script uses PST itself)
+    - cron: "0 8 * * *"        # midnight Pacific reset time (PST)
   workflow_dispatch:           # also lets you press "Run workflow" by hand
 
 permissions:
