@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -1002,6 +1003,187 @@ PUBLIC_VIDEO_SPACES = (
 )
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
+_HF_TOKEN_CHECK = {"key": None, "result": None}
+_HF_TOKEN_LOCK = threading.Lock()
+_PUBLIC_SITE_CHECK = {}
+_PUBLIC_SITE_LOCK = threading.Lock()
+_PUBLIC_SITE_TTL_SECONDS = 600
+
+
+def hf_token(free_cfg=None):
+    """Read the free Hugging Face token from the environment, .env or settings."""
+    _load_dotenv()
+    token = (os.environ.get("HF_TOKEN") or "").strip()
+    if not token and isinstance(free_cfg, dict):
+        token = str(free_cfg.get("hf_token") or "").strip()
+    return token
+
+
+def check_hf_token(free_cfg=None, log=None, timeout=10.0):
+    """Test the Hugging Face token once and log whether it is valid and free/paid."""
+    token = hf_token(free_cfg)
+    with _HF_TOKEN_LOCK:
+        if _HF_TOKEN_CHECK["key"] == token and _HF_TOKEN_CHECK["result"] is not None:
+            return _HF_TOKEN_CHECK["result"]
+        def say(msg):
+            if log:
+                log(msg)
+        if not token:
+            result = {"ok": False, "reason": "HF_TOKEN is not set"}
+            say("Hugging Face token check: HF_TOKEN is not set. Public video sites will use anonymous quota, which is small and often full.")
+        else:
+            req = urllib.request.Request(
+                "https://huggingface.co/api/whoami-v2",
+                headers={"Authorization": f"Bearer {token}", "User-Agent": USER_AGENT},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    data = json.loads(r.read().decode("utf-8", "replace"))
+                name = data.get("name") or data.get("fullname") or "unknown"
+                if data.get("isPro"):
+                    plan = "pro"
+                elif data.get("canPay"):
+                    plan = "paid"
+                elif data.get("plan"):
+                    plan = str(data.get("plan"))
+                else:
+                    plan = "free"
+                auth = data.get("auth") if isinstance(data.get("auth"), dict) else {}
+                access = auth.get("accessToken") if isinstance(auth.get("accessToken"), dict) else {}
+                role = str(access.get("role") or "")
+                result = {"ok": True, "name": name, "plan": plan, "role": role}
+                say(f"Hugging Face token check: OK for {name} (plan: {plan}" + (f", token role: {role}" if role else "") + ").")
+            except urllib.error.HTTPError as e:
+                if e.code == 401:
+                    reason = "invalid or expired token (HTTP 401)"
+                elif e.code == 403:
+                    reason = "token has no read access (HTTP 403)"
+                else:
+                    reason = f"token check failed (HTTP {e.code})"
+                result = {"ok": False, "reason": reason}
+                say(f"Hugging Face token check: FAILED - {reason}. Public video sites will use anonymous quota.")
+            except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
+                reason = f"network error: {str(e)[:80]}"
+                result = {"ok": False, "reason": reason}
+                say(f"Hugging Face token check: FAILED - {reason}. Public video sites will use anonymous quota.")
+        _HF_TOKEN_CHECK["key"] = token
+        _HF_TOKEN_CHECK["result"] = result
+        return result
+
+
+def hf_auth(free_cfg=None, log=None):
+    """Send the HF token only when the token test passed."""
+    token = hf_token(free_cfg)
+    if not token:
+        return {}
+    if not check_hf_token(free_cfg, log).get("ok"):
+        return {}
+    return {"Authorization": f"Bearer {token}"}
+
+
+def _set_public_site_status(space, ok, reason="", ttl=None):
+    name = str(space or "").strip()
+    if not name:
+        return
+    with _PUBLIC_SITE_LOCK:
+        _PUBLIC_SITE_CHECK[name] = {
+            "ok": bool(ok), "reason": str(reason or "")[:140],
+            "time": time.time(), "ttl": _PUBLIC_SITE_TTL_SECONDS if ttl is None else ttl,
+        }
+
+
+def _public_site_cached(space):
+    name = str(space or "").strip()
+    with _PUBLIC_SITE_LOCK:
+        row = _PUBLIC_SITE_CHECK.get(name)
+        if row and time.time() - row.get("time", 0) < row.get("ttl", 0):
+            return dict(row)
+    return None
+
+
+def _public_site_is_down(space):
+    row = _public_site_cached(space)
+    return bool(row and not row.get("ok"))
+
+
+def _probe_public_space(space, auth, timeout=10.0):
+    """Check one free video site before using it: running state, API info, endpoint."""
+    name = str(space or "").strip()
+    if not name:
+        return False, "empty site name"
+    if "/" in name and not name.startswith("http"):
+        try:
+            meta_req = urllib.request.Request(
+                "https://huggingface.co/api/spaces/" + name,
+                headers={"User-Agent": USER_AGENT, **auth},
+            )
+            with urllib.request.urlopen(meta_req, timeout=min(8.0, timeout)) as r:
+                meta = json.loads(r.read().decode("utf-8", "replace"))
+            stage = str(((meta or {}).get("runtime") or {}).get("stage") or "").upper()
+            if stage and stage != "RUNNING":
+                return False, f"space is {stage.lower()}"
+        except Exception:
+            pass
+    host = _space_host(name)
+    req = urllib.request.Request(host + "/gradio_api/info", headers={"User-Agent": USER_AGENT, **auth})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            info = json.loads(r.read().decode("utf-8", "replace"))
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403) and not auth:
+            return False, f"HTTP {e.code} (needs a signed-in token)"
+        return False, f"HTTP {e.code}"
+    except (urllib.error.URLError, OSError, TimeoutError, ValueError) as e:
+        return False, f"offline: {str(e)[:80]}"
+    endpoint, _ep = _pick_space_endpoint(info or {})
+    if not endpoint:
+        return False, "no image-to-video endpoint"
+    return True, endpoint
+
+
+def check_public_sites(spaces, free_cfg=None, log=None, timeout=10.0, use_cache=True):
+    """Check each free video site first and return only the sites that are ready."""
+    names = []
+    for space in spaces or []:
+        name = str(space or "").strip()
+        if name and name not in names:
+            names.append(name)
+    if not names:
+        return []
+    check_hf_token(free_cfg, log)
+    auth = hf_auth(free_cfg, log)
+    results = {}
+    to_probe = []
+    for name in names:
+        row = _public_site_cached(name) if use_cache else None
+        if row is not None:
+            results[name] = (row["ok"], row["reason"])
+        else:
+            to_probe.append(name)
+    if to_probe:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(to_probe))) as pool:
+            futs = {pool.submit(_probe_public_space, name, auth, timeout): name for name in to_probe}
+            for fut in concurrent.futures.as_completed(futs):
+                name = futs[fut]
+                try:
+                    ok, reason = fut.result()
+                except Exception as e:
+                    ok, reason = False, str(e)[:100]
+                results[name] = (ok, reason)
+                if use_cache:
+                    _set_public_site_status(name, ok, reason)
+    working = [name for name in names if results.get(name, (False, ""))[0]]
+    bad = [f"{name}: {results[name][1]}" for name in names if not results.get(name, (False, ""))[0]]
+    if log:
+        if working:
+            msg = "Public video site check OK: " + ", ".join(working) + "."
+            if bad:
+                msg += " Not ready: " + "; ".join(bad) + "."
+            log(msg)
+        else:
+            log("Public video site check: no site is ready" + (" (" + "; ".join(bad) + ")" if bad else "") + ".")
+    return working
+
 
 def _space_host(space):
     s = str(space or "").strip().rstrip("/")
@@ -1119,8 +1301,8 @@ def _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth
     if not endpoint:
         raise channel.ChannelError("no image-to-video endpoint")
     upload_cmd = ["curl", "-sS", "--max-time", "40"]
-    if auth:
-        upload_cmd += ["-H", f"Authorization: Bearer {os.environ.get('HF_TOKEN', '').strip()}"]
+    if auth.get("Authorization"):
+        upload_cmd += ["-H", f"Authorization: {auth['Authorization']}"]
     upload_cmd += ["-F", f"files=@{image_path}", host + "/gradio_api/upload"]
     up = subprocess.run(upload_cmd, capture_output=True, text=True, timeout=60)
     try:
@@ -1191,10 +1373,9 @@ def _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth
 
 def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     """Animate one picture with free public Wan/other image-to-video demos.
-    No API key needed. Tries several public Hugging Face Spaces in order until
+    No API key needed. Tries checked public Hugging Face Spaces in order until
     one returns a clip. An optional free HF_TOKEN raises the free GPU quota."""
-    hf_token = os.environ.get("HF_TOKEN", "").strip()
-    auth = {"Authorization": f"Bearer {hf_token}"} if hf_token else {}
+    auth = hf_auth(free_cfg)
     spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
     if isinstance(spaces, str):
         spaces = [s.strip() for s in spaces.split(",") if s.strip()]
@@ -1204,18 +1385,27 @@ def public_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     total_timeout = float(free_cfg.get("public_video_timeout_seconds", 150) or 150)
     deadline = time.time() + total_timeout
     errors = []
+    tried = 0
     for space in spaces:
         if time.time() >= deadline:
             break
+        if _public_site_is_down(space):
+            errors.append(f"{space}: skipped (recent failure)")
+            continue
         host = _space_host(space)
+        tried += 1
         try:
             _animate_on_space(host, image_path, prompt, out_mp4, seconds, free_cfg, auth, deadline)
+            _set_public_site_status(space, True, "clip made")
             channel.log(f"Public video clip made by {space}")
             return
         except Exception as e:
             msg = str(e)[:110]
+            _set_public_site_status(space, False, msg)
             errors.append(f"{space}: {msg}")
             channel.log(f"Public video site {space} failed ({msg}); trying the next one.")
+    if not tried and errors:
+        raise channel.ChannelError("all public video sites are marked down: " + " | ".join(errors[:3]))
     raise channel.ChannelError("all public video sites failed: " + " | ".join(errors[:3]))
 
 
@@ -2498,11 +2688,20 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             # Try the free public video generators in parallel, spreading
             # scenes across the working spaces (not all on one site).
             if "public" in video_providers:
+                check_hf_token(free_cfg, channel.log)
                 spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
                 if isinstance(spaces, str):
                     spaces = [s.strip() for s in spaces.split(",") if s.strip()]
                 spaces = [s for s in spaces if s]
+                if bool(free_cfg.get("public_site_check", True)):
+                    spaces = check_public_sites(
+                        spaces, free_cfg, channel.log,
+                        timeout=float(free_cfg.get("public_site_probe_seconds", 10) or 10),
+                    )
                 clip_limit = n_scenes if not max_clips else min(n_scenes, max_clips)
+                if clip_limit > 0 and spaces:
+                    plan = "hook scene 1 only" if clip_limit == 1 else f"scenes 1-{clip_limit}"
+                    channel.log(f"Real video clip plan: {plan}.")
                 workers = max(1, min(4, int(free_cfg.get("animation_workers", 3) or 3)))
 
                 def _try_public_scene(i, shift):
@@ -2526,7 +2725,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
 
                 # Hook scene 1 goes first, alone, so no other scene can take its free site.
                 results = {}
-                if clip_limit > 0:
+                if spaces and clip_limit > 0:
                     results.update(_run_public_clip_jobs(
                         [0], spaces, 1,
                         free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
@@ -2536,6 +2735,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                             list(range(1, clip_limit)), spaces, workers,
                             free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
                         ))
+                elif clip_limit > 0:
+                    channel.log("Skipping public video clips: no checked free site is ready.")
                 for i, (clip, err) in sorted(results.items()):
                     if clip is not None:
                         clips[i] = clip

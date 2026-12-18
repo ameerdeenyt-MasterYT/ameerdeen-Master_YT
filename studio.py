@@ -266,6 +266,10 @@ def load_settings():
         "public_video_timeout_seconds": 240,
         "clip_retry_pause_seconds": 5,
         "animation_workers": 2,
+        "animation_max_scenes": 1,
+        "animation_max_failures": 2,
+        "public_site_check": True,
+        "public_site_probe_seconds": 10,
         "public_video_spaces": [
             "Upsampler/wan-2-2-14b-image-to-video",
             "linoyts/wan2-2-i2v-rCM",
@@ -1457,6 +1461,15 @@ def cmd_batch(dry_run=False, hours=None):
     if not acquire_lock():
         print("Another studio run is still working. Skipping this run.")
         return 0
+    if cfg.get("engine", "free") == "free" and bool(cfg["free"].get("public_video", True)):
+        cfg["free"].setdefault("public_video_spaces", list(free_engine.PUBLIC_VIDEO_SPACES))
+        free_engine.check_hf_token(cfg["free"], channel.log)
+        if bool(cfg["free"].get("public_site_check", True)):
+            free_engine.check_public_sites(
+                cfg["free"].get("public_video_spaces") or list(free_engine.PUBLIC_VIDEO_SPACES),
+                cfg["free"], channel.log,
+                timeout=float(cfg["free"].get("public_site_probe_seconds", 10) or 10),
+            )
     failed = False
     upload_blocked = False
     try:

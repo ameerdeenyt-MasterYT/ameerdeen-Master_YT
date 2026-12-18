@@ -131,7 +131,7 @@
     "public_video_timeout_seconds": 80,
     "clip_retry_pause_seconds": 5,
     "animation_max_failures": 2,
-    "animation_max_scenes": 4,
+    "animation_max_scenes": 1,
     "keyframe_motion": true,
     "pose_variants": 3,
     "use_agnes_image": true,
@@ -177,7 +177,9 @@
     "scene_tail_seconds": 0.3,
     "trim_voice_silence": true,
     "hook_caption": true,
-    "hook_caption_seconds": 2.0
+    "hook_caption_seconds": 2.0,
+    "public_site_check": true,
+    "public_site_probe_seconds": 10
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {
