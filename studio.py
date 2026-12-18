@@ -1165,6 +1165,31 @@ def pending_count():
     return len([p for p in channel.scan_queue() if p.name not in state["scheduled"]])
 
 
+def uploads_today():
+    """Count videos uploaded today in the channel timezone."""
+    try:
+        cfg = channel.load_config()
+        tz = channel.get_tz(cfg)
+        state = channel.load_state()
+    except channel.ChannelError:
+        return 0
+    today = datetime.now(tz).date()
+    count = 0
+    for entry in state.get("scheduled", {}).values():
+        raw = entry.get("uploaded_at")
+        if not raw:
+            continue
+        try:
+            when = datetime.fromisoformat(raw)
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=tz)
+            if when.astimezone(tz).date() == today:
+                count += 1
+        except ValueError:
+            continue
+    return count
+
+
 def online_check(timeout=8):
     """True when this computer can reach the internet."""
     try:
@@ -1446,6 +1471,7 @@ def cmd_batch(dry_run=False, hours=None):
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
+    daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
 
     def plan(plan_horizon):
         return planned_free_slots(cfg, ch_cfg, plan_horizon, max_videos)
@@ -1496,6 +1522,18 @@ def cmd_batch(dry_run=False, hours=None):
             upload_blocked = True
             failed = True
 
+        done_today = uploads_today()
+        slow_queue = upload_blocked or done_today >= daily_goal
+        if slow_queue:
+            max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
+            workers = max(1, min(2, int(cfg.get("queue_build_workers", 1) or 1)))
+            msg = (f"Upload limit reached or daily goal met ({done_today}/{daily_goal}). "
+                   f"Slow queue build: up to {max_videos} video(s) per run.")
+            print(msg)
+            channel.log(msg)
+        else:
+            workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
+
         if upload_blocked:
             waiting_cap = int(cfg.get("max_waiting_when_blocked", 2) or 0)
             waiting = pending_count()
@@ -1518,7 +1556,6 @@ def cmd_batch(dry_run=False, hours=None):
         for s in todo:
             name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             print(f"  {s.isoformat(timespec='seconds')}  {name}")
-        workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
         # Pick each topic once here, before workers start. This keeps two
         # videos in the same batch from choosing the same idea or title.
         jobs = []
@@ -1569,6 +1606,9 @@ def cmd_batch(dry_run=False, hours=None):
 
                 def fill_workers():
                     nonlocal stop_making
+                    if not slow_queue and upload_blocked:
+                        stop_making = True
+                        return
                     while not stop_making and next_job[0] < len(jobs) and len(active) < workers:
                         job = jobs[next_job[0]]
                         s, style_name, idea, source = job
@@ -1600,8 +1640,9 @@ def cmd_batch(dry_run=False, hours=None):
                             failed = True
                             fill_workers()
                             continue
-                        fill_workers()
                         _upload_one()
+                        if not stop_making and next_job[0] < len(jobs):
+                            fill_workers()
                     if not stop_making and next_job[0] < len(jobs):
                         fill_workers()
     finally:
