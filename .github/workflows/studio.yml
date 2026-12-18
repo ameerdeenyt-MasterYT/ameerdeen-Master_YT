@@ -98,6 +98,7 @@ jobs:
 
       - name: Make one PC video with Reel Maker
         continue-on-error: true
+        timeout-minutes: 10
         env:
           REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
           REEL_MAKER_NAME: Master_YT

@@ -408,7 +408,7 @@ def _auto_url(topic: str) -> str:
     return f"{SITE_URL}#/auto?{query}"
 
 
-def make_reel(topic: str, passcode: str, name: str = DEFAULT_NAME, timeout: int = 900) -> tuple[bytes, str, dict]:
+def make_reel(topic: str, passcode: str, name: str = DEFAULT_NAME, timeout: int = 480) -> tuple[bytes, str, dict]:
     """Run Reel Maker's automatic PC video mode and return (video bytes, ext, metadata)."""
     _check_site_url(SITE_URL)
     if not is_pc_topic(topic):
