@@ -1,0 +1,31 @@
+name: Reel Maker step test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Show Chrome
+        run: |
+          command -v google-chrome || command -v google-chrome-stable || command -v chromium || true
+          (google-chrome --version || google-chrome-stable --version || chromium --version || true)
+      - name: Test Reel Maker PC video
+        env:
+          REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
+          REEL_MAKER_NAME: Master_YT
+        run: |
+          python3 reel_maker.py once
+          echo "--- queue ---"
+          ls -lh queue
+          echo "--- metadata ---"
+          for f in queue/pc_reelmaker-*.json; do [ -e "$f" ] && head -40 "$f"; done
