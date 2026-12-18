@@ -527,6 +527,13 @@ def _clean_text(text: str, limit: int) -> str:
     return " ".join(str(text or "").replace("<", "").replace(">", "").split())[:limit].strip()
 
 
+def _clean_description(text: str, limit: int = 5000) -> str:
+    """Keep the description readable, with real line breaks and links intact."""
+    text = str(text or "").replace("<", "").replace(">", "").strip()
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text[:limit].strip()
+
+
 def save_to_queue(topic: str, video: bytes, ext: str, meta: dict) -> Path:
     QUEUE_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -538,7 +545,10 @@ def save_to_queue(topic: str, video: bytes, ext: str, meta: dict) -> Path:
     title = _clean_text(yt.get("title") or topic, 100)
     if not title:
         title = _clean_text(topic, 100)
-    description = _clean_text(yt.get("description") or "", 5000)
+    description = _clean_description(yt.get("description") or "")
+    cta = "Follow for more simple PC tips and fixes."
+    if cta.lower() not in description.lower():
+        description = (cta + ("\n\n" + description if description else ""))[:5000].strip()
     tags = [str(t).strip() for t in (yt.get("tags") or []) if str(t).strip()]
     if not tags:
         tags = ["PC", "Windows PC", "PC tips", "computer tips", "tech"]
