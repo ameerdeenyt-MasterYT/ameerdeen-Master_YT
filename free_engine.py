@@ -990,7 +990,6 @@ PUBLIC_VIDEO_SPACES = (
     "prashant-AI-ML/Wan-2.2-pro-Superb",
     "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
     "zai-org/CogVideoX-5B-Space",
-    "OpenKing/wan2-video-generation",
     "mediasynthesismuseum/stable-video-diffusion",
 )
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
