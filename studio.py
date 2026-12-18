@@ -1287,6 +1287,109 @@ def capture_daily_analytics(force=False):
     return snapshot
 
 
+def tuned_slot_styles(cfg):
+    """When latest 100 views are low, use more of the best style and a
+    slightly longer hook caption for the next videos. All styles stay in use."""
+    slot_styles = dict(cfg.get("slot_styles") or {})
+    if not slot_styles:
+        return slot_styles
+    snapshots = [
+        s for s in channel.load_analytics_history().get("snapshots", [])
+        if isinstance(s, dict)
+    ]
+    if not snapshots:
+        return slot_styles
+    latest = snapshots[-1]
+    prev = snapshots[-2] if len(snapshots) > 1 else None
+    try:
+        avg = float(latest.get("latest_100_avg_views") or 0)
+    except (TypeError, ValueError):
+        avg = 0.0
+    prev_avg = None
+    if prev:
+        try:
+            prev_avg = float(prev.get("latest_100_avg_views") or 0)
+        except (TypeError, ValueError):
+            prev_avg = None
+    try:
+        target = float(cfg.get("views_target_avg", 30) or 30)
+    except (TypeError, ValueError):
+        target = 30.0
+    low = avg < target or (prev_avg is not None and avg < prev_avg)
+    if not low:
+        return slot_styles
+    free_cfg = cfg.get("free")
+    if isinstance(free_cfg, dict) and bool(free_cfg.get("hook_caption", True)):
+        try:
+            secs = float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0)
+        except (TypeError, ValueError):
+            secs = 2.0
+        if secs < 2.5:
+            free_cfg["hook_caption_seconds"] = 2.5
+            channel.log("Analytics tuning: hook caption extended to 2.5 seconds for the next videos.")
+    by_style = latest.get("latest_100_by_style")
+    if not isinstance(by_style, dict) or not by_style:
+        return slot_styles
+    counts = {}
+    for style_name in slot_styles.values():
+        counts[style_name] = counts.get(style_name, 0) + 1
+    min_n = max(1, int(cfg.get("analytics_min_style_videos", 4) or 4))
+    best = ""
+    best_avg = -1.0
+    for style_name, stats in by_style.items():
+        if style_name not in counts or not isinstance(stats, dict):
+            continue
+        try:
+            n = int(stats.get("count") or 0)
+            value = float(stats.get("avg_views") or 0)
+        except (TypeError, ValueError):
+            continue
+        if n < min_n:
+            continue
+        if value > best_avg:
+            best_avg = value
+            best = style_name
+    if not best:
+        return slot_styles
+    total = len(slot_styles)
+    floor = max(5, int(total * 0.15))
+    new_counts = dict(counts)
+    desired = min(int(total * 0.5), new_counts.get(best, 0) + max(5, int(total * 0.1)))
+    while new_counts.get(best, 0) < desired:
+        pool = [s for s in counts if s != best and new_counts.get(s, 0) > floor]
+        if not pool:
+            break
+
+        def other_score(name):
+            stats = by_style.get(name) if isinstance(by_style.get(name), dict) else {}
+            try:
+                value = float(stats.get("avg_views") or 0)
+            except (TypeError, ValueError):
+                value = 0.0
+            return (value, new_counts.get(name, 0))
+
+        victim = min(pool, key=other_score)
+        new_counts[victim] -= 1
+        new_counts[best] += 1
+    if new_counts == counts:
+        return slot_styles
+    styles = list(new_counts)
+    placed = {s: 0 for s in styles}
+    new_map = {}
+    for i, t in enumerate(sorted(slot_styles)):
+        pick = max(
+            styles,
+            key=lambda s: ((i + 1) * new_counts[s] / total - placed[s], new_counts[s]),
+        )
+        placed[pick] += 1
+        new_map[t] = pick
+    channel.log(
+        f"Analytics tuning: latest 100 avg views {avg:.1f}. "
+        f"Next style mix {new_counts} (best: {best})."
+    )
+    return new_map
+
+
 def online_check(timeout=8):
     """True when this computer can reach the internet."""
     try:
@@ -1563,8 +1666,13 @@ def cmd_batch(dry_run=False, hours=None):
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
         return 0
-    slot_styles = cfg.get("slot_styles") or {}
     ch_cfg = channel.load_config()
+    try:
+        slot_styles = tuned_slot_styles(cfg)
+    except Exception as e:
+        slot_styles = cfg.get("slot_styles") or {}
+        channel.log(f"Analytics tuning skipped: {e}")
+    cfg["slot_styles"] = slot_styles
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000

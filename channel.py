@@ -792,6 +792,21 @@ def fetch_youtube_analytics(token=None):
         if not page_token:
             break
 
+    style_by_video = {}
+    try:
+        for fname, entry in load_state().get("scheduled", {}).items():
+            if not isinstance(entry, dict):
+                continue
+            vid = str(entry.get("video_id") or "")
+            if not vid:
+                continue
+            for style_name in ("roblox_in_this_town", "soccer", "trending"):
+                if str(fname).startswith(style_name):
+                    style_by_video[vid] = style_name
+                    break
+    except ChannelError:
+        pass
+
     videos = []
     for start in range(0, len(upload_ids), 50):
         batch = upload_ids[start:start + 50]
@@ -813,10 +828,19 @@ def fetch_youtube_analytics(token=None):
                 "comments": int(st.get("commentCount") or 0),
                 "privacy": privacy,
                 "scheduled": privacy != "public",
+                "style": style_by_video.get(vid, "other"),
             })
 
     latest = videos[:100]
     latest_views = sum(v["views"] for v in latest)
+    by_style = {}
+    for v in latest:
+        name = str(v.get("style") or "other")
+        bucket = by_style.setdefault(name, {"count": 0, "views": 0, "avg_views": 0.0})
+        bucket["count"] += 1
+        bucket["views"] += v["views"]
+    for bucket in by_style.values():
+        bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
     now_utc = datetime.now(timezone.utc)
     try:
         tz = get_tz(load_config())
@@ -837,6 +861,7 @@ def fetch_youtube_analytics(token=None):
         "latest_100_avg_views": round(latest_views / len(latest), 1) if latest else 0.0,
         "latest_100_public": sum(1 for v in latest if v["privacy"] == "public"),
         "latest_100_scheduled": sum(1 for v in latest if v["scheduled"]),
+        "latest_100_by_style": by_style,
     }
 
 
