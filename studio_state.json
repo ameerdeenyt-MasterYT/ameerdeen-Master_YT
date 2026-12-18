@@ -10,7 +10,9 @@
       "everybody is bald except me",
       "everybody is tiny except me",
       "everybody is invisible except me",
-      "everybody is green except me"
+      "everybody is green except me",
+      "every door on my street opens into the same room",
+      "the streetlights go out when you say your own name"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -24,7 +26,10 @@
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Real Madrid beat Osasuna 5-0 in La Liga",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
-      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga"
+      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "Aston Villa beat Coventry 6-0 in the Premier League",
+      "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
+      "Rennes beat Monaco 4-2 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -42,7 +47,8 @@
       "No Trump Official Has Faced the Grilling Lutnick Is About to Get",
       "UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy",
       "EXCLUSIVE: Google to pay $1 billion, let schools opt out of AI mode in FTC settlement",
-      "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H"
+      "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
+      "Jimmy Kimmel renews contract with ABC, months after Trump demanded his firing"
     ]
   },
   "generated": [
@@ -349,6 +355,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-17T20:34:56+00:00"
+    },
+    {
+      "file": "soccer-20261217-225523.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa beat Coventry 6-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T23:17:44+00:00"
+    },
+    {
+      "file": "trending-20261217-231746.mp4",
+      "style": "trending",
+      "idea": "Jimmy Kimmel renews contract with ABC, months after Trump demanded his firing",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-17T23:41:57+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261217-234158.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every door on my street opens into the same room",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T00:03:56+00:00"
+    },
+    {
+      "file": "soccer-20261218-000401.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T00:30:34+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261218-003155.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the streetlights go out when you say your own name",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T00:51:19+00:00"
+    },
+    {
+      "file": "soccer-20261218-005251.mp4",
+      "style": "soccer",
+      "idea": "Rennes beat Monaco 4-2 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-18T01:14:33+00:00"
     }
   ],
   "used_custom": {
