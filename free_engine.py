@@ -2075,6 +2075,50 @@ def pick_narrator(style, free_cfg, variant=0):
     return voice, edge_rate, edge_pitch
 
 
+def _thumbnail_text(hook):
+    """Short, ASCII-only hook text for the video thumbnail."""
+    import textwrap
+    text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
+    text = " ".join(text.split())
+    words = text.split()[:16]
+    text = " ".join(words).strip(" .,!?:;-")
+    if not text:
+        return []
+    return textwrap.wrap(text, width=24)[:3]
+
+
+def make_thumbnail(ffmpeg, image_path, hook, out_path):
+    """Make a bright 1280x720 thumbnail from the first scene image with the hook text."""
+    out_path = Path(out_path)
+    vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+          "eq=contrast=1.08:saturation=1.14")
+    font = caption_font()
+    lines = _thumbnail_text(hook)
+    tf = None
+    if font and lines:
+        tf = out_path.with_name(out_path.name + ".txt")
+        tf.write_text("\n".join(lines), encoding="utf-8")
+        safe_font = font.replace("\\", "/").replace(":", "\\:")
+        safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
+        vf += (
+            f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+            "fontsize=50:fontcolor=white:borderw=5:bordercolor=black@0.95:"
+            "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
+            "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
+        )
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
+           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
+    try:
+        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+        return proc.returncode == 0 and out_path.exists() and out_path.stat().st_size > 1000
+    finally:
+        if tf is not None:
+            try:
+                tf.unlink()
+            except OSError:
+                pass
+
+
 def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story_variant=0):
     """Make one free video and save it to dest_path. Returns info about it.
 
@@ -2489,8 +2533,18 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
         shutil.move(str(out), str(dest_path))
+        thumb_name = ""
+        try:
+            thumb_path = Path(str(dest_path) + ".jpg")
+            if make_thumbnail(ffmpeg, images[0], lines[0] if lines else idea, thumb_path):
+                thumb_name = thumb_path.name
+                channel.log(f"Made thumbnail {thumb_name}")
+            else:
+                channel.log("Thumbnail skipped (image step failed); YouTube will pick a frame.")
+        except Exception as e:
+            channel.log(f"Thumbnail skipped ({e}); YouTube will pick a frame.")
         return {"scenes": n_scenes, "duration": round(total, 1), "animated": animated,
                 "moving_scenes": moved_count, "strong_moving_scenes": strong_moving,
-                "coded_scenes": coded_scenes}
+                "coded_scenes": coded_scenes, "thumbnail": thumb_name}
     finally:
         shutil.rmtree(work, ignore_errors=True)

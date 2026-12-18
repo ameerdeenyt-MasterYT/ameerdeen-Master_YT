@@ -1071,6 +1071,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     }
     if research:
         meta["research"] = research
+    if engine == "free" and info.get("thumbnail"):
+        meta["thumbnail"] = info["thumbnail"]
     if cfg.get("playlist_id"):
         meta["playlist_id"] = cfg["playlist_id"]
     dest.with_name(dest.name + ".json").write_text(
