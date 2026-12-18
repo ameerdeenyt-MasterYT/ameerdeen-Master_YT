@@ -1,15 +1,51 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+'Dune 3': Denis Villeneuve on Robert Pattinson's Bond, AI, and More
+Texas judge issues TRO allowing Texas Tech QB Thomas Castellanos to play
+ChatGPT for Apple Watch lets you call or message your Dot
+A day of Republican defiance exposes the limits of Trump's power
+UK PM Burnham wants consensus on new Senate after rare intervention by King
+Trump’s 11th-hour veto gives his biggest Republican foe the last laugh
+Elizabeth Holmes Vows “Now You Can See Everything” In Latest Bid To Repeal Fraud Conviction
+The Star of Bethlehem may not have been a real star
 Justin Timberlake Reveals What He Told Britney Spears Before Her Abortion
-Texas Tech QB Thomas Castellanos eligible for College Football Playoff after judge grants order - The Athletic
+MLS Cup: Clint Dempsey hopes Revolution can shed 'Buffalo Bills' label vs. Whitecaps
+New Galaxy S27 Ultra leak reveals 4.56 mm camera bump that covers 91% of the phone’s width
+Defiant Lutnick deflects blame for Nvidia chip scandal at fiery Senate hearing
+With Wary Eye on China, Japan Increases Military Spending to Record $410 Billion
+Trump’s immigration crackdown is already reshaping America’s demography
+NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries
+NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi
+'Avengers: Doomsday' Conquers All-Time Preview Record With $72M+; 'Dune 3' At $19M+
+MVP leader Brock Purdy, 49ers deliver jolt to Chargers
 Android 18 Beta 2 prepares new Pixel HiLight functionality, tools for forgotten PINs, and more
+Richard Glossip sentenced in Oklahoma to time served and probation in 1997 motel killing
+Britain’s leader lays out plan to abolish the House of Lords, sparking rare intervention by King Charles
+4 key takeaways from Howard Lutnick’s testimony about Nvidia, AI and China
+US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap
+Breaking: Physicists Achieve Record-Breaking Superconductivity at Temperatures Close to Freezing
+Horoscope for Friday, December 18, 2026
+NBA expansion: Explaining new draft, roster-building proposals as votes on Las Vegas, Seattle franchises near
+iPhone 18e Could Get 6.3-Inch Display and Dynamic Island
+US sees more departures than arrivals amid immigration crackdown
+Iran Is Blaming Israeli Strikes For Its Worsening Gas Crisis. But Its Gas Exports To Turkey Have Jumped 25%.
+Plane at center of international search for New Hampshire man found in Quebec
+Google coughs up $1B payout after switching Gemini on for kids
+Science in 2027: the discoveries to watch for in the coming year
+Joy Behar, 84, makes decision on future at The View after prolonged absence
+Panthers to face one of biggest challenges yet: Joe Burrow, Bengals
+YouTube Adds More Premium Perks, Including a Video Queue for TV Apps
+Iran reportedly hits at least 8 oil tankers across Mideast within 24 hours
+Arkansas Supreme Court suspends chief justice amid fallout from tampered bar exam scandal
+Stocks mixed as AI concerns persist; ECB, BoJ lift euro, yen
+Last supermoon of 2026 will be the closest full moon since 2018
+‘Avengers: Doomsday’ Rotten Tomatoes Audience Score Comes In Much Higher Than Critics’ Score
+Texas Tech QB Thomas Castellanos eligible for College Football Playoff after judge grants order - The Athletic
 Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick
 UK PM Burnham sets out plan to replace House of Lords with an elected Senate
-Trump’s 11th-hour veto gives his biggest Republican foe the last laugh
 Box Office: 'Doomsday' Hits Record $72M+ Previews; 'Dune 3' at $19M+
 Cooper Flagg posts first career triple-double at age 19, but Mavericks fall to Sixers in Jaylen Brown's return
 Google Finance lands on iPhone with a dedicated iOS app
-Defiant Lutnick deflects blame for Nvidia chip scandal at fiery Senate hearing
 EU adopts new Russia sanctions package targeting athletes and crypto
 Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing
 Jimmy Kimmel thanks Trump for ABC contract renewal: ‘Without you, I’d be at home’
@@ -17,7 +53,6 @@ Rory McIlroy, somehow, using a putter, nearly holes out from 150 yards in one of
 Honor Magic9 Pro Max Review: A Powerful Flagship Phone That Looks A Little Too Familiar
 Oklahoma’s Richard Glossip won’t return to prison over the killing that put him close to execution
 UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy
-Trump’s immigration crackdown is already reshaping America’s demography
 Heidi Klum’s former nanny shades Nicky Hilton over LobsterGate, says model was ‘incredibly generous’
 Niners-Chargers on 'Thursday Night Football': What We Learned from San Francisco's 31-21 win over Los Angeles
 Sega’s Massive Like a Dragon Spinoff Is Officially Playable Now Ahead of 2027 Release
@@ -27,11 +62,9 @@ Rotten 'Avengers: Doomsday' Reviews Lash Disney Stock; Skydance Jumps
 Week 15 NFL straight up, against the spread, and survivor pool picks
 Capcom Updates Mega Man: Dual Override Switch 2 Box Art With Game-Key Card Notice
 Kremlin Polls Russians on Attitude to Nuclear Weapons Use
-Plane at center of international search for New Hampshire man found in Quebec
 ‘Survivor’ Season 51 Finale Crowns First Open Era Winner After Historic Fire-Making Showdown
 Seahawks to get one starter back, lose another for Eagles game
 Wordle today: The answer and hints for December 17, 2026
-Iran Is Blaming Israeli Strikes For Its Worsening Gas Crisis. But Its Gas Exports To Turkey Have Jumped 25%.
 Senate scrambles to save NDAA after House strikes out
 Robert Pattinson and Matt Reeves to Produce Remake of ‘The Hidden’ at New Line
 Tennessee football announces uniform combination for Iowa in CFP game
