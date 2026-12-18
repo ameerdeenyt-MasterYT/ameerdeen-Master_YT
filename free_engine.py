@@ -1576,16 +1576,25 @@ def edge_voice(text, out_wav, voice, rate_str, pitch_str, ffmpeg):
         comm = edge_tts.Communicate(text, voice, rate=rate_str, pitch=pitch_str)
         await comm.save(str(mp3))
 
-    try:
-        asyncio.run(run())
-    except Exception as e:
+    last_error = None
+    for attempt in range(3):
+        try:
+            asyncio.run(run())
+            if mp3.exists() and mp3.stat().st_size >= 500:
+                break
+            last_error = "edge-tts returned an empty file"
+        except Exception as e:
+            last_error = f"edge-tts failed: {e}"
         try:
             mp3.unlink()
         except OSError:
             pass
-        raise channel.ChannelError(f"edge-tts failed: {e}")
+        if attempt < 2:
+            time.sleep(1.5 * (attempt + 1))
+    else:
+        raise channel.ChannelError(str(last_error))
     if not mp3.exists() or mp3.stat().st_size < 500:
-        raise channel.ChannelError("edge-tts returned an empty file")
+        raise channel.ChannelError(str(last_error))
     proc = subprocess.run(
         [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp3),
          "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav)],
@@ -1597,6 +1606,38 @@ def edge_voice(text, out_wav, voice, rate_str, pitch_str, ffmpeg):
         pass
     if proc.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 100:
         raise channel.ChannelError(f"edge-tts audio convert failed: {(proc.stderr or '')[:200]}")
+
+
+def gtts_voice(text, out_wav, ffmpeg):
+    """Backup free online voice for Linux cloud runs when edge-tts is busy."""
+    if str(VENDOR_DIR) not in sys.path:
+        sys.path.insert(0, str(VENDOR_DIR))
+    try:
+        from gtts import gTTS
+    except ImportError:
+        raise channel.ChannelError("gTTS is not installed in .vendor")
+    mp3 = Path(str(out_wav) + ".gtts.mp3")
+    try:
+        gTTS(text=text, lang="en", slow=False).save(str(mp3))
+    except Exception as e:
+        try:
+            mp3.unlink()
+        except OSError:
+            pass
+        raise channel.ChannelError(f"gTTS failed: {e}")
+    if not mp3.exists() or mp3.stat().st_size < 500:
+        raise channel.ChannelError("gTTS returned an empty file")
+    proc = subprocess.run(
+        [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(mp3),
+         "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(out_wav)],
+        capture_output=True, text=True,
+    )
+    try:
+        mp3.unlink()
+    except OSError:
+        pass
+    if proc.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 100:
+        raise channel.ChannelError(f"gTTS audio convert failed: {(proc.stderr or '')[:200]}")
 
 
 def make_music_bed(duration, out_wav, mood="classical", sample_rate=44100, variant=0):
@@ -2499,7 +2540,18 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 except channel.ChannelError as e:
                     if not allow_fallback:
                         raise
-                    channel.log(f"Online voice failed ({e}); using the Mac voice.")
+                    channel.log(f"Online voice failed ({e}); trying backup free voice.")
+                    try:
+                        gtts_voice(text, part, ffmpeg)
+                        return
+                    except channel.ChannelError as ge:
+                        channel.log(f"Backup online voice failed ({ge}); using the Mac voice.")
+            elif allow_fallback:
+                try:
+                    gtts_voice(text, part, ffmpeg)
+                    return
+                except channel.ChannelError:
+                    pass
             make_voice(free_cfg.get("voice_fallback", "Daniel"), rate, text, part)
 
         if len(lines) == n_scenes:
