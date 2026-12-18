@@ -279,6 +279,9 @@ def load_settings():
         "trim_voice_silence": True,
         "hook_caption": True,
         "hook_caption_seconds": 2.0,
+        "thumbnail_quality": False,
+        "require_all_scenes_motion": False,
+        "min_real_video_clips": 0,
         "public_video": True,
         "public_video_timeout_seconds": 240,
         "clip_retry_pause_seconds": 5,
@@ -1150,6 +1153,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     idea_override/source_override: topic already picked by the batch planner,
     so parallel videos never repeat the same topic.
     """
+    apply_low_views_quality_tuning(cfg)
     name = style_name or cfg["style"]
     style = style_for(cfg, name)
     if idea_override is not None:
@@ -1244,6 +1248,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
         "motion_version": 2,
+        "quality_mode": bool(cfg.get("quality_mode") or cfg.get("free", {}).get("quality_mode")),
     }
     if research:
         meta["research"] = research
@@ -1328,9 +1333,86 @@ def capture_daily_analytics(force=False):
     return snapshot
 
 
+def apply_low_views_quality_tuning(cfg):
+    """When latest 100 views are low or lower than the day before, make the
+    next videos higher quality: real scene motion, stronger thumbnails and
+    longer, larger hooks. This runs automatically on every generation."""
+    if cfg.get("_quality_tuning_checked"):
+        return bool(cfg.get("quality_mode"))
+    cfg["_quality_tuning_checked"] = True
+    free_cfg = cfg.get("free")
+    if not isinstance(free_cfg, dict):
+        return False
+    snapshots = [
+        s for s in channel.load_analytics_history().get("snapshots", [])
+        if isinstance(s, dict)
+    ]
+    if not snapshots:
+        return False
+    latest = snapshots[-1]
+    try:
+        avg = float(latest.get("latest_100_avg_views") or 0)
+    except (TypeError, ValueError):
+        avg = 0.0
+    prev_avg = None
+    latest_date = str(latest.get("date") or "")[:10]
+    try:
+        latest_day = datetime.strptime(latest_date, "%Y-%m-%d").date()
+        want_day = latest_day - timedelta(days=1)
+        for snap in reversed(snapshots[:-1]):
+            if str(snap.get("date") or "")[:10] == want_day.isoformat():
+                try:
+                    prev_avg = float(snap.get("latest_100_avg_views") or 0)
+                except (TypeError, ValueError):
+                    prev_avg = None
+                break
+    except ValueError:
+        prev_avg = None
+    try:
+        target = float(cfg.get("views_target_avg", 30) or 30)
+    except (TypeError, ValueError):
+        target = 30.0
+    low = avg < target
+    dropped = prev_avg is not None and avg < prev_avg
+    if not (low or dropped):
+        return False
+
+    def _int(key, default):
+        try:
+            return int(free_cfg.get(key, default) or default)
+        except (TypeError, ValueError):
+            return default
+
+    cfg["quality_mode"] = True
+    free_cfg["quality_mode"] = True
+    free_cfg["motion_quality"] = True
+    free_cfg["require_all_scenes_motion"] = True
+    free_cfg["thumbnail_quality"] = True
+    free_cfg["hook_caption"] = True
+    # 12 covers every scene in every built-in story, so all scenes try real video.
+    free_cfg["animation_max_scenes"] = max(12, _int("animation_max_scenes", 0))
+    free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
+    free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
+    free_cfg["pose_variants"] = max(5, _int("pose_variants", 3))
+    free_cfg["min_real_video_clips"] = max(1, _int("min_real_video_clips", 0))
+    try:
+        hook_secs = float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0)
+    except (TypeError, ValueError):
+        hook_secs = 2.0
+    free_cfg["hook_caption_seconds"] = max(3.0, hook_secs)
+    channel.log(
+        f"Analytics quality boost: latest 100 avg views {avg:.1f} "
+        f"(target {target:.0f}, previous day "
+        f"{prev_avg if prev_avg is not None else 'none'}). "
+        "Next videos require real motion, a stronger thumbnail and a longer hook."
+    )
+    return True
+
+
 def tuned_slot_styles(cfg):
     """When latest 100 views are low, use more of the best style and a
     slightly longer hook caption for the next videos. All styles stay in use."""
+    apply_low_views_quality_tuning(cfg)
     slot_styles = dict(cfg.get("slot_styles") or {})
     if not slot_styles:
         return slot_styles
@@ -1575,6 +1657,7 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
 
 def cmd_preview():
     cfg = load_settings()
+    apply_low_views_quality_tuning(cfg)
     slot_styles = cfg.get("slot_styles") or {}
     name = cfg["style"]
     next_slot_str = ""
