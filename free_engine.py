@@ -672,15 +672,25 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
-        ["curl", "-sS", "--max-time", "90", "-F", "reqtype=fileupload",
+        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload",
          "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
-        ["curl", "-sS", "--max-time", "90", "-F", f"file=@{path}", "https://0x0.st"],
+        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload", "-F", "time=1h",
+         "-F", f"fileToUpload=@{path}", "https://litterbox.catbox.moe/resources/internals/api.php"],
+        ["curl", "-sS", "--max-time", "40", "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
     ):
         try:
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)
         except (OSError, subprocess.SubprocessError):
             continue
         out = (proc.stdout or "").strip()
+        if "tmpfiles.org" in cmd[-1]:
+            try:
+                url = json.loads(out)["data"]["url"].replace("tmpfiles.org/", "tmpfiles.org/dl/")
+                if url.startswith("http"):
+                    return url
+            except Exception:
+                pass
+            continue
         if out.startswith("http://") or out.startswith("https://"):
             return out.splitlines()[0].strip()
     return ""
@@ -986,11 +996,6 @@ PUBLIC_VIDEO_SPACES = (
     WAN_PUBLIC_SPACE,
     "Upsampler/wan-2-2-14b-image-to-video",
     "linoyts/wan2-2-i2v-rCM",
-    "Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
-    "prashant-AI-ML/Wan-2.2-pro-Superb",
-    "AST-1320/Wan2.2-14B-Image-to-Video-Lightning",
-    "zai-org/CogVideoX-5B-Space",
-    "mediasynthesismuseum/stable-video-diffusion",
 )
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
@@ -2372,11 +2377,56 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         agnes_video_busy = False
         if bool(free_cfg.get("animate", True)) and video_providers:
             channel.log("Video websites for this video: " + " + ".join(video_providers))
+            # Try the free public video generators in parallel, spreading
+            # scenes across the working spaces (not all on one site).
+            if "public" in video_providers:
+                spaces = free_cfg.get("public_video_spaces") or list(PUBLIC_VIDEO_SPACES)
+                if isinstance(spaces, str):
+                    spaces = [s.strip() for s in spaces.split(",") if s.strip()]
+                spaces = [s for s in spaces if s]
+                clip_limit = n_scenes if not max_clips else min(n_scenes, max_clips)
+                workers = max(1, min(4, int(free_cfg.get("animation_workers", 3) or 3)))
+
+                def _one_public_scene(i):
+                    need = durations[i] if i < len(durations) else 8.0
+                    secs = max(4, min(12, int(math.ceil(need))))
+                    clip = work / f"clip{i + 1}.mp4"
+                    action = moves[i] if i < len(moves) else ""
+                    prompt = motion_prompt(descriptions[i], human=human, action=action)
+                    local_cfg = dict(free_cfg)
+                    if spaces:
+                        shift = i % len(spaces)
+                        local_cfg["public_video_spaces"] = spaces[shift:] + spaces[:shift]
+                    local_cfg["public_video_url"] = ""
+                    try:
+                        channel.log(f"Animating scene {i + 1}/{n_scenes} with free public image-to-video...")
+                        public_animate(images[i], prompt, clip, secs, local_cfg)
+                        return i, clip, ""
+                    except channel.ChannelError as e:
+                        return i, None, str(e)
+
+                if clip_limit > 0:
+                    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                        futs = [pool.submit(_one_public_scene, i) for i in range(clip_limit)]
+                        for fut in concurrent.futures.as_completed(futs):
+                            i, clip, err = fut.result()
+                            if clip is not None:
+                                clips[i] = clip
+                                animated += 1
+                                channel.log(f"Scene {i + 1}/{n_scenes} got a public video clip.")
+                            else:
+                                channel.log(f"Public video failed for scene {i + 1} ({err[:120]}).")
+
+            # Other free providers (Magic Hour free credits, Agnes free video)
+            # only for scenes that did not get a public clip yet.
+            fallback_providers = [p for p in video_providers if p != "public"]
             for i in range(n_scenes):
+                if clips[i] is not None:
+                    continue
                 if max_clips and animated >= max_clips:
                     break
-                if max_fail and fail_streak >= max_fail:
-                    channel.log("Video service is not free right now; using still movement for the rest of this video.")
+                if fallback_providers and max_fail and fail_streak >= max_fail:
+                    channel.log("Free video services are busy; using moving poses for the rest of this video.")
                     break
                 need = durations[i] if i < len(durations) else 8.0
                 secs = max(4, min(12, int(math.ceil(need))))
@@ -2384,16 +2434,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 action = moves[i] if i < len(moves) else ""
                 prompt = motion_prompt(descriptions[i], human=human, action=action)
                 done = False
-                for provider in video_providers:
+                for provider in fallback_providers:
                     if done:
                         break
                     if provider == "agnes" and agnes_video_busy:
                         continue
                     try:
                         channel.log(f"Animating scene {i + 1}/{n_scenes} with {provider_labels[provider]}...")
-                        if provider == "public":
-                            public_animate(images[i], prompt, clip, secs, free_cfg)
-                        elif provider == "zhipu":
+                        if provider == "zhipu":
                             zhipu_animate(images[i], prompt, clip, secs, free_cfg)
                         elif provider == "magichour":
                             magichour_animate(images[i], prompt, clip, secs, free_cfg)
@@ -2405,7 +2453,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         channel.log(f"{provider_labels[provider]} failed for scene {i + 1} ({msg}).")
                         if provider == "agnes" and ("queue_full" in msg or "busy" in msg.lower()):
                             agnes_video_busy = True
-                            channel.log("Agnes video queue is full; using public clips and moving poses for the rest of this video.")
+                            channel.log("Agnes video queue is full; skipping it for the rest of this video.")
                     if done:
                         break
                 if done:
@@ -2414,7 +2462,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     fail_streak = 0
                     channel.log(f"Scene {i + 1}/{n_scenes} animated.")
                 else:
-                    fail_streak += 1
+                    if fallback_providers:
+                        fail_streak += 1
                     channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
 
         # Moving characters for scenes that did not get a real video clip:
