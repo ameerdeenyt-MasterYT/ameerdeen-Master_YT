@@ -768,15 +768,25 @@ def write_analytics_monthly_summary(data=None):
     data = data if isinstance(data, dict) else load_analytics_history()
     snaps = [s for s in data.get("snapshots", []) if isinstance(s, dict)]
     by_month = {}
+    by_date = {}
     for snap in snaps:
         date = str(snap.get("date") or "")[:10]
         if len(date) < 7:
             continue
         by_month.setdefault(date[:7], []).append((date, snap))
+        by_date[date] = snap
+    daily_change = {}
+    prev_views = None
+    for date in sorted(by_date):
+        views = int(by_date[date].get("latest_100_views") or 0)
+        daily_change[date] = None if prev_views is None else views - prev_views
+        prev_views = views
     lines = [
         "# Monthly Analytics Summary",
         "",
         "Daily views of the latest 100 videos.",
+        "",
+        "Daily Change is the latest-100 views minus the day before.",
         "",
     ]
     if not by_month:
@@ -785,10 +795,17 @@ def write_analytics_monthly_summary(data=None):
         for month in sorted(by_month, reverse=True):
             lines.append(f"## {month}")
             lines.append("")
-            lines.append("| Date | Latest 100 Views | Average Views | Public | Scheduled |")
-            lines.append("| --- | ---: | ---: | ---: | ---: |")
+            lines.append("| Date | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |")
+            lines.append("| --- | ---: | ---: | ---: | ---: | ---: |")
             for date, snap in sorted(by_month[month], key=lambda item: item[0]):
                 views = int(snap.get("latest_100_views") or 0)
+                change = daily_change.get(date)
+                if change is None:
+                    change_text = "—"
+                elif change > 0:
+                    change_text = f"+{change}"
+                else:
+                    change_text = str(change)
                 try:
                     avg = float(snap.get("latest_100_avg_views") or 0)
                 except (TypeError, ValueError):
@@ -796,7 +813,7 @@ def write_analytics_monthly_summary(data=None):
                 public = int(snap.get("latest_100_public") or 0)
                 scheduled = int(snap.get("latest_100_scheduled") or 0)
                 lines.append(
-                    f"| {date} | {views} | {avg:.1f} | {public} | {scheduled} |"
+                    f"| {date} | {views} | {change_text} | {avg:.1f} | {public} | {scheduled} |"
                 )
             lines.append("")
     text = "\n".join(lines).rstrip() + "\n"
