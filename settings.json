@@ -108,6 +108,7 @@
   "auto_window_hours": 5,
   "batch_horizon_hours": 26,
   "batch_max_videos": 10,
+  "batch_workers": 2,
   "max_waiting_when_blocked": 100,
   "repo_size_limit_mb": 5000,
   "made_for_kids": false,
@@ -117,7 +118,7 @@
     "voice": "Daniel",
     "voice_fallback": "Daniel",
     "rate": 155,
-    "scene_pause_seconds": 0.45,
+    "scene_pause_seconds": 0.08,
     "use_ai_script": true,
     "image_gap_seconds": 46,
     "image_width": 1024,
@@ -166,13 +167,17 @@
     "music_volume": 0.16,
     "music_twist_volume": 0.24,
     "public_video_spaces": [
-      "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space",
       "Upsampler/wan-2-2-14b-image-to-video",
-      "linoyts/wan2-2-i2v-rCM"
+      "linoyts/wan2-2-i2v-rCM",
+      "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
     ],
     "coded_motion": true,
     "pose_workers": 4,
-    "animation_workers": 2
+    "animation_workers": 2,
+    "scene_tail_seconds": 0.3,
+    "trim_voice_silence": true,
+    "hook_caption": true,
+    "hook_caption_seconds": 2.0
   },
   "model": "alibaba/wan-3.0/text-to-video",
   "model_options": {

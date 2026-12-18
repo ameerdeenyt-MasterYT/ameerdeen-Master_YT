@@ -13,6 +13,7 @@ Uses only the Python standard library.
 """
 
 import argparse
+import fcntl
 import http.client
 import http.server
 import json
@@ -24,7 +25,9 @@ import secrets
 import ssl
 import subprocess
 import sys
+import threading
 import time
+from contextlib import contextmanager
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,7 +42,10 @@ CLIENT_SECRET_PATH = ROOT / "client_secret.json"
 TOKEN_PATH = ROOT / "token.json"
 STATE_PATH = ROOT / "state.json"
 LOG_PATH = ROOT / "upload_log.txt"
+UPLOAD_LOCK_PATH = ROOT / ".upload.lock"
 QUEUE_DIR = ROOT / "queue"
+_LOG_LOCK = threading.Lock()
+_UPLOAD_THREAD_LOCK = threading.Lock()
 
 SCOPES = ["https://www.googleapis.com/auth/youtube"]
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -145,12 +151,42 @@ def save_state(state):
 
 def log(msg):
     line = f"[{datetime.now().astimezone().isoformat(timespec='seconds')}] {msg}"
-    print(line)
-    try:
-        with open(LOG_PATH, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except OSError:
-        pass
+    with _LOG_LOCK:
+        print(line, flush=True)
+        try:
+            with open(LOG_PATH, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError:
+            pass
+
+
+@contextmanager
+def upload_lock(timeout=900):
+    """One upload lock for the whole process and other processes."""
+    with _UPLOAD_THREAD_LOCK:
+        fd = None
+        try:
+            fd = os.open(str(UPLOAD_LOCK_PATH), os.O_CREAT | os.O_RDWR, 0o600)
+            deadline = time.time() + max(1.0, float(timeout))
+            while True:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.time() >= deadline:
+                        raise ChannelError("Another upload is still using the upload lock.")
+                    time.sleep(0.25)
+            yield
+        finally:
+            if fd is not None:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
 
 
 # --------------------------------------------------------------------------
@@ -569,6 +605,11 @@ def _next_free_slot(cfg, taken, after):
 
 
 def cmd_run(dry_run=False, limit=None):
+    with upload_lock():
+        return _cmd_run_unlocked(dry_run=dry_run, limit=limit)
+
+
+def _cmd_run_unlocked(dry_run=False, limit=None):
     cfg = load_config()
     state = load_state()
     tz = get_tz(cfg)
