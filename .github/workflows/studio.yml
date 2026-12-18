@@ -96,6 +96,14 @@ jobs:
           restore-keys: |
             studio-queue-
 
+      - name: Make one PC video with Reel Maker
+        continue-on-error: true
+        env:
+          REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
+          REEL_MAKER_NAME: Master_YT
+        run: |
+          python3 reel_maker.py once
+
       - name: Upload waiting videos and make new ones
         run: |
           set -o pipefail
@@ -157,7 +165,7 @@ jobs:
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
-          git add -f state.json studio_state.json trending_cache.json analytics_history.json analytics_monthly.md ideas/custom_*.txt ideas/auto_trending.txt run.log || true
+          git add -f state.json studio_state.json trending_cache.json analytics_history.json analytics_monthly.md reel_maker_state.json ideas/custom_*.txt ideas/auto_trending.txt run.log || true
           git add -u queue || true
           git commit -m "Update studio state" || echo "No state change"
           git pull --no-rebase -X ours || true
