@@ -2311,11 +2311,22 @@ def build_roblox_story(style, idea, variant=0):
         return None
     ctx = {"idea": text[0].lower() + text[1:], "Idea": text}
     story = ROBLOX_RULE_STORIES[abs(int(variant or 0)) % len(ROBLOX_RULE_STORIES)]
+    hook_endings = (
+        "And tonight, someone broke it.",
+        "But tonight, that rule was broken.",
+        "Nobody ever tests it. Until tonight.",
+        "And tonight, someone finally tested it.",
+        "Wait until you see what happened tonight.",
+    )
+    hook_end = hook_endings[abs(int(variant or 0)) % len(hook_endings)]
     out = []
-    for scene in story:
+    for idx, scene in enumerate(story):
+        line = str(scene["line"]).format(**ctx)
+        if idx == 0 and line.startswith("In this town"):
+            line = line.rstrip(" .") + ". " + hook_end
         out.append({
             "image": str(scene["image"]).format(**ctx),
-            "line": str(scene["line"]).format(**ctx),
+            "line": line,
             "move": str(scene.get("move") or "").format(**ctx),
         })
     return out
@@ -2351,7 +2362,7 @@ STYLE_PATCH = {
             "classic yellow-head blocky Roblox avatars, and a twist at the end. Spooky cinematic lighting, clear action in every scene. "
             "No text overlays, no watermarks."
         ),
-        "title": "In this town... {short} 😱 #roblox #shorts",
+        "title": "In this town: {short} 😱 #roblox",
         "description": (
             "In this town, {idea}\n\nA Roblox night story made with AI. It is a made-up fiction story.\n"
             "More Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #inthistown #robloxstory #shorts #ai"
@@ -2378,7 +2389,7 @@ STYLE_PATCH = {
             "Topic: {idea}. Funny exaggerated expressions, clear action, one single moment in each picture, real faces, natural stadium lighting, "
             "no split panels, no collage, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
-        "title": "{Idea} 😂🔥 #soccer #football #shorts",
+        "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
         "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },
@@ -2402,7 +2413,7 @@ STYLE_PATCH = {
             "Real human presenter, real people on the street, real screens and phone footage, clear natural light, specific details from the headline. "
             "Photorealistic live-action, real humans only, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
-        "title": "{short} 😳 #trending #news #shorts",
+        "title": "Wait... {short}! 😳 #trending #news #shorts",
         "description": "{idea}\n\nToday's top story, explained with the details that matter. Follow for daily trending news! 📰\n#trending #news #shorts #explained",
         "tags": ["trending", "news", "today news", "explained", "viral", "shorts"],
     },

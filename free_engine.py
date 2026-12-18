@@ -2085,11 +2085,11 @@ def _thumbnail_text(hook):
     import textwrap
     text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
     text = " ".join(text.split())
-    words = text.split()[:16]
+    words = text.split()[:22]
     text = " ".join(words).strip(" .,!?:;-")
     if not text:
         return []
-    return textwrap.wrap(text, width=24)[:3]
+    return textwrap.wrap(text, width=33)[:3]
 
 
 def make_thumbnail(ffmpeg, image_path, hook, out_path):
@@ -2107,7 +2107,7 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path):
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
         vf += (
             f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-            "fontsize=50:fontcolor=white:borderw=5:bordercolor=black@0.95:"
+            "fontsize=46:fontcolor=white:borderw=5:bordercolor=black@0.95:"
             "shadowx=2:shadowy=2:shadowcolor=black@0.6:line_spacing=8:"
             "x=(w-text_w)/2:y=h-text_h-46:box=1:boxcolor=black@0.45:boxborderw=16"
         )
@@ -2603,7 +2603,12 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         thumb_name = ""
         try:
             thumb_path = Path(str(dest_path) + ".jpg")
-            if make_thumbnail(ffmpeg, images[0], lines[0] if lines else idea, thumb_path):
+            thumb_hook = lines[0] if lines else idea
+            if "roblox" in str(style_name).lower() and idea:
+                # Show the town rule itself on the thumbnail, not the extra hook sentence.
+                rule = str(idea).strip().rstrip(".")
+                thumb_hook = rule if rule.lower().startswith("in this town") else "In this town, " + rule
+            if make_thumbnail(ffmpeg, images[0], thumb_hook, thumb_path):
                 thumb_name = thumb_path.name
                 channel.log(f"Made thumbnail {thumb_name}")
             else:
