@@ -15,17 +15,31 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Write YouTube secret files
+        env:
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          printf '%s' "$YOUTUBE_CLIENT_SECRET" > client_secret.json
+          printf '%s' "$YOUTUBE_TOKEN" > token.json
+          chmod 600 client_secret.json token.json
       - name: Show Chrome
         run: |
           command -v google-chrome || command -v google-chrome-stable || command -v chromium || true
           (google-chrome --version || google-chrome-stable --version || chromium --version || true)
-      - name: Test Reel Maker PC video
+      - name: Make and upload one PC video with Reel Maker
         env:
           REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
           REEL_MAKER_NAME: Master_YT
         run: |
-          python3 reel_maker.py once
-          echo "--- queue ---"
+          python3 reel_maker.py once --upload
+          echo "--- queue after upload ---"
           ls -lh queue
-          echo "--- metadata ---"
-          for f in queue/pc_reelmaker-*.json; do [ -e "$f" ] && head -40 "$f"; done
+          echo "--- state check ---"
+          python3 - <<'PY'
+          import channel
+          st = channel.load_state()
+          items = sorted(st.get('scheduled', {}).items(), key=lambda kv: kv[1].get('uploaded_at') or '')
+          for name, e in items[-3:]:
+              print(name, e.get('uploaded_at'), '->', e.get('publish_at'), 'https://youtu.be/' + str(e.get('video_id')), e.get('title'))
+          PY
