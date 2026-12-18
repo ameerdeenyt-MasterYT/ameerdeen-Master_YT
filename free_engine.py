@@ -98,6 +98,7 @@ def ffmpeg_exe():
 # --------------------------------------------------------------------------
 
 def _http_get(url, timeout=90):
+    url = require_trusted_url(url, "image/text service", ("pollinations.ai",))
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -220,6 +221,7 @@ def agnes_api_key():
 
 
 def _agnes_call(method, url, key, payload=None, timeout=120, raw=False):
+    url = require_trusted_url(url, "Agnes AI", ("agnes-ai.com",))
     headers = {"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT}
     data = None
     if payload is not None:
@@ -452,6 +454,7 @@ def wikipedia_player_photo(name, dest, timeout=25):
     url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(
         title.replace(" ", "_"), safe=""
     )
+    url = require_trusted_url(url, "Wikipedia lookup", ("wikipedia.org",))
     headers = {"User-Agent": "MasterYTStudio/1.0 (free football video photo lookup)"}
     data = None
     for attempt in range(2):
