@@ -79,6 +79,11 @@ STYLES = {
             "Bright sky, simple brick buildings, goofy props, actual Roblox screenshot look. No text overlays, no watermarks."
         ),
         "title": "In this town: {short} 😱 #roblox",
+        "title_variants": [
+            "In this town: {short} 😱 #roblox #shorts",
+            "POV: in this town, {short} 😱 #roblox #shorts",
+            "You won't believe this town rule: {short} 😱 #roblox #shorts",
+        ],
         "description": "In this town, {idea}\n\nMore funny Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #intown #robloxstories #shorts",
         "tags": ["roblox", "in this town", "roblox comedy", "roblox shorts", "roblox stories", "shorts"],
         "image_style": ROBLOX_IMAGE_STYLE,
@@ -114,6 +119,12 @@ STYLES = {
             "No text overlays, no watermarks."
         ),
         "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+        "title_variants": [
+            "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+            "Full-time: {Idea}! ⚽🔥 #soccer #football #shorts",
+            "Final score: {Idea}! 😱⚽ #soccer #football #shorts",
+            "Look at this result: {Idea}! 😱⚽ #soccer #football #shorts",
+        ],
         "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -150,6 +161,12 @@ STYLES = {
             "No text overlays, no watermarks."
         ),
         "title": "Wait... {short}! 😳 #trending #news #shorts",
+        "title_variants": [
+            "Wait... {short}! 😳 #trending #news #shorts",
+            "Today's top story: {short}! 😳 #trending #news #shorts",
+            "Everyone is talking about this: {short}! 😳 #trending #news #shorts",
+            "In the news today: {short}! 😳 #trending #news #shorts",
+        ],
         "description": "{idea}\n\nToday's top story, explained simply. Follow for daily trending news! 📰\n#trending #news #shorts",
         "tags": ["trending", "news", "today news", "explained", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
@@ -896,7 +913,12 @@ def build_post(cfg, style, idea):
     idea_upper = idea[:1].upper() + idea[1:]
     try:
         prompt = style["prompt"].format(idea=idea, short=short, Idea=idea_upper)
-        template = style["title"]
+        templates = style.get("title_variants") or [style["title"]]
+        if isinstance(templates, str):
+            templates = [templates]
+        templates = [str(t) for t in templates if str(t).strip()] or [style["title"]]
+        seed = sum(ord(ch) for ch in str(idea))
+        template = templates[seed % len(templates)]
         vals = {"idea": idea, "short": short, "Idea": idea_upper}
         title = template.format(**vals)
         if len(title) > MAX_TITLE:
@@ -1402,6 +1424,81 @@ def online_check(timeout=8):
         return False
 
 
+def _spread_indices(count, picks):
+    """Evenly spread `picks` positions through a list of length `count`."""
+    if picks <= 0 or count <= 0:
+        return []
+    if picks >= count:
+        return list(range(count))
+    if picks == 1:
+        return [0]
+    out = []
+    used = set()
+    for i in range(picks):
+        idx = round(i * (count - 1) / (picks - 1))
+        while idx in used and idx + 1 < count:
+            idx += 1
+        while idx in used and idx > 0:
+            idx -= 1
+        used.add(idx)
+        out.append(idx)
+    return sorted(out)
+
+
+def _balanced_slot_pick(cfg, pool, max_videos):
+    """Pick free slots evenly by style, so a batch keeps all styles in play."""
+    slot_styles = cfg.get("slot_styles") or {}
+    if not isinstance(slot_styles, dict) or not slot_styles:
+        chosen = [pool[i] for i in _spread_indices(len(pool), max_videos)]
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+        return sorted(chosen)[:max_videos]
+    groups = {}
+    for s in pool:
+        name = slot_styles.get(s.strftime("%H:%M"))
+        if name:
+            groups.setdefault(name, []).append(s)
+    if len(groups) <= 1:
+        chosen = [pool[i] for i in _spread_indices(len(pool), max_videos)]
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+        return sorted(chosen)[:max_videos]
+    names = sorted(groups)
+    total = len(pool)
+    raw = {n: max_videos * len(groups[n]) / total for n in names}
+    counts = {n: min(len(groups[n]), int(raw[n])) for n in names}
+    if max_videos >= len(names):
+        for n in names:
+            if counts[n] == 0 and groups[n]:
+                counts[n] = 1
+    while sum(counts.values()) > max_videos:
+        n = max((x for x in names if counts[x] > 0), key=lambda x: (counts[x] - raw[x], counts[x]))
+        counts[n] -= 1
+    while sum(counts.values()) < max_videos:
+        room = [n for n in names if counts[n] < len(groups[n])]
+        if not room:
+            break
+        n = max(room, key=lambda x: (raw[x] - counts[x], len(groups[x]) - counts[x]))
+        counts[n] += 1
+    chosen = []
+    for n in names:
+        for idx in _spread_indices(len(groups[n]), counts[n]):
+            chosen.append(groups[n][idx])
+    if len(chosen) < max_videos:
+        for s in pool:
+            if len(chosen) >= max_videos:
+                break
+            if s not in chosen:
+                chosen.append(s)
+    return sorted(chosen)[:max_videos]
+
+
 def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
     """Free posting slots within `horizon` hours that are not taken and not
     already claimed by videos waiting in the queue."""
@@ -1438,18 +1535,7 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
         return pool[:max_videos]
     if max_videos == 1:
         return [pool[0]]
-    chosen = []
-    for i in range(max_videos):
-        idx = round(i * (len(pool) - 1) / (max_videos - 1))
-        s = pool[idx]
-        if s not in chosen:
-            chosen.append(s)
-    for s in pool:
-        if len(chosen) >= max_videos:
-            break
-        if s not in chosen:
-            chosen.append(s)
-    return sorted(chosen)[:max_videos]
+    return _balanced_slot_pick(cfg, pool, max_videos)
 
 
 # --------------------------------------------------------------------------

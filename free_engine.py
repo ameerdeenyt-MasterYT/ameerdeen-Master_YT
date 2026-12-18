@@ -159,6 +159,8 @@ AGNES_BASE = "https://apihub.agnes-ai.com"
 AGNES_DEFAULT_IMAGE_MODEL = "agnes-image-2.5-flash"
 AGNES_DEFAULT_VIDEO_MODEL = "agnes-video-2.5-flash"
 _agnes_last_create = [0.0]
+_agnes_image_lock = threading.Lock()
+_agnes_last_image = [0.0]
 
 
 def _load_dotenv():
@@ -298,7 +300,13 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
                    "extra_body": {"image": data_uris}}
         status = 0
         data = {}
-        for attempt in range(2):
+        for attempt in range(3):
+            with _agnes_image_lock:
+                gap = max(0.0, float(free_cfg.get("agnes_image_gap_seconds", 1.0) or 0))
+                wait = gap - (time.time() - _agnes_last_image[0])
+                if _agnes_last_image[0] and wait > 0:
+                    time.sleep(wait)
+                _agnes_last_image[0] = time.time()
             try:
                 status, data = _agnes_call("POST", url, key, payload, timeout=75)
             except channel.ChannelError as e:
@@ -674,11 +682,13 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
 def _upload_public_image(path):
     """Put a local picture on a free public file host so Agnes can read it."""
     for cmd in (
-        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload",
-         "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
-        ["curl", "-sS", "--max-time", "40", "-F", "reqtype=fileupload", "-F", "time=1h",
-         "-F", f"fileToUpload=@{path}", "https://litterbox.catbox.moe/resources/internals/api.php"],
-        ["curl", "-sS", "--max-time", "40", "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", "reqtype=fileupload", "-F", f"fileToUpload=@{path}", "https://catbox.moe/user/api.php"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", "reqtype=fileupload", "-F", "time=1h", "-F", f"fileToUpload=@{path}",
+         "https://litterbox.catbox.moe/resources/internals/api.php"],
+        ["curl", "-sS", "--retry", "2", "--retry-delay", "1", "--max-time", "40",
+         "-F", f"file=@{path}", "https://tmpfiles.org/api/v1/upload"],
     ):
         try:
             proc = subprocess.run(cmd, capture_output=True, text=True, timeout=45)

@@ -178,7 +178,8 @@
       "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
     ],
     "coded_motion": true,
-    "pose_workers": 4,
+    "pose_workers": 2,
+    "agnes_image_gap_seconds": 1.0,
     "animation_workers": 2,
     "scene_tail_seconds": 0.3,
     "trim_voice_silence": true,
