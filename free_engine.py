@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 import time
 import urllib.error
 import urllib.parse
@@ -699,9 +700,11 @@ def _upload_public_image(path):
 def motion_prompt(description, human=False, action=""):
     """Prompt that tells the video model how to move the characters in a scene."""
     act = f" The main action: {action}." if action else ""
+    start = ("Start moving at the very first frame. Show a big clear movement in the first second, "
+             "with no slow intro, no fade-in and no still opening. ")
     if human:
         return (
-            f"Animate this vertical realistic live-action scene with real humans: {description}.{act} "
+            f"{start}Animate this vertical realistic live-action scene with real humans: {description}.{act} "
             "Show clear continuous full-body motion: the real people walk, run, turn, point, kick or jump, "
             "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
             "The camera moves slightly. Keep the same people, faces, clothes, realistic photo style, "
@@ -709,7 +712,7 @@ def motion_prompt(description, human=False, action=""):
             "No Roblox, no blocky bodies, no cartoon, no text, no captions, no watermark, no still image."
         )
     return (
-        f"Animate this vertical Roblox 3D animated story scene: {description}.{act} "
+        f"{start}Animate this vertical Roblox 3D animated story scene: {description}.{act} "
         "Show clear continuous full-body motion in raw Roblox gameplay style: the classic blocky Roblox avatars walk, run, turn, reach, wave or jump, "
         "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
         "Fog, lights and background move and the camera moves slightly. "
@@ -993,9 +996,9 @@ WAN_PUBLIC_SPACE = "https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space"
 # Free public image-to-video demos (no API key needed). The runner tries each
 # one in order for every scene and uses the first one that returns a clip.
 PUBLIC_VIDEO_SPACES = (
-    WAN_PUBLIC_SPACE,
     "Upsampler/wan-2-2-14b-image-to-video",
     "linoyts/wan2-2-i2v-rCM",
+    WAN_PUBLIC_SPACE,
 )
 WAN_NEGATIVE_PROMPT = "blurry, static, frozen, still image, text, captions, subtitles, watermark, low quality, deformed"
 
@@ -1655,6 +1658,34 @@ def wav_duration(path):
         return w.getnframes() / float(w.getframerate())
 
 
+def trim_voice_silence(ffmpeg, path, threshold="-45dB"):
+    """Cut leading and trailing silence from one voice part, so speech starts fast."""
+    path = Path(path)
+    tmp = path.with_name(path.stem + ".trim.wav")
+    af = (
+        f"silenceremove=start_periods=1:start_duration=0.01:start_threshold={threshold}:detection=peak,"
+        "areverse,"
+        f"silenceremove=start_periods=1:start_duration=0.02:start_threshold={threshold}:detection=peak,"
+        "areverse"
+    )
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(path),
+             "-af", af, "-ar", "44100", "-ac", "1", "-c:a", "pcm_s16le", str(tmp)],
+            capture_output=True, text=True, timeout=60,
+        )
+        if proc.returncode == 0 and tmp.exists() and wav_duration(tmp) > 0.25:
+            os.replace(tmp, path)
+            return True
+    except (OSError, subprocess.SubprocessError):
+        pass
+    try:
+        tmp.unlink()
+    except OSError:
+        pass
+    return False
+
+
 def concat_wavs(parts, gaps, out_wav):
     """Join voice WAV files with silent pauses between them."""
     with wave.open(str(parts[0]), "rb") as w0:
@@ -1713,6 +1744,26 @@ def caption_font():
         if Path(p).exists():
             return p
     return ""
+
+
+def hook_caption_lines(text, max_lines=3):
+    """Big, short, ASCII-only hook for the first two seconds of the video."""
+    clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
+    clean = " ".join(clean.split()).strip(" .,!?:;-")
+    if not clean:
+        return []
+    up = clean.upper()
+    for width in range(22, 31):
+        lines = textwrap.wrap(up, width=width)
+        if len(lines) <= max_lines:
+            return lines
+    words = up.split()
+    while len(words) > 1 and len(textwrap.wrap(" ".join(words), width=27)) > max_lines:
+        words.pop()
+    lines = textwrap.wrap(" ".join(words), width=27)[:max_lines]
+    if lines:
+        lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
+    return lines
 
 
 def wrap_caption_lines(text, width=20):
@@ -1845,7 +1896,8 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
 
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
                  music_path=None, music_volume=0.16, music_twist_volume=0.26,
-                 caption_events=None, caption_size=66, coded_motion=False, flicker=False):
+                 caption_events=None, caption_size=66, coded_motion=False, flicker=False,
+                 hook_lines=None, hook_caption_end=2.0):
     """Join moving scene clips ("video", path) and/or stills ("image", path) with one voice track.
 
     Video clips are slowed up to 1.6x and then held on the last frame so they
@@ -1943,11 +1995,17 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
     cmd += ["-i", str(audio_path)]
     filters.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=0[vout]")
     vlabel = "vout"
-    font = caption_font() if caption_events else ""
+    font = caption_font() if (caption_events or hook_lines) else ""
+    hook_end_time = max(0.0, float(hook_caption_end or 0)) if hook_lines else 0.0
     if caption_events and font:
         cap_dir = Path(out_path).parent
         for idx, event in enumerate(caption_events):
             start, end, text, color = event
+            if hook_end_time:
+                if end <= hook_end_time + 0.05:
+                    continue
+                if start < hook_end_time:
+                    start = hook_end_time
             tf = cap_dir / f"cap{idx}.txt"
             tf.write_text(text, encoding="utf-8")
             safe_font = font.replace("\\", "/").replace(":", "\\:")
@@ -1961,6 +2019,23 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
                 f"enable='between(t,{start:.2f},{end:.2f})'[{nxt}]"
             )
             vlabel = nxt
+    if hook_lines and font:
+        cap_dir = Path(out_path).parent
+        tf = cap_dir / "hookcap.txt"
+        tf.write_text("\n".join(hook_lines), encoding="utf-8")
+        safe_font = font.replace("\\", "/").replace(":", "\\:")
+        safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
+        max_len = max(1, max(len(line) for line in hook_lines))
+        hook_size = max(40, min(72, int((width - 150) / max_len / 0.66)))
+        nxt = "hookcapv"
+        filters.append(
+            f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
+            f"fontsize={hook_size}:fontcolor=0xFFE45C:borderw=6:bordercolor=black@0.95:"
+            f"shadowx=3:shadowy=3:shadowcolor=black@0.65:line_spacing=10:text_align=C:"
+            f"x=(w-text_w)/2:y=h*0.15:box=1:boxcolor=black@0.45:boxborderw=20:"
+            f"enable='between(t,0,{hook_end_time:.2f})'[{nxt}]"
+        )
+        vlabel = nxt
 
     total = sum(durations)
     if music_path:
@@ -1974,7 +2049,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         filters.append(
             f"[{music_index}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
             f"volume='if(gt(t,{twist:.2f}),{music_twist_volume},{music_volume})':eval=frame,"
-            f"afade=t=in:st=0:d=1.5,afade=t=out:st={fade_out:.3f}:d=2[ma]"
+            f"afade=t=in:st=0:d=0.25,afade=t=out:st={fade_out:.3f}:d=2[ma]"
         )
         filters.append(
             "[va][ma]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]"
@@ -2225,8 +2300,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             make_voice(free_cfg.get("voice_fallback", "Daniel"), rate, text, part)
 
         if len(lines) == n_scenes:
-            pause = float(free_cfg.get("scene_pause_seconds", 0.8))
-            tail = 0.5
+            pause = max(0.0, float(free_cfg.get("scene_pause_seconds", 0.1)))
+            tail = max(0.05, float(free_cfg.get("scene_tail_seconds", 0.3)))
+            trim_silence = bool(free_cfg.get("trim_voice_silence", True))
             parts = []
             gaps = []
             durations = []
@@ -2234,6 +2310,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 part = work / f"voice{i + 1}.wav"
                 vc = scene_voices[i] if i < len(scene_voices) else None
                 speak(line, part, vc)
+                if trim_silence:
+                    trim_voice_silence(ffmpeg, part)
                 gap_i = pause if i < len(lines) - 1 else tail
                 parts.append(part)
                 gaps.append(gap_i)
@@ -2432,6 +2510,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     secs = max(4, min(12, int(math.ceil(need))))
                     clip = work / f"clip{i + 1}.mp4"
                     action = moves[i] if i < len(moves) else ""
+                    if i == 0:
+                        action = (action + " Start this action at the very first frame.").strip()
                     prompt = motion_prompt(descriptions[i], human=human, action=action)
                     local_cfg = dict(free_cfg)
                     if spaces:
@@ -2444,10 +2524,18 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     except channel.ChannelError as e:
                         return None, str(e)
 
-                results = _run_public_clip_jobs(
-                    range(clip_limit), spaces, workers,
-                    free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
-                )
+                # Hook scene 1 goes first, alone, so no other scene can take its free site.
+                results = {}
+                if clip_limit > 0:
+                    results.update(_run_public_clip_jobs(
+                        [0], spaces, 1,
+                        free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
+                    ))
+                    if clip_limit > 1:
+                        results.update(_run_public_clip_jobs(
+                            list(range(1, clip_limit)), spaces, workers,
+                            free_cfg.get("clip_retry_pause_seconds", 5), _try_public_scene, channel.log,
+                        ))
                 for i, (clip, err) in sorted(results.items()):
                     if clip is not None:
                         clips[i] = clip
@@ -2471,6 +2559,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 secs = max(4, min(12, int(math.ceil(need))))
                 clip = work / f"clip{i + 1}.mp4"
                 action = moves[i] if i < len(moves) else ""
+                if i == 0:
+                    action = (action + " Start this action at the very first frame.").strip()
                 prompt = motion_prompt(descriptions[i], human=human, action=action)
                 done = False
                 for provider in fallback_providers:
@@ -2580,12 +2670,16 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             if clips[i]:
                 entries.append(("video", clips[i]))
             elif moved[i]:
-                entries.append(("poses", [images[i]] + list(moved[i])))
+                # The hook scene starts on an action pose, not on the still picture.
+                poses = (list(moved[i]) + [images[i]]) if i == 0 else ([images[i]] + list(moved[i]))
+                entries.append(("poses", poses))
             elif coded_motion:
                 entries.append(("coded", images[i]))
                 coded_scenes += 1
             else:
                 entries.append(("image", images[i]))
+        hook_motion = "real video clip" if clips[0] else ("moving pose cycle" if moved[0] else "coded motion")
+        channel.log(f"Hook scene 1 motion: {hook_motion}.")
         out = work / "video.mp4"
         caption_events = None
         caption_size = 48
@@ -2600,6 +2694,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 highlight=bool(cap_cfg.get("highlight", True)),
             )
             channel.log(f"Adding {len(caption_events)} on-screen captions.")
+        hook_lines = []
+        hook_caption_end = 0.0
+        if bool(free_cfg.get("hook_caption", True)) and (idea or lines):
+            hook_lines = hook_caption_lines(idea or lines[0])
+            if hook_lines:
+                want_end = max(0.6, float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0))
+                hook_caption_end = max(0.6, min(want_end, float(durations[0]) - 0.03)) if durations else want_end
+                channel.log(f"Hook caption: {len(hook_lines)} big line(s) for the first {hook_caption_end:.1f}s.")
         channel.log("Rendering video with ffmpeg...")
         render_args = dict(
             music_path=music_path,
@@ -2608,6 +2710,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             caption_events=caption_events, caption_size=caption_size,
             coded_motion=coded_motion,
             flicker=str(style.get("music") or "") == "horror",
+            hook_lines=hook_lines, hook_caption_end=hook_caption_end,
         )
         try:
             render_mixed(ffmpeg, entries, durations, wav, out, out_w, out_h, fps, **render_args)
