@@ -268,6 +268,8 @@ def load_settings():
         "animation_workers": 2,
         "animation_max_scenes": 1,
         "animation_max_failures": 2,
+        "video_min_seconds": 25,
+        "video_max_seconds": 35,
         "public_site_check": True,
         "public_site_probe_seconds": 10,
         "public_video_spaces": [
