@@ -1720,6 +1720,16 @@ def caption_chunks(lines, durations, max_chars=42, max_words=8, lowercase=False,
     return events
 
 
+def pose_variant_count(free_cfg, quality_mode=False):
+    """How many action poses to make per scene. Low-view quality mode allows 5+."""
+    try:
+        requested = int(free_cfg.get("pose_variants", 3) or 1)
+    except (TypeError, ValueError):
+        requested = 1
+    cap = 6 if quality_mode else 3
+    return max(1, min(cap, requested))
+
+
 def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
     """Build a short seamless looping clip from 2-3 action poses.
     The clip is rendered larger than the final frame so the main renderer can
@@ -2590,7 +2600,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
                 "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
             )
-            pose_variants = max(1, min(3, int(free_cfg.get("pose_variants", 3) or 1)))
+            pose_variants = pose_variant_count(free_cfg, quality_mode)
             pose_workers = max(1, min(6, int(free_cfg.get("pose_workers", 4) or 4)))
             jobs = []
             for i in range(n_scenes):
