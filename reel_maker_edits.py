@@ -274,9 +274,6 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
     import reel_maker
     started = time.time()
     work = Path(tempfile.mkdtemp(prefix=f"reel-edit-{edit['id']}-"))
-    proc = None
-    profile = None
-    cdp = None
     try:
         bg_paths = _render_cards(edit, work)
         bg_names = [p.name for p in bg_paths]
@@ -284,7 +281,7 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
         spec_path = work / "sheet.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
 
-        proc, cdp, profile = reel_maker._launch_chrome()
+        _proc, cdp, _profile = reel_maker.get_browser()
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
         cdp.call("DOM.enable")
@@ -405,8 +402,7 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
             "description": meta.get("description") or "",
         }
     finally:
-        if proc is not None:
-            reel_maker._stop_chrome(proc, profile, cdp)
+        # Keep the shared browser open so the next edit does not start Chrome again.
         shutil.rmtree(work, ignore_errors=True)
 
 
@@ -545,6 +541,12 @@ def main(argv: list[str]) -> int:
     except Exception as exc:
         log(f"Reel Maker edit error: {exc}")
         return 1
+    finally:
+        try:
+            import reel_maker
+            reel_maker.close_browser()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":

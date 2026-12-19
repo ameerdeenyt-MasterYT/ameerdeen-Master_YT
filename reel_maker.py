@@ -9,6 +9,7 @@ only Python's standard library. It never prints or stores the passcode.
 
 from __future__ import annotations
 
+import atexit
 import base64
 import json
 import os
@@ -521,6 +522,36 @@ def _stop_chrome(proc: subprocess.Popen, profile: str, cdp: _CDP | None = None) 
             pass
     shutil.rmtree(profile, ignore_errors=True)
 
+# One temporary Chrome per Python run. Reusing it avoids many browser starts.
+_BROWSER_SESSION: dict | None = None
+
+
+def get_browser() -> tuple[subprocess.Popen, _CDP, str]:
+    global _BROWSER_SESSION
+    if _BROWSER_SESSION is not None:
+        proc = _BROWSER_SESSION["proc"]
+        if proc.poll() is None:
+            return proc, _BROWSER_SESSION["cdp"], _BROWSER_SESSION["profile"]
+        close_browser()
+    proc, cdp, profile = _launch_chrome()
+    _BROWSER_SESSION = {"proc": proc, "cdp": cdp, "profile": profile, "script": False}
+    return proc, cdp, profile
+
+
+def close_browser() -> None:
+    global _BROWSER_SESSION
+    sess = _BROWSER_SESSION
+    _BROWSER_SESSION = None
+    if not sess:
+        return
+    try:
+        _stop_chrome(sess["proc"], sess["profile"], sess["cdp"])
+    except Exception:
+        pass
+
+
+atexit.register(close_browser)
+
 
 def _auto_url(topic: str) -> str:
     query = urllib.parse.urlencode({"topic": topic, "seconds": 30})
@@ -535,14 +566,17 @@ def make_reel(topic: str, passcode: str, name: str = DEFAULT_NAME, timeout: int 
     if not passcode:
         raise RuntimeError("REEL_MAKER_PASSCODE is not set.")
 
-    proc, cdp, profile = _launch_chrome()
+    proc, cdp, profile = get_browser()
     try:
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
-        cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": _SEARCH_SOURCES_JS})
+        if not (_BROWSER_SESSION and _BROWSER_SESSION.get("script")):
+            cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": _SEARCH_SOURCES_JS})
+            if _BROWSER_SESSION is not None:
+                _BROWSER_SESSION["script"] = True
         cdp.call("Page.navigate", {"url": SITE_URL})
         _wait_for_page(cdp, 25)
-        time.sleep(2.0)
+        time.sleep(1.5)
         # Set the team login in this temporary browser profile only.
         cdp.evaluate(
             "(() => {"
@@ -640,7 +674,8 @@ def make_reel(topic: str, passcode: str, name: str = DEFAULT_NAME, timeout: int 
             raise RuntimeError(f"Reel Maker returned an unsupported video type: {ext}")
         return video, ext, meta
     finally:
-        _stop_chrome(proc, profile, cdp)
+        # Keep the browser open for the next video in this same run.
+        pass
 
 
 def _clean_text(text: str, limit: int) -> str:
@@ -857,6 +892,8 @@ def main(argv: list[str]) -> int:
     except Exception as exc:
         print(f"Reel Maker error: {exc}", file=sys.stderr)
         return 1
+    finally:
+        close_browser()
 
 
 if __name__ == "__main__":
