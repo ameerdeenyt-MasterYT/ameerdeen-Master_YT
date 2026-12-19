@@ -9,15 +9,18 @@ temporary headless Chrome, and puts the MP4 in the upload queue.
 
 from __future__ import annotations
 
+import array
 import base64
 import html
 import json
+import math
 import os
 import re
 import shutil
 import sys
 import tempfile
 import time
+import wave
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,7 +28,7 @@ ROOT = Path(__file__).resolve().parent
 QUEUE_DIR = ROOT / "queue"
 STATE_FILE = ROOT / "reel_maker_edits_state.json"
 SITE_URL = "https://reel-maker-jr.web.app/"
-PHONK_BEAT = 60.0 / 135.0  # Reel Maker's Phonk (edit) tempo: 135 BPM
+# Reel Maker's built-in Phonk is 135 BPM; each edit here gets its own track.
 
 EDITS = [
     {
@@ -357,6 +360,184 @@ EDITS = [
     },
 ]
 
+# One different original Phonk beat for each edit: (BPM, bass root MIDI note, pattern seed).
+PHONK_TRACKS = {
+    "gpu_vram_edit": (135.0, 29, 1),
+    "cpu_edit": (128.0, 31, 2),
+    "parts_edit": (140.0, 27, 3),
+    "gpu_gaming_edit": (132.0, 33, 4),
+    "upgrade_order_edit": (124.0, 26, 5),
+    "pc_mistakes_edit": (138.0, 30, 6),
+    "fps_settings_edit": (130.0, 28, 7),
+    "used_pc_edit": (126.0, 32, 8),
+    "windows_speed_edit": (144.0, 25, 9),
+}
+
+
+def phonk_settings(edit: dict) -> tuple[float, int, int]:
+    return PHONK_TRACKS.get(str(edit.get("id") or ""), (135.0, 29, 1))
+
+
+def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 24.0) -> None:
+    """Write one original Phonk beat (808 bass, kick, clap, hats, cowbell, dark stab).
+
+    Each edit gets its own tempo, key and drum pattern. No samples and no
+    copyrighted audio. Reel Maker uses this track as its custom edit music.
+    """
+    sr = 32000
+    n = int(seconds * sr)
+    buf = [0.0] * n
+    beat = 60.0 / float(bpm)
+    bar = beat * 4.0
+    hz = lambda m: 440.0 * 2.0 ** ((m - 69) / 12.0)
+    # Deterministic noise for hats and claps.
+    noise = []
+    x = 1234567 + int(seed) * 7919
+    for _ in range(sr):
+        x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
+        noise.append((x / 4294967296.0) * 2.0 - 1.0)
+
+    def add_808(t: float, dur: float, midi: int, amp: float) -> None:
+        s0 = int(t * sr)
+        cnt = int(dur * sr)
+        if s0 >= n or cnt <= 0:
+            return
+        freq = hz(midi)
+        phase = 0.0
+        attack = int(0.004 * sr)
+        hold = int(dur * 0.55 * sr)
+        decay = max(1, cnt - attack - hold)
+        for k in range(min(cnt, n - s0)):
+            f = freq * (1.0 + 1.2 * math.exp(-k / max(1.0, 0.06 * sr)))
+            phase += 2.0 * math.pi * f / sr
+            if k < attack:
+                env = k / attack
+            elif k < attack + hold:
+                env = 1.0
+            else:
+                env = math.exp(-5.0 * (k - attack - hold) / decay)
+            buf[s0 + k] += amp * env * math.tanh(3.2 * math.sin(phase))
+
+    def add_kick(t: float, amp: float) -> None:
+        s0 = int(t * sr)
+        cnt = int(0.35 * sr)
+        phase = 0.0
+        for k in range(min(cnt, n - s0)):
+            u = k / sr
+            f = 48.0 + (150.0 - 48.0) * math.exp(-u / 0.025)
+            phase += 2.0 * math.pi * f / sr
+            env = min(1.0, k / (0.002 * sr)) * math.exp(-u / 0.10)
+            buf[s0 + k] += amp * env * math.sin(phase)
+
+    def add_noise(t: float, dur: float, amp: float, kind: str) -> None:
+        s0 = int(t * sr)
+        cnt = int(dur * sr)
+        off = (int(t * sr) * 17 + seed * 131) % sr
+        for k in range(min(cnt, n - s0)):
+            u = k / sr
+            nz = noise[(off + k) % sr]
+            if kind == "hat":
+                prev = noise[(off + k - 1) % sr]
+                val = nz - prev
+                env = math.exp(-u / 0.018)
+            else:
+                val = nz
+                env = math.exp(-u / 0.055)
+            buf[s0 + k] += amp * env * val
+
+    def add_clap(t: float, amp: float) -> None:
+        for d, a in ((0.0, 0.5), (0.012, 0.45), (0.024, 0.4), (0.035, 0.7)):
+            add_noise(t + d, 0.18 if d > 0.03 else 0.06, amp * a, "clap")
+
+    def add_cowbell(t: float, amp: float) -> None:
+        s0 = int(t * sr)
+        cnt = int(0.28 * sr)
+        p1 = 0.0
+        p2 = 0.0
+        f1, f2 = 587.0, 845.0
+        for k in range(min(cnt, n - s0)):
+            u = k / sr
+            p1 += 2.0 * math.pi * f1 / sr
+            p2 += 2.0 * math.pi * f2 / sr
+            env = min(1.0, k / (0.001 * sr)) * math.exp(-u / 0.07)
+            sq = (1.0 if math.sin(p1) >= 0 else -1.0) + (1.0 if math.sin(p2) >= 0 else -1.0)
+            buf[s0 + k] += amp * env * 0.5 * sq
+
+    def add_stab(t: float, dur: float, midis: list[int], amp: float) -> None:
+        s0 = int(t * sr)
+        cnt = int(dur * sr)
+        phases = [0.0, 0.0, 0.0]
+        freqs = [hz(m) for m in (list(midis) + [midis[-1]] * 3)[:3]]
+        for k in range(min(cnt, n - s0)):
+            u = k / sr
+            v = 0.0
+            for j in range(3):
+                phases[j] += 2.0 * math.pi * freqs[j] / sr
+                ph = phases[j] / (2.0 * math.pi)
+                ph -= math.floor(ph + 0.5)
+                v += 2.0 * ph
+            env = min(1.0, k / (0.005 * sr)) * math.exp(-u / max(0.06, dur * 0.55))
+            buf[s0 + k] += amp * env * v / 3.0
+
+    kick_patterns = (
+        (0.0, 1.75, 2.5, 3.25),
+        (0.0, 1.5, 2.5, 3.0),
+        (0.0, 1.75, 2.75, 3.5),
+        (0.0, 1.5, 2.25, 3.0),
+    )
+    cowbell_patterns = (
+        (0, 2, 3, 5, 7, 10, 12, 14),
+        (0, 2, 4, 6, 8, 10, 13, 15),
+        (0, 1, 3, 5, 6, 9, 11, 14),
+        (0, 3, 4, 6, 8, 11, 12, 15),
+    )
+    root_cycle = (
+        (0, 0, 3, -2), (0, 0, 5, -2), (0, 3, 0, -2), (0, 0, 3, 5),
+    )
+    kick_pat = kick_patterns[seed % len(kick_patterns)]
+    cow_pat = cowbell_patterns[seed % len(cowbell_patterns)]
+    roots = root_cycle[seed % len(root_cycle)]
+    bars = int(math.ceil(seconds / bar))
+    for b in range(bars):
+        t0 = b * bar
+        r = root + roots[b % 4]
+        drop = b >= 4
+        # 808 bass line with seed-based rhythm variation.
+        add_808(t0, beat * 1.5, r, 0.85)
+        add_808(t0 + beat * 2.5, beat * 0.9, r + (3 if b % 2 else 0), 0.72)
+        if (b + seed) % 2:
+            add_808(t0 + beat * 3.5, beat * 0.4, r + 7, 0.55)
+        for pos in kick_pat:
+            add_kick(t0 + pos * beat, 0.8 if pos == 0 else 0.5)
+        add_clap(t0 + beat, 0.5)
+        add_clap(t0 + beat * 3, 0.5)
+        for i in range(8):
+            add_noise(t0 + i * beat / 2, 0.04, 0.10 if i % 2 else 0.15, "hat")
+        if (b + seed) % 2 == 0:
+            for i in range(4):
+                add_noise(t0 + beat * 3.5 + i * beat / 8, 0.035, 0.12, "hat")
+        for i in cow_pat:
+            add_cowbell(t0 + i * beat / 4, 0.19 if drop else 0.14)
+        if drop or b % 2 == 0:
+            add_stab(t0 + beat, beat * 0.9, [r + 24, r + 27, r + 31], 0.20)
+            add_stab(t0 + beat * 3.5, beat * 0.45, [r + 24, r + 31], 0.16)
+    peak = max((abs(v) for v in buf), default=1.0) or 1.0
+    scale = 0.9 / peak
+    fade_in = int(0.005 * sr)
+    fade_out = int(0.35 * sr)
+    pcm = array.array("h")
+    for i, v in enumerate(buf):
+        if i < fade_in:
+            v *= i / fade_in
+        elif i > n - fade_out:
+            v *= max(0.0, (n - i) / fade_out)
+        pcm.append(int(max(-1.0, min(1.0, v * scale)) * 32767))
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
 
 def log(message: str) -> None:
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -473,13 +654,16 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     return [p for _doc, p in slides]
 
 
-def _build_spec(edit: dict, bg_names: list[str]) -> dict:
+def _build_spec(edit: dict, bg_names: list[str], music_name: str = "") -> dict:
+    bpm, _root, _seed = phonk_settings(edit)
+    beat = 60.0 / bpm
+
     def scene(photo: str, beats: int, cap: str, cap2: str) -> dict:
         return {
             "type": "hook",
             "plain": True,
             "photo": photo,
-            "minDur": round(beats * PHONK_BEAT, 4),
+            "minDur": round(beats * beat, 4),
             "dur": 0.01,
             "gap": -0.15,
             "hold": 0.0,
@@ -495,7 +679,7 @@ def _build_spec(edit: dict, bg_names: list[str]) -> dict:
     for i, (_rank, cap, cap2, _word, _accent) in enumerate(edit["parts"], start=1):
         scenes.append(scene(bg_names[i], 3, cap, cap2))
     scenes.append(scene(bg_names[-1], 4, edit["outro"][0], edit["outro"][1]))
-    return {
+    spec = {
         "format": "explainer",
         "edit": True,
         "title": edit["title"],
@@ -511,6 +695,12 @@ def _build_spec(edit: dict, bg_names: list[str]) -> dict:
         "length_override": True,
         "scenes": scenes,
     }
+    if music_name:
+        # The owner's own phonk track: Reel Maker cuts it on the beat grid in this sheet.
+        spec["music_file"] = music_name
+        spec["music_start"] = 0
+        spec["music_len"] = 24
+    return spec
 
 
 def _wait_selector(cdp, selector: str, timeout: float = 30.0) -> None:
@@ -533,7 +723,15 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
     try:
         bg_paths = _render_cards(edit, work)
         bg_names = [p.name for p in bg_paths]
-        spec = _build_spec(edit, bg_names)
+        bpm, root, seed = phonk_settings(edit)
+        phonk_path = work / f"phonk_{edit['id']}.wav"
+        music_name = ""
+        try:
+            write_phonk(phonk_path, bpm, root, seed)
+            music_name = phonk_path.name
+        except Exception as exc:
+            log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
+        spec = _build_spec(edit, bg_names, music_name=music_name)
         spec_path = work / "sheet.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
 
@@ -570,13 +768,17 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
         node = cdp.call("DOM.querySelector", {"nodeId": doc["root"]["nodeId"], "selector": "#dImgs"})
         if not node.get("nodeId"):
             raise RuntimeError("Reel Maker photo input was not found.")
+        upload_paths = [str(p) for p in bg_paths]
+        if music_name:
+            upload_paths.append(str(phonk_path))
         cdp.call("DOM.setFileInputFiles", {
             "nodeId": node["nodeId"],
-            "files": [str(p) for p in bg_paths],
+            "files": upload_paths,
         })
         # Audio voice select is unused in edit mode, but pick the default narrator.
         cdp.evaluate("(() => { const v = document.querySelector('#dVoiceSel'); if (v) v.value = 'eric'; return true; })()")
-        log(f"Reel Maker edit: building {edit['title']} ({len(spec['scenes'])} cuts, Phonk 135 BPM)")
+        music_note = f"Phonk {bpm:g} BPM (custom)" if music_name else "Phonk built-in"
+        log(f"Reel Maker edit: building {edit['title']} ({len(spec['scenes'])} cuts, {music_note})")
         cdp.evaluate("document.querySelector('#dBuild').click(); true")
 
         deadline = time.time() + 240
@@ -654,6 +856,8 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
             "size": len(video),
             "took_seconds": round(time.time() - started, 1),
             "ext": ext,
+            "music_file": music_name,
+            "phonk_bpm": bpm,
             "notes": meta.get("notes") or [],
             "description": meta.get("description") or "",
         }
@@ -708,7 +912,12 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict) -> Path:
         "reel_maker_edit": {
             "site": SITE_URL,
             "mode": "explainer-edit",
-            "music": "phonk 135 BPM",
+            "music": (
+                f"original phonk {info.get('phonk_bpm', phonk_settings(edit)[0]):g} BPM"
+                if info.get("music_file")
+                else "Reel Maker built-in phonk"
+            ),
+            "music_file": info.get("music_file") or "",
             "seconds": info.get("seconds"),
             "notes": info.get("notes") or [],
         },
