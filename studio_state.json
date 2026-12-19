@@ -45,7 +45,8 @@
       "the town statue turns around when nobody is looking",
       "the water tower hums a lullaby at three in the morning",
       "the whole town goes quiet every time the moon is full",
-      "there is a tunnel behind the school that smells like rain"
+      "there is a tunnel behind the school that smells like rain",
+      "my bedroom window shows the street from thirty years ago"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -94,7 +95,9 @@
       "Real Madrid beat Arsenal 4-2 in the Champions League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Newcastle United beat Brentford 4-1 in the Premier League",
-      "Porto beat Liverpool 2-1 in the Champions League"
+      "Porto beat Liverpool 2-1 in the Champions League",
+      "Manchester City beat Hull 2-1 in the Premier League",
+      "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -146,7 +149,8 @@
       "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
       "How to fix a monitor that says no signal",
       "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
-      "China pulls first screenings of ‘Dune: Part Three’"
+      "China pulls first screenings of ‘Dune: Part Three’",
+      "How to fix a PC that keeps restarting or shutting down"
     ]
   },
   "generated": [
@@ -1181,6 +1185,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T16:23:32+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-171112-008329.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my bedroom window shows the street from thirty years ago",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T17:23:05+00:00"
+    },
+    {
+      "file": "soccer-20261219-172308-057262.mp4",
+      "style": "soccer",
+      "idea": "Manchester City beat Hull 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T17:27:15+00:00"
+    },
+    {
+      "file": "trending-20261219-172715-205641.mp4",
+      "style": "trending",
+      "idea": "How to fix a PC that keeps restarting or shutting down",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T17:35:27+00:00"
+    },
+    {
+      "file": "soccer-20261219-173530-052892.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T17:41:56+00:00"
     }
   ],
   "used_custom": {
