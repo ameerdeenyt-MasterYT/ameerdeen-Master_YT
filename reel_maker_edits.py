@@ -1,0 +1,551 @@
+#!/usr/bin/env python3
+"""Make fast PC edit Shorts with Reel Maker's Data/Explainer edit mode.
+
+Reel Maker's edit mode (https://reel-maker-jr.web.app/#/data) cuts photos on a
+beat with Phonk music and jump-pop/glow effects. It needs no AI script credits.
+This module renders PC-part cards, fills the edit sheet, builds the video in a
+temporary headless Chrome, and puts the MP4 in the upload queue.
+"""
+
+from __future__ import annotations
+
+import base64
+import html
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+QUEUE_DIR = ROOT / "queue"
+STATE_FILE = ROOT / "reel_maker_edits_state.json"
+SITE_URL = "https://reel-maker-jr.web.app/"
+PHONK_BEAT = 60.0 / 135.0  # Reel Maker's Phonk (edit) tempo: 135 BPM
+
+EDITS = [
+    {
+        "id": "cpu_edit",
+        "title": "Top 10 Gaming CPUs Edit | PC Parts #shorts",
+        "art_word": "CPU",
+        "hook": ("TOP 10 GAMING CPUs", "2026 PC EDIT"),
+        "outro": ("WHICH CPU WOULD YOU PICK?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit: top 10 CPUs for gaming in 2026, cut to the beat.\n\n"
+            "10. Ryzen 5 5600 — best ultra-budget\n"
+            "9. Ryzen 5 7600 — simple AM5 entry\n"
+            "8. Core i5-14600K — budget Intel all-rounder\n"
+            "7. Ryzen 5 7600X3D — mid-range gaming pick\n"
+            "6. Core i7-14700K — fast Intel value\n"
+            "5. Ryzen 7 9700X — cool and efficient\n"
+            "4. Core Ultra 9 285K — strong all-round Intel\n"
+            "3. Ryzen 7 7800X3D — high-end value\n"
+            "2. Ryzen 9 9950X3D — gaming plus heavy work\n"
+            "1. Ryzen 7 9800X3D — best gaming CPU\n\n"
+            "Scores and order are Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #gaming #pcparts #cpu #edit"
+        ),
+        "tags": ["PC", "gaming CPU", "PC edit", "PC parts", "gaming PC", "top 10",
+                 "Ryzen", "Intel", "shorts", "phonk edit", "tech edit"],
+        "parts": [
+            ("#10", "RYZEN 5 5600", "BEST ULTRA-BUDGET GAMING", "cpu", "#22d3ee"),
+            ("#9", "RYZEN 5 7600", "SIMPLE AM5 ENTRY", "cpu", "#38bdf8"),
+            ("#8", "CORE i5-14600K", "BUDGET INTEL ALL-ROUNDER", "cpu", "#818cf8"),
+            ("#7", "RYZEN 5 7600X3D", "MID-RANGE GAMING PICK", "cpu", "#a78bfa"),
+            ("#6", "CORE i7-14700K", "FAST INTEL VALUE", "cpu", "#f472b6"),
+            ("#5", "RYZEN 7 9700X", "COOL AND EFFICIENT", "cpu", "#fb7185"),
+            ("#4", "CORE ULTRA 9 285K", "STRONG ALL-ROUND INTEL", "cpu", "#fb923c"),
+            ("#3", "RYZEN 7 7800X3D", "HIGH-END GAMING VALUE", "cpu", "#facc15"),
+            ("#2", "RYZEN 9 9950X3D", "GAMING PLUS HEAVY WORK", "cpu", "#4ade80"),
+            ("#1", "RYZEN 7 9800X3D", "BEST OVERALL GAMING CPU", "cpu", "#34d399"),
+        ],
+    },
+    {
+        "id": "parts_edit",
+        "title": "Gaming PC Parts Edit | 2026 Build #shorts",
+        "art_word": "PC",
+        "hook": ("BEST GAMING PC PARTS", "2026 BUILD EDIT"),
+        "outro": ("WHICH PART DO YOU NEED?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit: the 10 best PC parts for a gaming build in 2026.\n\n"
+            "10. Hot-swap mechanical keyboard\n"
+            "9. 27-inch 1440p 165Hz IPS monitor\n"
+            "8. Mesh airflow mid-tower case\n"
+            "7. Dual-tower air cooler\n"
+            "6. 750W 80+ Gold ATX 3.1 PSU\n"
+            "5. B650 or B850 AM5 motherboard\n"
+            "4. 2TB PCIe 4.0 NVMe SSD\n"
+            "3. 32GB DDR5-6000 CL30 RAM\n"
+            "2. GeForce RTX 5070 Ti 16GB\n"
+            "1. Ryzen 7 9800X3D\n\n"
+            "Scores and order are Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #gaming #pcparts #pcbuild #edit"
+        ),
+        "tags": ["PC", "PC parts", "gaming PC", "PC build", "PC edit", "PC upgrade",
+                 "gaming CPU", "GPU", "RAM", "SSD", "shorts", "phonk edit"],
+        "parts": [
+            ("#10", "HOT-SWAP KEYBOARD", "COMFORT AND DURABILITY", "KEYBOARD", "#fb7185"),
+            ("#9", "1440P 165HZ IPS", "27-INCH SMOOTH MONITOR", "MONITOR", "#fb923c"),
+            ("#8", "MESH MID-TOWER CASE", "EASY TO BUILD AND COOL", "CASE", "#facc15"),
+            ("#7", "DUAL-TOWER AIR COOLER", "QUIET AND RELIABLE", "COOLER", "#a3e635"),
+            ("#6", "750W GOLD ATX 3.1", "SAFE MODERN POWER", "PSU", "#4ade80"),
+            ("#5", "B650 / B850 BOARD", "SOLID AM5 FOUNDATION", "BOARD", "#2dd4bf"),
+            ("#4", "2TB PCIE 4.0 NVME", "FAST, ROOMY STORAGE", "SSD", "#22d3ee"),
+            ("#3", "32GB DDR5-6000 CL30", "THE GAMING SWEET SPOT", "RAM", "#38bdf8"),
+            ("#2", "RTX 5070 TI 16GB", "GREAT 1440P GAMING GPU", "GPU", "#818cf8"),
+            ("#1", "RYZEN 7 9800X3D", "BEST GAMING CPU", "CPU", "#a78bfa"),
+        ],
+    },
+]
+
+
+def log(message: str) -> None:
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    print(f"[reel_edit {stamp}] {message}", flush=True)
+
+
+def load_state() -> dict:
+    try:
+        data = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        if isinstance(data, dict):
+            data.setdefault("days", {})
+            return data
+    except (OSError, json.JSONDecodeError):
+        pass
+    return {"days": {}}
+
+
+def save_state(state: dict) -> None:
+    for old in sorted(state.get("days", {}))[:-20]:
+        state["days"].pop(old, None)
+    tmp = STATE_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(STATE_FILE)
+
+
+def _card_html(rank: str, word: str, accent: str, kicker: str = "MASTER_YT • PC EDIT") -> str:
+    esc = html.escape
+    rank_text = esc(str(rank).replace("#", ""))
+    chip = {"COOLER": "AIR", "KEYBOARD": "KEY", "MONITOR": "MON", "BOARD": "MB"}.get(word.upper(), word[:3].upper())
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{ width: 1080px; height: 1920px; overflow: hidden; }}
+body {{
+  font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  color: #f8fbff; position: relative;
+  background:
+    radial-gradient(900px 700px at 86% 10%, {accent}44, transparent 62%),
+    radial-gradient(900px 700px at 8% 92%, #6366f155, transparent 64%),
+    linear-gradient(160deg, #050b14 0%, #0a1728 48%, #050b14 100%);
+}}
+body::before {{
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(130, 190, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(130, 190, 255, .07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}}
+.top {{
+  position: absolute; left: 58px; right: 58px; top: 92px;
+  display: flex; justify-content: space-between; align-items: center;
+}}
+.pill {{
+  padding: 14px 26px; border-radius: 999px; font-size: 25px; font-weight: 800;
+  letter-spacing: 2px; color: {accent}; background: rgba(8, 22, 38, .82);
+  border: 2px solid {accent}88;
+}}
+.year {{ font-size: 27px; font-weight: 800; color: #8ea7c0; letter-spacing: 2px; }}
+.stage {{
+  position: absolute; left: 0; right: 0; top: 230px; display: flex;
+  flex-direction: column; align-items: center; text-align: center;
+}}
+.rank {{
+  font-size: 430px; line-height: .82; font-weight: 900; letter-spacing: -18px;
+  background: linear-gradient(180deg, #ffffff 4%, {accent} 58%, #48ffd0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 46px {accent}55);
+}}
+.rank-label {{
+  margin-top: 8px; font-size: 29px; font-weight: 800; letter-spacing: 11px; color: #8ea7c0;
+}}
+.word {{
+  margin-top: 70px; font-size: 150px; line-height: .9; font-weight: 900;
+  letter-spacing: -5px; text-transform: uppercase; color: #ffffff;
+  text-shadow: 0 0 44px {accent}66, 0 8px 0 rgba(0,0,0,.35);
+}}
+.chip {{
+  margin-top: 78px; width: 300px; height: 300px; border-radius: 54px;
+  border: 5px solid {accent}aa;
+  background:
+    radial-gradient(circle at 32% 26%, {accent}44, transparent 55%),
+    linear-gradient(145deg, rgba(16, 46, 72, .92), rgba(6, 16, 28, .94));
+  box-shadow: 0 0 0 26px {accent}12, 0 0 110px {accent}33;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 104px; font-weight: 900; color: #eaf9ff; letter-spacing: -3px;
+}}
+.word.small {{ font-size: 120px; margin-top: 56px; }}
+.side-line {{
+  position: absolute; left: 58px; top: 700px; width: 10px; height: 520px;
+  border-radius: 999px; background: linear-gradient(180deg, {accent}, transparent);
+}}
+</style></head><body>
+  <div class="top"><div class="pill">{esc(kicker)}</div><div class="year">2026</div></div>
+  <div class="side-line"></div>
+  <div class="stage">
+    <div class="rank">{rank_text}</div>
+    <div class="rank-label">RANK</div>
+    <div class="word{' small' if len(word) > 4 else ''}">{esc(word.upper())}</div>
+    <div class="chip">{esc(chip)}</div>
+  </div>
+</body></html>"""
+
+
+def _render_cards(edit: dict, work: Path) -> list[Path]:
+    """Render one 1080x1920 background card for the hook, 10 ranks and outro."""
+    from pc_parts_videos import render_slides
+    slides: list[tuple[str, Path]] = []
+    hook_rank, hook_sub = edit["hook"]
+    slides.append((_card_html("10", edit["art_word"], "#22d3ee", hook_sub), work / "bg-00-hook.png"))
+    for i, (rank, _cap, _cap2, word, accent) in enumerate(edit["parts"], start=1):
+        slides.append((_card_html(rank, word, accent), work / f"bg-{i:02d}.png"))
+    outro_rank, outro_sub = edit["outro"]
+    slides.append((_card_html("PC", edit["art_word"], "#4ade80", outro_sub), work / "bg-99-outro.png"))
+    render_slides(slides)
+    return [p for _doc, p in slides]
+
+
+def _build_spec(edit: dict, bg_names: list[str]) -> dict:
+    def scene(photo: str, beats: int, cap: str, cap2: str) -> dict:
+        return {
+            "type": "hook",
+            "plain": True,
+            "photo": photo,
+            "minDur": round(beats * PHONK_BEAT, 4),
+            "dur": 0.01,
+            "gap": -0.15,
+            "hold": 0.0,
+            "glow": True,
+            "grade": True,
+            "text": cap,
+            "cap": cap,
+            "cap2": cap2,
+            "shots": [{"photo": photo, "zoom": 1.03, "zoom2": 1.11, "fx": 0.5, "fy": 0.5}],
+        }
+
+    scenes = [scene(bg_names[0], 4, edit["hook"][0], edit["hook"][1])]
+    for i, (_rank, cap, cap2, _word, _accent) in enumerate(edit["parts"], start=1):
+        scenes.append(scene(bg_names[i], 3, cap, cap2))
+    scenes.append(scene(bg_names[-1], 4, edit["outro"][0], edit["outro"][1]))
+    return {
+        "format": "explainer",
+        "edit": True,
+        "title": edit["title"],
+        "music_mood": "phonk",
+        "music_vol": 0.45,
+        "layout": "portrait",
+        "footer": "Master_YT PC edits. Picks are our view, not lab benchmarks.",
+        "facts": [s["text"] for s in scenes],
+        "opening_override": True,
+        "first3_override": True,
+        "overlap_override": True,
+        "length_override": True,
+        "scenes": scenes,
+    }
+
+
+def _wait_selector(cdp, selector: str, timeout: float = 30.0) -> None:
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        try:
+            if cdp.evaluate(f"!!document.querySelector({json.dumps(selector)})"):
+                return
+        except Exception:
+            pass
+        time.sleep(0.25)
+    raise TimeoutError(f"Reel Maker page did not show {selector}")
+
+
+def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> dict:
+    """Build one Reel Maker edit Short and return size/duration details."""
+    import reel_maker
+    started = time.time()
+    work = Path(tempfile.mkdtemp(prefix=f"reel-edit-{edit['id']}-"))
+    proc = None
+    profile = None
+    cdp = None
+    try:
+        bg_paths = _render_cards(edit, work)
+        bg_names = [p.name for p in bg_paths]
+        spec = _build_spec(edit, bg_names)
+        spec_path = work / "sheet.json"
+        spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+
+        proc, cdp, profile = reel_maker._launch_chrome()
+        cdp.call("Page.enable")
+        cdp.call("Runtime.enable")
+        cdp.call("DOM.enable")
+        cdp.call("Page.navigate", {"url": SITE_URL})
+        reel_maker._wait_for_page(cdp, 25)
+        time.sleep(1.0)
+        passcode = os.environ.get("REEL_MAKER_PASSCODE", "").strip()
+        name = os.environ.get("REEL_MAKER_NAME", "").strip() or "Master_YT"
+        if passcode:
+            cdp.evaluate(
+                "(() => {"
+                f"localStorage.setItem('reelKey', {json.dumps(passcode)});"
+                f"localStorage.setItem('reelName', {json.dumps(name)});"
+                "localStorage.setItem('reelRole', 'team');"
+                "return true; })()"
+            )
+        cdp.call("Page.navigate", {"url": SITE_URL + "#/data"})
+        reel_maker._wait_for_page(cdp, 25)
+        _wait_selector(cdp, "#dSheet", 25)
+        _wait_selector(cdp, "#dBuild", 25)
+
+        # Put the edit sheet in the textarea.
+        cdp.evaluate(
+            "(sheet => { const el = document.querySelector('#dSheet');"
+            " el.value = sheet; el.dispatchEvent(new Event('input', {bubbles: true}));"
+            " return el.value.length; })(" + json.dumps(json.dumps(spec)) + ")"
+        )
+        # Add the background PNGs with the same names the sheet refers to.
+        doc = cdp.call("DOM.getDocument", {"depth": -1})
+        node = cdp.call("DOM.querySelector", {"nodeId": doc["root"]["nodeId"], "selector": "#dImgs"})
+        if not node.get("nodeId"):
+            raise RuntimeError("Reel Maker photo input was not found.")
+        cdp.call("DOM.setFileInputFiles", {
+            "nodeId": node["nodeId"],
+            "files": [str(p) for p in bg_paths],
+        })
+        # Audio voice select is unused in edit mode, but pick the default narrator.
+        cdp.evaluate("(() => { const v = document.querySelector('#dVoiceSel'); if (v) v.value = 'eric'; return true; })()")
+        log(f"Reel Maker edit: building {edit['title']} ({len(spec['scenes'])} cuts, Phonk 135 BPM)")
+        cdp.evaluate("document.querySelector('#dBuild').click(); true")
+
+        deadline = time.time() + 240
+        last_msg = ""
+        state = ""
+        while time.time() < deadline:
+            try:
+                state = cdp.evaluate(
+                    "window.__data && window.__data.state ? window.__data.state : ''"
+                ) or ""
+                msg = cdp.evaluate(
+                    "document.querySelector('#dReport')?.textContent || ''"
+                ) or ""
+            except Exception:
+                state, msg = "", ""
+            if msg and msg != last_msg:
+                last_msg = msg
+                log(f"Reel Maker edit: {msg[:180]}")
+            if state in ("done", "failed"):
+                break
+            time.sleep(0.8)
+        if state == "failed":
+            err = cdp.evaluate("(window.__data && window.__data.error) || document.querySelector('#dReport')?.textContent || 'unknown error'")
+            raise RuntimeError(f"Reel Maker edit failed: {err}")
+        if state != "done":
+            raise TimeoutError("Reel Maker edit did not finish before the timeout.")
+        meta = json.loads(cdp.evaluate("JSON.stringify(window.__data)") or "{}")
+        # Fetch the generated MP4 from the result download link as a data URL.
+        cdp.evaluate(
+            "(async () => {"
+            "const a = document.querySelector('#dOut a.primary');"
+            "if (!a) throw new Error('download link missing');"
+            "const r = await fetch(a.href);"
+            "const b = await r.blob();"
+            "window.__editSize = b.size;"
+            "const b64 = await new Promise((resolve, reject) => {"
+            "const fr = new FileReader();"
+            "fr.onload = () => resolve(String(fr.result));"
+            "fr.onerror = () => reject(new Error('edit video read failed'));"
+            "fr.readAsDataURL(b);"
+            "});"
+            "window.__editB64 = b64; return b64.length; })()",
+            await_promise=True, return_by_value=True, timeout=180,
+        )
+        total_len = int(cdp.evaluate("window.__editB64 ? window.__editB64.length : 0") or 0)
+        if total_len <= 0:
+            raise RuntimeError("Reel Maker edit finished without a video file.")
+        pieces = []
+        chunk_size = 2_000_000
+        for offset in range(0, total_len, chunk_size):
+            piece = cdp.evaluate(
+                f"window.__editB64.slice({offset}, {min(total_len, offset + chunk_size)})",
+                timeout=120,
+            )
+            if not isinstance(piece, str):
+                raise RuntimeError("Edit video transfer failed.")
+            pieces.append(piece)
+        data_url = "".join(pieces)
+        if "," not in data_url:
+            raise RuntimeError("Reel Maker returned an invalid edit payload.")
+        video = base64.b64decode(data_url.split(",", 1)[1])
+        if len(video) < 50_000:
+            raise RuntimeError("Reel Maker edit video is too small.")
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out_mp4.with_name(out_mp4.stem + ".part.mp4")
+        tmp.write_bytes(video)
+        tmp.replace(out_mp4)
+        if thumbnail_out is not None:
+            thumbnail_out.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(bg_paths[0], thumbnail_out)
+        ext = str(meta.get("ext") or "mp4").lower()
+        return {
+            "id": edit["id"],
+            "seconds": meta.get("seconds"),
+            "size": len(video),
+            "took_seconds": round(time.time() - started, 1),
+            "ext": ext,
+            "notes": meta.get("notes") or [],
+            "description": meta.get("description") or "",
+        }
+    finally:
+        if proc is not None:
+            reel_maker._stop_chrome(proc, profile, cdp)
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def _scheduled_titles() -> set[str]:
+    titles: set[str] = set()
+    try:
+        state = json.loads((ROOT / "state.json").read_text(encoding="utf-8"))
+        for entry in (state.get("scheduled") or {}).values():
+            t = str(entry.get("title") or "").strip().lower()
+            if t:
+                titles.add(t)
+    except (OSError, json.JSONDecodeError):
+        pass
+    try:
+        for p in QUEUE_DIR.glob("*.json"):
+            meta = json.loads(p.read_text(encoding="utf-8"))
+            t = str(meta.get("title") or "").strip().lower()
+            if t:
+                titles.add(t)
+    except (OSError, json.JSONDecodeError):
+        pass
+    return titles
+
+
+def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict) -> Path:
+    QUEUE_DIR.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    path = QUEUE_DIR / f"pc_reeledit-{edit['id']}-{stamp}.mp4"
+    tmp = path.with_suffix(".mp4.part")
+    shutil.copyfile(mp4, tmp)
+    tmp.replace(path)
+    thumb_name = f"pc_reeledit-{edit['id']}-{stamp}-cover.png"
+    shutil.copyfile(thumb, QUEUE_DIR / thumb_name)
+    title = edit["title"][:100]
+    meta = {
+        "title": title,
+        "description": edit["description"][:5000],
+        "tags": edit["tags"][:20],
+        "category_id": "28",
+        "made_for_kids": False,
+        "idea": title,
+        "style": "pc_reelmaker_edit",
+        "slot": "",
+        "motion_version": 3,
+        "quality_mode": True,
+        "thumbnail": thumb_name,
+        "reel_maker_edit": {
+            "site": SITE_URL,
+            "mode": "explainer-edit",
+            "music": "phonk 135 BPM",
+            "seconds": info.get("seconds"),
+            "notes": info.get("notes") or [],
+        },
+    }
+    path.with_name(path.name + ".json").write_text(
+        json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    return path
+
+
+def fill(limit: int = 2, out_dir: Path | None = None) -> int:
+    """Make up to `limit` Reel Maker PC edits today and queue them."""
+    day = datetime.now(timezone.utc).date().isoformat()
+    state = load_state()
+    rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "titles": []})
+    remaining = max(0, int(limit) - int(rec.get("count") or 0))
+    if remaining <= 0:
+        log(f"Daily Reel Maker edit limit reached ({rec.get('count')}/{limit}). Skipping.")
+        return 0
+    in_use = _scheduled_titles()
+    made = 0
+    start = int(rec.get("count") or 0) % len(EDITS)
+    order = EDITS[start:] + EDITS[:start]
+    for edit in order:
+        if made >= remaining:
+            break
+        if edit["title"].strip().lower() in in_use:
+            log(f"Skipping duplicate edit: {edit['title']}")
+            continue
+        log(f"Making Reel Maker PC edit: {edit['title']}")
+        tmp = Path(tempfile.mkdtemp(prefix="reel-edit-out-"))
+        try:
+            mp4 = tmp / f"{edit['id']}.mp4"
+            thumb = tmp / f"{edit['id']}-cover.png"
+            info = build_edit(edit, mp4, thumb)
+            if out_dir is not None:
+                out_dir.mkdir(parents=True, exist_ok=True)
+                keep = out_dir / f"{edit['id']}.mp4"
+                keep_thumb = out_dir / f"{edit['id']}-cover.png"
+                shutil.copyfile(mp4, keep)
+                shutil.copyfile(thumb, keep_thumb)
+                info["path"] = str(keep)
+            else:
+                queued = _queue_edit(edit, mp4, thumb, info)
+                info["path"] = str(queued)
+                rec["count"] = int(rec.get("count") or 0) + 1
+                rec.setdefault("titles", []).append(edit["title"])
+                save_state(state)
+                in_use.add(edit["title"].strip().lower())
+            made += 1
+            log(
+                f"Done: {edit['title']} • {info.get('seconds')}s • "
+                f"{round(info['size'] / 1_000_000, 1)} MB • {info['took_seconds']}s build • "
+                f"{Path(info['path']).name}"
+            )
+        except Exception as exc:
+            log(f"Failed to make '{edit['title']}': {exc}")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    log(f"Reel Maker PC edits finished with {made} video(s).")
+    return made
+
+
+def main(argv: list[str]) -> int:
+    limit = 2
+    out_dir = None
+    args = argv[1:]
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--limit" and i + 1 < len(args):
+            try:
+                limit = int(args[i + 1])
+            except ValueError:
+                pass
+            i += 2
+            continue
+        if a == "--out" and i + 1 < len(args):
+            out_dir = Path(args[i + 1])
+            i += 2
+            continue
+        i += 1
+    try:
+        fill(limit=limit, out_dir=out_dir)
+        return 0
+    except Exception as exc:
+        log(f"Reel Maker edit error: {exc}")
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
