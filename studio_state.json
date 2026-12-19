@@ -39,7 +39,8 @@
       "there is a train station under the school that no train visits",
       "every family photo in our house has one extra person in the back",
       "the phone box on Main Street rings only for kids our age",
-      "the lights in the old cinema turn on every night at ten"
+      "the lights in the old cinema turn on every night at ten",
+      "everyone in town whistles the same song and nobody knows where it came from"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -82,7 +83,9 @@
       "Sunderland beat Newcastle United 1-0 in the Premier League",
       "Real Betis beat Atletico Madrid 6-5 in La Liga",
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
-      "Napoli and AC Milan drew 1-1 in Serie A"
+      "Napoli and AC Milan drew 1-1 in Serie A",
+      "Lazio beat Roma 2-1 in Serie A",
+      "Manchester City and Chelsea drew 3-3 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -130,7 +133,8 @@
       "Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show",
       "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
       "How to fix a Wi-Fi connection that keeps dropping on a laptop",
-      "Britain's prime minister proposes abolishing the unelected House of Lords"
+      "Britain's prime minister proposes abolishing the unelected House of Lords",
+      "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series"
     ]
   },
   "generated": [
@@ -1053,6 +1057,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T10:02:24+00:00"
+    },
+    {
+      "file": "soccer-20261219-104922-353085.mp4",
+      "style": "soccer",
+      "idea": "Lazio beat Roma 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T11:02:10+00:00"
+    },
+    {
+      "file": "trending-20261219-110210-873204.mp4",
+      "style": "trending",
+      "idea": "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T11:12:13+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-111213-398270.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everyone in town whistles the same song and nobody knows where it came from",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T11:31:43+00:00"
+    },
+    {
+      "file": "soccer-20261219-113146-037186.mp4",
+      "style": "soccer",
+      "idea": "Manchester City and Chelsea drew 3-3 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T11:41:37+00:00"
     }
   ],
   "used_custom": {
