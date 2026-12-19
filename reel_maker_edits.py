@@ -358,6 +358,338 @@ EDITS = [
             ("#1", "SSD UPGRADE", "BIGGEST SPEED JUMP", "SSD", "#818cf8"),
         ],
     },
+    {
+        "id": "ram_edit",
+        "title": "Top 10 DDR5 RAM Kits Edit | Best Memory #shorts",
+        "art_word": "RAM",
+        "hook": ("TOP 10 DDR5 RAM KITS", "BEST MEMORY FOR GAMING"),
+        "outro": ("HOW MUCH RAM DO YOU USE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 DDR5 RAM kits for gaming in 2026.\n\n"
+            "10. 16GB DDR5-5600 CL40 — budget starter kit\n"
+            "9. 16GB DDR5-6000 CL36 — faster 16GB kit\n"
+            "8. 32GB DDR5-5200 CL40 — cheap 32GB kit\n"
+            "7. 32GB DDR5-6000 CL36 — value 6000 kit\n"
+            "6. 32GB DDR5-6000 CL32 — fast gaming kit\n"
+            "5. 32GB DDR5-6400 CL32 — tuning kit\n"
+            "4. 48GB DDR5-6400 CL32 — games plus work\n"
+            "3. 64GB DDR5-5600 CL36 — big capacity kit\n"
+            "2. 64GB DDR5-6000 CL30 — fast large kit\n"
+            "1. 32GB DDR5-6000 CL30 — best overall value\n\n"
+            "Turn on EXPO or XMP in BIOS to get the full speed.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #ram #ddr5 #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["RAM", "DDR5", "PC memory", "PC parts", "gaming PC", "PC build",
+                 "EXPO", "XMP", "top 10", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "16GB DDR5-5600 CL40", "BUDGET STARTER KIT", "RAM", "#fb923c"),
+            ("#9", "16GB DDR5-6000 CL36", "FASTER 16GB KIT", "RAM", "#fb923c"),
+            ("#8", "32GB DDR5-5200 CL40", "CHEAP 32GB KIT", "RAM", "#facc15"),
+            ("#7", "32GB DDR5-6000 CL36", "VALUE 6000 KIT", "RAM", "#facc15"),
+            ("#6", "32GB DDR5-6000 CL32", "FAST GAMING KIT", "RAM", "#a3e635"),
+            ("#5", "32GB DDR5-6400 CL32", "TUNING KIT", "RAM", "#4ade80"),
+            ("#4", "48GB DDR5-6400 CL32", "GAMES PLUS WORK", "RAM", "#2dd4bf"),
+            ("#3", "64GB DDR5-5600 CL36", "BIG CAPACITY KIT", "RAM", "#22d3ee"),
+            ("#2", "64GB DDR5-6000 CL30", "FAST LARGE KIT", "RAM", "#38bdf8"),
+            ("#1", "32GB DDR5-6000 CL30", "BEST OVERALL VALUE", "RAM", "#818cf8"),
+        ],
+    },
+    {
+        "id": "ssd_edit",
+        "title": "Top 10 NVMe SSDs Edit | Fast Storage #shorts",
+        "art_word": "SSD",
+        "hook": ("TOP 10 NVME SSDs", "FAST STORAGE • 2026 EDIT"),
+        "outro": ("WHICH SSD DO YOU USE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 NVMe SSDs for a gaming PC in 2026.\n\n"
+            "10. Kingston NV3 1TB — cheap everyday PCIe 4.0 drive\n"
+            "9. WD Blue SN5000 1TB — low-power PCIe 4.0 pick\n"
+            "8. Crucial P3 Plus 2TB — cheap big capacity\n"
+            "7. Samsung 990 EVO 1TB — cool and efficient\n"
+            "6. WD Black SN770 2TB — fast gaming drive\n"
+            "5. Crucial T500 2TB — strong all-round PCIe 4.0\n"
+            "4. SK hynix Platinum P41 2TB — high speed, low power\n"
+            "3. Samsung 990 PRO 2TB — top PCIe 4.0 speed\n"
+            "2. WD Black SN850X 4TB — big fast gaming drive\n"
+            "1. Crucial T705 2TB — fastest PCIe 5.0 drive\n\n"
+            "Check the rated MB/s and TBW before you buy.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #ssd #nvme #storage #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["SSD", "NVMe", "PCIe 5.0", "storage", "PC parts", "gaming PC",
+                 "PC build", "Samsung 990 PRO", "WD Black", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "KINGSTON NV3", "1TB • CHEAP PCIE 4.0", "SSD", "#fb923c"),
+            ("#9", "WD BLUE SN5000", "1TB • LOW POWER", "SSD", "#fb923c"),
+            ("#8", "CRUCIAL P3 PLUS", "2TB • CHEAP BIG DRIVE", "SSD", "#facc15"),
+            ("#7", "SAMSUNG 990 EVO", "1TB • COOL AND EFFICIENT", "SSD", "#facc15"),
+            ("#6", "WD BLACK SN770", "2TB • FAST GAMING", "SSD", "#a3e635"),
+            ("#5", "CRUCIAL T500", "2TB • ALL-ROUND PCIE 4.0", "SSD", "#4ade80"),
+            ("#4", "SK HYNIX P41", "2TB • HIGH SPEED, LOW POWER", "SSD", "#2dd4bf"),
+            ("#3", "SAMSUNG 990 PRO", "2TB • TOP PCIE 4.0 SPEED", "SSD", "#22d3ee"),
+            ("#2", "WD BLACK SN850X", "4TB • BIG FAST GAMING", "SSD", "#38bdf8"),
+            ("#1", "CRUCIAL T705", "2TB • FASTEST PCIE 5.0", "SSD", "#818cf8"),
+        ],
+    },
+    {
+        "id": "psu_edit",
+        "title": "Top 10 PC Power Supplies Edit | Safe PSU #shorts",
+        "art_word": "PSU",
+        "hook": ("TOP 10 PC POWER SUPPLIES", "SAFE POWER • 2026 EDIT"),
+        "outro": ("WHICH PSU IS IN YOUR PC?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 PC power supplies for a gaming build in 2026.\n\n"
+            "10. MSI MAG A650BN 650W Bronze — cheap entry PSU\n"
+            "9. Corsair CX750M 750W Bronze — simple 750W pick\n"
+            "8. be quiet! Pure Power 12 M 750W Gold — quiet ATX 3.1\n"
+            "7. Seasonic Focus GX-750 Gold — trusted 750W platform\n"
+            "6. MSI MAG A850GL PCIE5 Gold — cheap ATX 3.0 850W\n"
+            "5. Corsair RM850x Shift Gold — easy side cables\n"
+            "4. Seasonic Focus GX-850 ATX 3.1 — safe modern 850W\n"
+            "3. be quiet! Straight Power 12 1000W Platinum — quiet high-end\n"
+            "2. Corsair HX1000i Platinum — clean 1000W power\n"
+            "1. Seasonic Prime TX-1300 Titanium — top tier build\n\n"
+            "Never use a cheap no-name PSU with a fast GPU.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #psu #powersupply #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["PSU", "power supply", "ATX 3.1", "80 Plus Gold", "PC parts", "gaming PC",
+                 "PC build", "Corsair", "Seasonic", "be quiet", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "MSI MAG A650BN", "650W BRONZE • CHEAP ENTRY", "PSU", "#fb923c"),
+            ("#9", "CORSAIR CX750M", "750W BRONZE • SIMPLE PICK", "PSU", "#fb923c"),
+            ("#8", "PURE POWER 12 M", "750W GOLD • QUIET ATX 3.1", "PSU", "#facc15"),
+            ("#7", "SEASONIC GX-750", "750W GOLD • TRUSTED", "PSU", "#facc15"),
+            ("#6", "MSI MAG A850GL", "850W GOLD • ATX 3.0 VALUE", "PSU", "#a3e635"),
+            ("#5", "CORSAIR RM850X SHIFT", "850W GOLD • SIDE CABLES", "PSU", "#4ade80"),
+            ("#4", "SEASONIC GX-850", "850W GOLD • ATX 3.1 SAFE", "PSU", "#2dd4bf"),
+            ("#3", "STRAIGHT POWER 12", "1000W PLATINUM • QUIET", "PSU", "#22d3ee"),
+            ("#2", "CORSAIR HX1000I", "1000W PLATINUM • CLEAN POWER", "PSU", "#38bdf8"),
+            ("#1", "SEASONIC PRIME TX", "1300W TITANIUM • TOP TIER", "PSU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "cooler_edit",
+        "title": "Top 10 CPU Coolers Edit | Best Cooling #shorts",
+        "art_word": "COOL",
+        "hook": ("TOP 10 CPU COOLERS", "BEST COOLING • 2026 EDIT"),
+        "outro": ("AIR OR LIQUID?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 CPU coolers for gaming PCs in 2026.\n\n"
+            "10. Cooler Master Hyper 212 Black — classic budget tower\n"
+            "9. Thermalright Assassin X 120 R SE — cheap strong air\n"
+            "8. DeepCool AK400 — clean budget tower\n"
+            "7. Arctic Freezer 36 — great value tower\n"
+            "6. DeepCool AK620 — dual tower value\n"
+            "5. Thermalright Peerless Assassin 120 SE — best air value\n"
+            "4. Thermalright Phantom Spirit 120 SE — stronger dual tower\n"
+            "3. Noctua NH-D15 G2 — premium quiet air\n"
+            "2. Arctic Liquid Freezer III 360 — best value AIO\n"
+            "1. Corsair iCUE LINK TITAN 360 RX — top cooling and looks\n\n"
+            "Check case clearance and CPU socket support first.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #cpucooler #aircooler #aio #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["CPU cooler", "air cooler", "AIO", "PC cooling", "PC parts", "gaming PC",
+                 "PC build", "Noctua", "Arctic", "Thermalright", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "HYPER 212 BLACK", "CLASSIC BUDGET TOWER", "AIR", "#fb923c"),
+            ("#9", "ASSASSIN X 120", "CHEAP STRONG AIR", "AIR", "#fb923c"),
+            ("#8", "DEEPCOOL AK400", "CLEAN BUDGET TOWER", "AIR", "#facc15"),
+            ("#7", "ARCTIC FREEZER 36", "GREAT VALUE TOWER", "AIR", "#facc15"),
+            ("#6", "DEEPCOOL AK620", "DUAL TOWER VALUE", "AIR", "#a3e635"),
+            ("#5", "PEERLESS ASSASSIN", "BEST AIR VALUE", "AIR", "#4ade80"),
+            ("#4", "PHANTOM SPIRIT 120", "STRONGER DUAL TOWER", "AIR", "#2dd4bf"),
+            ("#3", "NOCTUA NH-D15 G2", "PREMIUM QUIET AIR", "AIR", "#22d3ee"),
+            ("#2", "LIQUID FREEZER III", "360MM • BEST VALUE AIO", "AIO", "#38bdf8"),
+            ("#1", "TITAN 360 RX", "TOP COOLING AND LOOKS", "AIO", "#818cf8"),
+        ],
+    },
+    {
+        "id": "case_edit",
+        "title": "Top 10 PC Cases Edit | Best Airflow #shorts",
+        "art_word": "CASE",
+        "hook": ("TOP 10 PC CASES", "BEST AIRFLOW • 2026 EDIT"),
+        "outro": ("WHICH CASE DO YOU LIKE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 PC cases for airflow and easy builds in 2026.\n\n"
+            "10. NZXT H5 Flow — clean compact airflow\n"
+            "9. Corsair 4000D Airflow — popular mid-tower\n"
+            "8. Fractal Design North — wood look with airflow\n"
+            "7. Cooler Master NR200P — small ITX favorite\n"
+            "6. Phanteks XT Pro Ultra — cheap mesh and fans\n"
+            "5. Montech Air 903 MAX — big fans, low price\n"
+            "4. be quiet! Shadow Base 800 — quiet airflow\n"
+            "3. Lian Li O11 Dynamic EVO — display build layout\n"
+            "2. Lian Li Lancool 216 — best airflow value\n"
+            "1. Fractal Design Torrent — top open airflow\n\n"
+            "Check GPU length and cooler height before you buy.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #pccase #airflow #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["PC case", "airflow", "PC build", "PC parts", "gaming PC", "Lian Li",
+                 "Fractal Design", "NZXT", "Corsair", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "NZXT H5 FLOW", "CLEAN COMPACT AIRFLOW", "CASE", "#fb923c"),
+            ("#9", "CORSAIR 4000D", "POPULAR AIRFLOW MID-TOWER", "CASE", "#fb923c"),
+            ("#8", "FRACTAL NORTH", "WOOD LOOK WITH AIRFLOW", "CASE", "#facc15"),
+            ("#7", "COOLER MASTER NR200P", "SMALL ITX FAVORITE", "CASE", "#facc15"),
+            ("#6", "PHANTEKS XT PRO ULTRA", "CHEAP MESH AND FANS", "CASE", "#a3e635"),
+            ("#5", "MONTECH AIR 903 MAX", "BIG FANS, LOW PRICE", "CASE", "#4ade80"),
+            ("#4", "SHADOW BASE 800", "QUIET AIRFLOW", "CASE", "#2dd4bf"),
+            ("#3", "O11 DYNAMIC EVO", "DISPLAY BUILD LAYOUT", "CASE", "#22d3ee"),
+            ("#2", "LIAN LI LANCOOL 216", "BEST AIRFLOW VALUE", "CASE", "#38bdf8"),
+            ("#1", "FRACTAL TORRENT", "TOP OPEN AIRFLOW", "CASE", "#818cf8"),
+        ],
+    },
+    {
+        "id": "board_edit",
+        "title": "Top 10 Gaming Motherboards Edit | Best Boards #shorts",
+        "art_word": "BOARD",
+        "hook": ("TOP 10 GAMING MOTHERBOARDS", "AM5 + INTEL • 2026 EDIT"),
+        "outro": ("WHICH BOARD DO YOU USE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 gaming motherboards for 2026.\n\n"
+            "10. MSI PRO B650M-A WiFi — simple AM5 base\n"
+            "9. ASRock B650M Pro RS — cheap AM5 value\n"
+            "8. Gigabyte B650 Eagle AX — solid budget AM5\n"
+            "7. MSI MAG B650 Tomahawk WiFi — popular AM5 pick\n"
+            "6. ASUS TUF Gaming B650-PLUS WiFi — tough mid-range\n"
+            "5. MSI MAG B850 Tomahawk WiFi — strong new AM5\n"
+            "4. ASUS ROG Strix B650E-F — fast PCIe 5.0 AM5\n"
+            "3. Gigabyte X870E Aorus Elite — high-end AM5\n"
+            "2. ASRock X870E Taichi — top AM5 features\n"
+            "1. ASUS ROG Strix X870E-E — premium AM5 board\n\n"
+            "Intel pick: MSI MAG Z890 Tomahawk WiFi for Core Ultra CPUs.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #motherboard #am5 #pcparts #pcbuild #edit #phonk"
+        ),
+        "tags": ["motherboard", "AM5", "B650", "X870E", "PC parts", "gaming PC",
+                 "PC build", "ASUS", "MSI", "Gigabyte", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "MSI PRO B650M-A", "SIMPLE AM5 BASE", "BOARD", "#fb923c"),
+            ("#9", "ASROCK B650M PRO RS", "CHEAP AM5 VALUE", "BOARD", "#fb923c"),
+            ("#8", "GIGABYTE B650 EAGLE", "SOLID BUDGET AM5", "BOARD", "#facc15"),
+            ("#7", "B650 TOMAHAWK", "POPULAR AM5 PICK", "BOARD", "#facc15"),
+            ("#6", "TUF B650-PLUS", "TOUGH MID-RANGE", "BOARD", "#a3e635"),
+            ("#5", "B850 TOMAHAWK", "STRONG NEW AM5", "BOARD", "#4ade80"),
+            ("#4", "ROG STRIX B650E-F", "FAST PCIE 5.0 AM5", "BOARD", "#2dd4bf"),
+            ("#3", "X870E AORUS ELITE", "HIGH-END AM5", "BOARD", "#22d3ee"),
+            ("#2", "ASROCK X870E TAICHI", "TOP AM5 FEATURES", "BOARD", "#38bdf8"),
+            ("#1", "ROG STRIX X870E-E", "PREMIUM AM5 BOARD", "BOARD", "#818cf8"),
+        ],
+    },
+    {
+        "id": "monitor_edit",
+        "title": "Top 10 Gaming Monitors Edit | Best Displays #shorts",
+        "art_word": "MON",
+        "hook": ("TOP 10 GAMING MONITORS", "BEST DISPLAYS • 2026 EDIT"),
+        "outro": ("WHAT MONITOR DO YOU PLAY ON?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 gaming monitors for 2026.\n\n"
+            "10. AOC 24G2SP — cheap 1080p 165Hz IPS\n"
+            "9. LG 27GN800 — 1440p 144Hz IPS\n"
+            "8. Gigabyte M27Q — 1440p 170Hz flat IPS\n"
+            "7. LG 27GP850 — fast 1440p 180Hz IPS\n"
+            "6. Samsung Odyssey G7 — 1440p 240Hz curved VA\n"
+            "5. ASUS ROG Swift PG27AQDM — 1440p 240Hz OLED\n"
+            "4. LG 27GR95QE — 1440p 240Hz OLED\n"
+            "3. Alienware AW3423DWF — 34-inch QD-OLED\n"
+            "2. Samsung Odyssey OLED G9 — super-wide OLED\n"
+            "1. LG 32GS95UE — 4K 240Hz OLED\n\n"
+            "Match the monitor to your GPU for smooth frames.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #monitor #gamingmonitor #oled #pcsetup #edit #phonk"
+        ),
+        "tags": ["gaming monitor", "monitor", "OLED", "1440p", "4K", "PC setup",
+                 "gaming PC", "LG", "Samsung", "ASUS", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "AOC 24G2SP", "1080P 165HZ IPS • CHEAP", "MON", "#fb923c"),
+            ("#9", "LG 27GN800", "1440P 144HZ IPS", "MON", "#fb923c"),
+            ("#8", "GIGABYTE M27Q", "1440P 170HZ FLAT IPS", "MON", "#facc15"),
+            ("#7", "LG 27GP850", "1440P 180HZ FAST IPS", "MON", "#facc15"),
+            ("#6", "ODYSSEY G7", "1440P 240HZ CURVED VA", "MON", "#a3e635"),
+            ("#5", "ROG PG27AQDM", "1440P 240HZ OLED", "MON", "#4ade80"),
+            ("#4", "LG 27GR95QE", "1440P 240HZ OLED", "MON", "#4ade80"),
+            ("#3", "ALIENWARE AW3423DWF", "34-INCH QD-OLED", "MON", "#2dd4bf"),
+            ("#2", "ODYSSEY OLED G9", "SUPER-WIDE OLED", "MON", "#38bdf8"),
+            ("#1", "LG 32GS95UE", "4K 240HZ OLED", "MON", "#818cf8"),
+        ],
+    },
+    {
+        "id": "budget_edit",
+        "title": "Best Budget Gaming PC Edit | Under $700 #shorts",
+        "art_word": "PC",
+        "hook": ("BEST BUDGET GAMING PC", "UNDER $700 • 2026 EDIT"),
+        "outro": ("WHAT WOULD YOU CHANGE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: the best parts for a budget gaming PC under $700.\n\n"
+            "10. Montech X3 Mesh case — cheap mesh airflow\n"
+            "9. 650W 80+ Bronze PSU — safe power\n"
+            "8. Thermalright Assassin X 120 — cheap air cooler\n"
+            "7. 1TB PCIe 4.0 NVMe SSD — fast storage\n"
+            "6. 16GB DDR5-5600 RAM — enough for gaming\n"
+            "5. B650M WiFi board — AM5 upgrade path\n"
+            "4. Ryzen 5 7600 — strong six-core CPU\n"
+            "3. RTX 4060 8GB — other GPU pick\n"
+            "2. RX 7600 8GB — best value GPU\n"
+            "1. Total under $700 — smart budget plan\n\n"
+            "Prices change; check local deals before you buy.\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #pc #budgetpc #gamingpc #pcbuild #pcparts #edit #phonk"
+        ),
+        "tags": ["budget PC", "gaming PC", "PC build", "PC parts", "RX 7600", "Ryzen 5 7600",
+                 "B650", "cheap PC", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "MONTECH X3 MESH", "CHEAP MESH AIRFLOW CASE", "CASE", "#fb923c"),
+            ("#9", "650W BRONZE PSU", "SAFE POWER FOR BUDGET", "PSU", "#fb923c"),
+            ("#8", "ASSASSIN X 120", "CHEAP AIR COOLER", "AIR", "#facc15"),
+            ("#7", "1TB NVME SSD", "FAST PCIE 4.0 STORAGE", "SSD", "#facc15"),
+            ("#6", "16GB DDR5-5600", "ENOUGH FOR GAMING", "RAM", "#a3e635"),
+            ("#5", "B650M WIFI BOARD", "AM5 UPGRADE PATH", "BOARD", "#4ade80"),
+            ("#4", "RYZEN 5 7600", "STRONG SIX-CORE CPU", "CPU", "#2dd4bf"),
+            ("#3", "RTX 4060 8GB", "OTHER GPU PICK", "GPU", "#22d3ee"),
+            ("#2", "RX 7600 8GB", "BEST VALUE GPU", "GPU", "#38bdf8"),
+            ("#1", "TOTAL UNDER $700", "SMART BUDGET PLAN", "PC", "#818cf8"),
+        ],
+    },
+    {
+        "id": "airflow_edit",
+        "title": "Top 10 PC Airflow Tips Edit | Cooler PC #shorts",
+        "art_word": "AIR",
+        "hook": ("TOP 10 PC AIRFLOW TIPS", "COOLER AND QUIETER PC"),
+        "outro": ("WHICH TIP WILL YOU TRY?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 PC airflow tips for lower temperatures.\n\n"
+            "10. Add a top exhaust fan\n"
+            "9. Clean the dust filters\n"
+            "8. Manage the cables\n"
+            "7. Set a quiet fan curve\n"
+            "6. Keep positive pressure\n"
+            "5. Use good thermal paste\n"
+            "4. Pick a mesh front panel\n"
+            "3. Use a tower air cooler\n"
+            "2. Two intake, one exhaust\n"
+            "1. Clear path for air\n\n"
+            "Simple PC cooling tips from Master_YT.\n"
+            "#shorts #pc #airflow #pccooling #pctips #pcbuild #edit #phonk"
+        ),
+        "tags": ["PC airflow", "PC cooling", "PC tips", "fan curve", "PC build", "gaming PC",
+                 "temperatures", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "TOP EXHAUST FAN", "PULL HOT AIR OUT", "AIR", "#fb923c"),
+            ("#9", "CLEAN DUST FILTERS", "BETTER AIR FLOW", "AIR", "#fb923c"),
+            ("#8", "MANAGE CABLES", "NO BLOCKED AIR", "AIR", "#facc15"),
+            ("#7", "QUIET FAN CURVE", "LESS NOISE, SAME COOL", "AIR", "#facc15"),
+            ("#6", "POSITIVE PRESSURE", "LESS DUST INSIDE", "AIR", "#a3e635"),
+            ("#5", "GOOD THERMAL PASTE", "BETTER CPU CONTACT", "PASTE", "#4ade80"),
+            ("#4", "MESH FRONT PANEL", "EASY COOL AIR INTAKE", "CASE", "#2dd4bf"),
+            ("#3", "TOWER AIR COOLER", "QUIET AND RELIABLE", "AIR", "#22d3ee"),
+            ("#2", "2 INTAKE, 1 EXHAUST", "SIMPLE FAN BALANCE", "AIR", "#38bdf8"),
+            ("#1", "CLEAR AIR PATH", "FRONT TO BACK FLOW", "AIR", "#818cf8"),
+        ],
+    },
 ]
 
 # One different original Phonk beat for each edit: (BPM, bass root MIDI note, pattern seed).
@@ -371,6 +703,15 @@ PHONK_TRACKS = {
     "fps_settings_edit": (130.0, 28, 7),
     "used_pc_edit": (126.0, 32, 8),
     "windows_speed_edit": (144.0, 25, 9),
+    "ram_edit": (122.0, 34, 10),
+    "ssd_edit": (136.0, 24, 11),
+    "psu_edit": (142.0, 35, 12),
+    "cooler_edit": (125.0, 23, 13),
+    "case_edit": (146.0, 36, 14),
+    "board_edit": (129.0, 22, 15),
+    "monitor_edit": (134.0, 37, 16),
+    "budget_edit": (127.0, 21, 17),
+    "airflow_edit": (141.0, 38, 18),
 }
 
 
@@ -937,7 +1278,7 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
     if remaining <= 0:
         log(f"Daily Reel Maker edit limit reached ({rec.get('count')}/{limit}). Skipping.")
         return 0
-    # Only today's edits and queued videos count as duplicates, so all 9
+    # Only today's edits and videos queued today count as duplicates, so all
     # edit topics can be built again on a new day.
     in_use = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
     for qmeta in QUEUE_DIR.glob("*.json"):
@@ -945,7 +1286,19 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
             qt = str(json.loads(qmeta.read_text(encoding="utf-8")).get("title") or "").strip().lower()
         except (OSError, json.JSONDecodeError):
             continue
-        if qt:
+        if not qt:
+            continue
+        m = re.search(r"-(20\d{6})-", qmeta.name)
+        qday = ""
+        if m:
+            d = m.group(1)
+            qday = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+        if not qday:
+            try:
+                qday = datetime.fromtimestamp(qmeta.stat().st_mtime, timezone.utc).date().isoformat()
+            except OSError:
+                qday = ""
+        if qday == day:
             in_use.add(qt)
     made = 0
     start = int(rec.get("count") or 0) % len(EDITS)
