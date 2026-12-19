@@ -51,7 +51,9 @@
       "every house on my street has an attic light that nobody turns on",
       "everyone in town whistles the same song and nobody knows where it came from",
       "the kids at school never talk about the fourth grade class",
-      "our family photo album has one page that is always locked"
+      "our family photo album has one page that is always locked",
+      "the only road out of town leads back to the same sign",
+      "my teacher marks every test with the same red symbol"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -99,7 +101,8 @@
       "Manchester City and Chelsea drew 3-3 in the Premier League",
       "Real Madrid beat Arsenal 4-2 in the Champions League",
       "Newcastle United beat Brentford 4-1 in the Premier League",
-      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League"
+      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "Porto beat Liverpool 2-1 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -151,7 +154,8 @@
       "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
       "How to fix a monitor that says no signal",
       "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
-      "China pulls first screenings of ‘Dune: Part Three’"
+      "China pulls first screenings of ‘Dune: Part Three’",
+      "How to fix a PC that keeps restarting or shutting down"
     ]
   },
   "generated": [
@@ -1186,6 +1190,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T15:37:04+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-162412-758298.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the only road out of town leads back to the same sign",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:38:59+00:00"
+    },
+    {
+      "file": "soccer-20261219-163901-275245.mp4",
+      "style": "soccer",
+      "idea": "Porto beat Liverpool 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:48:41+00:00"
+    },
+    {
+      "file": "trending-20261219-164841-734856.mp4",
+      "style": "trending",
+      "idea": "How to fix a PC that keeps restarting or shutting down",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:58:37+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-165837-633996.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my teacher marks every test with the same red symbol",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T17:10:18+00:00"
     }
   ],
   "used_custom": {
