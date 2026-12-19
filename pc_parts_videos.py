@@ -377,8 +377,9 @@ def _wait_page(cdp, timeout: float = 20.0) -> None:
 
 
 def render_slides(slides: list[tuple[str, Path]]) -> None:
-    """Render HTML slides to 1080x1920 PNG files with headless Chrome."""
-    proc, cdp, profile = _launch_chrome()
+    """Render HTML slides to 1080x1920 PNG files with the shared headless Chrome."""
+    import reel_maker
+    _proc, cdp, _profile = reel_maker.get_browser()
     try:
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
@@ -409,7 +410,7 @@ def render_slides(slides: list[tuple[str, Path]]) -> None:
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
     finally:
-        _stop_chrome(proc, profile, cdp)
+        pass
 
 
 def _tts_clip(text: str, out_mp3: Path) -> None:
@@ -724,6 +725,12 @@ def main(argv: list[str]) -> int:
     except Exception as exc:
         log(f"PC parts video error: {exc}")
         return 1
+    finally:
+        try:
+            import reel_maker
+            reel_maker.close_browser()
+        except Exception:
+            pass
 
 
 if __name__ == "__main__":
