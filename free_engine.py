@@ -2968,7 +2968,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 groups.append(first)
                 rest = [i for i in waiting if i not in first]
                 if (rest and bool(free_cfg.get("montage_long_extra", True))
-                        and n_scenes >= 8 and len(rest) >= 2):
+                        and len(rest) >= 2):
+                    # A second montage covers the rest of a short video or more
+                    # scenes of a long skit whenever the next Agnes slot is near.
                     groups.append(_spread_scene_indices(rest, panel_count))
             max_wait = float(free_cfg.get("agnes_montage_wait_seconds", 150) or 0)
             for m_idx, group in enumerate(groups):

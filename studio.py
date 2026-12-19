@@ -303,7 +303,7 @@ def load_settings():
         "reserve_agnes_for_motion": True,
         "montage_pose_scenes": 4,
         "montage_long_extra": True,
-        "agnes_montage_wait_seconds": 150,
+        "agnes_montage_wait_seconds": 180,
         "agnes_image_cooldown_seconds": 600,
         "agnes_video_cooldown_seconds": 180,
         "scene_pause_seconds": 0.08,
