@@ -594,7 +594,7 @@ def upload_queued(limit: int = 1) -> str | None:
 
 
 def make_one(topic: str | None = None, passcode: str | None = None, name: str | None = None,
-             upload: bool = False, attempts: int = 2) -> Path:
+             upload: bool = False, attempts: int = 3) -> Path:
     passcode = passcode if passcode is not None else os.environ.get("REEL_MAKER_PASSCODE", "").strip()
     name = (name if name is not None else os.environ.get("REEL_MAKER_NAME", "")).strip() or DEFAULT_NAME
     name = re.sub(r"[^A-Za-z0-9 .'_-]", "", name)[:24] or DEFAULT_NAME
