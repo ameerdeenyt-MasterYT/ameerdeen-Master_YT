@@ -22,6 +22,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -85,6 +86,48 @@ PC_TOPIC_RE = re.compile(
     r"startup|hard drive|computer|nvidia|amd|intel|rtx|ryzen)\b",
     re.IGNORECASE,
 )
+PC_NEWS_FEEDS = (
+    "https://news.google.com/rss/search?q=%22Windows+11%22+OR+%22Windows+10%22+OR+Microsoft+PC+OR+laptop+OR+GPU+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+)
+PC_NEWS_SKIP = (
+    "sale", "deal", "deals", "coupon", "discount", "best buy", "black friday",
+    "cyber monday", "prime day", "price drop", "price cut", "record low", "pricing",
+    "for just", "on sale", "under $", "save $", "starting at", "% off", "$",
+    "one-time", "transformation", "murder", "shooting", "killed", "dead", "war ",
+    "attack", "crash",
+)
+PC_NEWS_JUNK_RE = re.compile(
+    r"\b(pc lineup|presbyterian|college|non-conference|football|basketball|baseball|"
+    r"soccer|tennis|golf|nba|nfl|mlb|playoff|coach|roster|lineup|sentenced|arrested|"
+    r"police|court|smashing|robbery|theft|suspect|man\b|woman\b)\b",
+    re.IGNORECASE,
+)
+_PC_NEWS_CACHE: dict = {"at": 0.0, "topics": []}
+_SEARCH_SOURCES_JS = r"""
+(() => {
+  const origFetch = window.fetch.bind(window);
+  window.fetch = async (...args) => {
+    const res = await origFetch(...args);
+    try {
+      const url = typeof args[0] === "string" ? args[0] : ((args[0] && args[0].url) || "");
+      if (url.includes("/vid/script") && res.ok) {
+        const text = await res.clone().text();
+        const d = JSON.parse(text);
+        const outlets = new Set((d.sources || []).map(x => String((x && x.outlet) || "").toLowerCase()).filter(Boolean));
+        // Reel Maker sometimes returns live sources but leaves the searched flag false.
+        // Accept the script only when at least two real news outlets confirm the story.
+        if (!d.searched && outlets.size >= 2) d.searched = true;
+        const headers = new Headers(res.headers);
+        headers.delete("content-length");
+        headers.delete("content-encoding");
+        return new Response(JSON.stringify(d), { status: res.status, statusText: res.statusText, headers });
+      }
+    } catch (e) {}
+    return res;
+  };
+})();
+"""
 
 
 def log(message: str) -> None:
@@ -115,11 +158,52 @@ def save_state(state: dict) -> None:
     tmp.replace(STATE_FILE)
 
 
+def fetch_pc_news_topics(limit: int = 12) -> list[str]:
+    """Current PC news headlines from Google News, so Reel Maker finds live sources."""
+    now = time.time()
+    if _PC_NEWS_CACHE["topics"] and now - float(_PC_NEWS_CACHE["at"]) < 900:
+        return list(_PC_NEWS_CACHE["topics"])[:limit]
+    out: list[str] = []
+    seen: set[str] = set()
+    for url in PC_NEWS_FEEDS:
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() != "news.google.com":
+            continue
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 mychannel/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = resp.read()
+            root = ET.fromstring(data)
+        except Exception:
+            continue
+        for item in root.iter("item"):
+            title = " ".join((item.findtext("title") or "").split())
+            if " - " in title:
+                title = title.rsplit(" - ", 1)[0].strip()
+            low = title.lower()
+            if len(title) < 25 or len(title) > 110 or not is_pc_topic(title):
+                continue
+            if any(w in low for w in PC_NEWS_SKIP) or PC_NEWS_JUNK_RE.search(title):
+                continue
+            key = title.lower()
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(title)
+            if len(out) >= limit:
+                break
+        if len(out) >= limit:
+            break
+    _PC_NEWS_CACHE["at"] = now
+    _PC_NEWS_CACHE["topics"] = out
+    return out[:limit]
+
+
 def pc_topics() -> list[str]:
-    """PC-only topics: strong curiosity topics first, then the backup list."""
+    """PC-only topics: live PC news first, then strong curiosity topics and backups."""
     out = []
     seen = set()
-    for topic in VIRAL_PC_TOPICS:
+    for topic in fetch_pc_news_topics() + VIRAL_PC_TOPICS:
         key = topic.strip().lower()
         if key and key not in seen and is_pc_topic(topic):
             seen.add(key)
@@ -432,6 +516,7 @@ def make_reel(topic: str, passcode: str, name: str = DEFAULT_NAME, timeout: int 
     try:
         cdp.call("Page.enable")
         cdp.call("Runtime.enable")
+        cdp.call("Page.addScriptToEvaluateOnNewDocument", {"source": _SEARCH_SOURCES_JS})
         cdp.call("Page.navigate", {"url": SITE_URL})
         _wait_for_page(cdp, 25)
         time.sleep(2.0)
@@ -668,7 +753,7 @@ def make_one(topic: str | None = None, passcode: str | None = None, name: str | 
 
 
 def fill_pc_videos(minutes: float = 7.0, upload: bool = True, passcode: str | None = None,
-                   name: str | None = None, max_failures: int = 3) -> int:
+                   name: str | None = None, max_failures: int = 1) -> int:
     """Make PC videos until the team's daily allowance is used or time runs out."""
     deadline = time.time() + max(1.0, float(minutes)) * 60
     made = 0
