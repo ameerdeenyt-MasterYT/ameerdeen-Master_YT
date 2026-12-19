@@ -21,7 +21,10 @@
       "the library has a book with every kid's name in it",
       "if you drop a coin in the fountain you hear a voice call your name",
       "every house has a locked room that no one remembers building",
-      "children who go to the lake come back without their shadows"
+      "children who go to the lake come back without their shadows",
+      "the clock tower rings thirteen times on the coldest night",
+      "the town map has a street that changes place every night",
+      "my grandma leaves a plate of food out for someone who never comes inside"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -47,7 +50,9 @@
       "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
       "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
       "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
-      "Elche and Sevilla drew 0-0 in La Liga"
+      "Elche and Sevilla drew 0-0 in La Liga",
+      "Inter Milan beat Lecce 5-1 in Serie A",
+      "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -76,7 +81,8 @@
       "‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos",
       "Micron CEO Sanjay Mehrotra Just Delivered Fantastic News to Shareholders. But the Stock Is Down Anyway.",
       "49ers vs Chargers Predictions, Odds, Expert Thursday Night Football Picks & Props",
-      "Android 18 Beta 2 for Pixel rolling out"
+      "Android 18 Beta 2 for Pixel rolling out",
+      "AVENGERS: DOOMSDAY Stays on Pace for Historic Opening Weekend After Setting Domestic Preview Record"
     ]
   },
   "generated": [
@@ -631,6 +637,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-18T05:59:52+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-003837-134926.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the clock tower rings thirteen times on the coldest night",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:43:37+00:00"
+    },
+    {
+      "file": "trending-20261219-003837-130578.mp4",
+      "style": "trending",
+      "idea": "AVENGERS: DOOMSDAY Stays on Pace for Historic Opening Weekend After Setting Domestic Preview Record",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:45:26+00:00"
+    },
+    {
+      "file": "soccer-20261219-003838-443750.mp4",
+      "style": "soccer",
+      "idea": "Inter Milan beat Lecce 5-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:45:46+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-004343-714497.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town map has a street that changes place every night",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:48:46+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-004535-273131.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my grandma leaves a plate of food out for someone who never comes inside",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:53:34+00:00"
+    },
+    {
+      "file": "soccer-20261219-004557-121488.mp4",
+      "style": "soccer",
+      "idea": "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T00:53:35+00:00"
     }
   ],
   "used_custom": {
