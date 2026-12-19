@@ -88,7 +88,12 @@ PC_TOPIC_RE = re.compile(
 )
 PC_NEWS_FEEDS = (
     "https://news.google.com/rss/search?q=%22Windows+11%22+OR+%22Windows+10%22+OR+Microsoft+PC+OR+laptop+OR+GPU+when%3A2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=PC+Windows+when%3A1d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
+)
+# A current story checked to have at least two real outlets.
+PC_NEWS_SEEDS = (
+    "Windows 11 December update fails at 99% and Microsoft says reinstall Windows",
 )
 PC_NEWS_SKIP = (
     "sale", "deal", "deals", "coupon", "discount", "best buy", "black friday",
@@ -163,7 +168,7 @@ def fetch_pc_news_topics(limit: int = 12) -> list[str]:
     now = time.time()
     if _PC_NEWS_CACHE["topics"] and now - float(_PC_NEWS_CACHE["at"]) < 900:
         return list(_PC_NEWS_CACHE["topics"])[:limit]
-    out: list[str] = []
+    candidates: list[str] = []
     seen: set[str] = set()
     for url in PC_NEWS_FEEDS:
         parsed = urllib.parse.urlparse(url)
@@ -189,21 +194,35 @@ def fetch_pc_news_topics(limit: int = 12) -> list[str]:
             if key in seen:
                 continue
             seen.add(key)
-            out.append(title)
-            if len(out) >= limit:
+            candidates.append(title)
+            if len(candidates) >= 80:
                 break
-        if len(out) >= limit:
+        if len(candidates) >= 80:
             break
+    stop = {"the", "and", "for", "with", "how", "why", "your", "this", "from", "that",
+            "you", "can", "its", "are", "will", "has", "have", "not", "but", "all", "into",
+            "about", "after", "over", "more", "than", "when", "what", "who", "back", "now",
+            "one", "two", "new", "out", "says", "said", "its", "their", "they", "them",
+            "windows", "microsoft", "pc", "pcs"}
+    tokens = []
+    for title in candidates:
+        tokens.append({w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) >= 3 and w not in stop})
+    scored = []
+    for i, title in enumerate(candidates):
+        overlap = sum(1 for j, other in enumerate(tokens) if j != i and len(tokens[i] & other) >= 2)
+        scored.append((-overlap, i, title))
+    scored.sort()
+    out = [t for _score, _i, t in scored[:limit]]
     _PC_NEWS_CACHE["at"] = now
     _PC_NEWS_CACHE["topics"] = out
-    return out[:limit]
+    return out
 
 
 def pc_topics() -> list[str]:
-    """PC-only topics: live PC news first, then strong curiosity topics and backups."""
+    """PC-only topics: checked PC news, multi-outlet news, then strong curiosity topics."""
     out = []
     seen = set()
-    for topic in fetch_pc_news_topics() + VIRAL_PC_TOPICS:
+    for topic in PC_NEWS_SEEDS + tuple(fetch_pc_news_topics()) + tuple(VIRAL_PC_TOPICS):
         key = topic.strip().lower()
         if key and key not in seen and is_pc_topic(topic):
             seen.add(key)
