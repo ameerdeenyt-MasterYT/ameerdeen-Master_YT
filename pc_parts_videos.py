@@ -626,7 +626,7 @@ def _queue_video(spec: dict, mp4: Path, thumb: Path, info: dict) -> Path:
         "idea": spec["title"],
         "style": "pc_parts_leaderboard",
         "slot": "",
-        "motion_version": 1,
+        "motion_version": 3,
         "quality_mode": True,
         "thumbnail": thumb_name,
         "leaderboard": {
