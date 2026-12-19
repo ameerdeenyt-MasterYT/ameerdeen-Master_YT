@@ -410,7 +410,11 @@ def render_slides(slides: list[tuple[str, Path]]) -> None:
         finally:
             shutil.rmtree(tmp_dir, ignore_errors=True)
     finally:
-        pass
+        # Go back to the normal window size so the same browser can load other pages.
+        try:
+            cdp.call("Emulation.clearDeviceMetricsOverride")
+        except Exception:
+            pass
 
 
 def _tts_clip(text: str, out_mp3: Path) -> None:

@@ -96,27 +96,13 @@ jobs:
           restore-keys: |
             studio-queue-
 
-      - name: Make one PC video with Reel Maker
+      - name: Make PC videos with one shared Chrome
         continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 28
         env:
           REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
           REEL_MAKER_NAME: Master_YT
-        run: |
-          python3 reel_maker.py fill --minutes 7 --upload
-
-      - name: Make PC parts leaderboard videos
-        continue-on-error: true
-        timeout-minutes: 8
-        run: python3 pc_parts_videos.py --limit 2
-
-      - name: Make PC edits with Reel Maker
-        continue-on-error: true
-        timeout-minutes: 10
-        env:
-          REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
-          REEL_MAKER_NAME: Master_YT
-        run: python3 reel_maker_edits.py --limit 2
+        run: python3 pc_pipeline.py --minutes 7 --parts 2 --edits 2
 
       - name: Upload waiting videos and make new ones
         run: |
