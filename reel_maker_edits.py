@@ -35,7 +35,7 @@ EDITS = [
         "hook": ("TOP 10 GAMING CPUs", "2026 PC EDIT"),
         "outro": ("WHICH CPU WOULD YOU PICK?", "FOLLOW FOR MORE PC EDITS"),
         "description": (
-            "Fast PC edit: top 10 CPUs for gaming in 2026, cut to the beat.\n\n"
+            "Fast PC edit with loud Phonk beat: top 10 CPUs for gaming in 2026, cut to the beat.\n\n"
             "10. Ryzen 5 5600 — best ultra-budget\n"
             "9. Ryzen 5 7600 — simple AM5 entry\n"
             "8. Core i5-14600K — budget Intel all-rounder\n"
@@ -47,7 +47,7 @@ EDITS = [
             "2. Ryzen 9 9950X3D — gaming plus heavy work\n"
             "1. Ryzen 7 9800X3D — best gaming CPU\n\n"
             "Scores and order are Master_YT picks, not lab benchmarks.\n"
-            "#shorts #pc #gaming #pcparts #cpu #edit"
+            "#shorts #pc #gaming #pcparts #cpu #edit #phonk"
         ),
         "tags": ["PC", "gaming CPU", "PC edit", "PC parts", "gaming PC", "top 10",
                  "Ryzen", "Intel", "shorts", "phonk edit", "tech edit"],
@@ -71,7 +71,7 @@ EDITS = [
         "hook": ("BEST GAMING PC PARTS", "2026 BUILD EDIT"),
         "outro": ("WHICH PART DO YOU NEED?", "FOLLOW FOR MORE PC EDITS"),
         "description": (
-            "Fast PC edit: the 10 best PC parts for a gaming build in 2026.\n\n"
+            "Fast PC edit with loud Phonk beat: the 10 best PC parts for a gaming build in 2026.\n\n"
             "10. Hot-swap mechanical keyboard\n"
             "9. 27-inch 1440p 165Hz IPS monitor\n"
             "8. Mesh airflow mid-tower case\n"
@@ -83,7 +83,7 @@ EDITS = [
             "2. GeForce RTX 5070 Ti 16GB\n"
             "1. Ryzen 7 9800X3D\n\n"
             "Scores and order are Master_YT picks, not lab benchmarks.\n"
-            "#shorts #pc #gaming #pcparts #pcbuild #edit"
+            "#shorts #pc #gaming #pcparts #pcbuild #edit #phonk"
         ),
         "tags": ["PC", "PC parts", "gaming PC", "PC build", "PC edit", "PC upgrade",
                  "gaming CPU", "GPU", "RAM", "SSD", "shorts", "phonk edit"],
@@ -245,7 +245,8 @@ def _build_spec(edit: dict, bg_names: list[str]) -> dict:
         "edit": True,
         "title": edit["title"],
         "music_mood": "phonk",
-        "music_vol": 0.45,
+        # Phonk at 0.85 gives a peak near -2 dB, clear and loud with no clipping.
+        "music_vol": 0.85,
         "layout": "portrait",
         "footer": "Master_YT PC edits. Picks are our view, not lab benchmarks.",
         "facts": [s["text"] for s in scenes],

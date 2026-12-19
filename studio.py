@@ -300,6 +300,12 @@ def load_settings():
         "animate": True,
         "coded_motion": True,
         "pose_variants": 3,
+        "reserve_agnes_for_motion": True,
+        "montage_pose_scenes": 4,
+        "montage_long_extra": True,
+        "agnes_montage_wait_seconds": 150,
+        "agnes_image_cooldown_seconds": 600,
+        "agnes_video_cooldown_seconds": 180,
         "scene_pause_seconds": 0.08,
         "scene_tail_seconds": 0.3,
         "trim_voice_silence": True,
@@ -1285,7 +1291,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "idea": idea,
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
-        "motion_version": 2,
+        "motion_version": 3,
         "quality_mode": bool(cfg.get("quality_mode") or cfg.get("free", {}).get("quality_mode")),
     }
     if research:
@@ -1431,7 +1437,11 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 2)))
     free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
     free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
-    # Two action poses per scene keep the Agnes free quota from running out.
+    # Keep the rare Agnes image slot for character motion: one 2x2 montage
+    # edit gives real action poses to 4 scenes at once.
+    free_cfg["reserve_agnes_for_motion"] = True
+    free_cfg["montage_pose_scenes"] = 4
+    free_cfg["montage_long_extra"] = True
     free_cfg["pose_variants"] = 2
     free_cfg["min_real_video_clips"] = 0
     try:
@@ -1953,7 +1963,7 @@ def cmd_batch(dry_run=False, hours=None):
                 pending_meta = json.loads(meta_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
-            if int(pending_meta.get("motion_version", 0) or 0) < 2:
+            if int(pending_meta.get("motion_version", 0) or 0) < 3:
                 channel.log(f"Removing old queued video without constant motion: {pending_path.name}")
                 channel.remove_from_queue(pending_path)
         try:

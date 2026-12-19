@@ -44,6 +44,10 @@ USER_AGENT = "mychannel/1.0"
 # Safety mode: only approved providers and HTTPS download hosts are used.
 SAFE_IMAGE_PROVIDERS = ("agnes", "pollinations", "aihorde")
 SAFE_VIDEO_PROVIDERS = ("agnes",)
+# Pollinations free limit is 1 image every 45 seconds per network. All worker
+# threads share one lock so they never trip the limit together.
+_pollinations_lock = threading.Lock()
+_pollinations_last = [0.0]
 TRUSTED_DOMAINS = (
     "agnes-ai.com", "pollinations.ai", "aihorde.net", "wavespeed.ai",
     "wikipedia.org", "wikimedia.org", "fotmob.com", "news.google.com", "youtube.com",
@@ -147,39 +151,8 @@ def parse_script(text, min_lines=4, max_lines=4):
 
 
 def fetch_image(prompt, dest, width, height, seed, attempts=3):
-    """Download one generated picture to dest. Waits on busy replies."""
-    params = urllib.parse.urlencode({
-        "width": width, "height": height, "seed": seed, "nologo": "true",
-    })
-    url = f"{IMAGE_URL}{urllib.parse.quote(prompt, safe='')}?{params}"
-    last_error = "no response"
-    for _ in range(attempts):
-        status, headers, body = _http_get(url, timeout=150)
-        ctype = ""
-        if headers is not None:
-            try:
-                ctype = (headers.get("Content-Type") or "").lower()
-            except Exception:
-                ctype = ""
-        if status == 200 and ctype.startswith("image/") and len(body) > 1000:
-            dest.write_bytes(body)
-            return
-        last_error = f"HTTP {status}"
-        if status in (402, 429, 500, 502, 503):
-            wait = None
-            if headers is not None:
-                try:
-                    wait = float(headers.get("Retry-After"))
-                except Exception:
-                    wait = None
-            wait = 46 if wait is None else min(max(wait, 5), 120)
-            channel.log(f"Free image service is busy ({last_error}). Waiting {int(wait)}s...")
-            time.sleep(wait)
-            continue
-        raise channel.ChannelError(
-            f"Free image service error ({last_error}): {body[:160].decode('utf-8', 'replace')}"
-        )
-    raise channel.ChannelError(f"Free image service did not return an image ({last_error}).")
+    """Download one generated picture to dest, paced by the shared Pollinations limit."""
+    pollinations_image(prompt, dest, width, height, seed, {"image_gap_seconds": 46})
 
 
 # --------------------------------------------------------------------------
@@ -193,6 +166,11 @@ AGNES_DEFAULT_VIDEO_MODEL = "agnes-video-2.5-flash"
 _agnes_last_create = [0.0]
 _agnes_image_lock = threading.Lock()
 _agnes_last_image = [0.0]
+# The free Agnes image key allows 1 image every 10 minutes. This file saves the
+# next free slot so pose edits and cloud runs never waste the slot together.
+MOTION_STATE_PATH = ROOT / "motion_state.json"
+_motion_state_lock = threading.Lock()
+_agnes_video_busy_until = [0.0]
 
 
 def _load_dotenv():
@@ -219,6 +197,112 @@ def _load_dotenv():
 def agnes_api_key():
     _load_dotenv()
     return (os.environ.get("AGNES_API_KEY") or "").strip()
+
+
+def _agnes_error_message(data):
+    if isinstance(data, dict):
+        err = data.get("error")
+        if isinstance(err, dict) and err.get("message"):
+            return str(err["message"])
+        if data.get("message"):
+            return str(data["message"])
+    return str(data)[:200]
+
+
+def _utc_retry_time(message, now_ts=None):
+    """Read 'Try again after HH:MM:SS' (UTC) from an Agnes error message."""
+    m = re.search(r"Try again after (\d{1,2}):(\d{2}):(\d{2})", str(message or ""))
+    if not m:
+        return 0.0
+    now = float(now_ts if now_ts is not None else time.time())
+    gm = time.gmtime(now)
+    want = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+    have = gm.tm_hour * 3600 + gm.tm_min * 60 + gm.tm_sec
+    delta = want - have
+    if delta < -43200:
+        delta += 86400
+    return now + max(0, delta)
+
+
+def _read_motion_state():
+    try:
+        data = json.loads(MOTION_STATE_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_motion_state(data):
+    try:
+        tmp = MOTION_STATE_PATH.with_name(MOTION_STATE_PATH.name + f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        os.replace(tmp, MOTION_STATE_PATH)
+    except OSError:
+        pass
+
+
+def _agnes_cooldown(free_cfg):
+    try:
+        return max(60.0, float((free_cfg or {}).get("agnes_image_cooldown_seconds", 600) or 600))
+    except (TypeError, ValueError):
+        return 600.0
+
+
+def agnes_slot_next_time():
+    with _motion_state_lock:
+        try:
+            return float(_read_motion_state().get("agnes_next_at") or 0.0)
+        except (TypeError, ValueError):
+            return 0.0
+
+
+def _slot_busy_text(wait):
+    if wait and wait > 0:
+        return time.strftime("%H:%M UTC", time.gmtime(time.time() + float(wait)))
+    return "now"
+
+
+def claim_agnes_image_slot(free_cfg, max_wait=0.0):
+    """Reserve the next free Agnes image slot (1 image per 10 minutes).
+    Returns (True, 0) when the slot is ours, else (False, seconds until free)."""
+    cooldown = _agnes_cooldown(free_cfg)
+    try:
+        limit = max(0.0, float(max_wait or 0))
+    except (TypeError, ValueError):
+        limit = 0.0
+    with _motion_state_lock:
+        data = _read_motion_state()
+        try:
+            next_at = float(data.get("agnes_next_at") or 0.0)
+        except (TypeError, ValueError):
+            next_at = 0.0
+        now = time.time()
+        wait = next_at - now
+        if wait > limit:
+            return False, wait
+        if wait > 0:
+            time.sleep(wait)
+        now = time.time()
+        data["agnes_next_at"] = now + cooldown + 4.0
+        data["claimed_at"] = now
+        _write_motion_state(data)
+        return True, 0.0
+
+
+def release_agnes_image_slot(retry_at=0.0, free_cfg=None, extra=2.0):
+    """Move the saved slot to the next allowed time after a busy or failed call."""
+    cooldown = _agnes_cooldown(free_cfg)
+    with _motion_state_lock:
+        data = _read_motion_state()
+        try:
+            retry_at = float(retry_at or 0.0)
+        except (TypeError, ValueError):
+            retry_at = 0.0
+        if retry_at > time.time():
+            data["agnes_next_at"] = retry_at + extra
+        else:
+            data["agnes_next_at"] = time.time() + cooldown
+        _write_motion_state(data)
 
 
 def _agnes_call(method, url, key, payload=None, timeout=120, raw=False):
@@ -258,6 +342,11 @@ def agnes_image(prompt, dest, width, height, free_cfg):
     key = agnes_api_key()
     if not key:
         raise channel.ChannelError("AGNES_API_KEY is not set in .env")
+    claimed, wait = claim_agnes_image_slot(free_cfg, 0)
+    if not claimed:
+        raise channel.ChannelError(
+            f"Agnes image slot is not free yet (next free at {_slot_busy_text(wait)})."
+        )
     model = str(free_cfg.get("agnes_image_model") or AGNES_DEFAULT_IMAGE_MODEL)
     url = f"{AGNES_BASE}/v1/images/generations"
     sizes = [f"{width}x{height}", "1024x1792", "1024x1024"]
@@ -278,11 +367,15 @@ def agnes_image(prompt, dest, width, height, free_cfg):
                 status = 0
                 data = {}
                 continue
-            if status == 429 or status in (500, 502, 503, 504):
-                wait = 8 * (attempt + 1)
-                channel.log(f"Agnes image is busy (HTTP {status}). Waiting {wait}s...")
+            if status == 429:
+                msg = _agnes_error_message(data)
+                release_agnes_image_slot(_utc_retry_time(msg), free_cfg)
+                raise channel.ChannelError(f"Agnes image failed (HTTP 429: {msg})")
+            if status in (500, 502, 503, 504):
+                pause = 8 * (attempt + 1)
+                channel.log(f"Agnes image is busy (HTTP {status}). Waiting {pause}s...")
                 last = f"HTTP {status}"
-                time.sleep(wait)
+                time.sleep(pause)
                 continue
             break
         if status == 0:
@@ -313,10 +406,12 @@ def agnes_image(prompt, dest, width, height, free_cfg):
     raise channel.ChannelError(f"Agnes image failed ({last})")
 
 
-def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
+def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg, max_slot_wait=0.0):
     """Make the next moment of an existing picture with Agnes image editing (free).
     Keeps the same character and background, and changes the pose or action.
-    src_path can be one picture or a list of reference pictures."""
+    src_path can be one picture or a list of reference pictures.
+    The free key allows 1 image every 10 minutes, so one slot is reserved first.
+    max_slot_wait: wait up to this many seconds for the slot, else fail fast."""
     key = agnes_api_key()
     if not key:
         raise channel.ChannelError("AGNES_API_KEY is not set in .env")
@@ -328,34 +423,39 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
         raw = Path(source).read_bytes()
         mime = "image/png" if raw[:8] == b"\x89PNG\r\n\x1a\n" else "image/jpeg"
         data_uris.append(f"data:{mime};base64," + base64.b64encode(raw).decode("ascii"))
+    claimed, wait = claim_agnes_image_slot(free_cfg, max_slot_wait)
+    if not claimed:
+        raise channel.ChannelError(
+            f"Agnes motion slot is busy (next free at {_slot_busy_text(wait)})."
+        )
     last = "no response"
     for size in (f"{width}x{height}", "1024x1792", "1024x1024"):
         payload = {"model": model, "prompt": prompt, "n": 1, "size": size,
                    "extra_body": {"image": data_uris}}
         status = 0
         data = {}
-        for attempt in range(3):
-            with _agnes_image_lock:
-                gap = max(0.0, float(free_cfg.get("agnes_image_gap_seconds", 1.0) or 0))
-                wait = gap - (time.time() - _agnes_last_image[0])
-                if _agnes_last_image[0] and wait > 0:
-                    time.sleep(wait)
-                _agnes_last_image[0] = time.time()
+        for attempt in range(2):
             try:
-                status, data = _agnes_call("POST", url, key, payload, timeout=75)
+                status, data = _agnes_call("POST", url, key, payload, timeout=100)
             except channel.ChannelError as e:
                 last = str(e)
-                time.sleep(4 * (attempt + 1))
-                status = 0
-                data = {}
-                continue
-            if status == 429 or status in (500, 502, 503, 504):
+                if attempt == 0:
+                    time.sleep(4)
+                    continue
+                release_agnes_image_slot(free_cfg=free_cfg)
+                raise channel.ChannelError(f"Agnes image edit failed after network retry ({last})")
+            if status in (500, 502, 503, 504):
                 last = f"HTTP {status}"
-                time.sleep(6 * (attempt + 1))
-                continue
+                if attempt == 0:
+                    time.sleep(5)
+                    continue
+                release_agnes_image_slot(free_cfg=free_cfg)
+                raise channel.ChannelError(f"Agnes image edit failed ({last})")
             break
-        if status == 0 and last.startswith("Agnes AI network error"):
-            raise channel.ChannelError(f"Agnes image edit failed after retries ({last})")
+        if status == 429:
+            msg = _agnes_error_message(data)
+            release_agnes_image_slot(_utc_retry_time(msg), free_cfg)
+            raise channel.ChannelError(f"Agnes image edit failed (HTTP 429: {msg})")
         if status != 200 or not isinstance(data, dict):
             last = f"HTTP {status}: {str(data)[:150]}"
             if status in (400, 422):
@@ -510,11 +610,28 @@ def _crop_watermark(ffmpeg, raw_path, dest):
     shutil.copyfile(raw_path, dest)
 
 
+def _pollinations_retry_after(headers, default=46.0):
+    if headers is not None:
+        try:
+            value = float(headers.get("Retry-After"))
+            if value > 0:
+                return min(max(value, 5.0), 180.0)
+        except Exception:
+            pass
+    return float(default)
+
+
 def pollinations_image(prompt, dest, width, height, seed, free_cfg):
-    """Free no-account image from Pollinations AI. Crops the small watermark."""
+    """Free no-account image from Pollinations AI. Crops the small watermark.
+    The free service allows 1 image every 45 seconds per network. All threads
+    share one pacing lock and wait for the Retry-After time on busy replies."""
     models = free_cfg.get("pollinations_image_models") or ["flux", "sana"]
     if isinstance(models, str):
         models = [m.strip() for m in models.split(",") if m.strip()]
+    try:
+        gap = max(46.0, float(free_cfg.get("image_gap_seconds", 46) or 46))
+    except (TypeError, ValueError):
+        gap = 46.0
     last = "no response"
     raw = Path(str(dest) + ".raw.jpg")
     for model in models:
@@ -523,27 +640,51 @@ def pollinations_image(prompt, dest, width, height, seed, free_cfg):
             "model": model, "nologo": "true",
         })
         url = f"{POLLINATIONS_BASE}{urllib.parse.quote(prompt, safe='')}?{params}"
-        try:
-            status, headers, body = _http_get(url, timeout=180)
-        except channel.ChannelError as e:
-            last = str(e)
-            continue
-        ctype = ""
-        if headers is not None:
+        for attempt in range(4):
+            with _pollinations_lock:
+                wait = gap - (time.time() - _pollinations_last[0])
+                if _pollinations_last[0] and wait > 0:
+                    channel.log(f"Waiting {int(math.ceil(wait))}s for the free Pollinations image turn...")
+                    time.sleep(wait)
+                _pollinations_last[0] = time.time()
             try:
-                ctype = (headers.get("Content-Type") or "").lower()
-            except Exception:
-                ctype = ""
-        if status == 200 and ctype.startswith("image/") and len(body) > 5000:
-            raw.write_bytes(body)
-            _crop_watermark(ffmpeg_exe(), raw, dest)
-            try:
-                raw.unlink()
-            except OSError:
-                pass
-            if dest.exists() and dest.stat().st_size > 5000:
-                return
-        last = f"HTTP {status} {ctype}".strip()
+                status, headers, body = _http_get(url, timeout=180)
+            except channel.ChannelError as e:
+                last = str(e)
+                time.sleep(6 + attempt * 4)
+                continue
+            ctype = ""
+            if headers is not None:
+                try:
+                    ctype = (headers.get("Content-Type") or "").lower()
+                except Exception:
+                    ctype = ""
+            if status == 200 and ctype.startswith("image/") and len(body) > 5000:
+                raw.write_bytes(body)
+                _crop_watermark(ffmpeg_exe(), raw, dest)
+                try:
+                    raw.unlink()
+                except OSError:
+                    pass
+                if dest.exists() and dest.stat().st_size > 5000:
+                    return
+                last = "image too small"
+                continue
+            if status in (402, 429):
+                wait = _pollinations_retry_after(headers, gap)
+                last = f"HTTP {status} (free limit; retry after {int(wait)}s)"
+                with _pollinations_lock:
+                    want = time.time() + wait - gap
+                    if want > _pollinations_last[0]:
+                        _pollinations_last[0] = want
+                continue
+            if status in (500, 502, 503, 504):
+                wait = min(_pollinations_retry_after(headers, 10.0), 30.0)
+                last = f"HTTP {status} {ctype}".strip()
+                time.sleep(wait)
+                continue
+            last = f"HTTP {status} {ctype}".strip()
+            break
     raise channel.ChannelError(f"Pollinations image failed ({last})")
 
 
@@ -703,7 +844,7 @@ def generate_scene_image(ffmpeg, prompt, dest, width, height, seed, free_cfg, pr
         except Exception as e:
             fails = (state.setdefault("failures", {}).get(prov, 0) or 0) + 1
             state["failures"][prov] = fails
-            if prov == "aihorde" or fails >= 2 or (prov == "pollinations" and ("402" in str(e) or "FREE_LIMIT" in str(e))):
+            if prov == "aihorde" or fails >= 2:
                 state.setdefault("disabled", {})[prov] = True
             channel.log(f"  {dest.stem}: {prov} failed ({str(e)[:150]})")
     if not candidates:
@@ -726,7 +867,9 @@ def motion_prompt(description, human=False, action="", quality=False):
     """Prompt that tells the video model how to move the characters in a scene."""
     act = f" The main action: {action}." if action else ""
     start = ("Start moving at the very first frame. Show a big clear movement in the first second, "
-             "with no slow intro, no fade-in and no still opening. ")
+             "with no slow intro, no fade-in and no still opening. "
+             "Keep the motion going for the whole clip, from the first frame to the last frame: "
+             "no freeze, no frozen ending, no slow fade back to a still photo. ")
     if quality:
         start += (
             "Use accurate natural motion and correct body physics: faces, hands, arms, legs and "
@@ -757,6 +900,8 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
     key = agnes_api_key()
     if not key:
         raise channel.ChannelError("AGNES_API_KEY is not set in .env")
+    if time.time() < _agnes_video_busy_until[0]:
+        raise channel.ChannelError("Agnes video task failed: HTTP 503 video_queue_full (cooldown)")
     model = str(free_cfg.get("agnes_video_model") or AGNES_DEFAULT_VIDEO_MODEL)
     seconds = max(4, min(12, int(seconds)))
     raw = Path(image_path).read_bytes()
@@ -818,6 +963,16 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
                 break
             if status in (429, 502, 503, 504) or code == "video_queue_full":
                 last = f"HTTP {status} {code or 'busy'}".strip()
+                if code == "video_queue_full" or status in (500, 502, 503, 504):
+                    # Save a cooldown so other videos in this run fail fast
+                    # instead of waiting on a full queue every time.
+                    try:
+                        cool = float(free_cfg.get("agnes_video_cooldown_seconds", 180) or 180)
+                    except (TypeError, ValueError):
+                        cool = 180.0
+                    _agnes_video_busy_until[0] = time.time() + max(30.0, cool)
+                    variant = len(attempts)
+                    break
                 if time.time() + retry_wait > create_deadline:
                     variant = len(attempts)
                     break
@@ -1600,12 +1755,57 @@ def thumb_layout_for(style_name, idea, variant=0):
     return THUMB_LAYOUTS[seed % len(THUMB_LAYOUTS)]
 
 
+def _ascii_clean(text):
+    """Text with no symbols outside basic English, single spaces."""
+    clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
+    return " ".join(clean.split())
+
+
+def _wrap_fit(text, widths, max_lines):
+    """Wrap text with the smallest width that fits in max_lines."""
+    for width in widths:
+        lines = textwrap.wrap(text, width=width)
+        if len(lines) <= max_lines:
+            return lines
+    return None
+
+
 def hook_text_for(idea, lines, style_name="", variant=0):
-    """Use the story's varied opening line as the hook, not the same topic line."""
-    opening = str(lines[0] if lines else "").strip()
-    if opening:
-        return opening
-    return str(idea or "").strip()
+    """Short, accurate hook for the thumbnail and the big opening caption.
+
+    Pick the sentence that carries the video idea (with a short lead sentence
+    when it fits). Keep the whole idea; never cut it in the middle.
+    """
+    opening = _ascii_clean(lines[0] if lines else "")
+    source = opening or _ascii_clean(idea)
+    if not source:
+        return ""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source) if s.strip()]
+    if not sentences:
+        return source[:105]
+    idea_clean = _ascii_clean(idea)
+    idea_words = {w for w in re.findall(r"[a-z0-9]+", idea_clean.lower()) if len(w) > 2}
+    key = ""
+    if idea_words:
+        for idx, sentence in enumerate(sentences):
+            words = set(re.findall(r"[a-z0-9]+", sentence.lower()))
+            if len(idea_words & words) / float(len(idea_words)) >= 0.6:
+                key = sentence
+                if idx > 0:
+                    lead = sentences[idx - 1]
+                    if len(lead) <= 45 and len(lead) + 1 + len(key) <= 105:
+                        key = lead + " " + key
+                break
+    if not key:
+        key = sentences[0]
+        if len(key) < 35 and len(sentences) > 1 and len(key) + 1 + len(sentences[1]) <= 105:
+            key = key + " " + sentences[1]
+    if len(key) > 105:
+        cut = key[:102]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        key = cut.rstrip(" .,!?:;-") + "..."
+    return key
 
 
 def hook_layout_for(style_name, idea, variant=0):
@@ -1617,23 +1817,23 @@ def hook_layout_for(style_name, idea, variant=0):
     return HOOK_LAYOUTS[seed % len(HOOK_LAYOUTS)]
 
 
-def hook_caption_lines(text, max_lines=3):
-    """Big, short, ASCII-only hook for the first two seconds of the video."""
-    clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
-    clean = " ".join(clean.split()).strip(" .,!?:;-")
+def hook_caption_lines(text, max_lines=4):
+    """Big, short, ASCII-only hook for the first seconds of the video.
+
+    Prefer 3 lines. Use 4 lines for long ideas so the whole rule stays on
+    screen instead of being cut off. Add ... only when the text is too long.
+    """
+    clean = _ascii_clean(text).strip(" .,!?:;-")
     if not clean:
         return []
     up = clean.upper()
-    for width in range(22, 31):
-        lines = textwrap.wrap(up, width=width)
-        if len(lines) <= max_lines:
-            return lines
-    words = up.split()
-    while len(words) > 1 and len(textwrap.wrap(" ".join(words), width=27)) > max_lines:
-        words.pop()
-    lines = textwrap.wrap(" ".join(words), width=27)[:max_lines]
-    if lines:
-        lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
+    lines = _wrap_fit(up, range(22, 35), 3)
+    if lines is None:
+        lines = _wrap_fit(up, range(22, 35), max_lines)
+    if lines is None:
+        lines = textwrap.wrap(up, width=27)[:max_lines]
+        if lines:
+            lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
     return lines
 
 
@@ -1736,8 +1936,10 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
     The clip is rendered larger than the final frame so the main renderer can
     add a continuous moving camera crop without losing sharpness."""
     seq = list(poses) + [poses[0]]
-    seg = 0.38
-    fade = 0.07
+    steps = max(1, len(seq) - 1)
+    # Two poses need a slower change so they read as a real action, not a flash.
+    seg = 0.78 if steps <= 2 else 0.50
+    fade = 0.30 if steps <= 2 else 0.16
     total = (len(seq) - 1) * seg + fade
     in_dur = total + 0.15
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
@@ -1775,6 +1977,120 @@ def _make_pose_cycle(ffmpeg, poses, width, height, fps, out_path):
         raise channel.ChannelError(f"pose cycle failed: {(proc.stderr or '').strip()[:300]}")
 
 
+POSE_HINTS = (
+    "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
+    "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
+    "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
+    "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
+    "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
+    "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
+)
+
+
+def _spread_scene_indices(indices, count):
+    """Pick `count` scene numbers spread across the list, starting at the first."""
+    indices = list(indices)
+    if not indices:
+        return []
+    count = max(1, min(int(count or 1), len(indices)))
+    if count >= len(indices):
+        return indices
+    if count == 1:
+        return [indices[0]]
+    picked = []
+    used = set()
+    for k in range(count):
+        pos = int(round(k * (len(indices) - 1) / float(count - 1)))
+        while pos in used and pos + 1 < len(indices):
+            pos += 1
+        while pos in used and pos - 1 >= 0:
+            pos -= 1
+        used.add(pos)
+        picked.append(indices[pos])
+    return picked
+
+
+def build_pose_montage(ffmpeg, scene_paths, out_path, panel_w=512, panel_h=896):
+    """Make a 2x2 grid picture of 4 scene pictures for one Agnes pose edit."""
+    paths = list(scene_paths)[:4]
+    while len(paths) < 4 and paths:
+        paths.append(paths[0])
+    cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error"]
+    for p in paths:
+        cmd += ["-i", str(p)]
+    filters = []
+    labels = []
+    for k in range(4):
+        filters.append(
+            f"[{k}:v]scale={panel_w}:{panel_h}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={panel_w}:{panel_h},setsar=1,format=yuv420p[p{k}]"
+        )
+        labels.append(f"[p{k}]")
+    filters.append(f"{labels[0]}{labels[1]}hstack[top]")
+    filters.append(f"{labels[2]}{labels[3]}hstack[bot]")
+    filters.append("[top][bot]vstack[out]")
+    cmd += ["-filter_complex", ";".join(filters), "-map", "[out]",
+            "-q:v", "2", str(out_path)]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        raise channel.ChannelError("pose montage timed out")
+    if proc.returncode != 0 or not Path(out_path).exists() or Path(out_path).stat().st_size < 5000:
+        raise channel.ChannelError(f"pose montage failed: {(proc.stderr or '').strip()[:200]}")
+
+
+def split_pose_montage(ffmpeg, montage_path, out_paths, width, height):
+    """Cut the edited 2x2 montage into 4 vertical scene pictures."""
+    spots = (("0", "0"), ("trunc(iw/2)", "0"),
+             ("0", "trunc(ih/2)"), ("trunc(iw/2)", "trunc(ih/2)"))
+    made = 0
+    for spot, dest in zip(spots, out_paths):
+        vf = (f"crop=trunc(iw/2):trunc(ih/2):{spot[0]}:{spot[1]},"
+              f"scale={int(width)}:{int(height)}:flags=lanczos,setsar=1,"
+              f"unsharp=5:5:0.35:3:3:0.0")
+        cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+               "-i", str(montage_path), "-vf", vf, "-q:v", "2", str(dest)]
+        try:
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            proc = None
+        if proc is not None and proc.returncode == 0 and Path(dest).exists() and Path(dest).stat().st_size > 1000:
+            made += 1
+    return made
+
+
+def montage_pose_prompt(actions, hints, human=False, quality=False):
+    """Prompt for one Agnes edit that changes the pose in all 4 panels of a montage."""
+    positions = ("top-left panel", "top-right panel", "bottom-left panel", "bottom-right panel")
+    moves = []
+    for pos, action, hint in zip(positions, actions, hints):
+        act = str(action or "").strip().rstrip(".")
+        if not act:
+            act = "the main character makes a big clear full-body action movement"
+        moves.append(f"{pos}: {act}; {str(hint).strip().rstrip('.')}")
+    keep_people = (
+        "Keep the same real human people and their exact faces, photorealistic live-action style, no Roblox, no cartoon, no blocky body. "
+        if human else
+        "Keep the same raw Roblox gameplay screenshot style and the same classic blocky Roblox Avatar. "
+    )
+    quality_note = (
+        "Accurate natural body shape with correct arms, hands, legs and face; no extra limbs, no warping and no blur. "
+        if quality else ""
+    )
+    return (
+        "This picture is a 2x2 grid of four separate movie still panels (top-left, top-right, bottom-left, bottom-right). "
+        "Keep the exact same four panels in the same 2x2 grid positions, same camera angle, same zoom, same framing, "
+        "same background, same characters and same clothes in every panel. "
+        "Change only the main character's pose in each panel to a big clear full-body action movement: "
+        + "; ".join(moves) + ". "
+        "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
+        "The character must be in a clearly different action position from the input picture. "
+        "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
+        + keep_people + quality_note
+        + "One single scene per panel, high detail, no text, no captions, no watermark, no borders inside each panel."
+    )
+
+
 def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=1920):
     """Return crop x/y expressions for this video's moving-camera style."""
     mode = abs(int(mode or 0)) % 7
@@ -1786,8 +2102,15 @@ def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=192
     phase = 0.4 + (i % 5) * 0.7
     ramp = f"(0.5+0.5*sin(PI*t/{dur:.3f}-PI/2))"
     back = f"(0.5-0.5*sin(PI*t/{dur:.3f}-PI/2))"
-    x_sway = f"{mx}/2+{mx}/2*{amp_x:.2f}*sin(2*PI*t/{pan_x:.2f})"
-    y_sway = f"{my}/2+{my}/2*{amp_y:.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})"
+    # Two waves together keep the camera moving with no dead stop at the turns.
+    x_sway = (
+        f"{mx}/2+{mx}/2*{amp_x:.2f}*"
+        f"(0.68*sin(2*PI*t/{pan_x:.2f})+0.32*sin(2*PI*t/{pan_x * 0.47:.2f}))"
+    )
+    y_sway = (
+        f"{my}/2+{my}/2*{amp_y:.2f}*"
+        f"(0.68*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})+0.32*sin(2*PI*t/{pan_y * 0.43:.2f}+{phase:.2f}))"
+    )
     if mode == 1:
         return f"{mx}*{ramp}", f"{my}/2+{my}/2*{min(amp_y, 0.25):.2f}*sin(2*PI*t/{pan_y:.2f})"
     if mode == 2:
@@ -1807,6 +2130,39 @@ def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=192
             f"{my}/2+{my}/2*{min(amp_y + 0.10, 0.60):.2f}*sin(2*PI*t/{pan_y:.2f})",
         )
     return x_sway, y_sway
+
+
+def video_motion_report(ffmpeg, path, fps=4, width=36, height=64):
+    """Measure how much the final video changes over time.
+
+    Returns min/mean frame change. Every second should change, so the viewer
+    never sees a frozen picture.
+    """
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(path),
+             "-vf", f"fps={fps},scale={width}:{height},format=gray",
+             "-f", "rawvideo", "-"],
+            capture_output=True, timeout=120,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    raw = proc.stdout or b""
+    size = width * height
+    count = len(raw) // size
+    if count < 4:
+        return None
+    deltas = []
+    prev = raw[:size]
+    for k in range(1, count):
+        cur = raw[k * size:(k + 1) * size]
+        deltas.append(sum(abs(a - b) for a, b in zip(prev, cur)) / float(size))
+        prev = cur
+    return {
+        "frames": count,
+        "min": round(min(deltas), 2),
+        "mean": round(sum(deltas) / len(deltas), 2),
+    }
 
 
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
@@ -1841,16 +2197,18 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         dur = max(0.6, float(dur))
         if kind == "video":
             # Loop any short AI clip and slow it down a little, so the motion
-            # never stops before the scene ends.
+            # never stops before the scene ends. Add a gentle moving camera
+            # crop too, so the scene keeps moving even if the clip is slow.
             cmd += ["-stream_loop", "-1", "-i", str(path)]
             clip_len = media_duration(ffmpeg, path)
             factor = 1.0
             if 0.2 < clip_len < dur:
                 factor = min(dur / clip_len, 1.8)
+            mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.24, 0.16, width, height)
             filters.append(
                 f"[{inp}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
-                f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={width}:{height},fps={fps},"
+                f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={width}:{height}:x='{mx_expr}':y='{my_expr}',fps={fps},"
                 f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
@@ -2069,23 +2427,33 @@ def pick_narrator(style, free_cfg, variant=0):
     return voice, edge_rate, edge_pitch
 
 
-def _thumbnail_text(hook, width=33):
-    """Short, ASCII-only hook text for the video thumbnail."""
-    import textwrap
-    text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
-    text = " ".join(text.split())
-    words = text.split()[:22]
-    text = " ".join(words).strip(" .,!?:;-")
+def _thumbnail_text(hook, width=30, max_lines=4):
+    """Short, ASCII-only hook text for the video thumbnail.
+
+    Keep the whole hook when it fits in 3 lines, or 4 lines for long ideas.
+    Add ... only when the text is really too long.
+    """
+    text = _ascii_clean(hook).strip(" .,!?:;-")
     if not text:
         return []
-    return textwrap.wrap(text, width=width)[:3]
+    lines = _wrap_fit(text, range(22, max(23, width + 1)), 3)
+    if lines is None:
+        lines = _wrap_fit(text, range(22, max(23, width + 1)), max_lines)
+    if lines is None:
+        lines = textwrap.wrap(text, width=width)[:max_lines]
+        if lines:
+            lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
+    return lines
 
 
 def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0):
     """Make a bright 1280x720 thumbnail with the hook text and varied layout."""
     out_path = Path(out_path)
     layout = thumb_layout_for("", "", variant)
-    lines = _thumbnail_text(hook, width=28 if quality else 33)
+    size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
+    # Keep every line inside the 1280 px frame with a safe side margin.
+    max_width = max(20, min(34, int(1130 / max(1.0, size * 0.54))))
+    lines = _thumbnail_text(hook, width=max_width, max_lines=4)
     vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
           f"{layout['grade']}")
     if quality:
@@ -2097,7 +2465,6 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
         tf.write_text("\n".join(lines), encoding="utf-8")
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
-        size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
         border = 7 if quality else 5
         shadow = 3 if quality else 2
         vf += (
@@ -2350,12 +2717,15 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 configured = [p.strip() for p in configured.split(",") if p.strip()]
             configured = [p for p in configured if p in SAFE_IMAGE_PROVIDERS]
             providers = []
+            reserve_agnes = bool(free_cfg.get("reserve_agnes_for_motion", False))
             if bool(key) and bool(free_cfg.get("use_agnes_image", True)) and "agnes" in configured:
                 providers.append("agnes")
             if bool(free_cfg.get("use_pollinations_image", True)) and "pollinations" in configured:
                 providers.append("pollinations")
             if bool(free_cfg.get("use_aihorde_image", True)) and "aihorde" in configured:
                 providers.append("aihorde")
+            if reserve_agnes and "agnes" in providers and len(providers) > 1:
+                providers.remove("agnes")
             if not bool(free_cfg.get("multi_site_images", True)):
                 providers = providers[:1]
             provider_state = {}
@@ -2377,7 +2747,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 desc = desc[:1000]
                 dest = work / f"scene{i + 1}.jpg"
                 full_prompt = f"{img_prefix}, {desc}. {img_style}. {no_roblox} {scene_suffix}"
-                if human and key and bool(free_cfg.get("use_agnes_image", True)):
+                if (human and key and bool(free_cfg.get("use_agnes_image", True))
+                        and not bool(free_cfg.get("reserve_agnes_for_motion", False))):
                     ref_names = player_names_in_prompt(desc)
                     ref_paths = []
                     used_names = []
@@ -2581,26 +2952,77 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                         fail_streak += 1
                     channel.log(f"Scene {i + 1} video failed; using the moving pose animation for it.")
 
-        # Moving characters for scenes that did not get a real video clip:
-        # ask Agnes for full-body action keyframes. Skip scenes that already
-        # have a real clip, and run the image edits in parallel so this step is
-        # fast enough for 100 uploads a day.
+        # Moving characters for scenes that did not get a real video clip.
+        # One Agnes edit handles a 2x2 montage of 4 scenes at once, so one
+        # 10-minute free slot gives real action poses to 4 scenes. The slot is
+        # saved in motion_state.json so threads and cloud runs share it.
         moved = [[] for _ in range(n_scenes)]
+        use_montage = (bool(free_cfg.get("keyframe_motion", True)) and bool(key)
+                       and quality_mode and int(free_cfg.get("montage_pose_scenes", 4) or 4) > 0)
+        if use_montage:
+            panel_count = max(2, min(4, int(free_cfg.get("montage_pose_scenes", 4) or 4)))
+            waiting = [i for i in range(n_scenes) if clips[i] is None]
+            groups = []
+            if waiting:
+                first = _spread_scene_indices(waiting, panel_count)
+                groups.append(first)
+                rest = [i for i in waiting if i not in first]
+                if (rest and bool(free_cfg.get("montage_long_extra", True))
+                        and n_scenes >= 8 and len(rest) >= 2):
+                    groups.append(_spread_scene_indices(rest, panel_count))
+            max_wait = float(free_cfg.get("agnes_montage_wait_seconds", 150) or 0)
+            for m_idx, group in enumerate(groups):
+                if not group:
+                    break
+                montage_in = work / f"montage{m_idx + 1}.jpg"
+                montage_out = work / f"montage{m_idx + 1}_edited.jpg"
+                actions = []
+                hints = []
+                for i in group:
+                    actions.append(moves[i] if i < len(moves) else "")
+                    hints.append(POSE_HINTS[(i + int(story_variant) + m_idx) % len(POSE_HINTS)])
+                try:
+                    build_pose_montage(ffmpeg, [images[i] for i in group], montage_in)
+                except channel.ChannelError as e:
+                    channel.log(f"Action montage {m_idx + 1} could not be built ({e}).")
+                    break
+                prompt_m = montage_pose_prompt(actions, hints, human=human, quality=quality_mode)
+                wait_here = max_wait
+                try:
+                    channel.log(
+                        f"Adding action poses to {len(group)} scene(s) with one Agnes montage "
+                        f"({m_idx + 1}/{len(groups)})..."
+                    )
+                    agnes_image_edit(prompt_m, montage_in, montage_out, 1024, 1792, free_cfg,
+                                     max_slot_wait=wait_here)
+                except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    msg = str(e)
+                    if "slot is busy" in msg or "slot is not free" in msg:
+                        channel.log(f"Agnes motion slot is busy ({msg}); using the local moving camera for this video.")
+                    else:
+                        channel.log(f"Action montage {m_idx + 1} failed ({msg}); using the local moving camera for these scenes.")
+                    break
+                panel_paths = [work / f"move{i + 1}_m{m_idx + 1}.jpg" for i in group]
+                while len(panel_paths) < 4:
+                    panel_paths.append(work / f"move_extra_{len(panel_paths)}.jpg")
+                got = split_pose_montage(ffmpeg, montage_out, panel_paths[:4], img_w, img_h)
+                new_poses = 0
+                for k, i in enumerate(group[:got]):
+                    dest_p = panel_paths[k]
+                    if dest_p.exists() and dest_p.stat().st_size > 1000:
+                        moved[i].append(dest_p)
+                        new_poses += 1
+                channel.log(f"Action montage {m_idx + 1} added new action poses for {new_poses}/{len(group)} scene(s).")
+                if new_poses == 0:
+                    break
         quality_pose_note = (
             "Accurate natural body shape with correct arms, hands, legs and face; "
             "no extra limbs, no warping and no blur. "
             if quality_mode else ""
         )
         use_edits = bool(free_cfg.get("keyframe_motion", True)) and bool(key)
-        if use_edits:
-            pose_hints = (
-                "Lunge forward in a big running step: one leg lifted high, the other leg stretched back, both arms pumping, the whole body leaning forward, mouth open talking",
-                "Jump up in the air with both knees bent, both arms thrown high above the head, the body stretched tall, excited open-mouth face",
-                "Turn the whole body to the side mid-step, one arm reaching forward and the other arm swung back, legs in a wide walking stride",
-                "Crouch down in a surprised squat with both hands thrown up beside the head, elbows out, knees bent, mouth wide open",
-                "Spin around with arms spread wide, one foot lifted off the ground, the body tilted with the turn, eyes wide",
-                "Point forward with one arm stretched straight out while leaning forward with one leg stepping ahead and the other hand on the hip",
-            )
+        if use_edits and not use_montage:
+            pose_hints = POSE_HINTS
             pose_variants = pose_variant_count(free_cfg, quality_mode)
             pose_workers = max(1, min(6, int(free_cfg.get("pose_workers", 4) or 4)))
             jobs = []
@@ -2759,6 +3181,18 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             )
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
+        motion_report = video_motion_report(ffmpeg, out)
+        if motion_report:
+            if motion_report["min"] < 0.6:
+                channel.log(
+                    f"Motion check: a still moment was found (min change {motion_report['min']}, "
+                    f"average {motion_report['mean']})."
+                )
+            else:
+                channel.log(
+                    f"Motion check: the video moves all the way through "
+                    f"(min change {motion_report['min']}, average {motion_report['mean']})."
+                )
         shutil.move(str(out), str(dest_path))
         thumb_name = ""
         try:
