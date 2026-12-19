@@ -56,7 +56,8 @@
       "my teacher marks every test with the same red symbol",
       "nobody has ever seen the inside of the town hall",
       "every birthday cake in town has one candle too many",
-      "the church bell rings for someone every week and then they are gone"
+      "the church bell rings for someone every week and then they are gone",
+      "the post office has letters addressed to you dated next year"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -110,7 +111,8 @@
       "Manchester City beat Hull 2-1 in the Premier League",
       "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
       "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
-      "Barcelona beat Manchester City 2-1 in the Champions League"
+      "Barcelona beat Manchester City 2-1 in the Champions League",
+      "AC Milan and Como drew 1-1 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -165,7 +167,8 @@
       "China pulls first screenings of ‘Dune: Part Three’",
       "How to fix a PC that keeps restarting or shutting down",
       "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
-      "iOS 27.3’s redesigned Apple Health app requires newer iPhone model"
+      "iOS 27.3’s redesigned Apple Health app requires newer iPhone model",
+      "How to fix a Windows PC that will not turn on"
     ]
   },
   "generated": [
@@ -1272,6 +1275,30 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T19:51:58+00:00"
+    },
+    {
+      "file": "trending-20261219-211316-227655.mp4",
+      "style": "trending",
+      "idea": "How to fix a Windows PC that will not turn on",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T21:28:58+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-212858-570713.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the post office has letters addressed to you dated next year",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T21:49:01+00:00"
+    },
+    {
+      "file": "soccer-20261219-214905-333674.mp4",
+      "style": "soccer",
+      "idea": "AC Milan and Como drew 1-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T22:09:20+00:00"
     }
   ],
   "used_custom": {

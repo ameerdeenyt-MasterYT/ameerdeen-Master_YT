@@ -1,9 +1,48 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’
+Kyler Kasper Sent Video of Curt Cignetti Diss to BYU Defense Ahead of CFP Game vs. Indiana
+Moto Razr Flex pictured next to iPhone Duo, vivo S70 arrives, Week 51 in review - GSMArena.com news
+Vance faces difficult reception at Turning Point as he tries to rally crowd after midterm defeats
+Police arrest hundreds as anti-government protests erupt across France amid Christmas rush
+Vance tests 2028 message with young conservatives after Republican midterm losses
+Nvidia board consulted US national security officials before Huang's return
+‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
+Venice home of former Britney Spears manager burglarized, car stolen from garage
+2026 International Swimming League (ISL) All-Star Match: Men’s Live Recap
+Are TV companies cheating on benchmarks?
+U.S. Sending Marines to Guantanamo Bay as Trump Hangs Military Threat Over Havana
+Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti
+Luigi Mangione sentenced to 35 years in prison over killing of US healthcare executive
+AI Breather or Bust? A $4.5 Trillion Debate Looms Over Market
+NASA Unveils Roman Space Telescope’s ‘Magical’ First Images
+15 Best TV Shows Of 2026, Ranked
+College basketball rankings: Kansas' Tyran Stokes takes center stage as the CBS Sports Classic tips off
+Christmas Countdown 19 – Wallpapers from Astartes II
+Politicians raise alarm as Minnesota omits the word 'Easter' but keeps 'Eid' in session break list: 'Wake up'
+Maps Show Difference Between Putin’s Land Gain Claims And Reality
+US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others
+Second Google engineer resigns publicly amid AI concerns
+SpaceX rocket launch rumbles early Saturday on Amazon Leo delivery
+The Rockettes perform up to 17 shows a week. Here's how they stay healthy
+What time is the Bears game Saturday? Kickoff time, TV channel and more
+The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings
+Massive storm threatens travel ahead of Christmas across the Eastern half of the U.S.
+As in-laws take their property, these widows have no time to mourn
+Rubio Targets Somali Refugees for Deportation
+Why Warren Buffett's will irked Elon Musk and caused an online uproar
+Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
+Skydance Sets ‘Halo’ Feature & ‘Warcraft’ Series In Deal With Xbox; Kilter Films To Produce TV Show
+As MLS champions, the Vancouver Whitecaps proved to be a juggernaut of depth
+Dummy units reveal new iPhone 18, iPhone 18e, and iPhone Air 2 details
+Huge quake advisory issued after Hokkaido temblor
+How AI is warping the job market for software developers
+Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
+China cancels premiere, early screenings of "Dune: Part Three" over reported Dalai Lama link
+Bowl game schedule today: Breaking down the College Football Playoff games on Dec. 19
 China pulls first screenings of ‘Dune: Part Three’
 Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU
 iOS 27.3’s redesigned Apple Health app requires newer iPhone model
-Luigi Mangione sentenced to 35 years in prison over killing of US healthcare executive
 ‘Dune: Part Three’ China Premiere With Denis Villeneuve Canceled
 US soldier convicted of wire fraud over Polymarket bets on Maduro's ouster
 Commerce Department blacklists dozens of foreign firms, including Megaspeed unit
@@ -22,7 +61,6 @@ Mike Waltz says if U.S. decides to intervene in Cuba, its people "will be far be
 These widows lost nearly everything. They want to ensure that never happens to others
 In Road Rage Killing, Anger Fell on the Officer. Then Came the Video.
 Anthropic market cap tops $2 trillion as stock soars to record high
-Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
 Hayden Panettiere's Alleged Drug Dealer Could Be Arrested Soon
 NFL Week 15 bold predictions: Patrick Mahomes makes unwanted history, Giants silence Shedeur Sanders
 Watch Astartes II on Warhammer TV right now
@@ -66,7 +104,6 @@ Kendrick Lamar Exits Movie From 'South Park's Trey Parker & Matt Stone
 EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
 Judge Orders Trump Administration to Restore Billions in Grants to Blue States
 ‘I want my brother back’: Families of missing Indian coal miners despair
-U.S. Sending Marines to Guantanamo Bay as Trump Hangs Military Threat Over Havana
 Elizabeth Holmes seeks prison release by alleging the jury didn't see everything related to her case
 Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show
 ChatGPT’s Skydive voice control is now on Windows
@@ -213,33 +250,3 @@ Google coughs up $1B payout after switching Gemini on for kids
 Jung Kook of BTS Reveals Which Music Video Look ‘Is the Closest’ to His ‘Actual Style’ in Real Life
 Justin Timberlake Reveals What He Told Britney Spears Before Her Abortion
 Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick
-UK PM Burnham sets out plan to replace House of Lords with an elected Senate
-Cooper Flagg posts first career triple-double at age 19, but Mavericks fall to Sixers in Jaylen Brown's return
-Google Finance lands on iPhone with a dedicated iOS app
-EU adopts new Russia sanctions package targeting athletes and crypto
-Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing
-Jimmy Kimmel thanks Trump for ABC contract renewal: ‘Without you, I’d be at home’
-Rory McIlroy, somehow, using a putter, nearly holes out from 150 yards in one of golf's most insane shots
-Honor Magic9 Pro Max Review: A Powerful Flagship Phone That Looks A Little Too Familiar
-Oklahoma’s Richard Glossip won’t return to prison over the killing that put him close to execution
-UN chief’s farewell presser puts him on defensive over official’s antisemitism controversy
-Heidi Klum’s former nanny shades Nicky Hilton over LobsterGate, says model was ‘incredibly generous’
-Niners-Chargers on 'Thursday Night Football': What We Learned from San Francisco's 31-21 win over Los Angeles
-Sega’s Massive Like a Dragon Spinoff Is Officially Playable Now Ahead of 2027 Release
-Philippine senators remove Vice President Sara Duterte from office over unexplained wealth
-Arkansas Supreme Court Suspends Chief Justice for ‘Irreparable Harm’
-Rotten 'Avengers: Doomsday' Reviews Lash Disney Stock; Skydance Jumps
-Week 15 NFL straight up, against the spread, and survivor pool picks
-Capcom Updates Mega Man: Dual Override Switch 2 Box Art With Game-Key Card Notice
-Kremlin Polls Russians on Attitude to Nuclear Weapons Use
-‘Survivor’ Season 51 Finale Crowns First Open Era Winner After Historic Fire-Making Showdown
-Seahawks to get one starter back, lose another for Eagles game
-Wordle today: The answer and hints for December 17, 2026
-Senate scrambles to save NDAA after House strikes out
-Robert Pattinson and Matt Reeves to Produce Remake of ‘The Hidden’ at New Line
-Tennessee football announces uniform combination for Iowa in CFP game
-GTA 6 Is The Perfect Relationship Litmus Test
-TikTok fined $2 billion—largest yet under strict EU tech law
-Israel’s new government is reversing some Netanyahu policies, hoping to ease its isolation
-Justice Department charges 5 in alleged scheme to sell US security clearances
-Kylie Kelce Flips Out After Jason Buys AR-15 Laser Tag Guns for Kids' Christmas Gifts
