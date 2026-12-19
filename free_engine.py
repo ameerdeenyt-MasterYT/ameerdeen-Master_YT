@@ -2010,6 +2010,22 @@ def _spread_scene_indices(indices, count):
     return picked
 
 
+def plan_pose_groups(waiting, panel_count=4, max_groups=3, allow_extra=True):
+    """Split waiting scene numbers into spread-out 2x2 montage groups."""
+    groups = []
+    rest = list(waiting)
+    max_groups = max(1, min(4, int(max_groups or 1)))
+    panel_count = max(2, min(4, int(panel_count or 4)))
+    while rest and len(groups) < max_groups:
+        if groups:
+            if not allow_extra or len(rest) < 2:
+                break
+        group = _spread_scene_indices(rest, panel_count)
+        groups.append(group)
+        rest = [i for i in rest if i not in group]
+    return groups
+
+
 def build_pose_montage(ffmpeg, scene_paths, out_path, panel_w=512, panel_h=896):
     """Make a 2x2 grid picture of 4 scene pictures for one Agnes pose edit."""
     paths = list(scene_paths)[:4]
@@ -2081,10 +2097,13 @@ def montage_pose_prompt(actions, hints, human=False, quality=False):
         "This picture is a 2x2 grid of four separate movie still panels (top-left, top-right, bottom-left, bottom-right). "
         "Keep the exact same four panels in the same 2x2 grid positions, same camera angle, same zoom, same framing, "
         "same background, same characters and same clothes in every panel. "
+        "Each panel is a different scene. Apply each listed action only in its own panel; do not copy a pose from one panel into another panel. "
+        "Keep every person in each panel, and keep the action matched to the story of that panel. "
         "Change only the main character's pose in each panel to a big clear full-body action movement: "
         + "; ".join(moves) + ". "
         "Move the whole body: torso, shoulders, arms, hands, head, face, legs and feet. "
         "The character must be in a clearly different action position from the input picture. "
+        "Keep body proportions, hands and faces accurate and natural. "
         "Do not change the scene setting, do not move the camera, do not zoom, do not change clothes or add new objects. "
         + keep_people + quality_note
         + "One single scene per panel, high detail, no text, no captions, no watermark, no borders inside each panel."
@@ -2962,19 +2981,23 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         if use_montage:
             panel_count = max(2, min(4, int(free_cfg.get("montage_pose_scenes", 4) or 4)))
             waiting = [i for i in range(n_scenes) if clips[i] is None]
-            groups = []
-            if waiting:
-                first = _spread_scene_indices(waiting, panel_count)
-                groups.append(first)
-                rest = [i for i in waiting if i not in first]
-                if (rest and bool(free_cfg.get("montage_long_extra", True))
-                        and len(rest) >= 2):
-                    # A second montage covers the rest of a short video or more
-                    # scenes of a long skit whenever the next Agnes slot is near.
-                    groups.append(_spread_scene_indices(rest, panel_count))
+            groups = plan_pose_groups(
+                waiting,
+                panel_count,
+                int(free_cfg.get("montage_max_groups", 3) or 3),
+                bool(free_cfg.get("montage_long_extra", True)),
+            )
             max_wait = float(free_cfg.get("agnes_montage_wait_seconds", 150) or 0)
+            total_wait_budget = float(free_cfg.get("montage_total_wait_seconds", 1300) or 0)
+            waited_total = 0.0
             for m_idx, group in enumerate(groups):
                 if not group:
+                    break
+                if m_idx > 0 and total_wait_budget > 0 and waited_total >= total_wait_budget:
+                    channel.log(
+                        f"Action pose wait limit reached for this video ({waited_total:.0f}s used); "
+                        "keeping the local moving camera for the other scenes."
+                    )
                     break
                 montage_in = work / f"montage{m_idx + 1}.jpg"
                 montage_out = work / f"montage{m_idx + 1}_edited.jpg"
@@ -2990,6 +3013,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     break
                 prompt_m = montage_pose_prompt(actions, hints, human=human, quality=quality_mode)
                 wait_here = max_wait
+                if total_wait_budget > 0:
+                    wait_here = min(max_wait, max(0.0, total_wait_budget - waited_total))
+                if m_idx > 0 and wait_here > 30:
+                    channel.log(
+                        f"Waiting up to {wait_here:.0f}s for the next Agnes motion slot to give "
+                        f"more scenes real action poses."
+                    )
+                pose_started = time.time()
                 try:
                     channel.log(
                         f"Adding action poses to {len(group)} scene(s) with one Agnes montage "
@@ -2998,12 +3029,14 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     agnes_image_edit(prompt_m, montage_in, montage_out, 1024, 1792, free_cfg,
                                      max_slot_wait=wait_here)
                 except (channel.ChannelError, OSError, urllib.error.URLError) as e:
+                    waited_total += time.time() - pose_started
                     msg = str(e)
                     if "slot is busy" in msg or "slot is not free" in msg:
                         channel.log(f"Agnes motion slot is busy ({msg}); using the local moving camera for this video.")
                     else:
                         channel.log(f"Action montage {m_idx + 1} failed ({msg}); using the local moving camera for these scenes.")
                     break
+                waited_total += time.time() - pose_started
                 panel_paths = [work / f"move{i + 1}_m{m_idx + 1}.jpg" for i in group]
                 while len(panel_paths) < 4:
                     panel_paths.append(work / f"move_extra_{len(panel_paths)}.jpg")
