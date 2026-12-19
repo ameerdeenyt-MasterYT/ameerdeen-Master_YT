@@ -29,6 +29,45 @@ PHONK_BEAT = 60.0 / 135.0  # Reel Maker's Phonk (edit) tempo: 135 BPM
 
 EDITS = [
     {
+        "id": "gpu_vram_edit",
+        "title": "Best GPUs for Local AI: Top 10 Ranked by VRAM #shorts #pcparts #pcbuild #nvidia",
+        "art_word": "GPU",
+        "hook": ("BEST GPUs FOR LOCAL AI", "TOP 10 RANKED BY VRAM"),
+        "outro": ("WHICH GPU FOR LOCAL AI?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: the top 10 GPUs for local AI, ranked by VRAM "
+            "and memory bandwidth. Consumer and workstation (PRO) cards together.\n\n"
+            "1. RTX PRO 6000 Blackwell (96 GB, PRO) — 1792 GB/s\n"
+            "2. RTX PRO 5000 Blackwell (72 GB, PRO) — 1344 GB/s\n"
+            "3. Radeon PRO W7900 (48 GB, PRO) — 864 GB/s\n"
+            "4. RTX 5090 (32 GB) — 1792 GB/s\n"
+            "5. Radeon AI PRO R9700 (32 GB, PRO) — 640 GB/s\n"
+            "6. RTX 4090 (24 GB) — 1008 GB/s\n"
+            "7. RX 7900 XTX (24 GB) — 960 GB/s\n"
+            "8. RTX 3090 (24 GB) — 936 GB/s\n"
+            "9. RX 7900 XT (20 GB) — 800 GB/s\n"
+            "10. RTX 5080 (16 GB) — 960 GB/s\n\n"
+            "Ranked by VRAM, then memory bandwidth. This is a spec ranking, not a speed test. "
+            "Workstation (PRO) cards cost far more than consumer cards. "
+            "Specs from NVIDIA and AMD official product pages.\n"
+            "#shorts #gpu #localai #pcparts #pcbuild #nvidia #amd #edit #phonk"
+        ),
+        "tags": ["GPU", "local AI", "VRAM", "PC parts", "PC build", "NVIDIA", "AMD",
+                 "RTX 5090", "RTX 4090", "PC edit", "top 10", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "RTX 5080", "16 GB VRAM • 960 GB/S • CONSUMER", "GPU", "#fb923c"),
+            ("#9", "RX 7900 XT", "20 GB VRAM • 800 GB/S • CONSUMER", "GPU", "#fb923c"),
+            ("#8", "RTX 3090", "24 GB VRAM • 936 GB/S • CONSUMER", "GPU", "#facc15"),
+            ("#7", "RX 7900 XTX", "24 GB VRAM • 960 GB/S • CONSUMER", "GPU", "#facc15"),
+            ("#6", "RTX 4090", "24 GB VRAM • 1008 GB/S • CONSUMER", "GPU", "#facc15"),
+            ("#5", "AI PRO R9700", "32 GB VRAM • 640 GB/S • PRO", "GPU", "#fb923c"),
+            ("#4", "RTX 5090", "32 GB VRAM • 1792 GB/S • CONSUMER", "GPU", "#fb923c"),
+            ("#3", "W7900 PRO", "48 GB VRAM • 864 GB/S • PRO", "GPU", "#fb923c"),
+            ("#2", "RTX PRO 5000", "72 GB VRAM • 1344 GB/S • PRO", "GPU", "#f97316"),
+            ("#1", "RTX PRO 6000", "96 GB VRAM • 1792 GB/S • PRO", "GPU", "#f97316"),
+        ],
+    },
+    {
         "id": "cpu_edit",
         "title": "Top 10 Gaming CPUs Edit | PC Parts #shorts",
         "art_word": "CPU",
