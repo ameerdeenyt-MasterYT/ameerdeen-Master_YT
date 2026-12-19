@@ -100,6 +100,7 @@
       "Lazio beat Roma 2-1 in Serie A",
       "Manchester City and Chelsea drew 3-3 in the Premier League",
       "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Newcastle United beat Brentford 4-1 in the Premier League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Porto beat Liverpool 2-1 in the Champions League"
@@ -1157,36 +1158,36 @@
       "idea": "the whole town goes quiet every time the moon is full",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T14:06:47+00:00"
+      "created_at": "2026-12-19T14:51:54+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-145239-037678.mp4",
+      "file": "roblox_in_this_town-20261219-153816-623037.mp4",
       "style": "roblox_in_this_town",
-      "idea": "our family photo album has one page that is always locked",
+      "idea": "there is a tunnel behind the school that smells like rain",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T15:05:52+00:00"
+      "created_at": "2026-12-19T15:50:13+00:00"
     },
     {
-      "file": "soccer-20261219-150554-586527.mp4",
+      "file": "soccer-20261219-155017-244596.mp4",
       "style": "soccer",
       "idea": "Newcastle United beat Brentford 4-1 in the Premier League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T15:16:47+00:00"
+      "created_at": "2026-12-19T16:01:01+00:00"
     },
     {
-      "file": "trending-20261219-151647-263166.mp4",
+      "file": "trending-20261219-160101-184750.mp4",
       "style": "trending",
       "idea": "China pulls first screenings of ‘Dune: Part Three’",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T15:26:54+00:00"
+      "created_at": "2026-12-19T16:17:31+00:00"
     },
     {
-      "file": "soccer-20261219-152658-137718.mp4",
+      "file": "soccer-20261219-161734-687445.mp4",
       "style": "soccer",
-      "idea": "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "idea": "Porto beat Liverpool 2-1 in the Champions League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T15:37:04+00:00"
