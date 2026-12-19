@@ -40,6 +40,7 @@
       "every family photo in our house has one extra person in the back",
       "the phone box on Main Street rings only for kids our age",
       "the lights in the old cinema turn on every night at ten",
+      "everyone in town whistles the same song and nobody knows where it came from",
       "when the snow falls, footprints appear behind you with no one in them",
       "the town statue turns around when nobody is looking",
       "the water tower hums a lullaby at three in the morning",
@@ -1092,28 +1093,36 @@
       "idea": "Manchester City and Chelsea drew 3-3 in the Premier League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T11:48:50+00:00"
+      "created_at": "2026-12-19T11:41:37+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-114850-150033.mp4",
+      "file": "roblox_in_this_town-20261219-122422-194051.mp4",
       "style": "roblox_in_this_town",
-      "idea": "the neighbours never change their clothes and never get older",
+      "idea": "when the snow falls, footprints appear behind you with no one in them",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T12:00:41+00:00"
+      "created_at": "2026-12-19T12:35:33+00:00"
     },
     {
-      "file": "trending-20261219-120041-242633.mp4",
+      "file": "soccer-20261219-123535-696001.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:45:10+00:00"
+    },
+    {
+      "file": "trending-20261219-124510-491836.mp4",
       "style": "trending",
       "idea": "How to fix a monitor that says no signal",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T12:12:08+00:00"
+      "created_at": "2026-12-19T12:55:05+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-121208-656472.mp4",
+      "file": "roblox_in_this_town-20261219-125505-666001.mp4",
       "style": "roblox_in_this_town",
-      "idea": "every house on my street has an attic light that nobody turns on",
+      "idea": "the town statue turns around when nobody is looking",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T12:23:45+00:00"
