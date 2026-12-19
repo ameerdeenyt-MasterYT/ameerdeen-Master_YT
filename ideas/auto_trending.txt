@@ -1,41 +1,66 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
-Justin Timberlake doc director responds to backlash that singer is a ‘narcissist’
+AVENGERS: DOOMSDAY Stays on Pace for Historic Opening Weekend After Setting Domestic Preview Record
+College Football Playoff predictions: The Athletic’s staff and readers fill out brackets
+Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo
+Live Updates: Luigi Mangione to Be Sentenced for Stalking in UnitedHealthcare CEO Killing
+Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire
+Live updates: Luigi Mangione sentenced to just over 35 years in prison
+Last supermoon of 2026 will be the closest full moon since 2018
+‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons
 USMNT in final stages of hiring Roberto Martínez as next coach
+Smartphones have been two-handed devices for years—wide foldables make it official
+Pilot's whereabouts remain a mystery as NH plane found abandoned in Canada
+U.N. chief António Guterres bids farewell 'deeply troubled by the state of our world'
+Soldier Accused of Betting on Maduro Capture Acquitted of Most Charges
+The Star of Bethlehem may not have been a star at all — or any other cosmic object
+Jessica Biel ‘wanted to choke’ Justin Timberlake when he was ‘disappearing’ after birth of their first child
+Bucs rule RB Bucky Irving out with his 'safety and well-being' a priority
+Leaked specs reveal a better processor and battery life for the Google Pixel 11a
+'Significant' Christmas week storm to hit huge swath of US
+2 prisoners saw through cell bars and escape jail with bed sheets in Belgium
+With Trump’s veto overridden, Epstein accusers sue Blanche over mishandling of files
+"Time capsule" samples from 4.5-billion-year-old asteroid shed light on the early formation of the universe
+Lily Collins Pulled Out of ‘Emily in Paris’ Event Over JD Vance’s Attendance
+Fantasy Football Start 'Em Sit 'Em: Justin Boone's Week 15 lineup advice
+This Browser Extension Blocks Google's AI Overviews for Good
+In the fight over the Epstein files, Thomas Massie gets the last word over Trump
+Japan announces record defence spending as it tells citizens to prepare for conflict
+Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it
+The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere
+Where to watch ‘Tulsa King’ spin-off ‘Frisco King’: Release date, episodes
+Mike Evans’s new Achilles injury “didn’t seem as bad” as previous one
+Watch Astartes II on Warhammer TV right now
+The UK’s House of Lords Survived Centuries. Is This How It Ends?
+‘We are one’: Hundreds gather in NYC to mourn Chinese immigrant Jacky Liang
+How many gigantic sandworms exist in Dune? Seismology has an answer
+Lisa Marie Presley's Teen Daughter Is A Young Priscilla In New Photos
+Why Will Muschamp needs the Texas defense to ‘strap their s*** up’ vs. Boise State
+The Crunchyroll Year End Sale Gives You Ad-Free Access to Hundreds of Animes Starting at $4/Month
+Why Did These Firefighters Start a Monstrous Fire?
+Prediction market odds of Lutnick leaving Commerce fall after Senate hearing
+Science in 2027: the discoveries to watch for in the coming year
+Justin Timberlake doc director responds to backlash that singer is a ‘narcissist’
 Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen
 Ahead of Luigi Mangione's sentencing, Brian Thompson's family voices sorrow and loss
 Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido
-Live updates: Luigi Mangione sentenced to just over 35 years in prison
 Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates
-The Star of Bethlehem may not have been a star at all — or any other cosmic object
 ‘Leanne’ Canceled at Netflix After Two Seasons
 NFL Week 15 bold predictions: Patrick Mahomes makes unwanted history, Giants silence Shedeur Sanders
-Smartphones have been two-handed devices for years—wide foldables make it official
 Commentary: Howard Lutnick just made the chips scandal look even worse
 Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says
-With Trump’s veto overridden, Epstein accusers sue Blanche over mishandling of files
 Howard Lutnick gives Jensen Huang a $300 billion day — and Trump more headaches in Congress
-How many gigantic sandworms exist in Dune? Seismology has an answer
 Haylie Duff Settles Secret Custody Battle With Ex Matthew Rosenberg
-Fantasy Football Start 'Em Sit 'Em: Justin Boone's Week 15 lineup advice
-Leaked specs reveal a better processor and battery life for the Google Pixel 11a
-Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it
 Drowned infants wash ashore as 15 migrants die off Lampedusa
 Arkansas Supreme Court chief justice challenges suspension amid bar exam scandal
 Theranos founder Elizabeth Holmes files motion to vacate conviction
 How are forests responding to global heating? Tree ring data has encouraging results
-Lily Collins Pulled Out of ‘Emily in Paris’ Event Over JD Vance’s Attendance
 49ers' Mike Evans, Deebo Samuel likely not out long term
 007: First Light 2 Is Officially In Development As James Bond Sequel Gets Greenlit
 Live Updates: Mamdani and Hochul Attend Jacky Liang’s Funeral in Brooklyn
-2 prisoners saw through cell bars and escape jail with bed sheets in Belgium
 Where did everyone go? Why Florida’s population growth has slowed
 Commerce Department adds dozens of foreign companies to blacklist
-Science in 2027: the discoveries to watch for in the coming year
-Lisa Marie Presley's Teen Daughter Is A Young Priscilla In New Photos
 College Football Playoff picks: Predictions against the spread, odds, betting lines for first round games
-Watch Astartes II on Warhammer TV right now
-U.N. chief António Guterres bids farewell 'deeply troubled by the state of our world'
 Judge halts Trump admin policy to hold ICE detainees at Guantanamo Bay
 Nike to Freeze Hiring, Cut Back on Travel in Effort to Offset Weak Sales
 Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy
@@ -65,7 +90,6 @@ ChatGPT On The Apple Watch Gives You Access To OpenAI's Dots Personal Agents
 What smart people are saying about Howard Lutnick's Senate grilling over Nvidia chip smuggling
 Mourners gather at funeral to remember Chinese chef fatally beaten in subway station
 Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound
-Last supermoon of 2026 will be the closest full moon since 2018
 Justin Timberlake recalls feeling 'abandoned' when Jessica Biel signed up for TV role
 Trevor Lawrence ruled out for Week 15, Quinn Ewers to start vs. Texans
 Google is taking away a useful feature from third-party Android launchers
