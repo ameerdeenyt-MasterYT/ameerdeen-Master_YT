@@ -1770,12 +1770,26 @@ def _wrap_fit(text, widths, max_lines):
     return None
 
 
+def _clip_hook_text(text):
+    text = _ascii_clean(text).strip(" .")
+    if len(text) <= 105:
+        return text
+    cut = text[:102]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" .,!?:;-") + "..."
+
+
 def hook_text_for(idea, lines, style_name="", variant=0):
     """Short, accurate hook for the thumbnail and the big opening caption.
 
     Pick the sentence that carries the video idea (with a short lead sentence
     when it fits). Keep the whole idea; never cut it in the middle.
     """
+    if style_name in ("soccer", "trending"):
+        direct = _clip_hook_text(idea)
+        if direct:
+            return direct
     opening = _ascii_clean(lines[0] if lines else "")
     source = opening or _ascii_clean(idea)
     if not source:
@@ -1800,12 +1814,7 @@ def hook_text_for(idea, lines, style_name="", variant=0):
         key = sentences[0]
         if len(key) < 35 and len(sentences) > 1 and len(key) + 1 + len(sentences[1]) <= 105:
             key = key + " " + sentences[1]
-    if len(key) > 105:
-        cut = key[:102]
-        if " " in cut:
-            cut = cut.rsplit(" ", 1)[0]
-        key = cut.rstrip(" .,!?:;-") + "..."
-    return key
+    return _clip_hook_text(key)
 
 
 def hook_layout_for(style_name, idea, variant=0):
@@ -2469,7 +2478,7 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
     """Make a bright 1280x720 thumbnail with the hook text and varied layout."""
     out_path = Path(out_path)
     layout = thumb_layout_for("", "", variant)
-    size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
+    size = int(round(float(layout["size"]) * (1.08 if quality else 0.76)))
     # Keep every line inside the 1280 px frame with a safe side margin.
     max_width = max(20, min(34, int(1130 / max(1.0, size * 0.54))))
     lines = _thumbnail_text(hook, width=max_width, max_lines=4)
@@ -2493,7 +2502,7 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
             f"text_align={layout['align']}:x={layout['x']}:y={layout['y']}:{layout['box']}"
         )
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
-           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
+           "-vf", vf, "-frames:v", "1", "-q:v", "2" if quality else "3", str(out_path)]
     try:
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
         return proc.returncode == 0 and out_path.exists() and out_path.stat().st_size > 1000

@@ -93,7 +93,7 @@ LISTS = [
     },
     {
         "id": "pc_parts",
-        "title": "Top 10 Best PC Parts for a Gaming PC in 2026",
+        "title": "Top 10 Best PC Parts for a Gaming PC in 2026 (Leaderboard)",
         "headline": "TOP 10 PC PARTS FOR GAMING",
         "subtitle": "The parts that matter most in a 2026 build",
         "hook_kicker": "2026 GAMING PC BUILD",
