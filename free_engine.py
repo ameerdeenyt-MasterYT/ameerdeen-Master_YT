@@ -726,7 +726,9 @@ def motion_prompt(description, human=False, action="", quality=False):
     """Prompt that tells the video model how to move the characters in a scene."""
     act = f" The main action: {action}." if action else ""
     start = ("Start moving at the very first frame. Show a big clear movement in the first second, "
-             "with no slow intro, no fade-in and no still opening. ")
+             "with no slow intro, no fade-in and no still opening. "
+             "Keep the motion going for the whole clip, from the first frame to the last frame: "
+             "no freeze, no frozen ending, no slow fade back to a still photo. ")
     if quality:
         start += (
             "Use accurate natural motion and correct body physics: faces, hands, arms, legs and "
@@ -1600,12 +1602,57 @@ def thumb_layout_for(style_name, idea, variant=0):
     return THUMB_LAYOUTS[seed % len(THUMB_LAYOUTS)]
 
 
+def _ascii_clean(text):
+    """Text with no symbols outside basic English, single spaces."""
+    clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
+    return " ".join(clean.split())
+
+
+def _wrap_fit(text, widths, max_lines):
+    """Wrap text with the smallest width that fits in max_lines."""
+    for width in widths:
+        lines = textwrap.wrap(text, width=width)
+        if len(lines) <= max_lines:
+            return lines
+    return None
+
+
 def hook_text_for(idea, lines, style_name="", variant=0):
-    """Use the story's varied opening line as the hook, not the same topic line."""
-    opening = str(lines[0] if lines else "").strip()
-    if opening:
-        return opening
-    return str(idea or "").strip()
+    """Short, accurate hook for the thumbnail and the big opening caption.
+
+    Pick the sentence that carries the video idea (with a short lead sentence
+    when it fits). Keep the whole idea; never cut it in the middle.
+    """
+    opening = _ascii_clean(lines[0] if lines else "")
+    source = opening or _ascii_clean(idea)
+    if not source:
+        return ""
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source) if s.strip()]
+    if not sentences:
+        return source[:105]
+    idea_clean = _ascii_clean(idea)
+    idea_words = {w for w in re.findall(r"[a-z0-9]+", idea_clean.lower()) if len(w) > 2}
+    key = ""
+    if idea_words:
+        for idx, sentence in enumerate(sentences):
+            words = set(re.findall(r"[a-z0-9]+", sentence.lower()))
+            if len(idea_words & words) / float(len(idea_words)) >= 0.6:
+                key = sentence
+                if idx > 0:
+                    lead = sentences[idx - 1]
+                    if len(lead) <= 45 and len(lead) + 1 + len(key) <= 105:
+                        key = lead + " " + key
+                break
+    if not key:
+        key = sentences[0]
+        if len(key) < 35 and len(sentences) > 1 and len(key) + 1 + len(sentences[1]) <= 105:
+            key = key + " " + sentences[1]
+    if len(key) > 105:
+        cut = key[:102]
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0]
+        key = cut.rstrip(" .,!?:;-") + "..."
+    return key
 
 
 def hook_layout_for(style_name, idea, variant=0):
@@ -1617,23 +1664,23 @@ def hook_layout_for(style_name, idea, variant=0):
     return HOOK_LAYOUTS[seed % len(HOOK_LAYOUTS)]
 
 
-def hook_caption_lines(text, max_lines=3):
-    """Big, short, ASCII-only hook for the first two seconds of the video."""
-    clean = "".join(ch if ord(ch) < 128 else " " for ch in str(text or ""))
-    clean = " ".join(clean.split()).strip(" .,!?:;-")
+def hook_caption_lines(text, max_lines=4):
+    """Big, short, ASCII-only hook for the first seconds of the video.
+
+    Prefer 3 lines. Use 4 lines for long ideas so the whole rule stays on
+    screen instead of being cut off. Add ... only when the text is too long.
+    """
+    clean = _ascii_clean(text).strip(" .,!?:;-")
     if not clean:
         return []
     up = clean.upper()
-    for width in range(22, 31):
-        lines = textwrap.wrap(up, width=width)
-        if len(lines) <= max_lines:
-            return lines
-    words = up.split()
-    while len(words) > 1 and len(textwrap.wrap(" ".join(words), width=27)) > max_lines:
-        words.pop()
-    lines = textwrap.wrap(" ".join(words), width=27)[:max_lines]
-    if lines:
-        lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
+    lines = _wrap_fit(up, range(22, 35), 3)
+    if lines is None:
+        lines = _wrap_fit(up, range(22, 35), max_lines)
+    if lines is None:
+        lines = textwrap.wrap(up, width=27)[:max_lines]
+        if lines:
+            lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
     return lines
 
 
@@ -1786,8 +1833,15 @@ def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=192
     phase = 0.4 + (i % 5) * 0.7
     ramp = f"(0.5+0.5*sin(PI*t/{dur:.3f}-PI/2))"
     back = f"(0.5-0.5*sin(PI*t/{dur:.3f}-PI/2))"
-    x_sway = f"{mx}/2+{mx}/2*{amp_x:.2f}*sin(2*PI*t/{pan_x:.2f})"
-    y_sway = f"{my}/2+{my}/2*{amp_y:.2f}*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})"
+    # Two waves together keep the camera moving with no dead stop at the turns.
+    x_sway = (
+        f"{mx}/2+{mx}/2*{amp_x:.2f}*"
+        f"(0.68*sin(2*PI*t/{pan_x:.2f})+0.32*sin(2*PI*t/{pan_x * 0.47:.2f}))"
+    )
+    y_sway = (
+        f"{my}/2+{my}/2*{amp_y:.2f}*"
+        f"(0.68*sin(2*PI*t/{pan_y:.2f}+{phase:.2f})+0.32*sin(2*PI*t/{pan_y * 0.43:.2f}+{phase:.2f}))"
+    )
     if mode == 1:
         return f"{mx}*{ramp}", f"{my}/2+{my}/2*{min(amp_y, 0.25):.2f}*sin(2*PI*t/{pan_y:.2f})"
     if mode == 2:
@@ -1807,6 +1861,39 @@ def _motion_crop_xy(mode, i, dur, amp_x=0.55, amp_y=0.38, width=1080, height=192
             f"{my}/2+{my}/2*{min(amp_y + 0.10, 0.60):.2f}*sin(2*PI*t/{pan_y:.2f})",
         )
     return x_sway, y_sway
+
+
+def video_motion_report(ffmpeg, path, fps=4, width=36, height=64):
+    """Measure how much the final video changes over time.
+
+    Returns min/mean frame change. Every second should change, so the viewer
+    never sees a frozen picture.
+    """
+    try:
+        proc = subprocess.run(
+            [ffmpeg, "-hide_banner", "-loglevel", "error", "-i", str(path),
+             "-vf", f"fps={fps},scale={width}:{height},format=gray",
+             "-f", "rawvideo", "-"],
+            capture_output=True, timeout=120,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    raw = proc.stdout or b""
+    size = width * height
+    count = len(raw) // size
+    if count < 4:
+        return None
+    deltas = []
+    prev = raw[:size]
+    for k in range(1, count):
+        cur = raw[k * size:(k + 1) * size]
+        deltas.append(sum(abs(a - b) for a, b in zip(prev, cur)) / float(size))
+        prev = cur
+    return {
+        "frames": count,
+        "min": round(min(deltas), 2),
+        "mean": round(sum(deltas) / len(deltas), 2),
+    }
 
 
 def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height, fps,
@@ -1841,16 +1928,18 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         dur = max(0.6, float(dur))
         if kind == "video":
             # Loop any short AI clip and slow it down a little, so the motion
-            # never stops before the scene ends.
+            # never stops before the scene ends. Add a gentle moving camera
+            # crop too, so the scene keeps moving even if the clip is slow.
             cmd += ["-stream_loop", "-1", "-i", str(path)]
             clip_len = media_duration(ffmpeg, path)
             factor = 1.0
             if 0.2 < clip_len < dur:
                 factor = min(dur / clip_len, 1.8)
+            mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.24, 0.16, width, height)
             filters.append(
                 f"[{inp}:v]setpts={factor:.4f}*(PTS-STARTPTS),"
-                f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
-                f"crop={width}:{height},fps={fps},"
+                f"scale={sw}:{sh}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={width}:{height}:x='{mx_expr}':y='{my_expr}',fps={fps},"
                 f"trim=duration={dur:.3f},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[v{i}]"
             )
             inp += 1
@@ -2069,23 +2158,33 @@ def pick_narrator(style, free_cfg, variant=0):
     return voice, edge_rate, edge_pitch
 
 
-def _thumbnail_text(hook, width=33):
-    """Short, ASCII-only hook text for the video thumbnail."""
-    import textwrap
-    text = "".join(ch if ord(ch) < 128 else " " for ch in str(hook or ""))
-    text = " ".join(text.split())
-    words = text.split()[:22]
-    text = " ".join(words).strip(" .,!?:;-")
+def _thumbnail_text(hook, width=30, max_lines=4):
+    """Short, ASCII-only hook text for the video thumbnail.
+
+    Keep the whole hook when it fits in 3 lines, or 4 lines for long ideas.
+    Add ... only when the text is really too long.
+    """
+    text = _ascii_clean(hook).strip(" .,!?:;-")
     if not text:
         return []
-    return textwrap.wrap(text, width=width)[:3]
+    lines = _wrap_fit(text, range(22, max(23, width + 1)), 3)
+    if lines is None:
+        lines = _wrap_fit(text, range(22, max(23, width + 1)), max_lines)
+    if lines is None:
+        lines = textwrap.wrap(text, width=width)[:max_lines]
+        if lines:
+            lines[-1] = lines[-1].rstrip(" .,!?:;-") + "..."
+    return lines
 
 
 def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0):
     """Make a bright 1280x720 thumbnail with the hook text and varied layout."""
     out_path = Path(out_path)
     layout = thumb_layout_for("", "", variant)
-    lines = _thumbnail_text(hook, width=28 if quality else 33)
+    size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
+    # Keep every line inside the 1280 px frame with a safe side margin.
+    max_width = max(20, min(34, int(1130 / max(1.0, size * 0.54))))
+    lines = _thumbnail_text(hook, width=max_width, max_lines=4)
     vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
           f"{layout['grade']}")
     if quality:
@@ -2097,7 +2196,6 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
         tf.write_text("\n".join(lines), encoding="utf-8")
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
-        size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
         border = 7 if quality else 5
         shadow = 3 if quality else 2
         vf += (
@@ -2759,6 +2857,18 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             )
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")
+        motion_report = video_motion_report(ffmpeg, out)
+        if motion_report:
+            if motion_report["min"] < 0.6:
+                channel.log(
+                    f"Motion check: a still moment was found (min change {motion_report['min']}, "
+                    f"average {motion_report['mean']})."
+                )
+            else:
+                channel.log(
+                    f"Motion check: the video moves all the way through "
+                    f"(min change {motion_report['min']}, average {motion_report['mean']})."
+                )
         shutil.move(str(out), str(dest_path))
         thumb_name = ""
         try:
