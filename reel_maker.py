@@ -835,13 +835,15 @@ def make_one(topic: str | None = None, passcode: str | None = None, name: str | 
 
 
 def fill_pc_videos(minutes: float = 7.0, upload: bool = True, passcode: str | None = None,
-                   name: str | None = None, max_failures: int = 1) -> int:
+                   name: str | None = None, max_failures: int = 1, max_videos: int = 0) -> int:
     """Make PC videos until the team's daily allowance is used or time runs out."""
     deadline = time.time() + max(1.0, float(minutes)) * 60
     made = 0
     failures = 0
     last_exc: Exception | None = None
     while time.time() < deadline:
+        if max_videos and made >= int(max_videos):
+            break
         if deadline - time.time() < 120:
             log("Reel Maker: not enough time left in this run for another PC video.")
             break

@@ -1692,10 +1692,10 @@ def caption_font():
 
 
 HOOK_LAYOUTS = (
-    {"y": "h*0.15", "x": "(w-text_w)/2", "align": "C", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.45:boxborderw=20"},
-    {"y": "(h-text_h)/2", "x": "60", "align": "L", "color": "white", "box": "box=1:boxcolor=black@0.60:boxborderw=24"},
-    {"y": "h*0.70", "x": "w-text_w-60", "align": "R", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.52:boxborderw=20"},
-    {"y": "h*0.10", "x": "(w-text_w)/2", "align": "C", "color": "white", "box": "box=1:boxcolor=black@0.40:boxborderw=18"},
+    {"y": "h*0.15", "x": "(w-text_w)/2", "align": "C", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.60:boxborderw=22"},
+    {"y": "(h-text_h)/2", "x": "60", "align": "L", "color": "white", "box": "box=1:boxcolor=black@0.64:boxborderw=24"},
+    {"y": "h*0.70", "x": "w-text_w-60", "align": "R", "color": "0xFFE45C", "box": "box=1:boxcolor=black@0.62:boxborderw=22"},
+    {"y": "h*0.10", "x": "(w-text_w)/2", "align": "C", "color": "white", "box": "box=1:boxcolor=black@0.58:boxborderw=20"},
 )
 
 VIDEO_LAYOUTS = (
@@ -1770,12 +1770,26 @@ def _wrap_fit(text, widths, max_lines):
     return None
 
 
+def _clip_hook_text(text):
+    text = _ascii_clean(text).strip(" .")
+    if len(text) <= 105:
+        return text
+    cut = text[:102]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" .,!?:;-") + "..."
+
+
 def hook_text_for(idea, lines, style_name="", variant=0):
     """Short, accurate hook for the thumbnail and the big opening caption.
 
     Pick the sentence that carries the video idea (with a short lead sentence
     when it fits). Keep the whole idea; never cut it in the middle.
     """
+    if style_name in ("soccer", "trending"):
+        direct = _clip_hook_text(idea)
+        if direct:
+            return direct
     opening = _ascii_clean(lines[0] if lines else "")
     source = opening or _ascii_clean(idea)
     if not source:
@@ -1800,12 +1814,7 @@ def hook_text_for(idea, lines, style_name="", variant=0):
         key = sentences[0]
         if len(key) < 35 and len(sentences) > 1 and len(key) + 1 + len(sentences[1]) <= 105:
             key = key + " " + sentences[1]
-    if len(key) > 105:
-        cut = key[:102]
-        if " " in cut:
-            cut = cut.rsplit(" ", 1)[0]
-        key = cut.rstrip(" .,!?:;-") + "..."
-    return key
+    return _clip_hook_text(key)
 
 
 def hook_layout_for(style_name, idea, variant=0):
@@ -2321,8 +2330,8 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
         nxt = "hookcapv"
         filters.append(
             f"[{vlabel}]drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
-            f"fontsize={hook_size}:fontcolor={hook_color}:borderw=6:bordercolor=black@0.95:"
-            f"shadowx=3:shadowy=3:shadowcolor=black@0.65:line_spacing=10:text_align={hook_align}:"
+            f"fontsize={hook_size}:fontcolor={hook_color}:borderw=7:bordercolor=black@0.97:"
+            f"shadowx=4:shadowy=4:shadowcolor=black@0.70:line_spacing=10:text_align={hook_align}:"
             f"x={hook_x}:y={hook_y}:{hook_box}:"
             f"enable='between(t,0,{hook_end_time:.2f})'[{nxt}]"
         )
@@ -2468,8 +2477,13 @@ def _thumbnail_text(hook, width=30, max_lines=4):
 def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0):
     """Make a bright 1280x720 thumbnail with the hook text and varied layout."""
     out_path = Path(out_path)
-    layout = thumb_layout_for("", "", variant)
-    size = int(round(float(layout["size"]) * (1.0 if quality else 0.76)))
+    if quality:
+        # The winning thumbnails use big centered text like this.
+        centered = (THUMB_LAYOUTS[0], THUMB_LAYOUTS[5], THUMB_LAYOUTS[1])
+        layout = centered[abs(int(variant or 0)) % len(centered)]
+    else:
+        layout = thumb_layout_for("", "", variant)
+    size = int(round(float(layout["size"]) * (1.08 if quality else 0.76)))
     # Keep every line inside the 1280 px frame with a safe side margin.
     max_width = max(20, min(34, int(1130 / max(1.0, size * 0.54))))
     lines = _thumbnail_text(hook, width=max_width, max_lines=4)
@@ -2493,7 +2507,7 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
             f"text_align={layout['align']}:x={layout['x']}:y={layout['y']}:{layout['box']}"
         )
     cmd = [ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(image_path),
-           "-vf", vf, "-frames:v", "1", "-q:v", "3", str(out_path)]
+           "-vf", vf, "-frames:v", "1", "-q:v", "2" if quality else "3", str(out_path)]
     try:
         proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
         return proc.returncode == 0 and out_path.exists() and out_path.stat().st_size > 1000
@@ -3165,7 +3179,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             coded_motion=coded_motion,
             flicker=str(style.get("music") or "") == "horror",
             hook_lines=hook_lines, hook_caption_end=hook_caption_end,
-            hook_size_max=86 if quality_mode else 72,
+            hook_size_max=98 if quality_mode else 72,
             hook_y=hook_layout["y"], hook_x=hook_layout["x"], hook_align=hook_layout["align"],
             hook_color=hook_layout["color"], hook_box=hook_layout["box"],
             caption_y=video_layout["caption_y"], caption_x=video_layout["caption_x"],

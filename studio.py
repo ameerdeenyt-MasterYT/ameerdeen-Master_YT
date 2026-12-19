@@ -121,9 +121,6 @@ STYLES = {
         "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
         "title_variants": [
             "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
-            "Full-time: {Idea}! ⚽🔥 #soccer #football #shorts",
-            "Final score: {Idea}! 😱⚽ #soccer #football #shorts",
-            "Look at this result: {Idea}! 😱⚽ #soccer #football #shorts",
         ],
         "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
@@ -160,12 +157,9 @@ STYLES = {
             "Photorealistic live-action, real humans only, neutral simple facts, no Roblox, no cartoon. "
             "No text overlays, no watermarks."
         ),
-        "title": "Wait... {short}! 😳 #trending #news #shorts",
+        "title": "{short}",
         "title_variants": [
-            "Wait... {short}! 😳 #trending #news #shorts",
-            "Today's top story: {short}! 😳 #trending #news #shorts",
-            "Everyone is talking about this: {short}! 😳 #trending #news #shorts",
-            "In the news today: {short}! 😳 #trending #news #shorts",
+            "{short}",
         ],
         "description": "{idea}\n\nToday's top story, explained simply. Follow for daily trending news! 📰\n#trending #news #shorts",
         "tags": ["trending", "news", "today news", "explained", "shorts"],

@@ -98,11 +98,11 @@ jobs:
 
       - name: Make PC videos with one shared Chrome
         continue-on-error: true
-        timeout-minutes: 28
+        timeout-minutes: 40
         env:
           REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
           REEL_MAKER_NAME: Master_YT
-        run: python3 pc_pipeline.py --minutes 7 --parts 2 --edits 2
+        run: python3 pc_pipeline.py --minutes 7 --videos 1 --parts 1 --edits 9
 
       - name: Upload waiting videos and make new ones
         run: |

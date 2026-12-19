@@ -1884,9 +1884,9 @@ def build_soccer_story(style, idea, variant=0):
     opening_lines = (
         _soccer_short_hook(c),
         f"Stop everything! {rs}! The whole stadium lost its mind.",
-        f"{fs['name']} could not believe it: {rs}!",
-        f"Who saw {rs} coming? Not {ds['name']}!",
-        f"{fc['name']} called the whole squad together after {rs}. Nobody was ready.",
+        f"{rs}! {fs['name']} could not believe it.",
+        f"{rs}! Who saw that coming? Not {ds['name']}!",
+        f"{rs}! {fc['name']} called the whole squad together. Nobody was ready.",
     )
     opening_positions = (0, 3, 1, 2, 4)
     opening_mode = (v + v // 4) % len(opening_lines)
@@ -2547,11 +2547,11 @@ def build_trending_story(style, idea, variant=0):
     v = abs(int(variant or 0))
     key_text = angle_text if (angle and angle_text) else "the story is spreading fast online"
     opening_lines = (
-        f"Stop scrolling. Today's big story: {_sentence_end(headline)}",
-        f"Did you see this yet? {_sentence_end(headline)} Here is what happened.",
-        f"Everyone is sending this story to their friends: {_sentence_end(headline)}",
-        f"Quick update: {_sentence_end(headline)} Here is the part people keep sharing.",
-        f"Wait until you hear this: {_sentence_end(headline)}",
+        f"{_sentence_end(headline)} Here is what happened.",
+        f"{_sentence_end(headline)} Everyone is sharing this right now.",
+        f"{_sentence_end(headline)} Here is the part people keep sharing.",
+        f"Breaking: {_sentence_end(headline)}",
+        f"Look at this: {_sentence_end(headline)}",
     )
     opening_positions = (0, 1, 4, 0, 2)
     opening_mode = (v + v // 3) % len(opening_lines)
@@ -2833,6 +2833,7 @@ STYLE_PATCH = {
             "no split panels, no collage, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
         "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+        "title_variants": ["Wait... {Idea}! 😱⚽ #soccer #football #shorts"],
         "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },
@@ -2856,7 +2857,8 @@ STYLE_PATCH = {
             "Real human presenter, real people on the street, real screens and phone footage, clear natural light, specific details from the headline. "
             "Photorealistic live-action, real humans only, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
-        "title": "Wait... {short}! 😳 #trending #news #shorts",
+        "title": "{short}",
+        "title_variants": ["{short}"],
         "description": "{idea}\n\nToday's top story, explained with the details that matter. Follow for daily trending news! 📰\n#trending #news #shorts #explained",
         "tags": ["trending", "news", "today news", "explained", "viral", "shorts"],
     },
