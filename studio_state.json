@@ -155,7 +155,8 @@
       "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
       "China pulls first screenings of ‘Dune: Part Three’",
       "How to fix a PC that keeps restarting or shutting down",
-      "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU"
+      "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
+      "iOS 27.3’s redesigned Apple Health app requires newer iPhone model"
     ]
   },
   "generated": [
@@ -1254,6 +1255,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T18:50:05+00:00"
+    },
+    {
+      "file": "trending-20261219-193620-359384.mp4",
+      "style": "trending",
+      "idea": "iOS 27.3’s redesigned Apple Health app requires newer iPhone model",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T19:51:58+00:00"
     }
   ],
   "used_custom": {
