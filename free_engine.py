@@ -187,6 +187,7 @@ def fetch_image(prompt, dest, width, height, seed, attempts=3):
 # --------------------------------------------------------------------------
 
 AGNES_BASE = "https://apihub.agnes-ai.com"
+AGNES_OUTPUT_DOMAINS = ("agnes-ai.com", "agnes-ai.space")
 AGNES_DEFAULT_IMAGE_MODEL = "agnes-image-2.5-flash"
 AGNES_DEFAULT_VIDEO_MODEL = "agnes-video-2.5-flash"
 _agnes_last_create = [0.0]
@@ -297,7 +298,7 @@ def agnes_image(prompt, dest, width, height, free_cfg):
             continue
         item = items[0]
         if item.get("url"):
-            safe_url = require_trusted_url(item["url"], "Agnes image", ("agnes-ai.com",))
+            safe_url = require_trusted_url(item["url"], "Agnes image", AGNES_OUTPUT_DOMAINS)
             req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
@@ -366,7 +367,7 @@ def agnes_image_edit(prompt, src_path, dest, width, height, free_cfg):
             continue
         item = items[0]
         if item.get("url"):
-            safe_url = require_trusted_url(item["url"], "edited Agnes image", ("agnes-ai.com",))
+            safe_url = require_trusted_url(item["url"], "edited Agnes image", AGNES_OUTPUT_DOMAINS)
             req = urllib.request.Request(safe_url, headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:
@@ -845,7 +846,7 @@ def agnes_animate(image_path, prompt, out_mp4, seconds, free_cfg):
                 url = data.get("url") or ""
                 if not url:
                     raise channel.ChannelError("Agnes video completed but gave no url")
-                url = require_trusted_url(url, "Agnes video", ("agnes-ai.com",))
+                url = require_trusted_url(url, "Agnes video", AGNES_OUTPUT_DOMAINS)
                 req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
                 try:
                     with urllib.request.urlopen(req, timeout=300) as r, open(out_mp4, "wb") as f:
@@ -2727,13 +2728,12 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 render_mixed(ffmpeg, safe_entries, durations, wav, out, out_w, out_h, fps, **render_args)
             else:
                 raise
-        # Motion gate: never upload a video where the characters stand still.
-        # A scene counts as moving only when it has a real video clip or at
-        # least two different full-body action poses. Moving a still picture
-        # with the camera (coded motion) does not count as real motion.
+        # Motion gate: never upload a still video. A scene counts as moving
+        # when it has a real video clip or at least one clear action pose
+        # (the pose cycle shows the original plus the new action pose).
         strong_moving = sum(
             1 for i in range(n_scenes)
-            if clips[i] is not None or len(moved[i]) >= 2
+            if clips[i] is not None or len(moved[i]) >= 1
         )
         moved_count = len([m for m in moved if m])
         if require_all_motion:
@@ -2741,15 +2741,21 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         else:
             need_moving = max(1, n_scenes - max(1, n_scenes // 5))
         if strong_moving < need_moving:
-            raise channel.ChannelError(
-                f"Motion check failed: only {strong_moving}/{n_scenes} scenes have real character motion "
-                f"(need {need_moving}). Moving pictures alone are not enough, so the video is skipped."
-            )
+            if coded_motion and bool(free_cfg.get("allow_coded_motion_fallback", True)):
+                channel.log(
+                    f"Motion fallback: {strong_moving}/{n_scenes} scenes have character motion; "
+                    f"local animated camera motion is used for the other scenes."
+                )
+            else:
+                raise channel.ChannelError(
+                    f"Motion check failed: only {strong_moving}/{n_scenes} scenes have real character motion "
+                    f"(need {need_moving}). Moving pictures alone are not enough, so the video is skipped."
+                )
         min_clips = int(free_cfg.get("min_real_video_clips", 0) or 0)
-        if quality_mode and animated < max(1, min_clips):
+        if quality_mode and min_clips > 0 and animated < min_clips:
             raise channel.ChannelError(
                 f"Motion check failed: only {animated} real video clip(s), need "
-                f"{max(1, min_clips)}. Video skipped so moving pictures alone are not uploaded."
+                f"{min_clips}. Video skipped so moving pictures alone are not uploaded."
             )
         if coded_scenes:
             channel.log(f"Coded motion used for {coded_scenes}/{n_scenes} scene(s) where no video site worked.")

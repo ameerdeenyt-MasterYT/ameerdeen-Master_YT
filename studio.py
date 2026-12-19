@@ -1427,12 +1427,13 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["require_all_scenes_motion"] = True
     free_cfg["thumbnail_quality"] = True
     free_cfg["hook_caption"] = True
-    # 12 covers every scene in every built-in story, so all scenes try real video.
-    free_cfg["animation_max_scenes"] = max(12, _int("animation_max_scenes", 0))
+    # Use up to 2 real video clips per video; pose cycles cover the other scenes.
+    free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 2)))
     free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
     free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
-    free_cfg["pose_variants"] = max(5, _int("pose_variants", 3))
-    free_cfg["min_real_video_clips"] = max(1, _int("min_real_video_clips", 0))
+    # Two action poses per scene keep the Agnes free quota from running out.
+    free_cfg["pose_variants"] = 2
+    free_cfg["min_real_video_clips"] = 0
     try:
         hook_secs = float(free_cfg.get("hook_caption_seconds", 2.0) or 2.0)
     except (TypeError, ValueError):
