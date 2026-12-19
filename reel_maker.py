@@ -41,6 +41,10 @@ DEFAULT_NAME = "Master_YT"
 # High-curiosity PC topics first. They are still practical and true PC help,
 # but they lead with a surprise, warning or strong benefit that travels well.
 VIRAL_PC_TOPICS = [
+    "How to choose the right CPU for a gaming PC",
+    "How much RAM do you really need for gaming",
+    "Which PC part should you upgrade first for more FPS",
+    "How to pick a safe power supply for a gaming PC",
     "Why your PC gets slower every month and how to stop it",
     "5 signs your PC is about to fail and how to save it",
     "The hidden Windows setting that makes an old PC feel new",

@@ -5,10 +5,17 @@
       "topics": [
         "How to speed up a slow Windows PC by turning off startup apps"
       ]
+    },
+    "2026-12-19": {
+      "count": 1,
+      "topics": [
+        "Windows 11 December update fails at 99% and Microsoft says reinstall Windows"
+      ]
     }
   },
   "used": [
-    "How to speed up a slow Windows PC by turning off startup apps"
+    "How to speed up a slow Windows PC by turning off startup apps",
+    "Windows 11 December update fails at 99% and Microsoft says reinstall Windows"
   ],
   "failed": [
     "Why your PC gets slower every month and how to stop it",
