@@ -38,7 +38,13 @@
       "the man at the corner shop sells a door that was never made",
       "there is a train station under the school that no train visits",
       "every family photo in our house has one extra person in the back",
-      "the phone box on Main Street rings only for kids our age"
+      "the phone box on Main Street rings only for kids our age",
+      "everyone in town whistles the same song and nobody knows where it came from",
+      "the lights in the old cinema turn on every night at ten",
+      "when the snow falls, footprints appear behind you with no one in them",
+      "the town statue turns around when nobody is looking",
+      "the water tower hums a lullaby at three in the morning",
+      "the whole town goes quiet every time the moon is full"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -78,7 +84,10 @@
       "Aston Villa and Crystal Palace drew 3-3 in the Premier League",
       "Bayer Leverkusen beat Borussia Monchengladbach 3-1 in the Bundesliga",
       "Monaco beat Angers 2-1 in Ligue 1",
-      "Sunderland beat Newcastle United 1-0 in the Premier League"
+      "Sunderland beat Newcastle United 1-0 in the Premier League",
+      "Real Betis beat Atletico Madrid 6-5 in La Liga",
+      "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
+      "Napoli and AC Milan drew 1-1 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -121,7 +130,12 @@
       "‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons",
       "How to take a screenshot on a Windows PC with one shortcut",
       "ChatGPT’s Skydive voice control is now on Windows",
-      "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO"
+      "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+      "How to fix no sound on a Windows PC in seconds",
+      "Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show",
+      "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
+      "How to fix a Wi-Fi connection that keeps dropping on a laptop",
+      "Britain's prime minister proposes abolishing the unelected House of Lords"
     ]
   },
   "generated": [
@@ -1036,6 +1050,118 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T07:05:20+00:00"
+    },
+    {
+      "file": "soccer-20261219-071304-802102.mp4",
+      "style": "soccer",
+      "idea": "Real Betis beat Atletico Madrid 6-5 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:32:02+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-071303-300002.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everyone in town whistles the same song and nobody knows where it came from",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:38:56+00:00"
+    },
+    {
+      "file": "trending-20261219-071303-306228.mp4",
+      "style": "trending",
+      "idea": "How to fix no sound on a Windows PC in seconds",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:38:57+00:00"
+    },
+    {
+      "file": "trending-20261219-073208-339184.mp4",
+      "style": "trending",
+      "idea": "Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:54:25+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-073901-981776.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the lights in the old cinema turn on every night at ten",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:07:43+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-073906-553730.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "when the snow falls, footprints appear behind you with no one in them",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:10:17+00:00"
+    },
+    {
+      "file": "trending-20261219-075430-651187.mp4",
+      "style": "trending",
+      "idea": "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:10:23+00:00"
+    },
+    {
+      "file": "soccer-20261219-081030-973599.mp4",
+      "style": "soccer",
+      "idea": "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:27:29+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-080747-909656.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town statue turns around when nobody is looking",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:30:15+00:00"
+    },
+    {
+      "file": "trending-20261219-081022-099421.mp4",
+      "style": "trending",
+      "idea": "How to fix a Wi-Fi connection that keeps dropping on a laptop",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:33:02+00:00"
+    },
+    {
+      "file": "soccer-20261219-083309-801637.mp4",
+      "style": "soccer",
+      "idea": "Napoli and AC Milan drew 1-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T08:50:20+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-082734-259921.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the water tower hums a lullaby at three in the morning",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T09:04:29+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-083020-333203.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the whole town goes quiet every time the moon is full",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T09:05:34+00:00"
+    },
+    {
+      "file": "trending-20261219-085025-605240.mp4",
+      "style": "trending",
+      "idea": "Britain's prime minister proposes abolishing the unelected House of Lords",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T09:10:30+00:00"
     }
   ],
   "used_custom": {
