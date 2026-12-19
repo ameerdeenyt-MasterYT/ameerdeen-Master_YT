@@ -60,6 +60,18 @@ VIRAL_PC_TOPICS = [
     "How to stop pop-up ads on a Windows PC for free",
     "How to make a slow laptop fast again without new parts",
     "How to build a budget gaming PC that lasts for years",
+    "How to find out what is secretly using all your internet",
+    "How to fix a PC that freezes for no reason",
+    "How to remove a virus from a Windows PC without paying",
+    "How to make an old laptop fast with one cheap upgrade",
+    "How to stop Windows updates from slowing down your PC",
+    "How to check if your power supply is about to fail",
+    "How to fix high CPU usage on a Windows PC",
+    "How to get a stronger Wi-Fi signal on a desktop PC",
+    "How to set up a new PC the right way in 10 minutes",
+    "How to safely speed up your RAM without buying more",
+    "How to tell if a cheap SSD is fake or dangerous",
+    "How to fix a laptop that keeps turning off by itself",
 ]
 BROWSER_UA = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
@@ -655,9 +667,41 @@ def make_one(topic: str | None = None, passcode: str | None = None, name: str | 
     return None  # type: ignore[return-value]
 
 
+def fill_pc_videos(minutes: float = 7.0, upload: bool = True, passcode: str | None = None,
+                   name: str | None = None, max_failures: int = 3) -> int:
+    """Make PC videos until the team's daily allowance is used or time runs out."""
+    deadline = time.time() + max(1.0, float(minutes)) * 60
+    made = 0
+    failures = 0
+    last_exc: Exception | None = None
+    while time.time() < deadline:
+        if deadline - time.time() < 120:
+            log("Reel Maker: not enough time left in this run for another PC video.")
+            break
+        try:
+            path = make_one(topic=None, passcode=passcode, name=name,
+                            upload=upload, attempts=1)
+        except Exception as exc:
+            last_exc = exc
+            failures += 1
+            log(f"Reel Maker: PC video attempt failed ({failures}/{max_failures}): {exc}")
+            if failures >= max_failures:
+                break
+            continue
+        if not path:
+            break
+        made += 1
+        failures = 0
+        log(f"Reel Maker: PC video {made} done in this run; checking for more daily PC videos.")
+    log(f"Reel Maker: fill finished with {made} PC video(s) uploaded or queued this run.")
+    if made == 0 and last_exc is not None:
+        raise last_exc
+    return made
+
+
 def main(argv: list[str]) -> int:
-    if len(argv) < 2 or argv[1] not in ("once", "status"):
-        print("Use: python3 reel_maker.py once [\"PC topic\"] | status")
+    if len(argv) < 2 or argv[1] not in ("once", "fill", "status"):
+        print("Use: python3 reel_maker.py once [\"PC topic\"] [--upload] | fill [--minutes 7] [--upload] | status")
         return 2
     passcode = os.environ.get("REEL_MAKER_PASSCODE", "").strip()
     name = (os.environ.get("REEL_MAKER_NAME", "").strip() or DEFAULT_NAME)
@@ -672,6 +716,28 @@ def main(argv: list[str]) -> int:
         print(f"Reel Maker team: {d.get('group')} | you: {d.get('you')} | {d.get('usedToday')} of {d.get('limit')} used today | local count {((st.get('days') or {}).get(day) or {}).get('count', 0)}")
         return 0
     try:
+        if argv[1] == "fill":
+            upload = "--upload" in argv[2:]
+            minutes = 7.0
+            rest = argv[2:]
+            i = 0
+            while i < len(rest):
+                a = rest[i]
+                if a == "--minutes" and i + 1 < len(rest):
+                    try:
+                        minutes = float(rest[i + 1])
+                    except ValueError:
+                        pass
+                    i += 2
+                    continue
+                if a.startswith("--minutes="):
+                    try:
+                        minutes = float(a.split("=", 1)[1])
+                    except ValueError:
+                        pass
+                i += 1
+            fill_pc_videos(minutes=minutes, upload=upload, passcode=passcode, name=name)
+            return 0
         args = [a for a in argv[2:] if a != "--upload"]
         upload = "--upload" in argv[2:]
         topic = args[0] if args else None
