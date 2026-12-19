@@ -25,7 +25,15 @@
       "the clock tower rings thirteen times on the coldest night",
       "the town map has a street that changes place every night",
       "my grandma leaves a plate of food out for someone who never comes inside",
-      "the mailman delivers letters written in your own handwriting"
+      "the mailman delivers letters written in your own handwriting",
+      "everyone gets a birthday card from a person who is not born yet",
+      "the carousel in the park spins on its own at midnight",
+      "the school nurse knows what every kid dreamed about",
+      "the trees on Maple Street remember everyone who leaves",
+      "there is a house at the end of the road that appears only in fog",
+      "my mirror is one second behind me",
+      "the town bell rings when someone forgets their own name",
+      "the kids on the next street are always the same age"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -54,7 +62,12 @@
       "Elche and Sevilla drew 0-0 in La Liga",
       "Inter Milan beat Lecce 5-1 in Serie A",
       "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
-      "AC Milan beat Parma 1-0 in Serie A"
+      "AC Milan beat Parma 1-0 in Serie A",
+      "Juventus beat Udinese 4-0 in Serie A",
+      "Lazio and Atalanta drew 2-2 in Serie A",
+      "Brentford and Manchester City drew 1-1 in the Premier League",
+      "Barcelona beat Celta Vigo 4-1 in La Liga",
+      "Lecce beat Napoli 1-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -85,7 +98,14 @@
       "49ers vs Chargers Predictions, Odds, Expert Thursday Night Football Picks & Props",
       "Android 18 Beta 2 for Pixel rolling out",
       "AVENGERS: DOOMSDAY Stays on Pace for Historic Opening Weekend After Setting Domestic Preview Record",
-      "College Football Playoff predictions: The Athletic’s staff and readers fill out brackets"
+      "College Football Playoff predictions: The Athletic’s staff and readers fill out brackets",
+      "How to speed up a slow Windows PC by turning off startup apps",
+      "Google announces ‘Gemini Helium’ to replace one-month-old Hydrogen",
+      "Luigi Mangione sentencing live updates: Judge sentences Mangione to 35 years in prison",
+      "How to free disk space on a full Windows PC with Storage Sense",
+      "Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire",
+      "Live updates: Luigi Mangione sentenced to just over 35 years in prison",
+      "How to make a Windows laptop battery last longer by closing background apps"
     ]
   },
   "generated": [
@@ -712,6 +732,166 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T01:11:35+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-021031-012822.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "everyone gets a birthday card from a person who is not born yet",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:16:27+00:00"
+    },
+    {
+      "file": "trending-20261219-021031-032945.mp4",
+      "style": "trending",
+      "idea": "How to speed up a slow Windows PC by turning off startup apps",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:17:07+00:00"
+    },
+    {
+      "file": "soccer-20261219-021033-997961.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Udinese 4-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:18:11+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-021630-703538.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the carousel in the park spins on its own at midnight",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:21:31+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-021815-949458.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the school nurse knows what every kid dreamed about",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:23:32+00:00"
+    },
+    {
+      "file": "trending-20261219-021711-891264.mp4",
+      "style": "trending",
+      "idea": "Google announces ‘Gemini Helium’ to replace one-month-old Hydrogen",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:25:55+00:00"
+    },
+    {
+      "file": "soccer-20261219-022138-061938.mp4",
+      "style": "soccer",
+      "idea": "Lazio and Atalanta drew 2-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:28:20+00:00"
+    },
+    {
+      "file": "trending-20261219-022336-291948.mp4",
+      "style": "trending",
+      "idea": "Luigi Mangione sentencing live updates: Judge sentences Mangione to 35 years in prison",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:32:20+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-022601-506037.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the trees on Maple Street remember everyone who leaves",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:32:54+00:00"
+    },
+    {
+      "file": "trending-20261219-022824-436785.mp4",
+      "style": "trending",
+      "idea": "How to free disk space on a full Windows PC with Storage Sense",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:34:25+00:00"
+    },
+    {
+      "file": "soccer-20261219-023228-727091.mp4",
+      "style": "soccer",
+      "idea": "Brentford and Manchester City drew 1-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:38:59+00:00"
+    },
+    {
+      "file": "trending-20261219-023431-773636.mp4",
+      "style": "trending",
+      "idea": "Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:41:59+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-023300-802555.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "there is a house at the end of the road that appears only in fog",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:42:12+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-023906-523774.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my mirror is one second behind me",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:45:43+00:00"
+    },
+    {
+      "file": "trending-20261219-024218-929072.mp4",
+      "style": "trending",
+      "idea": "Live updates: Luigi Mangione sentenced to just over 35 years in prison",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:49:40+00:00"
+    },
+    {
+      "file": "soccer-20261219-024210-837215.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Celta Vigo 4-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:50:01+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-024549-719001.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town bell rings when someone forgets their own name",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:52:20+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-024945-159902.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the kids on the next street are always the same age",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:56:11+00:00"
+    },
+    {
+      "file": "trending-20261219-025008-617155.mp4",
+      "style": "trending",
+      "idea": "How to make a Windows laptop battery last longer by closing background apps",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T02:58:16+00:00"
+    },
+    {
+      "file": "soccer-20261219-025229-453568.mp4",
+      "style": "soccer",
+      "idea": "Lecce beat Napoli 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T03:00:36+00:00"
     }
   ],
   "used_custom": {
