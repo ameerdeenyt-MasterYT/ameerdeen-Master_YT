@@ -46,7 +46,9 @@
       "the water tower hums a lullaby at three in the morning",
       "the whole town goes quiet every time the moon is full",
       "there is a tunnel behind the school that smells like rain",
-      "my bedroom window shows the street from thirty years ago"
+      "my bedroom window shows the street from thirty years ago",
+      "the neighbours never change their clothes and never get older",
+      "every house on my street has an attic light that nobody turns on"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -90,7 +92,8 @@
       "Real Betis beat Atletico Madrid 6-5 in La Liga",
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
       "Napoli and AC Milan drew 1-1 in Serie A",
-      "Lazio beat Roma 2-1 in Serie A"
+      "Lazio beat Roma 2-1 in Serie A",
+      "Manchester City and Chelsea drew 3-3 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -139,7 +142,8 @@
       "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
       "How to fix a Wi-Fi connection that keeps dropping on a laptop",
       "Britain's prime minister proposes abolishing the unelected House of Lords",
-      "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series"
+      "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
+      "How to fix a monitor that says no signal"
     ]
   },
   "generated": [
@@ -1166,6 +1170,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T10:48:18+00:00"
+    },
+    {
+      "file": "soccer-20261219-114224-098060.mp4",
+      "style": "soccer",
+      "idea": "Manchester City and Chelsea drew 3-3 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T11:48:50+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-114850-150033.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the neighbours never change their clothes and never get older",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:00:41+00:00"
+    },
+    {
+      "file": "trending-20261219-120041-242633.mp4",
+      "style": "trending",
+      "idea": "How to fix a monitor that says no signal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:12:08+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-121208-656472.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every house on my street has an attic light that nobody turns on",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:23:45+00:00"
     }
   ],
   "used_custom": {
