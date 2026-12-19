@@ -20,6 +20,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.parse
 import urllib.request
@@ -522,32 +523,55 @@ def _stop_chrome(proc: subprocess.Popen, profile: str, cdp: _CDP | None = None) 
             pass
     shutil.rmtree(profile, ignore_errors=True)
 
-# One temporary Chrome per Python run. Reusing it avoids many browser starts.
+# One temporary Chrome per Python run. Every PC task reuses it, so Chrome
+# opens at most once per run (and only opens again if it died).
 _BROWSER_SESSION: dict | None = None
+_BROWSER_LOCK = threading.RLock()
+_BROWSER_STARTS = [0]
+
+
+def browser_start_count() -> int:
+    return int(_BROWSER_STARTS[0])
 
 
 def get_browser() -> tuple[subprocess.Popen, _CDP, str]:
     global _BROWSER_SESSION
-    if _BROWSER_SESSION is not None:
-        proc = _BROWSER_SESSION["proc"]
-        if proc.poll() is None:
-            return proc, _BROWSER_SESSION["cdp"], _BROWSER_SESSION["profile"]
-        close_browser()
-    proc, cdp, profile = _launch_chrome()
-    _BROWSER_SESSION = {"proc": proc, "cdp": cdp, "profile": profile, "script": False}
-    return proc, cdp, profile
+    with _BROWSER_LOCK:
+        if _BROWSER_SESSION is not None:
+            proc = _BROWSER_SESSION["proc"]
+            if proc.poll() is None:
+                if not _BROWSER_SESSION.get("reuse_logged"):
+                    log("Shared Chrome: reusing the same headless Chrome; no new Chrome window.")
+                    _BROWSER_SESSION["reuse_logged"] = True
+                return proc, _BROWSER_SESSION["cdp"], _BROWSER_SESSION["profile"]
+            log("Shared Chrome: the browser stopped; starting it once again for the rest of this run.")
+            sess = _BROWSER_SESSION
+            _BROWSER_SESSION = None
+            try:
+                _stop_chrome(sess["proc"], sess["profile"], sess["cdp"])
+            except Exception:
+                pass
+        proc, cdp, profile = _launch_chrome()
+        _BROWSER_STARTS[0] += 1
+        _BROWSER_SESSION = {
+            "proc": proc, "cdp": cdp, "profile": profile,
+            "script": False, "reuse_logged": False,
+        }
+        log(f"Shared Chrome: started headless Chrome ({_BROWSER_STARTS[0]} open) for all PC videos in this run.")
+        return proc, cdp, profile
 
 
 def close_browser() -> None:
     global _BROWSER_SESSION
-    sess = _BROWSER_SESSION
-    _BROWSER_SESSION = None
-    if not sess:
-        return
-    try:
-        _stop_chrome(sess["proc"], sess["profile"], sess["cdp"])
-    except Exception:
-        pass
+    with _BROWSER_LOCK:
+        sess = _BROWSER_SESSION
+        _BROWSER_SESSION = None
+        if not sess:
+            return
+        try:
+            _stop_chrome(sess["proc"], sess["profile"], sess["cdp"])
+        except Exception:
+            pass
 
 
 atexit.register(close_browser)

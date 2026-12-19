@@ -355,16 +355,6 @@ def _outro_html(spec: dict, caption: str) -> str:
 </div></body></html>"""
 
 
-def _launch_chrome():
-    import reel_maker
-    return reel_maker._launch_chrome()
-
-
-def _stop_chrome(proc, profile, cdp) -> None:
-    import reel_maker
-    reel_maker._stop_chrome(proc, profile, cdp)
-
-
 def _wait_page(cdp, timeout: float = 20.0) -> None:
     deadline = time.time() + timeout
     while time.time() < deadline:
