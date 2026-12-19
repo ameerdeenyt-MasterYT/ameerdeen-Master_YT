@@ -44,7 +44,8 @@
       "when the snow falls, footprints appear behind you with no one in them",
       "the town statue turns around when nobody is looking",
       "the water tower hums a lullaby at three in the morning",
-      "the whole town goes quiet every time the moon is full"
+      "the whole town goes quiet every time the moon is full",
+      "there is a tunnel behind the school that smells like rain"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -91,7 +92,9 @@
       "Lazio beat Roma 2-1 in Serie A",
       "Manchester City and Chelsea drew 3-3 in the Premier League",
       "Real Madrid beat Arsenal 4-2 in the Champions League",
-      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League"
+      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "Newcastle United beat Brentford 4-1 in the Premier League",
+      "Porto beat Liverpool 2-1 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -142,7 +145,8 @@
       "Britain's prime minister proposes abolishing the unelected House of Lords",
       "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
       "How to fix a monitor that says no signal",
-      "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation"
+      "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
+      "China pulls first screenings of ‘Dune: Part Three’"
     ]
   },
   "generated": [
@@ -1145,6 +1149,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T14:51:54+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-153816-623037.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "there is a tunnel behind the school that smells like rain",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T15:50:13+00:00"
+    },
+    {
+      "file": "soccer-20261219-155017-244596.mp4",
+      "style": "soccer",
+      "idea": "Newcastle United beat Brentford 4-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:01:01+00:00"
+    },
+    {
+      "file": "trending-20261219-160101-184750.mp4",
+      "style": "trending",
+      "idea": "China pulls first screenings of ‘Dune: Part Three’",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:17:31+00:00"
+    },
+    {
+      "file": "soccer-20261219-161734-687445.mp4",
+      "style": "soccer",
+      "idea": "Porto beat Liverpool 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T16:23:32+00:00"
     }
   ],
   "used_custom": {
