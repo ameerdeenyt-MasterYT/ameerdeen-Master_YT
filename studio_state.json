@@ -57,7 +57,8 @@
       "nobody has ever seen the inside of the town hall",
       "every birthday cake in town has one candle too many",
       "the church bell rings for someone every week and then they are gone",
-      "the post office has letters addressed to you dated next year"
+      "the post office has letters addressed to you dated next year",
+      "every family in town owns the same old key"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -112,7 +113,9 @@
       "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
       "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
       "Barcelona beat Manchester City 2-1 in the Champions League",
-      "AC Milan and Como drew 1-1 in Serie A"
+      "AC Milan and Como drew 1-1 in Serie A",
+      "Barcelona beat Real Sociedad 3-0 in La Liga",
+      "Juventus beat Roma 3-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -168,7 +171,8 @@
       "How to fix a PC that keeps restarting or shutting down",
       "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
       "iOS 27.3’s redesigned Apple Health app requires newer iPhone model",
-      "How to fix a Windows PC that will not turn on"
+      "How to fix a Windows PC that will not turn on",
+      "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’"
     ]
   },
   "generated": [
@@ -1299,6 +1303,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T22:09:20+00:00"
+    },
+    {
+      "file": "trending-20261219-221648-530472.mp4",
+      "style": "trending",
+      "idea": "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T22:33:55+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-223355-532761.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every family in town owns the same old key",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T22:53:54+00:00"
+    },
+    {
+      "file": "soccer-20261219-225357-477465.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Real Sociedad 3-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T23:14:14+00:00"
+    },
+    {
+      "file": "soccer-20261219-231418-669303.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Roma 3-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T23:34:11+00:00"
     }
   ],
   "used_custom": {
