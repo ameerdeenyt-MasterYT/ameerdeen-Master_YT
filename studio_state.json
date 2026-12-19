@@ -1056,39 +1056,7 @@
       "created_at": "2026-12-19T07:05:20+00:00"
     },
     {
-      "file": "soccer-20261219-071304-802102.mp4",
-      "style": "soccer",
-      "idea": "Real Betis beat Atletico Madrid 6-5 in La Liga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T07:32:02+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-071303-300002.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "everyone in town whistles the same song and nobody knows where it came from",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T07:38:56+00:00"
-    },
-    {
-      "file": "trending-20261219-071303-306228.mp4",
-      "style": "trending",
-      "idea": "How to fix no sound on a Windows PC in seconds",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T07:38:57+00:00"
-    },
-    {
-      "file": "trending-20261219-073208-339184.mp4",
-      "style": "trending",
-      "idea": "Skydance Expands Partnership With Xbox to Develop ‘Halo’ Movie and ‘Warcraft’ TV Show",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T07:54:25+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-073901-981776.mp4",
+      "file": "roblox_in_this_town-20261219-094755-880422.mp4",
       "style": "roblox_in_this_town",
       "idea": "the lights in the old cinema turn on every night at ten",
       "model": "alibaba/wan-3.0/text-to-video",
