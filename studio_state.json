@@ -40,7 +40,9 @@
       "every family photo in our house has one extra person in the back",
       "the phone box on Main Street rings only for kids our age",
       "the lights in the old cinema turn on every night at ten",
-      "everyone in town whistles the same song and nobody knows where it came from"
+      "everyone in town whistles the same song and nobody knows where it came from",
+      "when the snow falls, footprints appear behind you with no one in them",
+      "the town statue turns around when nobody is looking"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -85,7 +87,8 @@
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
       "Napoli and AC Milan drew 1-1 in Serie A",
       "Lazio beat Roma 2-1 in Serie A",
-      "Manchester City and Chelsea drew 3-3 in the Premier League"
+      "Manchester City and Chelsea drew 3-3 in the Premier League",
+      "Real Madrid beat Arsenal 4-2 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -134,7 +137,8 @@
       "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
       "How to fix a Wi-Fi connection that keeps dropping on a laptop",
       "Britain's prime minister proposes abolishing the unelected House of Lords",
-      "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series"
+      "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
+      "How to fix a monitor that says no signal"
     ]
   },
   "generated": [
@@ -1089,6 +1093,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T11:41:37+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-122422-194051.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "when the snow falls, footprints appear behind you with no one in them",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:35:33+00:00"
+    },
+    {
+      "file": "soccer-20261219-123535-696001.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:45:10+00:00"
+    },
+    {
+      "file": "trending-20261219-124510-491836.mp4",
+      "style": "trending",
+      "idea": "How to fix a monitor that says no signal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T12:55:05+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-125505-666001.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town statue turns around when nobody is looking",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T13:11:41+00:00"
     }
   ],
   "used_custom": {
