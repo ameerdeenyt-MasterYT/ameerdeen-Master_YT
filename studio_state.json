@@ -166,7 +166,8 @@
       "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
       "China pulls first screenings of ‘Dune: Part Three’",
       "How to fix a PC that keeps restarting or shutting down",
-      "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU"
+      "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
+      "iOS 27.3’s redesigned Apple Health app requires newer iPhone model"
     ]
   },
   "generated": [
@@ -1264,12 +1265,12 @@
       "idea": "Barcelona beat Manchester City 2-1 in the Champions League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T18:20:17+00:00"
+      "created_at": "2026-12-19T18:50:05+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-185106-051176.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "the church bell rings for someone every week and then they are gone",
+      "file": "trending-20261219-193620-359384.mp4",
+      "style": "trending",
+      "idea": "iOS 27.3’s redesigned Apple Health app requires newer iPhone model",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T19:20:48+00:00"
