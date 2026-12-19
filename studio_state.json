@@ -50,7 +50,8 @@
       "the neighbours never change their clothes and never get older",
       "every house on my street has an attic light that nobody turns on",
       "everyone in town whistles the same song and nobody knows where it came from",
-      "the kids at school never talk about the fourth grade class"
+      "the kids at school never talk about the fourth grade class",
+      "our family photo album has one page that is always locked"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -96,7 +97,9 @@
       "Napoli and AC Milan drew 1-1 in Serie A",
       "Lazio beat Roma 2-1 in Serie A",
       "Manchester City and Chelsea drew 3-3 in the Premier League",
-      "Real Madrid beat Arsenal 4-2 in the Champions League"
+      "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "Newcastle United beat Brentford 4-1 in the Premier League",
+      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -147,7 +150,8 @@
       "Britain's prime minister proposes abolishing the unelected House of Lords",
       "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
       "How to fix a monitor that says no signal",
-      "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation"
+      "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
+      "China pulls first screenings of ‘Dune: Part Three’"
     ]
   },
   "generated": [
@@ -1158,6 +1162,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T14:06:47+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-145239-037678.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "our family photo album has one page that is always locked",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T15:05:52+00:00"
+    },
+    {
+      "file": "soccer-20261219-150554-586527.mp4",
+      "style": "soccer",
+      "idea": "Newcastle United beat Brentford 4-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T15:16:47+00:00"
+    },
+    {
+      "file": "trending-20261219-151647-263166.mp4",
+      "style": "trending",
+      "idea": "China pulls first screenings of ‘Dune: Part Three’",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T15:26:54+00:00"
+    },
+    {
+      "file": "soccer-20261219-152658-137718.mp4",
+      "style": "soccer",
+      "idea": "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T15:37:04+00:00"
     }
   ],
   "used_custom": {
