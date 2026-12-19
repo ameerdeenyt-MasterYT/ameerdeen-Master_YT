@@ -11,8 +11,6 @@ The studio rotates templates by posting hour, so videos look different.
 
 import re
 
-from intown_live import INTOWN_LIVE_STYLE
-
 
 def _loop_scene(first_scene, line, move=None, voice=None):
     """Final scene that loops back to scene 1: same picture and action, callback line."""
@@ -78,7 +76,7 @@ ROBLOX_RULE_2 = [
     {"image": "Roblox girl Mia in a red jacket pushing hard on a school exit door in a dark hallway, panic on her face",
      "line": "Mia ran for the exit and pushed the door... but it would not open.",
      "move": "Mia pushes both hands against the exit door, then spins around with wide scared eyes"},
-    {"image": "the same old framed class photo on the school wall in daylight, now clearly showing Mia in a red jacket standing with the other students",
+    {"image": "the same old framed class photo on the Roblox school wall in daylight, now clearly showing Roblox girl Mia in a red jacket standing with the other classic blocky Roblox students",
      "line": "In the morning, the school was empty. And on the old photo, there was Mia.",
      "move": "in the class photo Mia slowly turns her head and smiles, while the other faces stay still"},
 ]
@@ -141,10 +139,10 @@ ROBLOX_RULE_5 = [
     {"image": "Roblox boy Sam in a green hoodie climbing old stone spiral stairs inside a dark clock tower with a flashlight, cobwebs on the walls",
      "line": "At ten past midnight, he climbed the tower stairs to see why.",
      "move": "Sam climbs the last steps and pushes open the heavy wooden door at the top of the tower"},
-    {"image": "top room of a clock tower with giant brass gears, a small old clock keeper in a long coat standing with his back turned, Sam in a green hoodie with flashlight",
+    {"image": "top room of a Roblox clock tower with giant brass gears, a small old Roblox clock keeper avatar in a long coat standing with his back turned, Roblox boy Sam in a green hoodie with flashlight",
      "line": "At the top, a small old clock keeper was turning the giant gears.",
      "move": "the old clock keeper slowly turns his head around to look at Sam, his eyes glowing pale blue"},
-    {"image": "the small old clock keeper pointing up at the huge glowing clock face inside the tower, Sam in a green hoodie watching with his flashlight lowered",
+    {"image": "the small old Roblox clock keeper avatar pointing up at the huge glowing clock face inside the Roblox clock tower, Roblox boy Sam in a green hoodie watching with his flashlight lowered",
      "line": "He pointed at the clock. It was about to strike thirteen.",
      "move": "the clock keeper raises a shaking finger toward the huge clock face as the hands reach thirteen"},
     {"image": "Roblox boy Sam in a green hoodie running down the dark spiral tower stairs with his hands over his ears, looking back up toward the light",
@@ -2809,9 +2807,45 @@ def build_roblox_story(style, idea, variant=0):
 
 
 STYLE_PATCH = {
-    # 'In this town' now looks like the viral live-action AI comedy skits:
-    # real human actors, small-town scenes, funny dialogue voices.
-    "roblox_in_this_town": dict(INTOWN_LIVE_STYLE),
+    # 'In this town' Roblox videos must always show blocky Roblox avatars
+    # in a Roblox town, with #roblox in the title and tags.
+    "roblox_in_this_town": {
+        "label": "In this town (Roblox night mystery story)",
+        "motion_art": "roblox",
+        "story_builder": build_roblox_story,
+        "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
+        "music": "horror",
+        "music_volume": 0.20,
+        "music_twist_volume": 0.34,
+        "captions": {"size": 44, "chars": 22, "words": 3, "lower": True, "highlight": False},
+        # Calm young male storyteller, like the reference narrator: natural, unhurried, no robot pitch.
+        "voices": [
+            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
+            {"voice": "en-US-GuyNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
+            {"voice": "en-GB-RyanNeural", "edge_rate": "+0%", "edge_pitch": "+0Hz"},
+        ],
+        "image_prefix": "Vertical 9:16 Roblox Studio cinematic story scene, classic blocky Roblox avatars with classic yellow heads",
+        "image_style": (
+            "Roblox Studio night-time mystery story look, classic blocky Roblox avatars with classic yellow heads, "
+            "dark foggy town street at night, warm glowing street lamps, moody blue moonlight, old brick houses and dark trees, "
+            "cinematic spooky lighting, high detail, not bright daytime, not realistic humans, not a movie poster"
+        ),
+        "scene_suffix": "Single scene, Roblox Studio cinematic night lighting, moody fog, classic blocky Roblox avatars, high detail, no text, no captions, no watermark.",
+        "no_roblox": "Raw Roblox Studio cinematic night story style, classic blocky Roblox avatars, dark night town, not bright daylight.",
+        "prompt": (
+            "Vertical 9:16 Roblox Studio night mystery story short in the viral 'In this town' format. "
+            "First-person narrator tells a strange town rule: {idea}. At night, a dark foggy Roblox town with glowing street lamps, "
+            "classic yellow-head blocky Roblox avatars, and a twist at the end. Spooky cinematic lighting, clear action in every scene. "
+            "No text overlays, no watermarks."
+        ),
+        "title": "In this town: {short} 😱 #roblox",
+        "description": (
+            "In this town, {idea}\n\nA Roblox night story made with AI. It is a made-up fiction story.\n"
+            "More Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #inthistown #robloxstory #shorts #ai"
+        ),
+        "tags": ["roblox", "in this town", "roblox story", "roblox horror", "roblox shorts", "shorts"],
+    },
     "soccer": {
         "label": "Real match football comedy (real humans, character voices)",
         "story_builder": build_soccer_story,
