@@ -46,7 +46,8 @@
       "the water tower hums a lullaby at three in the morning",
       "the whole town goes quiet every time the moon is full",
       "there is a tunnel behind the school that smells like rain",
-      "my bedroom window shows the street from thirty years ago"
+      "my bedroom window shows the street from thirty years ago",
+      "the neighbours never change their clothes and never get older"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -97,7 +98,9 @@
       "Newcastle United beat Brentford 4-1 in the Premier League",
       "Porto beat Liverpool 2-1 in the Champions League",
       "Manchester City beat Hull 2-1 in the Premier League",
-      "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga"
+      "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
+      "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
+      "Barcelona beat Manchester City 2-1 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -150,7 +153,8 @@
       "How to fix a monitor that says no signal",
       "What's next for Indiana after devastating CFP loss to BYU? Curt Cignetti faces rebuilding golden generation",
       "China pulls first screenings of ‘Dune: Part Three’",
-      "How to fix a PC that keeps restarting or shutting down"
+      "How to fix a PC that keeps restarting or shutting down",
+      "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU"
     ]
   },
   "generated": [
@@ -1217,6 +1221,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T17:41:56+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-182101-237010.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the neighbours never change their clothes and never get older",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T18:31:43+00:00"
+    },
+    {
+      "file": "soccer-20261219-183145-715918.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T18:37:49+00:00"
+    },
+    {
+      "file": "trending-20261219-183749-351122.mp4",
+      "style": "trending",
+      "idea": "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T18:44:52+00:00"
+    },
+    {
+      "file": "soccer-20261219-184454-866894.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Manchester City 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T18:50:05+00:00"
     }
   ],
   "used_custom": {
