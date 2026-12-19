@@ -303,7 +303,9 @@ def load_settings():
         "reserve_agnes_for_motion": True,
         "montage_pose_scenes": 4,
         "montage_long_extra": True,
-        "agnes_montage_wait_seconds": 180,
+        "montage_max_groups": 3,
+        "agnes_montage_wait_seconds": 640,
+        "montage_total_wait_seconds": 1320,
         "agnes_image_cooldown_seconds": 600,
         "agnes_video_cooldown_seconds": 180,
         "scene_pause_seconds": 0.08,
@@ -1427,6 +1429,12 @@ def apply_low_views_quality_tuning(cfg):
         except (TypeError, ValueError):
             return default
 
+    def _num(key, default):
+        try:
+            return float(free_cfg.get(key, default) or default)
+        except (TypeError, ValueError):
+            return float(default)
+
     cfg["quality_mode"] = True
     free_cfg["quality_mode"] = True
     free_cfg["motion_quality"] = True
@@ -1442,6 +1450,9 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["reserve_agnes_for_motion"] = True
     free_cfg["montage_pose_scenes"] = 4
     free_cfg["montage_long_extra"] = True
+    free_cfg["montage_max_groups"] = max(3, _int("montage_max_groups", 3))
+    free_cfg["agnes_montage_wait_seconds"] = max(640.0, _num("agnes_montage_wait_seconds", 640))
+    free_cfg["montage_total_wait_seconds"] = max(1320.0, _num("montage_total_wait_seconds", 1320))
     free_cfg["pose_variants"] = 2
     free_cfg["min_real_video_clips"] = 0
     try:
