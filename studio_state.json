@@ -39,7 +39,6 @@
       "there is a train station under the school that no train visits",
       "every family photo in our house has one extra person in the back",
       "the phone box on Main Street rings only for kids our age",
-      "everyone in town whistles the same song and nobody knows where it came from",
       "the lights in the old cinema turn on every night at ten",
       "when the snow falls, footprints appear behind you with no one in them",
       "the town statue turns around when nobody is looking",
@@ -1065,108 +1064,20 @@
       "idea": "the lights in the old cinema turn on every night at ten",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T08:07:43+00:00"
+      "created_at": "2026-12-19T10:02:24+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-073906-553730.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "when the snow falls, footprints appear behind you with no one in them",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:10:17+00:00"
-    },
-    {
-      "file": "trending-20261219-075430-651187.mp4",
-      "style": "trending",
-      "idea": "3 takeaways from BYU’s win over Indiana in the College Football Playoff",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:10:23+00:00"
-    },
-    {
-      "file": "soccer-20261219-081030-973599.mp4",
-      "style": "soccer",
-      "idea": "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:27:29+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-080747-909656.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "the town statue turns around when nobody is looking",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:30:15+00:00"
-    },
-    {
-      "file": "trending-20261219-081022-099421.mp4",
-      "style": "trending",
-      "idea": "How to fix a Wi-Fi connection that keeps dropping on a laptop",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:33:02+00:00"
-    },
-    {
-      "file": "soccer-20261219-083309-801637.mp4",
-      "style": "soccer",
-      "idea": "Napoli and AC Milan drew 1-1 in Serie A",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T08:50:20+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-082734-259921.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "the water tower hums a lullaby at three in the morning",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T09:04:29+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-083020-333203.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "the whole town goes quiet every time the moon is full",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T09:05:34+00:00"
-    },
-    {
-      "file": "trending-20261219-085025-605240.mp4",
-      "style": "trending",
-      "idea": "Britain's prime minister proposes abolishing the unelected House of Lords",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T09:10:30+00:00"
-    },
-    {
-      "file": "roblox_in_this_town-20261219-100310-033677.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "there is a tunnel behind the school that smells like rain",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T10:20:18+00:00"
-    },
-    {
-      "file": "trending-20261219-102018-820535.mp4",
-      "style": "trending",
-      "idea": "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-19T10:30:05+00:00"
-    },
-    {
-      "file": "soccer-20261219-103007-756696.mp4",
+      "file": "soccer-20261219-104922-353085.mp4",
       "style": "soccer",
       "idea": "Lazio beat Roma 2-1 in Serie A",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-19T10:36:37+00:00"
+      "created_at": "2026-12-19T11:02:10+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261219-103637-178153.mp4",
-      "style": "roblox_in_this_town",
-      "idea": "my bedroom window shows the street from thirty years ago",
+      "file": "trending-20261219-110210-873204.mp4",
+      "style": "trending",
+      "idea": "Skydance to Make ‘Halo’ Movie, ‘Warcraft’ TV Series",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T10:48:18+00:00"
