@@ -11,6 +11,8 @@ The studio rotates templates by posting hour, so videos look different.
 
 import re
 
+from intown_live import INTOWN_LIVE_STYLE
+
 
 def _loop_scene(first_scene, line, move=None, voice=None):
     """Final scene that loops back to scene 1: same picture and action, callback line."""
@@ -2807,42 +2809,9 @@ def build_roblox_story(style, idea, variant=0):
 
 
 STYLE_PATCH = {
-    "roblox_in_this_town": {
-        "label": "In this town (Roblox night mystery story)",
-        "story_builder": build_roblox_story,
-        "stories": [ROBLOX_RULE_1, ROBLOX_RULE_2, ROBLOX_RULE_3, ROBLOX_RULE_4, ROBLOX_RULE_5],
-        "music": "horror",
-        "music_volume": 0.20,
-        "music_twist_volume": 0.34,
-        "captions": {"size": 44, "chars": 22, "words": 3, "lower": True, "highlight": False},
-        # Calm young male storyteller, like the reference narrator: natural, unhurried, no robot pitch.
-        "voices": [
-            {"voice": "en-US-AndrewMultilingualNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-BrianMultilingualNeural", "edge_rate": "+4%", "edge_pitch": "+0Hz"},
-            {"voice": "en-US-GuyNeural", "edge_rate": "+2%", "edge_pitch": "+0Hz"},
-            {"voice": "en-GB-RyanNeural", "edge_rate": "+0%", "edge_pitch": "+0Hz"},
-        ],
-        "image_prefix": "Vertical 9:16 Roblox Studio cinematic story scene, classic blocky Roblox avatars with classic yellow heads",
-        "image_style": (
-            "Roblox Studio night-time mystery story look, classic blocky Roblox avatars with classic yellow heads, "
-            "dark foggy town street at night, warm glowing street lamps, moody blue moonlight, old brick houses and dark trees, "
-            "cinematic spooky lighting, high detail, not bright daytime, not realistic humans, not a movie poster"
-        ),
-        "scene_suffix": "Single scene, Roblox Studio cinematic night lighting, moody fog, classic blocky Roblox avatars, high detail, no text, no captions, no watermark.",
-        "no_roblox": "Raw Roblox Studio cinematic night story style, classic blocky Roblox avatars, dark night town, not bright daylight.",
-        "prompt": (
-            "Vertical 9:16 Roblox Studio night mystery story short in the viral 'In this town' format. "
-            "First-person narrator tells a strange town rule: {idea}. At night, a dark foggy Roblox town with glowing street lamps, "
-            "classic yellow-head blocky Roblox avatars, and a twist at the end. Spooky cinematic lighting, clear action in every scene. "
-            "No text overlays, no watermarks."
-        ),
-        "title": "In this town: {short} 😱 #roblox",
-        "description": (
-            "In this town, {idea}\n\nA Roblox night story made with AI. It is a made-up fiction story.\n"
-            "More Roblox 'In this town' stories every day! Follow for part 2 🎮\n#roblox #inthistown #robloxstory #shorts #ai"
-        ),
-        "tags": ["roblox", "in this town", "roblox story", "roblox horror", "roblox shorts", "shorts"],
-    },
+    # 'In this town' now looks like the viral live-action AI comedy skits:
+    # real human actors, small-town scenes, funny dialogue voices.
+    "roblox_in_this_town": dict(INTOWN_LIVE_STYLE),
     "soccer": {
         "label": "Real match football comedy (real humans, character voices)",
         "story_builder": build_soccer_story,

@@ -2268,8 +2268,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
 
             durations, wav = build_voice_track()
             total = sum(durations)
-            min_sec = float(free_cfg.get("video_min_seconds", 25) or 25)
-            max_sec = float(free_cfg.get("video_max_seconds", 35) or 35)
+            min_sec = float(style.get("video_min_seconds", free_cfg.get("video_min_seconds", 25)) or 25)
+            max_sec = float(style.get("video_max_seconds", free_cfg.get("video_max_seconds", 35)) or 35)
             target = (min_sec + max_sec) / 2.0
             if (total > max_sec or total < min_sec) and target:
                 factor = total / target
