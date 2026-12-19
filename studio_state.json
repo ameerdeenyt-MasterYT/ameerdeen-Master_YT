@@ -33,7 +33,13 @@
       "there is a house at the end of the road that appears only in fog",
       "my mirror is one second behind me",
       "the town bell rings when someone forgets their own name",
-      "the kids on the next street are always the same age"
+      "the kids on the next street are always the same age",
+      "my little brother came home from camp with a different shadow",
+      "the man at the corner shop sells a door that was never made",
+      "when the snow falls, footprints appear behind you with no one in them",
+      "the town statue turns around when nobody is looking",
+      "every family photo in our house has one extra person in the back",
+      "the phone box on Main Street rings only for kids our age"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -67,7 +73,9 @@
       "Lazio and Atalanta drew 2-2 in Serie A",
       "Brentford and Manchester City drew 1-1 in the Premier League",
       "Barcelona beat Celta Vigo 4-1 in La Liga",
-      "Lecce beat Napoli 1-0 in Serie A"
+      "Lecce beat Napoli 1-0 in Serie A",
+      "Athletic Club and Real Madrid drew 1-1 in La Liga",
+      "Aston Villa and Crystal Palace drew 3-3 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -105,7 +113,11 @@
       "How to free disk space on a full Windows PC with Storage Sense",
       "Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire",
       "Live updates: Luigi Mangione sentenced to just over 35 years in prison",
-      "How to make a Windows laptop battery last longer by closing background apps"
+      "How to make a Windows laptop battery last longer by closing background apps",
+      "How to find out what is slowing down your PC with Task Manager",
+      "‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons",
+      "How to take a screenshot on a Windows PC with one shortcut",
+      "Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo"
     ]
   },
   "generated": [
@@ -892,6 +904,102 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T03:00:36+00:00"
+    },
+    {
+      "file": "soccer-20261219-041959-624667.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club and Real Madrid drew 1-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T04:38:49+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-043151-494843.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my little brother came home from camp with a different shadow",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T04:46:37+00:00"
+    },
+    {
+      "file": "trending-20261219-043408-516714.mp4",
+      "style": "trending",
+      "idea": "How to find out what is slowing down your PC with Task Manager",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T04:50:12+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-044323-480752.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the man at the corner shop sells a door that was never made",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T04:56:09+00:00"
+    },
+    {
+      "file": "trending-20261219-044641-452991.mp4",
+      "style": "trending",
+      "idea": "‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:04:23+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-045614-525533.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "when the snow falls, footprints appear behind you with no one in them",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:11:19+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-050647-313512.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town statue turns around when nobody is looking",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:20:55+00:00"
+    },
+    {
+      "file": "trending-20261219-051124-298675.mp4",
+      "style": "trending",
+      "idea": "How to take a screenshot on a Windows PC with one shortcut",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:28:58+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-051434-176314.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every family photo in our house has one extra person in the back",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:32:01+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-052058-771848.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the phone box on Main Street rings only for kids our age",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:33:40+00:00"
+    },
+    {
+      "file": "trending-20261219-052902-566180.mp4",
+      "style": "trending",
+      "idea": "Sam Altman Says Skydive Is the Next iPhone. I Tried It, and It's More Like the iPhone Duo",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:41:00+00:00"
+    },
+    {
+      "file": "soccer-20261219-053207-687420.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa and Crystal Palace drew 3-3 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T05:46:37+00:00"
     }
   ],
   "used_custom": {
