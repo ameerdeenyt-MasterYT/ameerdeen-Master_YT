@@ -38,7 +38,8 @@
       "my little brother came home from camp with a different shadow",
       "the man at the corner shop sells a door that was never made",
       "there is a train station under the school that no train visits",
-      "every family photo in our house has one extra person in the back"
+      "every family photo in our house has one extra person in the back",
+      "the phone box on Main Street rings only for kids our age"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -75,7 +76,10 @@
       "Lecce beat Napoli 1-0 in Serie A",
       "Athletic Club and Real Madrid drew 1-1 in La Liga",
       "Manchester United beat Coventry 3-1 in the Premier League",
-      "Aston Villa and Crystal Palace drew 3-3 in the Premier League"
+      "Aston Villa and Crystal Palace drew 3-3 in the Premier League",
+      "Bayer Leverkusen beat Borussia Monchengladbach 3-1 in the Bundesliga",
+      "Monaco beat Angers 2-1 in Ligue 1",
+      "Sunderland beat Newcastle United 1-0 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -116,7 +120,10 @@
       "How to make a Windows laptop battery last longer by closing background apps",
       "Last supermoon of 2026 will be the closest full moon since 2018",
       "How to find out what is slowing down your PC with Task Manager",
-      "‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons"
+      "‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons",
+      "How to take a screenshot on a Windows PC with one shortcut",
+      "ChatGPT’s Skydive voice control is now on Windows",
+      "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO"
     ]
   },
   "generated": [
@@ -991,6 +998,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T04:19:11+00:00"
+    },
+    {
+      "file": "soccer-20261219-054716-632099.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Borussia Monchengladbach 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T06:06:05+00:00"
+    },
+    {
+      "file": "soccer-20261219-060614-391720.mp4",
+      "style": "soccer",
+      "idea": "Monaco beat Angers 2-1 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T06:24:04+00:00"
+    },
+    {
+      "file": "trending-20261219-061328-424333.mp4",
+      "style": "trending",
+      "idea": "How to take a screenshot on a Windows PC with one shortcut",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T06:31:35+00:00"
+    },
+    {
+      "file": "trending-20261219-062409-027703.mp4",
+      "style": "trending",
+      "idea": "ChatGPT’s Skydive voice control is now on Windows",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T06:42:08+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261219-061716-575173.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the phone box on Main Street rings only for kids our age",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T06:45:54+00:00"
+    },
+    {
+      "file": "trending-20261219-064215-051446.mp4",
+      "style": "trending",
+      "idea": "Luigi Mangione sentenced to 35 years in prison for killing health insurance CEO",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:00:32+00:00"
+    },
+    {
+      "file": "soccer-20261219-065012-565756.mp4",
+      "style": "soccer",
+      "idea": "Sunderland beat Newcastle United 1-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-19T07:05:20+00:00"
     }
   ],
   "used_custom": {
