@@ -69,7 +69,9 @@ def main(argv: list[str]) -> int:
         step("PC parts leaderboard", lambda: pc_parts_videos.fill(limit=parts_limit))
         step("Reel Maker PC edits", lambda: reel_maker_edits.fill(limit=edits_limit))
     finally:
+        starts = reel_maker.browser_start_count()
         reel_maker.close_browser()
+        print(f"[pc_pipeline] Headless Chrome opened {starts} time(s) in this run.", flush=True)
     return 0
 
 
