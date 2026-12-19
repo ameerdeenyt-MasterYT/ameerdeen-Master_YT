@@ -15,8 +15,9 @@ import traceback
 
 def main(argv: list[str]) -> int:
     minutes = 7.0
-    parts_limit = 2
-    edits_limit = 2
+    videos_limit = 1
+    parts_limit = 1
+    edits_limit = 9
     args = argv[1:]
     i = 0
     while i < len(args):
@@ -24,6 +25,13 @@ def main(argv: list[str]) -> int:
         if a == "--minutes" and i + 1 < len(args):
             try:
                 minutes = float(args[i + 1])
+            except ValueError:
+                pass
+            i += 2
+            continue
+        if a == "--videos" and i + 1 < len(args):
+            try:
+                videos_limit = int(args[i + 1])
             except ValueError:
                 pass
             i += 2
@@ -54,19 +62,25 @@ def main(argv: list[str]) -> int:
 
     def step(label, fn):
         try:
-            fn()
+            return fn()
         except Exception as exc:
             print(f"{label} failed: {exc}", file=sys.stderr)
             traceback.print_exc()
+            return 0
 
     try:
-        step(
+        pc_made = step(
             "Reel Maker PC video",
             lambda: reel_maker.fill_pc_videos(
-                minutes=minutes, upload=True, passcode=passcode, name=name
+                minutes=minutes, upload=True, passcode=passcode, name=name,
+                max_videos=videos_limit,
             ),
-        )
-        step("PC parts leaderboard", lambda: pc_parts_videos.fill(limit=parts_limit))
+        ) or 0
+        # Exactly one normal PC video: the Reel Maker PC video if it was made,
+        # otherwise one PC parts leaderboard video.
+        parts_to_make = parts_limit if pc_made <= 0 else 0
+        if parts_to_make > 0:
+            step("PC parts leaderboard", lambda: pc_parts_videos.fill(limit=parts_to_make))
         step("Reel Maker PC edits", lambda: reel_maker_edits.fill(limit=edits_limit))
     finally:
         starts = reel_maker.browser_start_count()

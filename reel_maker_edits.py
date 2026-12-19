@@ -139,6 +139,222 @@ EDITS = [
             ("#1", "RYZEN 7 9800X3D", "BEST GAMING CPU", "CPU", "#a78bfa"),
         ],
     },
+    {
+        "id": "gpu_gaming_edit",
+        "title": "Top 10 Gaming GPUs Edit | 2026 Tier List #shorts",
+        "art_word": "GPU",
+        "hook": ("TOP 10 GAMING GPUs", "2026 GPU TIER LIST"),
+        "outro": ("WHICH GPU WOULD YOU BUY?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: top 10 gaming GPUs for 2026.\n\n"
+            "10. RTX 5070 (12 GB) — solid 1440p entry\n"
+            "9. RX 7900 XT (20 GB) — big VRAM value\n"
+            "8. RTX 4070 SUPER (12 GB) — efficient 1440p pick\n"
+            "7. RX 7900 XTX (24 GB) — high-end raster value\n"
+            "6. RTX 4080 SUPER (16 GB) — fast 4K gaming\n"
+            "5. RX 9070 XT (16 GB) — strong new AMD value\n"
+            "4. RTX 5070 Ti (16 GB) — great 1440p and 4K\n"
+            "3. RTX 5080 (16 GB) — fast Blackwell gaming\n"
+            "2. RTX 4090 (24 GB) — former flagship power\n"
+            "1. RTX 5090 (32 GB) — ultimate gaming GPU\n\n"
+            "Order is Master_YT picks, not lab benchmarks.\n"
+            "#shorts #gpu #gaming #pcparts #pcbuild #nvidia #amd #edit #phonk"
+        ),
+        "tags": ["GPU", "gaming GPU", "GPU tier list", "PC parts", "PC build", "NVIDIA",
+                 "AMD", "RTX 5090", "PC edit", "top 10", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "RTX 5070", "12 GB VRAM • SOLID 1440P ENTRY", "GPU", "#fb923c"),
+            ("#9", "RX 7900 XT", "20 GB VRAM • BIG VALUE", "GPU", "#fb923c"),
+            ("#8", "RTX 4070 SUPER", "12 GB VRAM • EFFICIENT 1440P", "GPU", "#facc15"),
+            ("#7", "RX 7900 XTX", "24 GB VRAM • HIGH-END VALUE", "GPU", "#facc15"),
+            ("#6", "RTX 4080 SUPER", "16 GB VRAM • FAST 4K GAMING", "GPU", "#facc15"),
+            ("#5", "RX 9070 XT", "16 GB VRAM • NEW AMD VALUE", "GPU", "#a3e635"),
+            ("#4", "RTX 5070 TI", "16 GB VRAM • GREAT 1440P + 4K", "GPU", "#4ade80"),
+            ("#3", "RTX 5080", "16 GB VRAM • FAST BLACKWELL", "GPU", "#22d3ee"),
+            ("#2", "RTX 4090", "24 GB VRAM • FORMER FLAGSHIP", "GPU", "#38bdf8"),
+            ("#1", "RTX 5090", "32 GB VRAM • ULTIMATE GAMING", "GPU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "upgrade_order_edit",
+        "title": "PC Upgrade Order Edit | Best FPS First #shorts",
+        "art_word": "PC",
+        "hook": ("BEST PC UPGRADE ORDER", "FPS FIRST • 2026 EDIT"),
+        "outro": ("WHAT WOULD YOU UPGRADE FIRST?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: what to upgrade first for more FPS.\n\n"
+            "1. GPU — the biggest FPS jump in most games\n"
+            "2. CPU — feed a fast graphics card\n"
+            "3. RAM — 32 GB DDR5 for smooth modern games\n"
+            "4. SSD — fast NVMe boots and load times\n"
+            "5. PSU — safe power with headroom\n"
+            "6. Cooler — stop thermal throttling\n"
+            "7. Motherboard — match the CPU socket\n"
+            "8. Monitor — see the frames you paid for\n"
+            "9. Case — better airflow and space\n"
+            "10. Peripherals — comfort for long sessions\n\n"
+            "Order is a simple guide for most gaming builds.\n"
+            "#shorts #pc #gaming #pcparts #pcbuild #pcupgrade #edit #phonk"
+        ),
+        "tags": ["PC upgrade", "PC build", "gaming PC", "PC parts", "PC tips", "FPS",
+                 "GPU", "CPU", "RAM", "SSD", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "PERIPHERALS", "COMFORT FOR LONG SESSIONS", "PC", "#fb923c"),
+            ("#9", "CASE AIRFLOW", "BETTER COOLING AND SPACE", "CASE", "#fb923c"),
+            ("#8", "MONITOR", "SEE THE FRAMES YOU PAID FOR", "MON", "#facc15"),
+            ("#7", "MOTHERBOARD", "MATCH THE CPU SOCKET", "MB", "#facc15"),
+            ("#6", "CPU COOLER", "STOP THERMAL THROTTLING", "COOL", "#a3e635"),
+            ("#5", "POWER SUPPLY", "SAFE POWER WITH HEADROOM", "PSU", "#4ade80"),
+            ("#4", "NVME SSD", "FAST BOOT AND LOADS", "SSD", "#2dd4bf"),
+            ("#3", "32 GB RAM", "SMOOTH MODERN GAMING", "RAM", "#22d3ee"),
+            ("#2", "CPU", "FEED A FAST GPU", "CPU", "#38bdf8"),
+            ("#1", "GPU", "BIGGEST FPS JUMP FIRST", "GPU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "pc_mistakes_edit",
+        "title": "Top 10 PC Building Mistakes Edit | Avoid These #shorts",
+        "art_word": "BUILD",
+        "hook": ("TOP 10 PC BUILD MISTAKES", "AVOID THESE • 2026 EDIT"),
+        "outro": ("WHICH MISTAKE HURT YOU?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: the 10 most common PC building mistakes.\n\n"
+            "10. Leaving the CPU cooler film on\n"
+            "9. Forgetting motherboard standoffs\n"
+            "8. Using one stick of RAM\n"
+            "7. Putting RAM in the wrong slots\n"
+            "6. Buying a cheap power supply\n"
+            "5. No case airflow\n"
+            "4. Old BIOS on a new board\n"
+            "3. Tight messy cables\n"
+            "2. Not checking temperatures\n"
+            "1. Buying parts fast without a plan\n\n"
+            "Simple build safety tips from Master_YT.\n"
+            "#shorts #pc #pcbuild #gaming #pcparts #pcmistakes #edit #phonk"
+        ),
+        "tags": ["PC build", "PC mistakes", "PC tips", "PC parts", "gaming PC", "PC build guide",
+                 "CPU", "GPU", "RAM", "PSU", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "COOLER FILM", "DO NOT LEAVE IT ON", "BUILD", "#fb923c"),
+            ("#9", "NO STANDOFFS", "CAN SHORT THE BOARD", "BUILD", "#fb923c"),
+            ("#8", "ONE RAM STICK", "YOU LOSE DUAL CHANNEL", "RAM", "#facc15"),
+            ("#7", "WRONG RAM SLOTS", "READ THE MANUAL FIRST", "RAM", "#facc15"),
+            ("#6", "CHEAP PSU", "RISKY FOR YOUR WHOLE PC", "PSU", "#a3e635"),
+            ("#5", "NO AIRFLOW", "HOT PARTS RUN SLOWER", "CASE", "#4ade80"),
+            ("#4", "OLD BIOS", "MISSING CPU SUPPORT", "BIOS", "#2dd4bf"),
+            ("#3", "MESSY CABLES", "BLOCKS AIR AND LOOKS BAD", "BUILD", "#22d3ee"),
+            ("#2", "NO TEMP CHECK", "ALWAYS CHECK TEMPS", "TEMP", "#38bdf8"),
+            ("#1", "BUYING TOO FAST", "MAKE A PARTS PLAN FIRST", "BUILD", "#818cf8"),
+        ],
+    },
+    {
+        "id": "fps_settings_edit",
+        "title": "Top 10 Settings for More FPS Edit | PC Tips #shorts",
+        "art_word": "FPS",
+        "hook": ("TOP 10 FPS BOOST SETTINGS", "NO NEW PC NEEDED"),
+        "outro": ("TRY THESE SETTINGS FIRST", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 settings for more FPS.\n\n"
+            "1. Fix temperatures so the PC does not throttle\n"
+            "2. Turn on DLSS or FSR\n"
+            "3. Use the right game resolution\n"
+            "4. Turn on Game Mode\n"
+            "5. Set the Windows power plan high\n"
+            "6. Enable XMP or EXPO for full RAM speed\n"
+            "7. Turn off extra overlays\n"
+            "8. Update your graphics driver\n"
+            "9. Close background apps\n"
+            "10. Lower shadows and effects first\n\n"
+            "Tips from Master_YT. Results depend on your PC.\n"
+            "#shorts #pc #fps #gaming #pctips #pcgaming #edit #phonk"
+        ),
+        "tags": ["FPS", "more FPS", "PC tips", "PC settings", "gaming PC", "DLSS", "FSR",
+                 "Windows tips", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "LOWER SHADOWS", "FREE FPS FIRST", "FPS", "#fb923c"),
+            ("#9", "CLOSE APPS", "MORE SYSTEM HEADROOM", "FPS", "#fb923c"),
+            ("#8", "UPDATE DRIVER", "FIXES AND OPTIMIZATIONS", "FPS", "#facc15"),
+            ("#7", "OFF OVERLAYS", "LESS STUTTER", "FPS", "#facc15"),
+            ("#6", "XMP OR EXPO", "FULL RAM SPEED", "RAM", "#a3e635"),
+            ("#5", "POWER PLAN", "HIGH PERFORMANCE MODE", "WIN", "#4ade80"),
+            ("#4", "GAME MODE", "FEWER INTERRUPTIONS", "WIN", "#2dd4bf"),
+            ("#3", "RIGHT RESOLUTION", "MATCH YOUR MONITOR", "FPS", "#22d3ee"),
+            ("#2", "DLSS OR FSR", "MORE FPS, GOOD QUALITY", "FPS", "#38bdf8"),
+            ("#1", "FIX TEMPS", "NO THERMAL THROTTLE", "TEMP", "#818cf8"),
+        ],
+    },
+    {
+        "id": "used_pc_edit",
+        "title": "Top 10 Used PC Checks Edit | Don't Get Scammed #shorts",
+        "art_word": "USED",
+        "hook": ("TOP 10 USED PC CHECKS", "BUY SAFE • 2026 EDIT"),
+        "outro": ("CHECK BEFORE YOU PAY", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 checks before you buy a used PC.\n\n"
+            "1. Meet in person and test before paying\n"
+            "2. Run the PC under load for 15 minutes\n"
+            "3. Check SSD and hard drive health\n"
+            "4. Test the GPU memory\n"
+            "5. Inspect the screws for old repairs\n"
+            "6. Run a benchmark and compare results\n"
+            "7. Ask for idle and load temperatures\n"
+            "8. Listen to all fans\n"
+            "9. Test every USB, HDMI and audio port\n"
+            "10. Check serial numbers against the listing\n\n"
+            "Simple buyer checks from Master_YT.\n"
+            "#shorts #pc #usedpc #pcbuild #pcbuying #pctips #edit #phonk"
+        ),
+        "tags": ["used PC", "PC buying", "PC checks", "PC tips", "gaming PC", "PC parts",
+                 "scam check", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "CHECK SERIALS", "MATCH THE LISTING", "USED", "#fb923c"),
+            ("#9", "TEST ALL PORTS", "USB + HDMI + AUDIO", "USED", "#fb923c"),
+            ("#8", "LISTEN TO FANS", "NO RATTLES OR GRINDS", "USED", "#facc15"),
+            ("#7", "ASK FOR TEMPS", "IDLE AND LOAD SPECS", "TEMP", "#facc15"),
+            ("#6", "RUN A BENCHMARK", "CHECK THE REAL SPEED", "TEST", "#a3e635"),
+            ("#5", "INSPECT SCREWS", "NO OLD REPAIRS", "TEST", "#4ade80"),
+            ("#4", "CHECK GPU VRAM", "TEST FOR MEMORY ERRORS", "GPU", "#2dd4bf"),
+            ("#3", "SSD HEALTH", "CHECK DRIVE LIFE", "SSD", "#22d3ee"),
+            ("#2", "LOAD TEST", "15 MINUTES OF STRESS", "TEST", "#38bdf8"),
+            ("#1", "MEET IN PERSON", "TEST BEFORE YOU PAY", "USED", "#818cf8"),
+        ],
+    },
+    {
+        "id": "windows_speed_edit",
+        "title": "Top 10 Windows Speed Tips Edit | Faster PC #shorts",
+        "art_word": "WIN",
+        "hook": ("TOP 10 WINDOWS SPEED TIPS", "MAKE AN OLD PC FEEL NEW"),
+        "outro": ("WHICH TIP HELPED MOST?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 simple Windows speed tips.\n\n"
+            "1. Move Windows to an SSD\n"
+            "2. Update your drivers\n"
+            "3. Set the power plan high\n"
+            "4. Pause OneDrive sync when you game\n"
+            "5. Clear old temp files\n"
+            "6. Turn off extra animations\n"
+            "7. Keep at least 15% of the SSD free\n"
+            "8. Disable startup apps you do not need\n"
+            "9. Empty the Recycle Bin\n"
+            "10. Install Windows updates\n\n"
+            "Simple PC tips from Master_YT.\n"
+            "#shorts #pc #windows #pctips #windows11 #fasterpc #edit #phonk"
+        ),
+        "tags": ["Windows tips", "Windows 11", "faster PC", "PC tips", "PC speed", "SSD",
+                 "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "WINDOWS UPDATE", "LATEST FIXES", "WIN", "#fb923c"),
+            ("#9", "RECYCLE BIN", "FREE UP SPACE", "WIN", "#fb923c"),
+            ("#8", "STARTUP APPS", "FASTER BOOT", "WIN", "#facc15"),
+            ("#7", "KEEP SSD FREE", "KEEP 15% EMPTY", "SSD", "#facc15"),
+            ("#6", "OFF ANIMATIONS", "SNAPPY WINDOWS", "WIN", "#a3e635"),
+            ("#5", "TEMP FILES", "CLEAN OLD JUNK", "WIN", "#4ade80"),
+            ("#4", "PAUSE SYNC", "MORE SPEED FOR GAMES", "WIN", "#2dd4bf"),
+            ("#3", "POWER PLAN", "FULL CPU SPEED", "WIN", "#22d3ee"),
+            ("#2", "UPDATE DRIVERS", "BETTER STABILITY", "WIN", "#38bdf8"),
+            ("#1", "SSD UPGRADE", "BIGGEST SPEED JUMP", "SSD", "#818cf8"),
+        ],
+    },
 ]
 
 
@@ -512,7 +728,16 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
     if remaining <= 0:
         log(f"Daily Reel Maker edit limit reached ({rec.get('count')}/{limit}). Skipping.")
         return 0
-    in_use = _scheduled_titles()
+    # Only today's edits and queued videos count as duplicates, so all 9
+    # edit topics can be built again on a new day.
+    in_use = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
+    for qmeta in QUEUE_DIR.glob("*.json"):
+        try:
+            qt = str(json.loads(qmeta.read_text(encoding="utf-8")).get("title") or "").strip().lower()
+        except (OSError, json.JSONDecodeError):
+            continue
+        if qt:
+            in_use.add(qt)
     made = 0
     start = int(rec.get("count") or 0) % len(EDITS)
     order = EDITS[start:] + EDITS[:start]
