@@ -308,6 +308,7 @@ def load_video_meta(cfg, path):
         "playlist_id": playlist_id,
         "thumbnail": thumbnail,
         "slot": str(meta.get("slot") or ""),
+        "style": str(meta.get("style") or ""),
     }
 
 
@@ -629,8 +630,13 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         except Exception:
             continue
     items = [(p, load_video_meta(cfg, p)) for p in pending]
-    # videos made for a planned slot go first, in slot order
-    items.sort(key=lambda pm: (pm[1].get("slot") or "9999", pm[0].name))
+    # PC edits and PC videos go first so they get the next free publish slots;
+    # other videos made for a planned slot go next, in slot order.
+    def queue_rank(pm):
+        style = str(pm[1].get("style") or "")
+        pc_first = 0 if style.startswith("pc_") else 1
+        return (pc_first, pm[1].get("slot") or "9999", pm[0].name)
+    items.sort(key=queue_rank)
     # Never upload the same title twice, even if an old run was cancelled
     # before it could save its used-topic state.
     def title_key(text):
