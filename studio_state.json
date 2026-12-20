@@ -62,7 +62,8 @@
       "the arcade game shows your name on the high score before you play",
       "there is a school bus that only kids can see",
       "every kid in town wears the same shoes on the first day of school",
-      "my mom sets the table for someone under the floor"
+      "my mom sets the table for someone under the floor",
+      "the library turns off its lights when I open one certain book"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -73,8 +74,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
-      "Aston Villa beat Coventry 6-0 in the Premier League",
       "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
       "Rennes beat Monaco 4-2 in Ligue 1",
       "Arsenal beat Bournemouth 4-1 in the Premier League",
@@ -124,7 +123,9 @@
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Real Madrid beat Osasuna 5-0 in La Liga",
-      "Crystal Palace beat Manchester United 2-1 in the Premier League"
+      "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "Aston Villa beat Coventry 6-0 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -185,7 +186,8 @@
       "‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews",
       "How to fix a keyboard that types the wrong letters",
       "'SNL' reveals host, musical guest ahead of Christmas show. Guess who?",
-      "NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal"
+      "NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal",
+      "How to fix a blue screen error on a Windows PC"
     ]
   },
   "generated": [
@@ -1476,6 +1478,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T11:54:40+00:00"
+    },
+    {
+      "file": "soccer-20261220-131932-482267.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T13:36:03+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-133603-487860.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the library turns off its lights when I open one certain book",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T13:56:01+00:00"
+    },
+    {
+      "file": "trending-20261220-135601-100522.mp4",
+      "style": "trending",
+      "idea": "How to fix a blue screen error on a Windows PC",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T14:16:08+00:00"
+    },
+    {
+      "file": "soccer-20261220-141611-729157.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa beat Coventry 6-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T14:36:24+00:00"
     }
   ],
   "used_custom": {
