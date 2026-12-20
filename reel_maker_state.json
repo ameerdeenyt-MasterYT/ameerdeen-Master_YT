@@ -13,16 +13,18 @@
       ]
     },
     "2026-12-20": {
-      "count": 1,
+      "count": 2,
       "topics": [
-        "ChatGPT’s Skydive voice control comes to Windows and cheaper plans"
+        "ChatGPT’s Skydive voice control comes to Windows and cheaper plans",
+        "How to choose the right CPU for a gaming PC"
       ]
     }
   },
   "used": [
     "How to speed up a slow Windows PC by turning off startup apps",
     "Windows 11 December update fails at 99% and Microsoft says reinstall Windows",
-    "ChatGPT’s Skydive voice control comes to Windows and cheaper plans"
+    "ChatGPT’s Skydive voice control comes to Windows and cheaper plans",
+    "How to choose the right CPU for a gaming PC"
   ],
   "failed": [
     "Why your PC gets slower every month and how to stop it",
