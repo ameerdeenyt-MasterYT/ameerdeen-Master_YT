@@ -67,7 +67,8 @@
       "the hospital has a waiting room for people who are not sick",
       "every doorbell in town rings at the same second on Sunday",
       "the town cinema shows a movie of your whole day",
-      "my watch stops every time I walk past the old factory"
+      "my watch stops every time I walk past the old factory",
+      "all the dogs in town face the same way at sunset"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -130,7 +131,9 @@
       "Atletico Madrid beat Celta Vigo 2-0 in La Liga",
       "Inter Milan and Torino drew 3-3 in Serie A",
       "Arsenal beat Manchester United 3-2 in the Premier League",
-      "Atletico Madrid and Valencia drew 2-2 in La Liga"
+      "Atletico Madrid and Valencia drew 2-2 in La Liga",
+      "Atalanta and Napoli drew 2-2 in Serie A",
+      "Arsenal beat Bournemouth 4-1 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -195,7 +198,8 @@
       "How to fix a blue screen error on a Windows PC",
       "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’",
       "‘SNL’ host Timothee Chalamet calls for AI guardrails in closing segment",
-      "How to stop pop-up ads on a Windows PC safely"
+      "How to stop pop-up ads on a Windows PC safely",
+      "Avengers Doomsday Breaks Opening Weekend Record With $365 Million"
     ]
   },
   "generated": [
@@ -1614,6 +1618,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T21:19:09+00:00"
+    },
+    {
+      "file": "soccer-20261220-223627-676823.mp4",
+      "style": "soccer",
+      "idea": "Atalanta and Napoli drew 2-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T22:52:16+00:00"
+    },
+    {
+      "file": "trending-20261220-225216-661746.mp4",
+      "style": "trending",
+      "idea": "Avengers Doomsday Breaks Opening Weekend Record With $365 Million",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T23:12:23+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-231223-606407.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "all the dogs in town face the same way at sunset",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T23:32:16+00:00"
+    },
+    {
+      "file": "soccer-20261220-233219-513698.mp4",
+      "style": "soccer",
+      "idea": "Arsenal beat Bournemouth 4-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T23:52:37+00:00"
     }
   ],
   "used_custom": {
