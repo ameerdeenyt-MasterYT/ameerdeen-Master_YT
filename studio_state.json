@@ -189,8 +189,8 @@
       "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’",
       "‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews",
       "How to fix a keyboard that types the wrong letters",
-      "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it",
-      "Mensah, Miami complete comeback to stun Texas Tech in 2OT",
+      "'SNL' reveals host, musical guest ahead of Christmas show. Guess who?",
+      "NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal",
       "How to fix a blue screen error on a Windows PC",
       "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’",
       "‘SNL’ host Timothee Chalamet calls for AI guardrails in closing segment"
@@ -1515,36 +1515,36 @@
       "idea": "Aston Villa beat Coventry 6-0 in the Premier League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-20T13:15:29+00:00"
+      "created_at": "2026-12-20T14:36:24+00:00"
     },
     {
-      "file": "soccer-20261220-144021-271521.mp4",
+      "file": "soccer-20261220-160045-314280.mp4",
       "style": "soccer",
-      "idea": "Rennes beat Monaco 4-2 in Ligue 1",
+      "idea": "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-20T14:59:15+00:00"
+      "created_at": "2026-12-20T16:19:39+00:00"
     },
     {
-      "file": "trending-20261220-145915-046238.mp4",
+      "file": "trending-20261220-161939-635549.mp4",
       "style": "trending",
       "idea": "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-20T15:19:17+00:00"
+      "created_at": "2026-12-20T16:39:28+00:00"
     },
     {
-      "file": "roblox_in_this_town-20261220-151917-368766.mp4",
+      "file": "roblox_in_this_town-20261220-163928-449854.mp4",
       "style": "roblox_in_this_town",
-      "idea": "every doorbell in town rings at the same second on Sunday",
+      "idea": "the hospital has a waiting room for people who are not sick",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-20T15:39:19+00:00"
+      "created_at": "2026-12-20T16:59:36+00:00"
     },
     {
-      "file": "soccer-20261220-153923-012236.mp4",
+      "file": "soccer-20261220-165939-281459.mp4",
       "style": "soccer",
-      "idea": "Arsenal beat Bournemouth 4-1 in the Premier League",
+      "idea": "Rennes beat Monaco 4-2 in Ligue 1",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T15:59:37+00:00"
