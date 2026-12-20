@@ -66,7 +66,8 @@
       "the library turns off its lights when I open one certain book",
       "the hospital has a waiting room for people who are not sick",
       "every doorbell in town rings at the same second on Sunday",
-      "the town cinema shows a movie of your whole day"
+      "the town cinema shows a movie of your whole day",
+      "my watch stops every time I walk past the old factory"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -77,7 +78,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Atletico Madrid and Valencia drew 2-2 in La Liga",
       "Newcastle United beat Ipswich 3-0 in the Premier League",
       "Liverpool and Leeds drew 0-0 in the Premier League",
       "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
@@ -129,7 +129,9 @@
       "Rennes beat Monaco 4-2 in Ligue 1",
       "Arsenal beat Bournemouth 4-1 in the Premier League",
       "Atletico Madrid beat Celta Vigo 2-0 in La Liga",
-      "Inter Milan and Torino drew 3-3 in Serie A"
+      "Inter Milan and Torino drew 3-3 in Serie A",
+      "Arsenal beat Manchester United 3-2 in the Premier League",
+      "Atletico Madrid and Valencia drew 2-2 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -193,7 +195,8 @@
       "NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal",
       "How to fix a blue screen error on a Windows PC",
       "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’",
-      "‘SNL’ host Timothee Chalamet calls for AI guardrails in closing segment"
+      "‘SNL’ host Timothee Chalamet calls for AI guardrails in closing segment",
+      "How to stop pop-up ads on a Windows PC safely"
     ]
   },
   "generated": [
@@ -1580,6 +1583,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T18:40:27+00:00"
+    },
+    {
+      "file": "soccer-20261220-200317-918756.mp4",
+      "style": "soccer",
+      "idea": "Arsenal beat Manchester United 3-2 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T20:18:40+00:00"
+    },
+    {
+      "file": "trending-20261220-201840-967474.mp4",
+      "style": "trending",
+      "idea": "How to stop pop-up ads on a Windows PC safely",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T20:38:37+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-203837-170786.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my watch stops every time I walk past the old factory",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T20:58:49+00:00"
+    },
+    {
+      "file": "soccer-20261220-205852-426933.mp4",
+      "style": "soccer",
+      "idea": "Atletico Madrid and Valencia drew 2-2 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T21:19:09+00:00"
     }
   ],
   "used_custom": {
