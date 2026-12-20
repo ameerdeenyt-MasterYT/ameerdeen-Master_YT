@@ -63,7 +63,8 @@
       "there is a school bus that only kids can see",
       "every kid in town wears the same shoes on the first day of school",
       "my mom sets the table for someone under the floor",
-      "the library turns off its lights when I open one certain book"
+      "the library turns off its lights when I open one certain book",
+      "the hospital has a waiting room for people who are not sick"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -74,8 +75,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
-      "Rennes beat Monaco 4-2 in Ligue 1",
       "Arsenal beat Bournemouth 4-1 in the Premier League",
       "Inter Milan and Torino drew 3-3 in Serie A",
       "Atletico Madrid and Valencia drew 2-2 in La Liga",
@@ -125,7 +124,9 @@
       "Real Madrid beat Osasuna 5-0 in La Liga",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
       "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
-      "Aston Villa beat Coventry 6-0 in the Premier League"
+      "Aston Villa beat Coventry 6-0 in the Premier League",
+      "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
+      "Rennes beat Monaco 4-2 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -187,7 +188,8 @@
       "How to fix a keyboard that types the wrong letters",
       "'SNL' reveals host, musical guest ahead of Christmas show. Guess who?",
       "NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal",
-      "How to fix a blue screen error on a Windows PC"
+      "How to fix a blue screen error on a Windows PC",
+      "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’"
     ]
   },
   "generated": [
@@ -1510,6 +1512,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T14:36:24+00:00"
+    },
+    {
+      "file": "soccer-20261220-160045-314280.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T16:19:39+00:00"
+    },
+    {
+      "file": "trending-20261220-161939-635549.mp4",
+      "style": "trending",
+      "idea": "Timothée Chalamet calls for AI guardrails while hosting ‘SNL’",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T16:39:28+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-163928-449854.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the hospital has a waiting room for people who are not sick",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T16:59:36+00:00"
+    },
+    {
+      "file": "soccer-20261220-165939-281459.mp4",
+      "style": "soccer",
+      "idea": "Rennes beat Monaco 4-2 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T17:19:55+00:00"
     }
   ],
   "used_custom": {
