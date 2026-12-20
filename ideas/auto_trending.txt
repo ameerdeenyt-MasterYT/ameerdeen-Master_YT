@@ -1,44 +1,67 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+Timothée Chalamet calls for AI guardrails while hosting ‘SNL’
+Braylon Staley posts heartbreaking message on Instagram after drop vs Iowa
+The security nightmare hiding inside OpenAI's Skydive
+Vance fights through jeers and boos to give populist speech at Turning Point convention
+Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
+ICE prepares for nationwide arrests of Somali refugees following Rubio directive
+What to know about Trump Accounts — and its $1,000 gift
+First images from Roman telescope foretell bright future
+AEW Worlds End Results 12/19/26 W/ Live Updates: Ladder Match For The World Championship
+Miami overcomes controversial calls to beat Texas Tech in wild College Football Playoff finish
+Apple is building Siri AI agents to run on your device
+US believes Russia was behind Serbia explosives factory blast: report
+Senate wraps up votes for the year, leaving defense bill behind
+Wall Street’s China Stock Bets Go Awry After 20% Market Rout
+SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)
+‘Dune: Part Three’ distributor apologises amid Dalai Lama robe row
+Sights and sounds from the first round of the College Football Playoff
+Top Stories: iOS 27.3 Released, iOS 27.4 Beta, Apple Watch Redesigns, and More
+Multiple Storms Expected Across the Washington, Oregon and California Over Christmas Week
+France deploys 70,000 police to stanch protests over high costs
+JD Vance Is Jeered During Speech at Conservative Conference
+New details emerge about Trump administration’s role in Nvidia CEO’s reinstatement
+Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
+‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’
+NFL playoff picture: What Bills win over Bears means in Week 15
+Galaxy S27 Ultra Release Date: Samsung’s Price Problem Gets Worse
+A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know
+Israeli strikes on Gaza kill 11 people, including mother and daughter
+The Streets at Southpoint crowded with last-minute holiday shoppers on Super Saturday
+‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
+WWE SmackDown 12/18/2026: 3 Things We Hated And 3 Things We Loved
+Arch Manning, Texas make easy work of Boise State in CFP
+Christmas Countdown 19 – Wallpapers from Astartes II
+Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.
+China’s navy ‘now outguns US and Japan in Asia’
+Oklahoma becomes first state to sue DOJ for records under new Epstein files law
+SpaceX fuels up Starship Super Heavy booster ahead of 1st-ever Florida launch (photos)
+Space Station Festivities
+'Dune 3' Uses No AI Says Denis Villeneuve
+RAF 16 results: Khamzat Chimaev stays perfect, while Sean O'Malley pulls off dramatic comeback win
 'SNL' reveals host, musical guest ahead of Christmas show. Guess who?
 NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal
-Galaxy S27 Ultra Release Date: Samsung’s Price Problem Gets Worse
-Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
-JD Vance Is Jeered During Speech at Conservative Conference
-Wall Street’s China Stock Bets Go Awry After 20% Market Rout
 Gravitational wave discoveries reveal black hole mysteries
 Jennifer Lopez's Ex Casper Smart Arrested for Alleged Domestic Violence
 Congress Gives Final Approval to Landmark College Sports Bill
 Motorola Razr Flex 27's new live images give us our best look at it yet, US price surfaces - GSMArena.com news
-Vance fights through jeers and boos to give populist speech at Turning Point convention
 US intelligence sees Russian involvement in Serbian factory explosion: Report
 Trump officials approve $6B arms sale to Israel over Democratic objections
 Nvidia Stock Is at $141. Can It Get Back to $240 in 2027?
-First images from Roman telescope foretell bright future
 AEW Worlds End Results 12/19/26 W/ Live Updates: TNT Championship Three-Way
 Boise State Broncos vs. Texas Longhorns Live Score and Stats - December 19, 2026 Gametracker
-Christmas Countdown 19 – Wallpapers from Astartes II
 Powerful Christmas week storm threatens holiday travel for millions with snow, severe storms and flooding
-France deploys 70,000 police to stanch protests over high costs
-ICE prepares for nationwide arrests of Somali refugees following Rubio directive
-The Streets at Southpoint crowded with last-minute holiday shoppers on Super Saturday
-SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)
 Kylie Jenner Is “Feeling Alive” as She Unveils Her Shortest Hair Transformation in Years
 What George MacIntyre said after Vols' loss to Iowa in College Football Playoff
 GTA 6 Online Year-End Bet Sits at 1% as 77% of Market Volume Lands in 24 Hours
-A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know
 Japan announces record defence spending as it tells citizens to prepare for conflict
 New York Subway Killing Case Puts Spotlight on Youth Offender Laws
-New details emerge about Trump administration’s role in Nvidia CEO’s reinstatement
-Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
 The 26 Defining Moments of 2026
 Bills playoff picture: AFC East clinched, No. 1 seed next on wish list
-The security nightmare hiding inside OpenAI's Skydive
 Diplomats sounded alarms months before Commerce added suspect firm to official chip smuggling blacklist
 Magnitude 7.2 earthquake strikes off northern Japan
 How To Stop AI-Enabled Hackers From Stealing Your Money
-‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
-‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’
 Week 15 recap: Chicago Bears winning streak ends at 8 as Buffalo Bills rally for a 34-28 victory
 ‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews
 Seahawks 25-17 Eagles (Dec 19, 2026) Game Recap
@@ -227,22 +250,3 @@ Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed go
 Howard Lutnick gives Jensen Huang a $300 billion day — and Trump more headaches in Congress
 Haylie Duff Settles Secret Custody Battle With Ex Matthew Rosenberg
 Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it
-Arkansas Supreme Court chief justice challenges suspension amid bar exam scandal
-Theranos founder Elizabeth Holmes files motion to vacate conviction
-How are forests responding to global heating? Tree ring data has encouraging results
-49ers' Mike Evans, Deebo Samuel likely not out long term
-007: First Light 2 Is Officially In Development As James Bond Sequel Gets Greenlit
-Where did everyone go? Why Florida’s population growth has slowed
-Commerce Department adds dozens of foreign companies to blacklist
-College Football Playoff picks: Predictions against the spread, odds, betting lines for first round games
-Judge halts Trump admin policy to hold ICE detainees at Guantanamo Bay
-Asteroid Bennu sample contains molecules tied to DNA, RNA, and cellular energy
-‘Avengers: Doomsday’ Conquers All-Time U.S. Preview Record With $75M; ‘Dune 3’ Rises To $19M+
-Webblog: Jake Dickert Gets It – Why His Vision for Michigan Football Hits Home
-Congress overrides Trump's Epstein bill veto. And, Luigi Mangione faces sentencing
-British PM Andy Burnham vows to work with King Charles to replace historic House of Lords
-Connelly: Breaking down all four CFP first-round games
-The Snap Specs are a disaster
-Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts
-A quake recording magnitude 7.2 shakes eastern Hokkaido, Japan’s weather agency says
-Senate passes farm bill that delays some SNAP cuts, sending measure to Trump

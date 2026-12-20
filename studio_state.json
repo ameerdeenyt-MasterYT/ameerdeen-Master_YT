@@ -63,7 +63,8 @@
       "there is a school bus that only kids can see",
       "every kid in town wears the same shoes on the first day of school",
       "my mom sets the table for someone under the floor",
-      "the library turns off its lights when I open one certain book"
+      "the library turns off its lights when I open one certain book",
+      "the hospital has a waiting room for people who are not sick"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -74,8 +75,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Aston Villa beat Coventry 6-0 in the Premier League",
-      "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
       "Rennes beat Monaco 4-2 in Ligue 1",
       "Arsenal beat Bournemouth 4-1 in the Premier League",
       "Inter Milan and Torino drew 3-3 in Serie A",
@@ -125,7 +124,9 @@
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Real Madrid beat Osasuna 5-0 in La Liga",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
-      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga"
+      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "Aston Villa beat Coventry 6-0 in the Premier League",
+      "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -186,7 +187,8 @@
       "‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews",
       "How to fix a keyboard that types the wrong letters",
       "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it",
-      "Mensah, Miami complete comeback to stun Texas Tech in 2OT"
+      "Mensah, Miami complete comeback to stun Texas Tech in 2OT",
+      "How to fix a blue screen error on a Windows PC"
     ]
   },
   "generated": [
@@ -1493,6 +1495,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T10:34:02+00:00"
+    },
+    {
+      "file": "soccer-20261220-115759-597875.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa beat Coventry 6-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T12:15:10+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-121510-903635.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the hospital has a waiting room for people who are not sick",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T12:35:07+00:00"
+    },
+    {
+      "file": "trending-20261220-123507-671939.mp4",
+      "style": "trending",
+      "idea": "How to fix a blue screen error on a Windows PC",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T12:55:09+00:00"
+    },
+    {
+      "file": "soccer-20261220-125514-020116.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T13:15:29+00:00"
     }
   ],
   "used_custom": {
