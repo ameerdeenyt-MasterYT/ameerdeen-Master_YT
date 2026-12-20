@@ -61,7 +61,9 @@
       "every family in town owns the same old key",
       "the arcade game shows your name on the high score before you play",
       "there is a school bus that only kids can see",
-      "every kid in town wears the same shoes on the first day of school"
+      "every kid in town wears the same shoes on the first day of school",
+      "my mom sets the table for someone under the floor",
+      "the library turns off its lights when I open one certain book"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -72,9 +74,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Real Madrid beat Osasuna 5-0 in La Liga",
-      "Crystal Palace beat Manchester United 2-1 in the Premier League",
-      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
       "Aston Villa beat Coventry 6-0 in the Premier League",
       "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
       "Rennes beat Monaco 4-2 in Ligue 1",
@@ -123,7 +122,10 @@
       "Manchester United and RB Leipzig drew 1-1 in the Champions League",
       "Roma and Sporting CP drew 0-0 in the Champions League",
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
-      "Hull beat Tottenham Hotspur 2-0 in the Premier League"
+      "Hull beat Tottenham Hotspur 2-0 in the Premier League",
+      "Real Madrid beat Osasuna 5-0 in La Liga",
+      "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -183,7 +185,8 @@
       "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’",
       "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings",
       "How to fix a keyboard that types the wrong letters",
-      "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it"
+      "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it",
+      "Mensah, Miami complete comeback to stun Texas Tech in 2OT"
     ]
   },
   "generated": [
@@ -1442,6 +1445,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T07:42:45+00:00"
+    },
+    {
+      "file": "soccer-20261220-090634-489885.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Osasuna 5-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T09:33:18+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-090632-282748.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my mom sets the table for someone under the floor",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T09:53:04+00:00"
+    },
+    {
+      "file": "soccer-20261220-090634-360940.mp4",
+      "style": "soccer",
+      "idea": "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T09:53:43+00:00"
+    },
+    {
+      "file": "trending-20261220-093323-184189.mp4",
+      "style": "trending",
+      "idea": "Mensah, Miami complete comeback to stun Texas Tech in 2OT",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T10:03:17+00:00"
+    },
+    {
+      "file": "soccer-20261220-095351-307715.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T10:33:58+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-095309-315882.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the library turns off its lights when I open one certain book",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T10:34:02+00:00"
     }
   ],
   "used_custom": {
