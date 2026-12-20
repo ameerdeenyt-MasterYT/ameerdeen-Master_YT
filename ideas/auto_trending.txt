@@ -1,24 +1,59 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings
+Iowa trolls Tennessee after College Football Playoff win in Knoxville
+Christmas Countdown 19 – Wallpapers from Astartes II
+JD Vance booed and heckled at Turning Point conference
+Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
+‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
+China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy
+Miami-Texas Tech score predictions: Can Thomas Castellanos pull off a CFP upset? - The Athletic
+The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings
+'Pack your patience,' DOT says, as storms threaten holiday travel
+Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti
+First images from Roman telescope foretell bright future
+Kim Kardashian Mixes Leather and Fur for an Edgy Holiday Party Outfit
+What channel are the NFL games on tonight? NFL Week 15 schedule for Saturday games
+James Bond Will Return In a ‘007 First Light’ Sequel
+Rubio Targets Somali Refugees for Deportation
+Huge quake advisory issued after Hokkaido temblor
+Trump administration paves way to deport more than 4,000 Somali refugees
+SpaceX launches Amazon Leo satellites from Florida
+15 Best TV Shows Of 2026, Ranked
+Paul Finebaum unloads on Curt Cignetti in bizarre Big Ten sermon: 'Absolute evilness'
+The security nightmare hiding inside OpenAI's Skydive
+Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office
+Clashes between ex-PM Sheikh Hasina supporters, police kill 4 in Bangladesh
+New York Subway Killing Case Puts Spotlight on Youth Offender Laws
+Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
 ‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’
+PFL Lyon results: Taylor Lapilus melts Mitch McKee in 16 seconds to win title
+iPhone 18, iPhone 18e, and iPhone Air 2 dummy units leak
+Serbia seeks international help to investigate blasts at an explosives factory
+Small crowds in France defy bans on cost of living protests as 70,000 police are deployed
+3 people survive US military strike on alleged drug-smuggling vessel in eastern Pacific
+APOD: 2026 December 19 - Pinhole Panorama Solargraph
+Review: With Dune Part III , we have a sci-fi trilogy for the ages
+Dolphins activate Malik Willis for Sunday vs. Packers
+EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
+3 people rescued after U.S. strike on alleged drug boat near Colombia
+Japan approves sweeping overhaul of its security policy
+Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel
+Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
 Kyler Kasper Sent Video of Curt Cignetti Diss to BYU Defense Ahead of CFP Game vs. Indiana
 Moto Razr Flex pictured next to iPhone Duo, vivo S70 arrives, Week 51 in review - GSMArena.com news
 Vance faces difficult reception at Turning Point as he tries to rally crowd after midterm defeats
 Police arrest hundreds as anti-government protests erupt across France amid Christmas rush
 Vance tests 2028 message with young conservatives after Republican midterm losses
 Nvidia board consulted US national security officials before Huang's return
-‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
 Venice home of former Britney Spears manager burglarized, car stolen from garage
 2026 International Swimming League (ISL) All-Star Match: Men’s Live Recap
 Are TV companies cheating on benchmarks?
 U.S. Sending Marines to Guantanamo Bay as Trump Hangs Military Threat Over Havana
-Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti
 Luigi Mangione sentenced to 35 years in prison over killing of US healthcare executive
 AI Breather or Bust? A $4.5 Trillion Debate Looms Over Market
 NASA Unveils Roman Space Telescope’s ‘Magical’ First Images
-15 Best TV Shows Of 2026, Ranked
 College basketball rankings: Kansas' Tyran Stokes takes center stage as the CBS Sports Classic tips off
-Christmas Countdown 19 – Wallpapers from Astartes II
 Politicians raise alarm as Minnesota omits the word 'Easter' but keeps 'Eid' in session break list: 'Wake up'
 Maps Show Difference Between Putin’s Land Gain Claims And Reality
 US soldier convicted over Nicolas Maduro Polymarket bets, acquitted on others
@@ -26,18 +61,13 @@ Second Google engineer resigns publicly amid AI concerns
 SpaceX rocket launch rumbles early Saturday on Amazon Leo delivery
 The Rockettes perform up to 17 shows a week. Here's how they stay healthy
 What time is the Bears game Saturday? Kickoff time, TV channel and more
-The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings
 Massive storm threatens travel ahead of Christmas across the Eastern half of the U.S.
 As in-laws take their property, these widows have no time to mourn
-Rubio Targets Somali Refugees for Deportation
 Why Warren Buffett's will irked Elon Musk and caused an online uproar
-Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
 Skydance Sets ‘Halo’ Feature & ‘Warcraft’ Series In Deal With Xbox; Kilter Films To Produce TV Show
 As MLS champions, the Vancouver Whitecaps proved to be a juggernaut of depth
 Dummy units reveal new iPhone 18, iPhone 18e, and iPhone Air 2 details
-Huge quake advisory issued after Hokkaido temblor
 How AI is warping the job market for software developers
-Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
 China cancels premiere, early screenings of "Dune: Part Three" over reported Dalai Lama link
 Bowl game schedule today: Breaking down the College Football Playoff games on Dec. 19
 China pulls first screenings of ‘Dune: Part Three’
@@ -53,7 +83,6 @@ Linux app support fixes one of the Googlebooks’ biggest problems
 Trump says he’ll meet with Kim Jong Un ‘sometime next year,’ threatens to pull troops from South Korea
 French cities ramp up defences on concern new unrest could disrupt Christmas shopping
 Column | 3 smart moves to copy from Warren Buffett’s $160 billion will
-SpaceX launches Amazon Leo satellites from Florida
 Horoscope for Saturday, December 19, 2026
 Four division titles could be clinched, with three weeks left
 'Accidental hacker' took over Govee devices – could have controlled 37M of them
@@ -67,7 +96,6 @@ Watch Astartes II on Warhammer TV right now
 Supreme Court Memo on Dobbs Leak Inquiry Shows Battle With Justice Dept.
 Ukrainian Drones Reportedly Target Major Russian Helicopter Plant in Rostov-on-Don
 Nvidia Stock: $10,000 Invested Today Will Be Worth This Much by Year-End 2027, According to Wall Street
-APOD: 2026 December 19 - Pinhole Panorama Solargraph
 Dune: Part Three Gets Audience Verdict After Rotten Tomatoes Record
 Whitecaps win first MLS Cup with 1-0 win over Revolution, avenging 2025 loss
 Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen
@@ -96,12 +124,10 @@ Luigi Mangione gets more than 35 years in prison in the killing of UnitedHealthc
 Robert Downey Jr., Chris Evans and More Marvel Stars’ Paychecks Revealed
 Your Govee smart Christmas lights could have given a hacker your home address
 Trump says he'll meet next year with Kim Jong Un while threatening to pull troops from South Korea
-Japan approves sweeping overhaul of its security policy
 3 Kentucky inmates on work detail rescue family from burning home
 Google DeepMind Safety Researcher Resigns, Warns of ‘AI Chernobyl’
 Kendrick Lamar Exits Movie From 'South Park's Trey Parker & Matt Stone
 3 takeaways from BYU’s win over Indiana in the College Football Playoff
-EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
 Judge Orders Trump Administration to Restore Billions in Grants to Blue States
 ‘I want my brother back’: Families of missing Indian coal miners despair
 Elizabeth Holmes seeks prison release by alleging the jury didn't see everything related to her case
@@ -224,29 +250,3 @@ The Star of Bethlehem may not have been a real star
 'Dune 3': Denis Villeneuve on Robert Pattinson's Bond, AI, and More
 MLS Cup: Clint Dempsey hopes Revolution can shed 'Buffalo Bills' label vs. Whitecaps
 New Galaxy S27 Ultra leak reveals 4.56 mm camera bump that covers 91% of the phone’s width
-Japan Accelerates Defense Buildup, With Wary Eye on China
-The Senate’s grueling Lutnick hearing missed a crucial truth about the AI market
-US Futures Fall on Micron, Bitcoin Resumes Slide: Markets Wrap
-Love Horoscopes For Friday, December 18: Moon Conjunct Saturn Brings Appreciation & Support
-Texas judge issues TRO allowing Texas Tech QB Thomas Castellanos to play
-ChatGPT for Apple Watch lets you call or message your Dot
-Democrats Say Homeland Security Steered $1.4 Billion to Noem Supporter’s Firms
-Iran Is Blaming Israeli Strikes For Its Worsening Gas Crisis. But Its Gas Exports To Turkey Have Jumped 25%.
-Trump’s immigration crackdown is already reshaping America’s demography
-NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries
-Justin Timberlake Responds to Britney Spears Abortion Memoir Reveal
-Panthers to face one of biggest challenges yet: Joe Burrow, Bengals
-OpenAI’s Skydive hailed as new breakthrough in consumer AI
-Members of Cuba’s government seek US help to leave country, official says
-Britain’s leader lays out plan to abolish the House of Lords, sparking rare intervention by King Charles
-D.C. attorney general sues to block key vote on Trump’s proposed construction projects
-Bank of Japan raises rates to 31-year high, signals more hikes as yen risks mount
-‘Avengers: Doomsday’ Rotten Tomatoes Audience Score Comes In Much Higher Than Critics’ Score
-2026 NFL Week 15 Biggest Takeaways for Every Team
-YouTube Adds More Premium Perks, Including a Video Queue for TV Apps
-After 11th failed vote, U.N. heads toward unprecedented “caretaker” chief
-Plane at center of international search for New Hampshire man found in Quebec
-Google coughs up $1B payout after switching Gemini on for kids
-Jung Kook of BTS Reveals Which Music Video Look ‘Is the Closest’ to His ‘Actual Style’ in Real Life
-Justin Timberlake Reveals What He Told Britney Spears Before Her Abortion
-Trump’s Grip on G.O.P. Seems to Break as Republicans Override Epstein Bill Veto and Grill Lutnick

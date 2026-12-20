@@ -1,272 +1,468 @@
-[2026-12-19T22:16:41+00:00] Analytics quality boost: latest 100 avg views 0.1 (target 30, previous day 7.0). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-19T22:16:41+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
-[2026-12-19T22:16:41+00:00] Skipping duplicate upload roblox_in_this_town-20261219-212858-570713.mp4: same title is already scheduled.
-[2026-12-19T22:16:41+00:00] Skipping duplicate upload soccer-20261219-214905-333674.mp4: same title is already scheduled.
-[2026-12-19T22:16:41+00:00] Uploading roblox_in_this_town-20261219-122422-194051.mp4 -> publish at 2026-12-19T14:53:00-08:00 (America/Los_Angeles)
-[2026-12-19T22:16:41+00:00] Upload limit reached. Stopped cleanly. roblox_in_this_town-20261219-122422-194051.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
+[2026-12-20T00:46:11+00:00] Analytics quality boost: latest 100 avg views 0.1 (target 30, previous day 7.0). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-20T00:46:11+00:00] Trending news fetch failed: HTTP Error 429: Too Many Requests
+[2026-12-20T00:46:12+00:00] Trending news list refreshed: 40 headlines ready; 26 new topic(s) added to ideas/auto_trending.txt
+[2026-12-20T00:46:12+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-cpu_edit-20261220-004127.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-fps_settings_edit-20261220-004449.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-gpu_gaming_edit-20261220-004246.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-gpu_vram_edit-20261220-004046.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-parts_edit-20261220-004206.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-pc_mistakes_edit-20261220-004408.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-upgrade_order_edit-20261220-004328.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-used_pc_edit-20261220-004531.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Skipping duplicate upload pc_reeledit-windows_speed_edit-20261220-004610.mp4: same title is already scheduled.
+[2026-12-20T00:46:12+00:00] Uploading pc_reeledit-board_edit-20261219-221531.mp4 -> publish at 2026-12-19T18:14:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:17+00:00] Scheduled pc_reeledit-board_edit-20261219-221531.mp4 as https://youtu.be/fktUtEuSyC4 at 2026-12-19T18:14:00-08:00
+[2026-12-20T00:46:17+00:00] Removed pc_reeledit-board_edit-20261219-221531.mp4 from queue to free repository space
+[2026-12-20T00:46:17+00:00] Uploading pc_reeledit-budget_edit-20261219-221618.mp4 -> publish at 2026-12-19T18:43:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:21+00:00] Scheduled pc_reeledit-budget_edit-20261219-221618.mp4 as https://youtu.be/zS1gR1W7Iak at 2026-12-19T18:43:00-08:00
+[2026-12-20T00:46:21+00:00] Removed pc_reeledit-budget_edit-20261219-221618.mp4 from queue to free repository space
+[2026-12-20T00:46:21+00:00] Uploading pc_reeledit-case_edit-20261219-221508.mp4 -> publish at 2026-12-19T20:10:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:25+00:00] Scheduled pc_reeledit-case_edit-20261219-221508.mp4 as https://youtu.be/zxM9ROSGxOA at 2026-12-19T20:10:00-08:00
+[2026-12-20T00:46:25+00:00] Removed pc_reeledit-case_edit-20261219-221508.mp4 from queue to free repository space
+[2026-12-20T00:46:25+00:00] Uploading pc_reeledit-cooler_edit-20261219-221445.mp4 -> publish at 2026-12-19T20:38:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:29+00:00] Scheduled pc_reeledit-cooler_edit-20261219-221445.mp4 as https://youtu.be/uY7do2AJRMA at 2026-12-19T20:38:00-08:00
+[2026-12-20T00:46:29+00:00] Removed pc_reeledit-cooler_edit-20261219-221445.mp4 from queue to free repository space
+[2026-12-20T00:46:29+00:00] Uploading pc_reeledit-fps_settings_edit-20261219-193503.mp4 -> publish at 2026-12-19T20:53:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:34+00:00] Scheduled pc_reeledit-fps_settings_edit-20261219-193503.mp4 as https://youtu.be/lcZz74OBWyY at 2026-12-19T20:53:00-08:00
+[2026-12-20T00:46:34+00:00] Removed pc_reeledit-fps_settings_edit-20261219-193503.mp4 from queue to free repository space
+[2026-12-20T00:46:34+00:00] Uploading pc_reeledit-gpu_gaming_edit-20261219-193351.mp4 -> publish at 2026-12-19T22:05:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:38+00:00] Scheduled pc_reeledit-gpu_gaming_edit-20261219-193351.mp4 as https://youtu.be/iJlqCAzMWvc at 2026-12-19T22:05:00-08:00
+[2026-12-20T00:46:38+00:00] Removed pc_reeledit-gpu_gaming_edit-20261219-193351.mp4 from queue to free repository space
+[2026-12-20T00:46:38+00:00] Uploading pc_reeledit-gpu_vram_edit-20261219-193613.mp4 -> publish at 2026-12-19T23:02:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:41+00:00] Scheduled pc_reeledit-gpu_vram_edit-20261219-193613.mp4 as https://youtu.be/fXySgrfo0-Y at 2026-12-19T23:02:00-08:00
+[2026-12-20T00:46:41+00:00] Removed pc_reeledit-gpu_vram_edit-20261219-193613.mp4 from queue to free repository space
+[2026-12-20T00:46:41+00:00] Uploading pc_reeledit-monitor_edit-20261219-221554.mp4 -> publish at 2026-12-19T23:17:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:45+00:00] Scheduled pc_reeledit-monitor_edit-20261219-221554.mp4 as https://youtu.be/TEqoJrYraIU at 2026-12-19T23:17:00-08:00
+[2026-12-20T00:46:45+00:00] Removed pc_reeledit-monitor_edit-20261219-221554.mp4 from queue to free repository space
+[2026-12-20T00:46:45+00:00] Uploading pc_reeledit-pc_mistakes_edit-20261219-193439.mp4 -> publish at 2026-12-19T23:31:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:49+00:00] Scheduled pc_reeledit-pc_mistakes_edit-20261219-193439.mp4 as https://youtu.be/L0K7-iH6p2Q at 2026-12-19T23:31:00-08:00
+[2026-12-20T00:46:49+00:00] Removed pc_reeledit-pc_mistakes_edit-20261219-193439.mp4 from queue to free repository space
+[2026-12-20T00:46:49+00:00] Uploading pc_reeledit-psu_edit-20261219-221421.mp4 -> publish at 2026-12-19T23:46:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:54+00:00] Scheduled pc_reeledit-psu_edit-20261219-221421.mp4 as https://youtu.be/My1sWPfu8fw at 2026-12-19T23:46:00-08:00
+[2026-12-20T00:46:54+00:00] Removed pc_reeledit-psu_edit-20261219-221421.mp4 from queue to free repository space
+[2026-12-20T00:46:54+00:00] Uploading pc_reeledit-ram_edit-20261219-221334.mp4 -> publish at 2026-12-20T00:00:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:46:58+00:00] Scheduled pc_reeledit-ram_edit-20261219-221334.mp4 as https://youtu.be/gA86dzXmx_o at 2026-12-20T00:00:00-08:00
+[2026-12-20T00:46:58+00:00] Removed pc_reeledit-ram_edit-20261219-221334.mp4 from queue to free repository space
+[2026-12-20T00:46:58+00:00] Uploading pc_reeledit-ssd_edit-20261219-221358.mp4 -> publish at 2026-12-20T00:14:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:02+00:00] Scheduled pc_reeledit-ssd_edit-20261219-221358.mp4 as https://youtu.be/5lPJ9NbYBS4 at 2026-12-20T00:14:00-08:00
+[2026-12-20T00:47:02+00:00] Removed pc_reeledit-ssd_edit-20261219-221358.mp4 from queue to free repository space
+[2026-12-20T00:47:02+00:00] Uploading pc_reeledit-upgrade_order_edit-20261219-193416.mp4 -> publish at 2026-12-20T00:29:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:06+00:00] Scheduled pc_reeledit-upgrade_order_edit-20261219-193416.mp4 as https://youtu.be/PSAxMSKfGWs at 2026-12-20T00:29:00-08:00
+[2026-12-20T00:47:06+00:00] Removed pc_reeledit-upgrade_order_edit-20261219-193416.mp4 from queue to free repository space
+[2026-12-20T00:47:06+00:00] Uploading pc_reeledit-used_pc_edit-20261219-193527.mp4 -> publish at 2026-12-20T00:43:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:11+00:00] Scheduled pc_reeledit-used_pc_edit-20261219-193527.mp4 as https://youtu.be/mES1BcvW470 at 2026-12-20T00:43:00-08:00
+[2026-12-20T00:47:11+00:00] Removed pc_reeledit-used_pc_edit-20261219-193527.mp4 from queue to free repository space
+[2026-12-20T00:47:11+00:00] Uploading pc_reeledit-windows_speed_edit-20261219-193549.mp4 -> publish at 2026-12-20T00:58:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:15+00:00] Scheduled pc_reeledit-windows_speed_edit-20261219-193549.mp4 as https://youtu.be/qnXsyjEDqrY at 2026-12-20T00:58:00-08:00
+[2026-12-20T00:47:15+00:00] Removed pc_reeledit-windows_speed_edit-20261219-193549.mp4 from queue to free repository space
+[2026-12-20T00:47:15+00:00] Uploading pc_reelmaker-20261220-004001.mp4 -> publish at 2026-12-20T01:12:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:17+00:00] Scheduled pc_reelmaker-20261220-004001.mp4 as https://youtu.be/i74qAtm8Ikk at 2026-12-20T01:12:00-08:00
+[2026-12-20T00:47:17+00:00] Removed pc_reelmaker-20261220-004001.mp4 from queue to free repository space
+[2026-12-20T00:47:17+00:00] Uploading roblox_in_this_town-20261219-122422-194051.mp4 -> publish at 2026-12-20T01:26:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:21+00:00] Scheduled roblox_in_this_town-20261219-122422-194051.mp4 as https://youtu.be/SaqzZ78INqs at 2026-12-20T01:26:00-08:00
+[2026-12-20T00:47:21+00:00] Removed roblox_in_this_town-20261219-122422-194051.mp4 from queue to free repository space
+[2026-12-20T00:47:21+00:00] Uploading trending-20261219-102018-820535.mp4 -> publish at 2026-12-20T01:41:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:25+00:00] Scheduled trending-20261219-102018-820535.mp4 as https://youtu.be/d7EgcCfm02k at 2026-12-20T01:41:00-08:00
+[2026-12-20T00:47:25+00:00] Removed trending-20261219-102018-820535.mp4 from queue to free repository space
+[2026-12-20T00:47:25+00:00] Uploading soccer-20261219-104922-353085.mp4 -> publish at 2026-12-20T01:55:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:29+00:00] Scheduled soccer-20261219-104922-353085.mp4 as https://youtu.be/biuc0Qm-s-4 at 2026-12-20T01:55:00-08:00
+[2026-12-20T00:47:29+00:00] Removed soccer-20261219-104922-353085.mp4 from queue to free repository space
+[2026-12-20T00:47:29+00:00] Uploading soccer-20261219-114224-098060.mp4 -> publish at 2026-12-20T02:10:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:32+00:00] Scheduled soccer-20261219-114224-098060.mp4 as https://youtu.be/1Ln_Lto77hE at 2026-12-20T02:10:00-08:00
+[2026-12-20T00:47:32+00:00] Removed soccer-20261219-114224-098060.mp4 from queue to free repository space
+[2026-12-20T00:47:32+00:00] Uploading trending-20261219-110210-873204.mp4 -> publish at 2026-12-20T02:24:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:38+00:00] Scheduled trending-20261219-110210-873204.mp4 as https://youtu.be/ajJIlLXB5zA at 2026-12-20T02:24:00-08:00
+[2026-12-20T00:47:38+00:00] Removed trending-20261219-110210-873204.mp4 from queue to free repository space
+[2026-12-20T00:47:38+00:00] Uploading roblox_in_this_town-20261219-114850-150033.mp4 -> publish at 2026-12-20T02:38:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:41+00:00] Scheduled roblox_in_this_town-20261219-114850-150033.mp4 as https://youtu.be/3U5NIWr2TKg at 2026-12-20T02:38:00-08:00
+[2026-12-20T00:47:41+00:00] Removed roblox_in_this_town-20261219-114850-150033.mp4 from queue to free repository space
+[2026-12-20T00:47:41+00:00] Uploading roblox_in_this_town-20261219-140752-359559.mp4 -> publish at 2026-12-20T02:53:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:45+00:00] Scheduled roblox_in_this_town-20261219-140752-359559.mp4 as https://youtu.be/-XSX14hhwis at 2026-12-20T02:53:00-08:00
+[2026-12-20T00:47:45+00:00] Removed roblox_in_this_town-20261219-140752-359559.mp4 from queue to free repository space
+[2026-12-20T00:47:45+00:00] Uploading soccer-20261219-123535-696001.mp4 -> publish at 2026-12-20T03:07:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:50+00:00] Scheduled soccer-20261219-123535-696001.mp4 as https://youtu.be/viMyk5EhtBw at 2026-12-20T03:07:00-08:00
+[2026-12-20T00:47:50+00:00] Removed soccer-20261219-123535-696001.mp4 from queue to free repository space
+[2026-12-20T00:47:50+00:00] Uploading soccer-20261219-133008-443028.mp4 -> publish at 2026-12-20T03:22:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:47:55+00:00] Scheduled soccer-20261219-133008-443028.mp4 as https://youtu.be/KogpnU18vHw at 2026-12-20T03:22:00-08:00
+[2026-12-20T00:47:55+00:00] Removed soccer-20261219-133008-443028.mp4 from queue to free repository space
+[2026-12-20T00:47:55+00:00] Uploading roblox_in_this_town-20261219-145239-037678.mp4 -> publish at 2026-12-20T03:36:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:00+00:00] Scheduled roblox_in_this_town-20261219-145239-037678.mp4 as https://youtu.be/dpEcBCcmp1A at 2026-12-20T03:36:00-08:00
+[2026-12-20T00:48:00+00:00] Removed roblox_in_this_town-20261219-145239-037678.mp4 from queue to free repository space
+[2026-12-20T00:48:00+00:00] Uploading soccer-20261219-141701-688706.mp4 -> publish at 2026-12-20T03:50:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:03+00:00] Scheduled soccer-20261219-141701-688706.mp4 as https://youtu.be/Y4nUWZ87Qtk at 2026-12-20T03:50:00-08:00
+[2026-12-20T00:48:03+00:00] Removed soccer-20261219-141701-688706.mp4 from queue to free repository space
+[2026-12-20T00:48:03+00:00] Uploading trending-20261219-120041-242633.mp4 -> publish at 2026-12-20T04:05:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:07+00:00] Scheduled trending-20261219-120041-242633.mp4 as https://youtu.be/yomLiLK0vSM at 2026-12-20T04:05:00-08:00
+[2026-12-20T00:48:07+00:00] Removed trending-20261219-120041-242633.mp4 from queue to free repository space
+[2026-12-20T00:48:07+00:00] Uploading roblox_in_this_town-20261219-153816-623037.mp4 -> publish at 2026-12-20T04:19:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:10+00:00] Scheduled roblox_in_this_town-20261219-153816-623037.mp4 as https://youtu.be/40_k70a3QRA at 2026-12-20T04:19:00-08:00
+[2026-12-20T00:48:10+00:00] Removed roblox_in_this_town-20261219-153816-623037.mp4 from queue to free repository space
+[2026-12-20T00:48:10+00:00] Uploading trending-20261219-124510-491836.mp4 -> publish at 2026-12-20T04:34:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:14+00:00] Scheduled trending-20261219-124510-491836.mp4 as https://youtu.be/1nQ1gOLaDpo at 2026-12-20T04:34:00-08:00
+[2026-12-20T00:48:14+00:00] Removed trending-20261219-124510-491836.mp4 from queue to free repository space
+[2026-12-20T00:48:14+00:00] Uploading roblox_in_this_town-20261219-162412-758298.mp4 -> publish at 2026-12-20T04:48:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:18+00:00] Scheduled roblox_in_this_town-20261219-162412-758298.mp4 as https://youtu.be/qE1fHO99gNY at 2026-12-20T04:48:00-08:00
+[2026-12-20T00:48:18+00:00] Removed roblox_in_this_town-20261219-162412-758298.mp4 from queue to free repository space
+[2026-12-20T00:48:18+00:00] Uploading soccer-20261219-150554-586527.mp4 -> publish at 2026-12-20T05:02:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:22+00:00] Scheduled soccer-20261219-150554-586527.mp4 as https://youtu.be/kWeVwrQELGs at 2026-12-20T05:02:00-08:00
+[2026-12-20T00:48:22+00:00] Removed soccer-20261219-150554-586527.mp4 from queue to free repository space
+[2026-12-20T00:48:22+00:00] Uploading roblox_in_this_town-20261219-171112-008329.mp4 -> publish at 2026-12-20T05:17:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:26+00:00] Scheduled roblox_in_this_town-20261219-171112-008329.mp4 as https://youtu.be/jVjM2rZ4REc at 2026-12-20T05:17:00-08:00
+[2026-12-20T00:48:27+00:00] Removed roblox_in_this_town-20261219-171112-008329.mp4 from queue to free repository space
+[2026-12-20T00:48:27+00:00] Uploading roblox_in_this_town-20261219-174240-567858.mp4 -> publish at 2026-12-20T12:14:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:30+00:00] Scheduled roblox_in_this_town-20261219-174240-567858.mp4 as https://youtu.be/Zo_46lkdvCo at 2026-12-20T12:14:00-08:00
+[2026-12-20T00:48:30+00:00] Removed roblox_in_this_town-20261219-174240-567858.mp4 from queue to free repository space
+[2026-12-20T00:48:30+00:00] Uploading roblox_in_this_town-20261219-182101-237010.mp4 -> publish at 2026-12-20T12:58:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:34+00:00] Scheduled roblox_in_this_town-20261219-182101-237010.mp4 as https://youtu.be/2IhbLhMIl6o at 2026-12-20T12:58:00-08:00
+[2026-12-20T00:48:34+00:00] Removed roblox_in_this_town-20261219-182101-237010.mp4 from queue to free repository space
+[2026-12-20T00:48:34+00:00] Uploading soccer-20261219-155017-244596.mp4 -> publish at 2026-12-20T13:12:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:38+00:00] Scheduled soccer-20261219-155017-244596.mp4 as https://youtu.be/jZrtKwN1t48 at 2026-12-20T13:12:00-08:00
+[2026-12-20T00:48:38+00:00] Removed soccer-20261219-155017-244596.mp4 from queue to free repository space
+[2026-12-20T00:48:38+00:00] Uploading roblox_in_this_town-20261219-082734-259921.mp4 -> publish at 2026-12-20T13:41:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:41+00:00] Scheduled roblox_in_this_town-20261219-082734-259921.mp4 as https://youtu.be/16Tw-wXCc_Y at 2026-12-20T13:41:00-08:00
+[2026-12-20T00:48:41+00:00] Removed roblox_in_this_town-20261219-082734-259921.mp4 from queue to free repository space
+[2026-12-20T00:48:41+00:00] Uploading trending-20261219-133952-364744.mp4 -> publish at 2026-12-20T13:55:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:45+00:00] Scheduled trending-20261219-133952-364744.mp4 as https://youtu.be/sB4OdmEYuFU at 2026-12-20T13:55:00-08:00
+[2026-12-20T00:48:45+00:00] Removed trending-20261219-133952-364744.mp4 from queue to free repository space
+[2026-12-20T00:48:45+00:00] Uploading soccer-20261219-163901-275245.mp4 -> publish at 2026-12-20T14:10:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:49+00:00] Scheduled soccer-20261219-163901-275245.mp4 as https://youtu.be/HRe6JwBqq9E at 2026-12-20T14:10:00-08:00
+[2026-12-20T00:48:49+00:00] Removed soccer-20261219-163901-275245.mp4 from queue to free repository space
+[2026-12-20T00:48:49+00:00] Uploading soccer-20261219-172308-057262.mp4 -> publish at 2026-12-20T14:38:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:53+00:00] Scheduled soccer-20261219-172308-057262.mp4 as https://youtu.be/rrwnxy7gtzY at 2026-12-20T14:38:00-08:00
+[2026-12-20T00:48:53+00:00] Removed soccer-20261219-172308-057262.mp4 from queue to free repository space
+[2026-12-20T00:48:53+00:00] Uploading trending-20261219-151647-263166.mp4 -> publish at 2026-12-20T14:53:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:56+00:00] Scheduled trending-20261219-151647-263166.mp4 as https://youtu.be/JXVnfrNex10 at 2026-12-20T14:53:00-08:00
+[2026-12-20T00:48:56+00:00] Removed trending-20261219-151647-263166.mp4 from queue to free repository space
+[2026-12-20T00:48:56+00:00] Warning for trending-20261219-151647-263166.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:48:56+00:00] Uploading roblox_in_this_town-20261219-185106-051176.mp4 -> publish at 2026-12-20T15:07:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:48:58+00:00] Scheduled roblox_in_this_town-20261219-185106-051176.mp4 as https://youtu.be/TwGlZY5BfkU at 2026-12-20T15:07:00-08:00
+[2026-12-20T00:48:58+00:00] Removed roblox_in_this_town-20261219-185106-051176.mp4 from queue to free repository space
+[2026-12-20T00:48:58+00:00] Warning for roblox_in_this_town-20261219-185106-051176.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:48:58+00:00] Uploading soccer-20261219-175423-268483.mp4 -> publish at 2026-12-20T15:22:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:00+00:00] Scheduled soccer-20261219-175423-268483.mp4 as https://youtu.be/yDlKrQE4OhU at 2026-12-20T15:22:00-08:00
+[2026-12-20T00:49:00+00:00] Removed soccer-20261219-175423-268483.mp4 from queue to free repository space
+[2026-12-20T00:49:00+00:00] Warning for soccer-20261219-175423-268483.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:49:00+00:00] Uploading trending-20261219-193620-359384.mp4 -> publish at 2026-12-20T15:36:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:02+00:00] Scheduled trending-20261219-193620-359384.mp4 as https://youtu.be/kiASZOf3cVQ at 2026-12-20T15:36:00-08:00
+[2026-12-20T00:49:02+00:00] Removed trending-20261219-193620-359384.mp4 from queue to free repository space
+[2026-12-20T00:49:02+00:00] Warning for trending-20261219-193620-359384.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:49:02+00:00] Uploading roblox_in_this_town-20261219-083020-333203.mp4 -> publish at 2026-12-20T15:50:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:06+00:00] Scheduled roblox_in_this_town-20261219-083020-333203.mp4 as https://youtu.be/k98Hf9Vmwok at 2026-12-20T15:50:00-08:00
+[2026-12-20T00:49:06+00:00] Removed roblox_in_this_town-20261219-083020-333203.mp4 from queue to free repository space
+[2026-12-20T00:49:06+00:00] Uploading trending-20261219-211316-227655.mp4 -> publish at 2026-12-20T16:34:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:08+00:00] Scheduled trending-20261219-211316-227655.mp4 as https://youtu.be/Einhsr0mrow at 2026-12-20T16:34:00-08:00
+[2026-12-20T00:49:08+00:00] Removed trending-20261219-211316-227655.mp4 from queue to free repository space
+[2026-12-20T00:49:08+00:00] Warning for trending-20261219-211316-227655.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:49:08+00:00] Uploading trending-20261219-160101-184750.mp4 -> publish at 2026-12-20T17:02:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:10+00:00] Scheduled trending-20261219-160101-184750.mp4 as https://youtu.be/mQq4xJY-bEw at 2026-12-20T17:02:00-08:00
+[2026-12-20T00:49:10+00:00] Removed trending-20261219-160101-184750.mp4 from queue to free repository space
+[2026-12-20T00:49:10+00:00] Warning for trending-20261219-160101-184750.mp4: thumbnail: Google API error (HTTP 403): The thumbnail can't be set for the specified video. The request might not be properly authorized.
+[2026-12-20T00:49:10+00:00] Uploading soccer-20261219-183145-715918.mp4 -> publish at 2026-12-20T17:31:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:13+00:00] Scheduled soccer-20261219-183145-715918.mp4 as https://youtu.be/OIQERfbbgVQ at 2026-12-20T17:31:00-08:00
+[2026-12-20T00:49:13+00:00] Removed soccer-20261219-183145-715918.mp4 from queue to free repository space
+[2026-12-20T00:49:13+00:00] Uploading trending-20261219-085025-605240.mp4 -> publish at 2026-12-20T17:46:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:16+00:00] Scheduled trending-20261219-085025-605240.mp4 as https://youtu.be/8KDgRt3ydho at 2026-12-20T17:46:00-08:00
+[2026-12-20T00:49:16+00:00] Removed trending-20261219-085025-605240.mp4 from queue to free repository space
+[2026-12-20T00:49:16+00:00] Uploading roblox_in_this_town-20261219-201229-583703.mp4 -> publish at 2026-12-20T18:00:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:20+00:00] Scheduled roblox_in_this_town-20261219-201229-583703.mp4 as https://youtu.be/RBcb-iAB4QM at 2026-12-20T18:00:00-08:00
+[2026-12-20T00:49:20+00:00] Removed roblox_in_this_town-20261219-201229-583703.mp4 from queue to free repository space
+[2026-12-20T00:49:20+00:00] Uploading trending-20261219-164841-734856.mp4 -> publish at 2026-12-20T18:14:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:23+00:00] Scheduled trending-20261219-164841-734856.mp4 as https://youtu.be/CEhGvqFTmEw at 2026-12-20T18:14:00-08:00
+[2026-12-20T00:49:23+00:00] Removed trending-20261219-164841-734856.mp4 from queue to free repository space
+[2026-12-20T00:49:23+00:00] Uploading trending-20261219-221648-530472.mp4 -> publish at 2026-12-20T18:29:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:28+00:00] Scheduled trending-20261219-221648-530472.mp4 as https://youtu.be/Mi-yxNwJqhU at 2026-12-20T18:29:00-08:00
+[2026-12-20T00:49:28+00:00] Removed trending-20261219-221648-530472.mp4 from queue to free repository space
+[2026-12-20T00:49:28+00:00] Uploading soccer-20261219-203153-077791.mp4 -> publish at 2026-12-20T18:43:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:31+00:00] Scheduled soccer-20261219-203153-077791.mp4 as https://youtu.be/CgBda-YJ1Qc at 2026-12-20T18:43:00-08:00
+[2026-12-20T00:49:31+00:00] Removed soccer-20261219-203153-077791.mp4 from queue to free repository space
+[2026-12-20T00:49:31+00:00] Uploading roblox_in_this_town-20261219-223355-532761.mp4 -> publish at 2026-12-20T18:58:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:35+00:00] Scheduled roblox_in_this_town-20261219-223355-532761.mp4 as https://youtu.be/mcSkTnR5ENo at 2026-12-20T18:58:00-08:00
+[2026-12-20T00:49:35+00:00] Removed roblox_in_this_town-20261219-223355-532761.mp4 from queue to free repository space
+[2026-12-20T00:49:35+00:00] Uploading soccer-20261219-225357-477465.mp4 -> publish at 2026-12-20T19:41:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:39+00:00] Scheduled soccer-20261219-225357-477465.mp4 as https://youtu.be/jQqye9-lB0c at 2026-12-20T19:41:00-08:00
+[2026-12-20T00:49:39+00:00] Removed soccer-20261219-225357-477465.mp4 from queue to free repository space
+[2026-12-20T00:49:39+00:00] Uploading roblox_in_this_town-20261219-165837-633996.mp4 -> publish at 2026-12-20T19:55:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:42+00:00] Scheduled roblox_in_this_town-20261219-165837-633996.mp4 as https://youtu.be/tPqhpEW-6_A at 2026-12-20T19:55:00-08:00
+[2026-12-20T00:49:42+00:00] Removed roblox_in_this_town-20261219-165837-633996.mp4 from queue to free repository space
+[2026-12-20T00:49:42+00:00] Uploading roblox_in_this_town-20261219-143951-295864.mp4 -> publish at 2026-12-20T20:38:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:46+00:00] Scheduled roblox_in_this_town-20261219-143951-295864.mp4 as https://youtu.be/-oMmQGqhEYI at 2026-12-20T20:38:00-08:00
+[2026-12-20T00:49:46+00:00] Removed roblox_in_this_town-20261219-143951-295864.mp4 from queue to free repository space
+[2026-12-20T00:49:46+00:00] Uploading trending-20261219-172715-205641.mp4 -> publish at 2026-12-20T21:07:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:50+00:00] Scheduled trending-20261219-172715-205641.mp4 as https://youtu.be/nH8VNLJez5M at 2026-12-20T21:07:00-08:00
+[2026-12-20T00:49:50+00:00] Removed trending-20261219-172715-205641.mp4 from queue to free repository space
+[2026-12-20T00:49:50+00:00] Uploading soccer-20261219-173530-052892.mp4 -> publish at 2026-12-20T21:22:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:53+00:00] Scheduled soccer-20261219-173530-052892.mp4 as https://youtu.be/ihbxeX-Al5o at 2026-12-20T21:22:00-08:00
+[2026-12-20T00:49:53+00:00] Removed soccer-20261219-173530-052892.mp4 from queue to free repository space
+[2026-12-20T00:49:53+00:00] Uploading roblox_in_this_town-20261219-135041-678168.mp4 -> publish at 2026-12-20T21:36:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:49:57+00:00] Scheduled roblox_in_this_town-20261219-135041-678168.mp4 as https://youtu.be/_TcTUCVL6uA at 2026-12-20T21:36:00-08:00
+[2026-12-20T00:49:57+00:00] Removed roblox_in_this_town-20261219-135041-678168.mp4 from queue to free repository space
+[2026-12-20T00:49:57+00:00] Uploading soccer-20261219-161734-687445.mp4 -> publish at 2026-12-20T21:50:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:50:02+00:00] Scheduled soccer-20261219-161734-687445.mp4 as https://youtu.be/ZBHWsNdtaRk at 2026-12-20T21:50:00-08:00
+[2026-12-20T00:50:02+00:00] Removed soccer-20261219-161734-687445.mp4 from queue to free repository space
+[2026-12-20T00:50:02+00:00] Uploading roblox_in_this_town-20261219-125505-666001.mp4 -> publish at 2026-12-20T22:05:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:50:07+00:00] Scheduled roblox_in_this_town-20261219-125505-666001.mp4 as https://youtu.be/KtQ9QJswspg at 2026-12-20T22:05:00-08:00
+[2026-12-20T00:50:07+00:00] Removed roblox_in_this_town-20261219-125505-666001.mp4 from queue to free repository space
+[2026-12-20T00:50:07+00:00] Uploading trending-20261219-180405-625191.mp4 -> publish at 2026-12-20T22:19:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:50:10+00:00] Scheduled trending-20261219-180405-625191.mp4 as https://youtu.be/xFP-kQ96xB0 at 2026-12-20T22:19:00-08:00
+[2026-12-20T00:50:10+00:00] Removed trending-20261219-180405-625191.mp4 from queue to free repository space
+[2026-12-20T00:50:10+00:00] Uploading roblox_in_this_town-20261219-103637-178153.mp4 -> publish at 2026-12-20T22:34:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:50:14+00:00] Scheduled roblox_in_this_town-20261219-103637-178153.mp4 as https://youtu.be/DpKuFekozpc at 2026-12-20T22:34:00-08:00
+[2026-12-20T00:50:14+00:00] Removed roblox_in_this_town-20261219-103637-178153.mp4 from queue to free repository space
+[2026-12-20T00:50:14+00:00] Uploading roblox_in_this_town-20261219-121208-656472.mp4 -> publish at 2026-12-20T22:48:00-08:00 (America/Los_Angeles)
+[2026-12-20T00:50:14+00:00] Upload limit reached. Stopped cleanly. roblox_in_this_town-20261219-121208-656472.mp4 stays in queue. (YouTube API error (HTTP 429): Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:530778171132'.)
 YouTube upload limit reached. Waiting videos stay in queue/.
-Upload limit reached or daily goal met (8/100). Slow queue build: up to 4 video(s) per run.
-[2026-12-19T22:16:41+00:00] Upload limit reached or daily goal met (8/100). Slow queue build: up to 4 video(s) per run.
+Upload limit reached or daily goal met (73/100). Slow queue build: up to 4 video(s) per run.
+[2026-12-20T00:50:14+00:00] Upload limit reached or daily goal met (73/100). Slow queue build: up to 4 video(s) per run.
 Daily batch: making 4 video(s):
-  2026-12-20T18:29:00-08:00  trending
-  2026-12-20T18:58:00-08:00  roblox_in_this_town
-  2026-12-20T19:41:00-08:00  soccer
-  2026-12-21T15:50:00-08:00  soccer
-[2026-12-19T22:16:48+00:00] Batch: 4 video(s) planned, making 1 at the same time.
-[2026-12-19T22:16:48+00:00] Making free trending video: ‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’
-[2026-12-19T22:16:48+00:00] Story (7 lines, 7 scenes): ‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’. Here is the part people keep sharing. Here is the key part: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’. I read the whole story so you don't have to. Here is the thing: ‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’. That's the story everyone is sharing right now. The comments are already split. Some people love it. Some don't. But we can agree on one thing: ‘Avengers isn't going away anytime soon. I saw that too. ‘Avengers is all over my feed today. Back to the top: ‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’. What do you think? Tell us in the comments.
-[2026-12-19T22:16:48+00:00] Narrator: en-US-AvaMultilingualNeural (+5%, +0Hz); music: viral
-[2026-12-19T22:18:11+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-19T22:18:11+00:00] Video length: 40.8 seconds, 7 scenes.
-[2026-12-19T22:18:11+00:00] Making the music bed...
-[2026-12-19T22:18:14+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-19T22:18:14+00:00] Drawing scene 1/7 from multiple websites...
-[2026-12-19T22:18:14+00:00]   scene1: asking Pollinations...
-[2026-12-19T22:18:20+00:00]   scene1: pollinations failed (picture looks like a collage)
-[2026-12-19T22:18:20+00:00]   scene1: asking AI Horde...
-[2026-12-19T22:18:23+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1164s wait))
-[2026-12-19T22:18:23+00:00] All picture websites failed for scene 1 (every picture website failed); trying backup picture service...
-[2026-12-19T22:18:23+00:00] Drawing image 1/7...
-[2026-12-19T22:18:23+00:00] Waiting 38s for the free Pollinations image turn...
-[2026-12-19T22:19:05+00:00] Drawing scene 2/7 from multiple websites...
-[2026-12-19T22:19:05+00:00]   scene2: asking Pollinations...
-[2026-12-19T22:19:05+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T22:19:50+00:00]   scene2: pollinations done in 45.0s, quality 27.14
-[2026-12-19T22:19:50+00:00] Scene scene2: picked pollinations (quality 27.14)
-[2026-12-19T22:19:50+00:00] Drawing scene 3/7 from multiple websites...
-[2026-12-19T22:19:50+00:00]   scene3: asking Pollinations...
-[2026-12-19T22:19:50+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:20:37+00:00]   scene3: pollinations done in 47.2s, quality 18.79
-[2026-12-19T22:20:37+00:00] Scene scene3: picked pollinations (quality 18.79)
-[2026-12-19T22:20:37+00:00] Drawing scene 4/7 from multiple websites...
-[2026-12-19T22:20:37+00:00]   scene4: asking Pollinations...
-[2026-12-19T22:20:37+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T22:21:24+00:00]   scene4: pollinations done in 46.3s, quality 20.25
-[2026-12-19T22:21:24+00:00] Scene scene4: picked pollinations (quality 20.25)
-[2026-12-19T22:21:24+00:00] Drawing scene 5/7 from multiple websites...
-[2026-12-19T22:21:24+00:00]   scene5: asking Pollinations...
-[2026-12-19T22:21:24+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T22:22:09+00:00]   scene5: pollinations done in 45.3s, quality 20.61
-[2026-12-19T22:22:09+00:00] Scene scene5: picked pollinations (quality 20.61)
-[2026-12-19T22:22:09+00:00] Drawing scene 6/7 from multiple websites...
-[2026-12-19T22:22:09+00:00]   scene6: asking Pollinations...
-[2026-12-19T22:22:09+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:22:56+00:00]   scene6: pollinations done in 47.1s, quality 28.02
-[2026-12-19T22:22:56+00:00] Scene scene6: picked pollinations (quality 28.02)
-[2026-12-19T22:22:56+00:00] Scene 7/7 loops back to scene 1 picture.
-[2026-12-19T22:22:56+00:00] Video websites for this video: agnes
-[2026-12-19T22:22:56+00:00] Animating scene 1/7 with Agnes AI video...
-[2026-12-19T22:22:56+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-19T22:22:56+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-19T22:22:56+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-19T22:22:56+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-19T22:22:56+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-19T22:22:56+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-19T22:22:56+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-19T22:22:56+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-19T22:23:08+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-19T22:23:08+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-19T22:23:08+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
-[2026-12-19T22:33:12+00:00] Action montage 2 added new action poses for 3/3 scene(s).
-[2026-12-19T22:33:12+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-19T22:33:12+00:00] Adding 32 on-screen captions.
-[2026-12-19T22:33:12+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-19T22:33:12+00:00] Rendering video with ffmpeg...
-[2026-12-19T22:33:55+00:00] Motion check: a still moment was found (min change 0.0, average 19.53).
-[2026-12-19T22:33:55+00:00] Made thumbnail trending-20261219-221648-530472.mp4.jpg (quality boost)
-[2026-12-19T22:33:55+00:00] Rendered trending-20261219-221648-530472.mp4 (7 scenes, 40.8s, 0 animated clip(s), 7 moving scene(s))
-[2026-12-19T22:33:55+00:00] Saved trending-20261219-221648-530472.mp4 (‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’)
-[2026-12-19T22:33:55+00:00] Making free roblox_in_this_town video: every family in town owns the same old key
-[2026-12-19T22:33:55+00:00] Story (6 lines, 6 scenes): I never believed the rule in this town: every family in town owns the same old key. Tonight, I found out why everyone obeys it. In this town, every family in town owns the same old key. Wait until you see what happened tonight. Something was pulling him toward the old burned house at the end of the road. The old house had burned down years ago. But one window was glowing. He turned around slowly. Someone was standing behind him. In the morning, the whole town acted like nothing happened. But I found one clue on my door...
-[2026-12-19T22:33:55+00:00] Narrator: en-GB-RyanNeural (+0%, +0Hz); music: horror
-[2026-12-19T22:34:02+00:00] Video length: 31.3 seconds, 6 scenes.
-[2026-12-19T22:34:02+00:00] Making the music bed...
-[2026-12-19T22:34:03+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-19T22:34:03+00:00] Drawing scene 1/6 from multiple websites...
-[2026-12-19T22:34:03+00:00]   scene1: asking Pollinations...
-[2026-12-19T22:34:08+00:00]   scene1: pollinations done in 4.8s, quality 28.36
-[2026-12-19T22:34:08+00:00]   scene1: asking AI Horde...
-[2026-12-19T22:34:11+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1457s wait))
-[2026-12-19T22:34:11+00:00] Scene scene1: picked pollinations (quality 28.36)
-[2026-12-19T22:34:11+00:00] Drawing scene 2/6 from multiple websites...
-[2026-12-19T22:34:11+00:00]   scene2: asking Pollinations...
-[2026-12-19T22:34:11+00:00] Waiting 38s for the free Pollinations image turn...
-[2026-12-19T22:34:54+00:00]   scene2: pollinations done in 42.7s, quality 29.69
-[2026-12-19T22:34:54+00:00] Scene scene2: picked pollinations (quality 29.69)
-[2026-12-19T22:34:54+00:00] Drawing scene 3/6 from multiple websites...
-[2026-12-19T22:34:54+00:00]   scene3: asking Pollinations...
-[2026-12-19T22:34:54+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:35:41+00:00]   scene3: pollinations done in 46.7s, quality 29.64
-[2026-12-19T22:35:41+00:00] Scene scene3: picked pollinations (quality 29.64)
-[2026-12-19T22:35:41+00:00] Drawing scene 4/6 from multiple websites...
-[2026-12-19T22:35:41+00:00]   scene4: asking Pollinations...
-[2026-12-19T22:35:41+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T22:36:25+00:00]   scene4: pollinations done in 44.4s, quality 26.04
-[2026-12-19T22:36:25+00:00] Scene scene4: picked pollinations (quality 26.04)
-[2026-12-19T22:36:25+00:00] Drawing scene 5/6 from multiple websites...
-[2026-12-19T22:36:25+00:00]   scene5: asking Pollinations...
-[2026-12-19T22:36:25+00:00] Waiting 43s for the free Pollinations image turn...
-[2026-12-19T22:37:11+00:00]   scene5: pollinations done in 46.1s, quality 27.09
-[2026-12-19T22:37:11+00:00] Scene scene5: picked pollinations (quality 27.09)
-[2026-12-19T22:37:11+00:00] Drawing scene 6/6 from multiple websites...
-[2026-12-19T22:37:11+00:00]   scene6: asking Pollinations...
-[2026-12-19T22:37:11+00:00] Waiting 43s for the free Pollinations image turn...
-[2026-12-19T22:37:59+00:00]   scene6: pollinations done in 47.6s, quality 28.78
-[2026-12-19T22:37:59+00:00] Scene scene6: picked pollinations (quality 28.78)
-[2026-12-19T22:37:59+00:00] Video websites for this video: agnes
-[2026-12-19T22:37:59+00:00] Animating scene 1/6 with Agnes AI video...
-[2026-12-19T22:37:59+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-19T22:37:59+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-19T22:37:59+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-19T22:37:59+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-19T22:37:59+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-19T22:37:59+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-19T22:37:59+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-19T22:37:59+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-19T22:43:18+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-19T22:43:18+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-19T22:43:18+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
-[2026-12-19T22:53:22+00:00] Action montage 2 added new action poses for 2/2 scene(s).
-[2026-12-19T22:53:22+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-19T22:53:22+00:00] Adding 37 on-screen captions.
-[2026-12-19T22:53:22+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-19T22:53:22+00:00] Rendering video with ffmpeg...
-[2026-12-19T22:53:54+00:00] Motion check: the video moves all the way through (min change 1.12, average 12.04).
-[2026-12-19T22:53:54+00:00] Made thumbnail roblox_in_this_town-20261219-223355-532761.mp4.jpg (quality boost)
-[2026-12-19T22:53:54+00:00] Rendered roblox_in_this_town-20261219-223355-532761.mp4 (6 scenes, 31.3s, 0 animated clip(s), 6 moving scene(s))
-[2026-12-19T22:53:54+00:00] Saved roblox_in_this_town-20261219-223355-532761.mp4 (You won't believe this town rule: every family in town owns the same old key 😱 #roblox #shorts)
-[2026-12-19T22:53:57+00:00] FotMob verified Barcelona beat Real Sociedad 3-0 in La Liga (match 5868175, 2026-12-19T20:00:00.000Z, source: https://www.fotmob.com/match/5868175)
-[2026-12-19T22:53:57+00:00] FotMob research: FotMob lists the goals: 1' Barcelona goal (Raphinha), 5' Barcelona goal (Raphinha), 51' Barcelona goal (João Cancelo).
-[2026-12-19T22:53:57+00:00] FotMob research: FotMob named Raphinha of Barcelona Player of the Match with a 9.4 rating.
-[2026-12-19T22:53:57+00:00] FotMob research: FotMob stats show Barcelona had 61% possession and Real Sociedad had 39%. Expected goals: 2.85 to 0.90.
-[2026-12-19T22:53:57+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
-[2026-12-19T22:53:57+00:00] Making free soccer video: Barcelona beat Real Sociedad 3-0 in La Liga
-[2026-12-19T22:53:57+00:00] Story (7 lines, 7 scenes): Barcelona 3-0 Real Sociedad! Who saw that coming? Not the Real Sociedad captain! Barcelona beat Real Sociedad 3-0 in La Liga. Raphinha was Player of the Match for Barcelona with a 9.4 rating. Raphinha shouted: Barcelona 3-0 Real Sociedad! This is our night! The Real Sociedad captain said: Enjoy it before the next match. The Barcelona coach said: I told you we had a plan. The Real Sociedad coach said: My plan was pizza. Raphinha was Player of the Match for Barcelona with a 9.4 rating. Nicolo Barella asked: Who was the best player tonight? Raphinha and the Real Sociedad captain both pointed at themselves! The Real Sociedad captain started a stadium wave with the fans. Even Raphinha joined in! Real Sociedad fans, are you backing your team next time? Tell us in the comments!
-[2026-12-19T22:53:57+00:00] Narrator: en-US-GuyNeural (+14%, -1Hz); music: epic
-[2026-12-19T22:54:30+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-19T22:54:30+00:00] Video length: 40.8 seconds, 7 scenes.
-[2026-12-19T22:54:30+00:00] Making the music bed...
-[2026-12-19T22:54:33+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-19T22:54:33+00:00] Drawing scene 1/7 from multiple websites...
-[2026-12-19T22:54:33+00:00]   scene1: asking Pollinations...
-[2026-12-19T22:54:39+00:00]   scene1: pollinations done in 5.8s, quality 27.21
-[2026-12-19T22:54:39+00:00]   scene1: asking AI Horde...
-[2026-12-19T22:54:42+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1830s wait))
-[2026-12-19T22:54:42+00:00] Scene scene1: picked pollinations (quality 27.21)
-[2026-12-19T22:54:42+00:00] Drawing scene 2/7 from multiple websites...
-[2026-12-19T22:54:42+00:00]   scene2: asking Pollinations...
-[2026-12-19T22:54:42+00:00] Waiting 37s for the free Pollinations image turn...
-[2026-12-19T22:55:25+00:00]   scene2: pollinations done in 42.2s, quality 22.04
-[2026-12-19T22:55:25+00:00] Scene scene2: picked pollinations (quality 22.04)
-[2026-12-19T22:55:25+00:00] Drawing scene 3/7 from multiple websites...
-[2026-12-19T22:55:25+00:00]   scene3: asking Pollinations...
-[2026-12-19T22:55:25+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T22:56:10+00:00]   scene3: pollinations done in 45.2s, quality 24.08
-[2026-12-19T22:56:10+00:00] Scene scene3: picked pollinations (quality 24.08)
-[2026-12-19T22:56:10+00:00] Drawing scene 4/7 from multiple websites...
-[2026-12-19T22:56:10+00:00]   scene4: asking Pollinations...
-[2026-12-19T22:56:10+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:56:57+00:00]   scene4: pollinations done in 47.7s, quality 26.28
-[2026-12-19T22:56:57+00:00] Scene scene4: picked pollinations (quality 26.28)
-[2026-12-19T22:56:57+00:00] Drawing scene 5/7 from multiple websites...
-[2026-12-19T22:56:57+00:00]   scene5: asking Pollinations...
-[2026-12-19T22:56:57+00:00] Waiting 40s for the free Pollinations image turn...
-[2026-12-19T22:57:41+00:00]   scene5: pollinations done in 44.0s, quality 25.21
-[2026-12-19T22:57:41+00:00] Scene scene5: picked pollinations (quality 25.21)
-[2026-12-19T22:57:41+00:00] Drawing scene 6/7 from multiple websites...
-[2026-12-19T22:57:41+00:00]   scene6: asking Pollinations...
-[2026-12-19T22:57:41+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:58:27+00:00]   scene6: pollinations done in 45.8s, quality 24.43
-[2026-12-19T22:58:27+00:00] Scene scene6: picked pollinations (quality 24.43)
-[2026-12-19T22:58:27+00:00] Drawing scene 7/7 from multiple websites...
-[2026-12-19T22:58:27+00:00]   scene7: asking Pollinations...
-[2026-12-19T22:58:27+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-19T22:59:14+00:00]   scene7: pollinations done in 47.0s, quality 27.31
-[2026-12-19T22:59:14+00:00] Scene scene7: picked pollinations (quality 27.31)
-[2026-12-19T22:59:14+00:00] Video websites for this video: agnes
-[2026-12-19T22:59:14+00:00] Animating scene 1/7 with Agnes AI video...
-[2026-12-19T22:59:15+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-19T22:59:15+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-19T22:59:15+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-19T22:59:15+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-19T22:59:15+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-19T22:59:15+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-19T22:59:15+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-19T22:59:15+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-19T23:03:24+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-19T23:03:24+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-19T23:03:24+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
-[2026-12-19T23:13:28+00:00] Action montage 2 added new action poses for 3/3 scene(s).
-[2026-12-19T23:13:28+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-19T23:13:28+00:00] Adding 28 on-screen captions.
-[2026-12-19T23:13:28+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-19T23:13:28+00:00] Rendering video with ffmpeg...
-[2026-12-19T23:14:14+00:00] Motion check: the video moves all the way through (min change 5.03, average 35.65).
-[2026-12-19T23:14:14+00:00] Made thumbnail soccer-20261219-225357-477465.mp4.jpg (quality boost)
-[2026-12-19T23:14:14+00:00] Rendered soccer-20261219-225357-477465.mp4 (7 scenes, 40.8s, 0 animated clip(s), 7 moving scene(s))
-[2026-12-19T23:14:14+00:00] Saved soccer-20261219-225357-477465.mp4 (Wait... Barcelona beat Real Sociedad 3-0 in La Liga! 😱⚽ #soccer #football #shorts)
-[2026-12-19T23:14:18+00:00] FotMob verified Juventus beat Roma 3-0 in Serie A (match 5749791, 2026-12-19T19:45:00.000Z, source: https://www.fotmob.com/match/5749791)
-[2026-12-19T23:14:18+00:00] FotMob research: FotMob lists the goals: 18' Juventus goal (Randal Kolo Muani), 42' Juventus penalty (Nick Woltemade), 79' Juventus goal (Francisco Conceição).
-[2026-12-19T23:14:18+00:00] FotMob research: FotMob named Guglielmo Vicario of Juventus Player of the Match with an 8.5 rating.
-[2026-12-19T23:14:18+00:00] FotMob research: FotMob stats show Roma had 65% possession and Juventus had 35%. Expected goals: 0.87 to 2.38.
-[2026-12-19T23:14:18+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
-[2026-12-19T23:14:18+00:00] Making free soccer video: Juventus beat Roma 3-0 in Serie A
-[2026-12-19T23:14:18+00:00] Story (6 lines, 6 scenes): Juventus beat Roma 3-0 in Serie A. Guglielmo Vicario was Player of the Match for Juventus with a 8.5 rating. Guglielmo Vicario shouted: Juventus 3-0 Roma! Did anybody really doubt us? The Roma captain said: We lost to Juventus, but at least we made them sweat! Randal Kolo Muani grabbed the phone and shouted: Who is the real star of Roma versus Juventus? Kylian Mbappe said: Me, obviously! The Juventus coach opened the pizza box and said: Forget the tactics. Who ordered the pepperoni? Guglielmo Vicario was Player of the Match for Juventus with a 8.5 rating. Roma fans, are you backing your team next time? Tell us in the comments!
-[2026-12-19T23:14:18+00:00] Narrator: en-US-AndrewMultilingualNeural (+14%, +0Hz); music: epic
-[2026-12-19T23:14:36+00:00] Voice speed adjusted by +29% to keep the video near 30 seconds.
-[2026-12-19T23:14:36+00:00] Video length: 30.6 seconds, 6 scenes.
-[2026-12-19T23:14:36+00:00] Making the music bed...
-[2026-12-19T23:14:39+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-19T23:14:39+00:00] Drawing scene 1/6 from multiple websites...
-[2026-12-19T23:14:39+00:00]   scene1: asking Pollinations...
-[2026-12-19T23:14:44+00:00]   scene1: pollinations done in 5.3s, quality 17.14
-[2026-12-19T23:14:44+00:00]   scene1: asking AI Horde...
-[2026-12-19T23:14:47+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1974s wait))
-[2026-12-19T23:14:47+00:00] Scene scene1: picked pollinations (quality 17.14)
-[2026-12-19T23:14:47+00:00] Drawing scene 2/6 from multiple websites...
-[2026-12-19T23:14:47+00:00]   scene2: asking Pollinations...
-[2026-12-19T23:14:47+00:00] Waiting 38s for the free Pollinations image turn...
-[2026-12-19T23:15:30+00:00]   scene2: pollinations done in 43.0s, quality 29.39
-[2026-12-19T23:15:30+00:00] Scene scene2: picked pollinations (quality 29.39)
-[2026-12-19T23:15:30+00:00] Drawing scene 3/6 from multiple websites...
-[2026-12-19T23:15:30+00:00]   scene3: asking Pollinations...
-[2026-12-19T23:15:30+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T23:16:17+00:00]   scene3: pollinations done in 46.2s, quality 23.52
-[2026-12-19T23:16:17+00:00] Scene scene3: picked pollinations (quality 23.52)
-[2026-12-19T23:16:17+00:00] Drawing scene 4/6 from multiple websites...
-[2026-12-19T23:16:17+00:00]   scene4: asking Pollinations...
-[2026-12-19T23:16:17+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T23:17:03+00:00]   scene4: pollinations done in 46.1s, quality 21.47
-[2026-12-19T23:17:03+00:00] Scene scene4: picked pollinations (quality 21.47)
-[2026-12-19T23:17:03+00:00] Drawing scene 5/6 from multiple websites...
-[2026-12-19T23:17:03+00:00]   scene5: asking Pollinations...
-[2026-12-19T23:17:03+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T23:17:49+00:00]   scene5: pollinations done in 46.0s, quality 26.3
-[2026-12-19T23:17:49+00:00] Scene scene5: picked pollinations (quality 26.3)
-[2026-12-19T23:17:49+00:00] Drawing scene 6/6 from multiple websites...
-[2026-12-19T23:17:49+00:00]   scene6: asking Pollinations...
-[2026-12-19T23:17:49+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-19T23:18:34+00:00]   scene6: pollinations done in 45.4s, quality 22.88
-[2026-12-19T23:18:34+00:00] Scene scene6: picked pollinations (quality 22.88)
-[2026-12-19T23:18:34+00:00] Video websites for this video: agnes
-[2026-12-19T23:18:34+00:00] Animating scene 1/6 with Agnes AI video...
-[2026-12-19T23:18:34+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-19T23:18:34+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-19T23:18:34+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-19T23:18:34+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-19T23:18:34+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-19T23:18:34+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-19T23:18:34+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-19T23:18:34+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-19T23:23:32+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-19T23:23:32+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-19T23:23:32+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
-[2026-12-19T23:33:35+00:00] Action montage 2 added new action poses for 2/2 scene(s).
-[2026-12-19T23:33:35+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-19T23:33:35+00:00] Adding 24 on-screen captions.
-[2026-12-19T23:33:35+00:00] Hook caption: 2 big line(s) for the first 3.0s.
-[2026-12-19T23:33:35+00:00] Rendering video with ffmpeg...
-[2026-12-19T23:34:11+00:00] Motion check: the video moves all the way through (min change 4.65, average 31.11).
-[2026-12-19T23:34:11+00:00] Made thumbnail soccer-20261219-231418-669303.mp4.jpg (quality boost)
-[2026-12-19T23:34:11+00:00] Rendered soccer-20261219-231418-669303.mp4 (6 scenes, 30.6s, 0 animated clip(s), 6 moving scene(s))
-[2026-12-19T23:34:11+00:00] Saved soccer-20261219-231418-669303.mp4 (Wait... Juventus beat Roma 3-0 in Serie A! 😱⚽ #soccer #football #shorts)
+  2026-12-20T19:26:00-08:00  trending
+  2026-12-21T11:17:00-08:00  roblox_in_this_town
+  2026-12-21T12:00:00-08:00  soccer
+  2026-12-21T18:43:00-08:00  soccer
+[2026-12-20T00:50:20+00:00] Batch: 4 video(s) planned, making 1 at the same time.
+[2026-12-20T00:50:20+00:00] Making free trending video: ‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings
+[2026-12-20T00:50:20+00:00] Story (6 lines, 6 scenes): Breaking: ‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings. Look at this part: ‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings. I read the whole story so you don't have to. Fans are already picking sides online. And the headline? ‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings. That's the line everyone is sharing. My take: read the full story before you share it. More details may come soon. Follow so you don't miss the next part of this story.
+[2026-12-20T00:50:20+00:00] Narrator: en-US-EmmaMultilingualNeural (+5%, +0Hz); music: viral
+[2026-12-20T00:50:28+00:00] Video length: 28.1 seconds, 6 scenes.
+[2026-12-20T00:50:28+00:00] Making the music bed...
+[2026-12-20T00:50:32+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-20T00:50:32+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-20T00:50:32+00:00]   scene1: asking Pollinations...
+[2026-12-20T00:50:36+00:00]   scene1: pollinations done in 4.1s, quality 9.27
+[2026-12-20T00:50:36+00:00]   scene1: asking AI Horde...
+[2026-12-20T00:50:39+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1697s wait))
+[2026-12-20T00:50:39+00:00] Scene scene1: picked pollinations (quality 9.27)
+[2026-12-20T00:50:39+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-20T00:50:39+00:00]   scene2: asking Pollinations...
+[2026-12-20T00:50:39+00:00] Waiting 39s for the free Pollinations image turn...
+[2026-12-20T00:51:21+00:00]   scene2: pollinations done in 42.0s, quality 8.67
+[2026-12-20T00:51:21+00:00] Scene scene2: picked pollinations (quality 8.67)
+[2026-12-20T00:51:21+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-20T00:51:21+00:00]   scene3: asking Pollinations...
+[2026-12-20T00:51:21+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T00:52:08+00:00]   scene3: pollinations done in 47.0s, quality 22.39
+[2026-12-20T00:52:08+00:00] Scene scene3: picked pollinations (quality 22.39)
+[2026-12-20T00:52:08+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-20T00:52:08+00:00]   scene4: asking Pollinations...
+[2026-12-20T00:52:08+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-20T00:52:54+00:00]   scene4: pollinations done in 45.3s, quality 16.77
+[2026-12-20T00:52:54+00:00] Scene scene4: picked pollinations (quality 16.77)
+[2026-12-20T00:52:54+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-20T00:52:54+00:00]   scene5: asking Pollinations...
+[2026-12-20T00:52:54+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T00:53:40+00:00]   scene5: pollinations done in 46.7s, quality 21.84
+[2026-12-20T00:53:40+00:00] Scene scene5: picked pollinations (quality 21.84)
+[2026-12-20T00:53:40+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-20T00:53:40+00:00]   scene6: asking Pollinations...
+[2026-12-20T00:53:40+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-20T00:54:26+00:00]   scene6: pollinations done in 45.6s, quality 19.21
+[2026-12-20T00:54:26+00:00] Scene scene6: picked pollinations (quality 19.21)
+[2026-12-20T00:54:26+00:00] Video websites for this video: agnes
+[2026-12-20T00:54:26+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-20T00:54:26+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-20T00:54:26+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-20T00:54:26+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-20T00:54:26+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-20T00:54:26+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-20T00:54:26+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-20T00:54:26+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-20T00:54:26+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-20T00:54:39+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-20T00:54:39+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-20T00:54:39+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-20T01:04:41+00:00] Action montage 2 added new action poses for 2/2 scene(s).
+[2026-12-20T01:04:41+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-20T01:04:41+00:00] Adding 18 on-screen captions.
+[2026-12-20T01:04:41+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-20T01:04:41+00:00] Rendering video with ffmpeg...
+[2026-12-20T01:05:30+00:00] Motion check: the video moves all the way through (min change 0.64, average 23.07).
+[2026-12-20T01:05:31+00:00] Made thumbnail trending-20261220-005020-071855.mp4.jpg (quality boost)
+[2026-12-20T01:05:31+00:00] Rendered trending-20261220-005020-071855.mp4 (6 scenes, 28.1s, 0 animated clip(s), 6 moving scene(s))
+[2026-12-20T01:05:31+00:00] Saved trending-20261220-005020-071855.mp4 (‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings)
+[2026-12-20T01:05:31+00:00] Making free roblox_in_this_town video: the arcade game shows your name on the high score before you play
+[2026-12-20T01:05:31+00:00] Story (7 lines, 7 scenes): In this town, the arcade game shows your name on the high score before you play. And tonight, someone broke it. Everyone said the rule was true. But Jake didn't believe it, so one night he went outside to test it. Then he saw it. A dark figure stood at the end of the street... and slowly said: Jake? Is that you? Jake ran back inside and locked the door. Something was following him. Jake slowly looked toward the staircase. Then... who was standing outside? He quietly opened the front door and stepped outside. Just one quick look, he told himself. In this town, the arcade game shows your name on the high score before you play. Tomorrow night, it happens again.
+[2026-12-20T01:05:31+00:00] Narrator: en-GB-RyanNeural (+0%, +0Hz); music: horror
+[2026-12-20T01:05:49+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-20T01:05:49+00:00] Video length: 30.9 seconds, 7 scenes.
+[2026-12-20T01:05:49+00:00] Making the music bed...
+[2026-12-20T01:05:52+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-20T01:05:52+00:00] Drawing scene 1/7 from multiple websites...
+[2026-12-20T01:05:52+00:00]   scene1: asking Pollinations...
+[2026-12-20T01:05:56+00:00]   scene1: pollinations done in 4.0s, quality 23.26
+[2026-12-20T01:05:56+00:00]   scene1: asking AI Horde...
+[2026-12-20T01:05:59+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1634s wait))
+[2026-12-20T01:05:59+00:00] Scene scene1: picked pollinations (quality 23.26)
+[2026-12-20T01:05:59+00:00] Drawing scene 2/7 from multiple websites...
+[2026-12-20T01:05:59+00:00]   scene2: asking Pollinations...
+[2026-12-20T01:05:59+00:00] Waiting 40s for the free Pollinations image turn...
+[2026-12-20T01:06:43+00:00]   scene2: pollinations done in 43.2s, quality 20.83
+[2026-12-20T01:06:43+00:00] Scene scene2: picked pollinations (quality 20.83)
+[2026-12-20T01:06:43+00:00] Drawing scene 3/7 from multiple websites...
+[2026-12-20T01:06:43+00:00]   scene3: asking Pollinations...
+[2026-12-20T01:06:43+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-20T01:07:28+00:00]   scene3: pollinations done in 45.3s, quality 18.1
+[2026-12-20T01:07:28+00:00] Scene scene3: picked pollinations (quality 18.1)
+[2026-12-20T01:07:28+00:00] Drawing scene 4/7 from multiple websites...
+[2026-12-20T01:07:28+00:00]   scene4: asking Pollinations...
+[2026-12-20T01:07:28+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:08:13+00:00]   scene4: pollinations done in 45.2s, quality 28.52
+[2026-12-20T01:08:13+00:00] Scene scene4: picked pollinations (quality 28.52)
+[2026-12-20T01:08:13+00:00] Drawing scene 5/7 from multiple websites...
+[2026-12-20T01:08:13+00:00]   scene5: asking Pollinations...
+[2026-12-20T01:08:13+00:00] Waiting 44s for the free Pollinations image turn...
+[2026-12-20T01:09:00+00:00]   scene5: pollinations done in 46.8s, quality 28.28
+[2026-12-20T01:09:00+00:00] Scene scene5: picked pollinations (quality 28.28)
+[2026-12-20T01:09:00+00:00] Drawing scene 6/7 from multiple websites...
+[2026-12-20T01:09:00+00:00]   scene6: asking Pollinations...
+[2026-12-20T01:09:00+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:09:46+00:00]   scene6: pollinations done in 46.2s, quality 29.27
+[2026-12-20T01:09:46+00:00] Scene scene6: picked pollinations (quality 29.27)
+[2026-12-20T01:09:46+00:00] Scene 7/7 loops back to scene 1 picture.
+[2026-12-20T01:09:46+00:00] Video websites for this video: agnes
+[2026-12-20T01:09:46+00:00] Animating scene 1/7 with Agnes AI video...
+[2026-12-20T01:09:46+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-20T01:09:46+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-20T01:09:46+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-20T01:09:46+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-20T01:09:46+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-20T01:09:46+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-20T01:09:46+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-20T01:09:47+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-20T01:14:46+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-20T01:14:46+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-20T01:14:46+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
+[2026-12-20T01:24:50+00:00] Action montage 2 added new action poses for 3/3 scene(s).
+[2026-12-20T01:24:50+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-20T01:24:50+00:00] Adding 48 on-screen captions.
+[2026-12-20T01:24:50+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-20T01:24:50+00:00] Rendering video with ffmpeg...
+[2026-12-20T01:25:44+00:00] Motion check: the video moves all the way through (min change 2.16, average 22.21).
+[2026-12-20T01:25:44+00:00] Made thumbnail roblox_in_this_town-20261220-010531-046018.mp4.jpg (quality boost)
+[2026-12-20T01:25:44+00:00] Rendered roblox_in_this_town-20261220-010531-046018.mp4 (7 scenes, 30.9s, 0 animated clip(s), 7 moving scene(s))
+[2026-12-20T01:25:44+00:00] Saved roblox_in_this_town-20261220-010531-046018.mp4 (You won't believe this town rule: the arcade game shows your name on the high… 😱 #roblox #shorts)
+[2026-12-20T01:25:48+00:00] FotMob verified Liverpool beat Tottenham Hotspur 2-1 in the Premier League (match 5795571, 2026-12-19T17:30:00.000Z, source: https://www.fotmob.com/match/5795571)
+[2026-12-20T01:25:48+00:00] FotMob research: FotMob lists the goals: 37' Liverpool goal (Cody Gakpo), 55' Tottenham Hotspur goal (James Maddison), 83' Liverpool goal (Cody Gakpo).
+[2026-12-20T01:25:48+00:00] FotMob research: FotMob named Cody Gakpo of Liverpool Player of the Match with a 9.2 rating.
+[2026-12-20T01:25:48+00:00] FotMob research: FotMob stats show Liverpool had 47% possession and Tottenham Hotspur had 53%. Expected goals: 1.58 to 1.47.
+[2026-12-20T01:25:48+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
+[2026-12-20T01:25:48+00:00] Making free soccer video: Liverpool beat Tottenham Hotspur 2-1 in the Premier League
+[2026-12-20T01:25:48+00:00] Story (6 lines, 6 scenes): Liverpool beat Tottenham Hotspur 2-1 in the Premier League. Cody Gakpo was Player of the Match for Liverpool with a 9.2 rating. Cody Gakpo shouted: Liverpool 2-1 Tottenham Hotspur! Did anybody really doubt us? James Maddison said: We lost to Liverpool, but at least we made them sweat! The Liverpool coach said: Liverpool 2-1 Tottenham Hotspur. Now somebody explain the tactics before I lose my voice. The Tottenham coach replied: I was watching the pizza. Mohamed Salah grabbed the phone and shouted: Who is the real star of Liverpool versus Tottenham Hotspur? Lamine Yamal said: Me, obviously! Back to the start: Liverpool 2-1 Tottenham Hotspur. Who was right? Tell us in the comments.
+[2026-12-20T01:25:48+00:00] Narrator: en-US-EricNeural (+15%, +0Hz); music: epic
+[2026-12-20T01:26:08+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-20T01:26:08+00:00] Video length: 33.6 seconds, 6 scenes.
+[2026-12-20T01:26:08+00:00] Making the music bed...
+[2026-12-20T01:26:14+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-20T01:26:14+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-20T01:26:14+00:00]   scene1: asking Pollinations...
+[2026-12-20T01:26:18+00:00]   scene1: pollinations done in 4.2s, quality 24.72
+[2026-12-20T01:26:18+00:00]   scene1: asking AI Horde...
+[2026-12-20T01:26:21+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1904s wait))
+[2026-12-20T01:26:21+00:00] Scene scene1: picked pollinations (quality 24.72)
+[2026-12-20T01:26:21+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-20T01:26:21+00:00]   scene2: asking Pollinations...
+[2026-12-20T01:26:21+00:00] Waiting 39s for the free Pollinations image turn...
+[2026-12-20T01:27:04+00:00]   scene2: pollinations done in 42.7s, quality 20.3
+[2026-12-20T01:27:04+00:00] Scene scene2: picked pollinations (quality 20.3)
+[2026-12-20T01:27:04+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-20T01:27:04+00:00]   scene3: asking Pollinations...
+[2026-12-20T01:27:04+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:27:50+00:00]   scene3: pollinations done in 45.9s, quality 26.65
+[2026-12-20T01:27:50+00:00] Scene scene3: picked pollinations (quality 26.65)
+[2026-12-20T01:27:50+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-20T01:27:50+00:00]   scene4: asking Pollinations...
+[2026-12-20T01:27:50+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:28:36+00:00]   scene4: pollinations done in 46.2s, quality 27.37
+[2026-12-20T01:28:36+00:00] Scene scene4: picked pollinations (quality 27.37)
+[2026-12-20T01:28:36+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-20T01:28:36+00:00]   scene5: asking Pollinations...
+[2026-12-20T01:28:36+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:29:21+00:00]   scene5: pollinations done in 45.3s, quality 26.6
+[2026-12-20T01:29:21+00:00] Scene scene5: picked pollinations (quality 26.6)
+[2026-12-20T01:29:21+00:00] Scene 6/6 loops back to scene 1 picture.
+[2026-12-20T01:29:21+00:00] Video websites for this video: agnes
+[2026-12-20T01:29:21+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-20T01:29:22+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-20T01:29:22+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-20T01:29:22+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-20T01:29:22+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-20T01:29:22+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-20T01:29:22+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-20T01:29:22+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-20T01:29:22+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-20T01:34:55+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-20T01:34:55+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-20T01:34:55+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-20T01:44:59+00:00] Action montage 2 added new action poses for 2/2 scene(s).
+[2026-12-20T01:44:59+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-20T01:44:59+00:00] Adding 26 on-screen captions.
+[2026-12-20T01:44:59+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-20T01:44:59+00:00] Rendering video with ffmpeg...
+[2026-12-20T01:45:58+00:00] Motion check: the video moves all the way through (min change 2.49, average 26.82).
+[2026-12-20T01:45:58+00:00] Made thumbnail soccer-20261220-012548-320387.mp4.jpg (quality boost)
+[2026-12-20T01:45:58+00:00] Rendered soccer-20261220-012548-320387.mp4 (6 scenes, 33.6s, 0 animated clip(s), 6 moving scene(s))
+[2026-12-20T01:45:58+00:00] Saved soccer-20261220-012548-320387.mp4 (Wait... Liverpool beat Tottenham Hotspur 2-1 in the Premier League! 😱⚽ #soccer #football #shorts)
+[2026-12-20T01:46:00+00:00] FotMob verified RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga (match 5881266, 2026-12-19T17:30:00.000Z, source: https://www.fotmob.com/match/5881266)
+[2026-12-20T01:46:00+00:00] FotMob research: FotMob lists the goals: 10' RB Leipzig goal (Christopher Nkunku), 81' RB Leipzig goal (Christopher Nkunku).
+[2026-12-20T01:46:00+00:00] FotMob research: FotMob named Christopher Nkunku of RB Leipzig Player of the Match with a 9.1 rating.
+[2026-12-20T01:46:00+00:00] FotMob research: FotMob stats show RB Leipzig had 65% possession and Borussia Dortmund had 35%. Expected goals: 4.56 to 0.59.
+[2026-12-20T01:46:00+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
+[2026-12-20T01:46:00+00:00] Making free soccer video: RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga
+[2026-12-20T01:46:00+00:00] Story (6 lines, 6 scenes): RB Leipzig 2-0 Borussia Dortmund! Christopher Nkunku could not believe it. RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga. Christopher Nkunku was Player of the Match for RB Leipzig with a 9.1 rating. The RB Leipzig coach said: Next time, we score first. The Dortmund coach said: Next time, we bring a bigger pizza. Christopher Nkunku was Player of the Match for RB Leipzig with a 9.1 rating. The RB Leipzig number 10 reenacted the whole match in the tunnel. Harry Kane said: That is not how it happened! The RB Leipzig number 10 said: In my version it is. Serhou Guirassy said: One photo before we go home! Christopher Nkunku said: Make sure the scoreboard is in the picture! Did RB Leipzig deserve it, or was Borussia Dortmund robbed? Tell us in the comments and follow for more football chaos!
+[2026-12-20T01:46:00+00:00] Narrator: en-US-GuyNeural (+14%, -1Hz); music: epic
+[2026-12-20T01:46:25+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-20T01:46:25+00:00] Video length: 39.0 seconds, 6 scenes.
+[2026-12-20T01:46:25+00:00] Making the music bed...
+[2026-12-20T01:46:32+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-20T01:46:32+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-20T01:46:32+00:00]   scene1: asking Pollinations...
+[2026-12-20T01:46:35+00:00]   scene1: pollinations done in 3.3s, quality 25.1
+[2026-12-20T01:46:35+00:00]   scene1: asking AI Horde...
+[2026-12-20T01:46:38+00:00]   scene1: aihorde failed (AI Horde queue busy (about 1825s wait))
+[2026-12-20T01:46:38+00:00] Scene scene1: picked pollinations (quality 25.1)
+[2026-12-20T01:46:38+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-20T01:46:38+00:00]   scene2: asking Pollinations...
+[2026-12-20T01:46:38+00:00] Waiting 40s for the free Pollinations image turn...
+[2026-12-20T01:47:21+00:00]   scene2: pollinations done in 43.4s, quality 25.73
+[2026-12-20T01:47:21+00:00] Scene scene2: picked pollinations (quality 25.73)
+[2026-12-20T01:47:21+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-20T01:47:21+00:00]   scene3: asking Pollinations...
+[2026-12-20T01:47:21+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:48:07+00:00]   scene3: pollinations done in 46.2s, quality 27.31
+[2026-12-20T01:48:07+00:00] Scene scene3: picked pollinations (quality 27.31)
+[2026-12-20T01:48:07+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-20T01:48:07+00:00]   scene4: asking Pollinations...
+[2026-12-20T01:48:07+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:48:53+00:00]   scene4: pollinations done in 45.8s, quality 24.29
+[2026-12-20T01:48:53+00:00] Scene scene4: picked pollinations (quality 24.29)
+[2026-12-20T01:48:53+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-20T01:48:53+00:00]   scene5: asking Pollinations...
+[2026-12-20T01:48:53+00:00] Waiting 43s for the free Pollinations image turn...
+[2026-12-20T01:49:40+00:00]   scene5: pollinations done in 47.0s, quality 26.64
+[2026-12-20T01:49:40+00:00] Scene scene5: picked pollinations (quality 26.64)
+[2026-12-20T01:49:40+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-20T01:49:40+00:00]   scene6: asking Pollinations...
+[2026-12-20T01:49:40+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-20T01:50:26+00:00]   scene6: pollinations done in 45.3s, quality 24.64
+[2026-12-20T01:50:26+00:00] Scene scene6: picked pollinations (quality 24.64)
+[2026-12-20T01:50:26+00:00] Video websites for this video: agnes
+[2026-12-20T01:50:26+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-20T01:50:26+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-20T01:50:26+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-20T01:50:26+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-20T01:50:26+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-20T01:50:26+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-20T01:50:26+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-20T01:50:26+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-20T01:50:26+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-20T01:55:06+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-20T01:55:06+00:00] Waiting up to 640s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-20T01:55:06+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-20T02:05:07+00:00] Action montage 2 added new action poses for 2/2 scene(s).
+[2026-12-20T02:05:07+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-20T02:05:07+00:00] Adding 27 on-screen captions.
+[2026-12-20T02:05:07+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-20T02:05:07+00:00] Rendering video with ffmpeg...
+[2026-12-20T02:06:16+00:00] Motion check: the video moves all the way through (min change 7.73, average 40.25).
+[2026-12-20T02:06:16+00:00] Made thumbnail soccer-20261220-014600-652450.mp4.jpg (quality boost)
+[2026-12-20T02:06:16+00:00] Rendered soccer-20261220-014600-652450.mp4 (6 scenes, 39.0s, 0 animated clip(s), 6 moving scene(s))
+[2026-12-20T02:06:16+00:00] Saved soccer-20261220-014600-652450.mp4 (Wait... RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga! 😱⚽ #soccer #football #shorts)

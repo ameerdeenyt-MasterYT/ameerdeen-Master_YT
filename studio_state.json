@@ -58,7 +58,8 @@
       "every birthday cake in town has one candle too many",
       "the church bell rings for someone every week and then they are gone",
       "the post office has letters addressed to you dated next year",
-      "every family in town owns the same old key"
+      "every family in town owns the same old key",
+      "the arcade game shows your name on the high score before you play"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -115,7 +116,9 @@
       "Barcelona beat Manchester City 2-1 in the Champions League",
       "AC Milan and Como drew 1-1 in Serie A",
       "Barcelona beat Real Sociedad 3-0 in La Liga",
-      "Juventus beat Roma 3-0 in Serie A"
+      "Juventus beat Roma 3-0 in Serie A",
+      "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
+      "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -172,7 +175,8 @@
       "Curt Cignetti rues goal-line disaster that sank Indiana's CFP hopes against BYU",
       "iOS 27.3’s redesigned Apple Health app requires newer iPhone model",
       "How to fix a Windows PC that will not turn on",
-      "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’"
+      "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’",
+      "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings"
     ]
   },
   "generated": [
@@ -1335,6 +1339,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-19T23:34:11+00:00"
+    },
+    {
+      "file": "trending-20261220-005020-071855.mp4",
+      "style": "trending",
+      "idea": "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T01:05:31+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-010531-046018.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the arcade game shows your name on the high score before you play",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T01:25:44+00:00"
+    },
+    {
+      "file": "soccer-20261220-012548-320387.mp4",
+      "style": "soccer",
+      "idea": "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T01:45:58+00:00"
+    },
+    {
+      "file": "soccer-20261220-014600-652450.mp4",
+      "style": "soccer",
+      "idea": "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T02:06:16+00:00"
     }
   ],
   "used_custom": {
