@@ -1,23 +1,54 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
-Timothée Chalamet calls for AI guardrails while hosting ‘SNL’
-Miami 35-33 Texas Tech (Dec 19, 2026) Game Recap
+‘SNL’ host Timothee Chalamet calls for AI guardrails in closing segment
+The Protect College Sports Act makes it through Congress
 The security nightmare hiding inside OpenAI's Skydive
 Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
-Somali Refugees Feel Fresh Fear After Rubio Deportation Threat
-What to know about Trump Accounts — and its $1,000 gift
-SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)
-Erika Jayne Settles Divorce From Tom Girardi After His Embezzlement Case, Incarceration
-Braylon Staley posts heartbreaking message on Instagram after drop vs Iowa
+Minnesota prosecution of Pretti killing likely to spark legal battle with Trump administration
+Chips Export Controls Pass Senate, Head to House for Votes
+Scientists may have found a way to stop Parkinson’s in its tracks
+Avengers Doomsday Breaks Opening Weekend Record With $365 Million
+Two of the worst coaching blunders in CFP history? Texas Tech, Tennessee have entered the conversation
 Top Stories: iOS 27.3 Released, iOS 27.4 Beta, Apple Watch Redesigns, and More
 Huge storm threatening Christmas travel on US East Coast: What to know
-Serbia seeks international help investigating factory blast amid reports of Russian involvement
-The S&P 500 Is Sitting On A Powder Keg: My Market Outlook Prediction For 2027 (SPY)
+U.S. Links Russia's GRU Military Intelligence to Serbia Plant Blasts, NYT Reports
+OpenAI faces harsher demands from lenders as doubts about its future grow
 First images from Roman telescope foretell bright future
-Horoscope for Sunday, December 20, 2026
-NFL playoff picture: What Bills win over Bears means in Week 15
+Prince and Princess of Wales release Christmas portraits
+NBA strips Bucks of 2 picks, voids part of Gary Trent Jr. deal for salary-cap circumvention - The Athletic
 Apple is building Siri AI agents to run on your device
 Vance fights through jeers and boos to give populist speech at Turning Point convention
+Hezbollah rallies near government HQ as Lebanon power struggle intensifies
+Vance calls out hecklers at key conservative event
+What to know about Trump Accounts — and its $1,000 gift
+SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)
+SNL brings in a ringer to lampoon Lutnick’s Senate testimony
+Fantasy Football Start 'Em Sit 'Em: Week 15 lineup advice from Justin Boone
+EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
+Senate burns the midnight oil in last gasp of 119th Congress
+Iran orders government shutdown on Tuesday to save energy as U.S. sanctions tighten
+Senator-elect Adam Hamilton on "knocking holes in the darkness"
+How to claim a free $1,000 for your 401(k)
+Winter arrives followed by closest, brightest full moon of the year
+Erika Jayne reaches divorce agreement with Tom Girardi 6 years after filing to end marriage
+Floyd Mayweather bets $1M on Jake Paul to lose next fight
+Alphabet Stock: Google’s Powerful New Gemini AI Agent Could Unlock Billions in Revenue
+Destroyed Serbian TNT Maker Was Among Russia’s Potential Targets
+Small crowds in France defy bans on cost of living protests as 70,000 police are deployed
+Lutnick deputy next up in the Nvidia hot seat
+Own one of these iPhones? Claim your share of Apple's $250M
+Updated Northern Lights Alert: 20 States May See Aurora Sunday Night
+Lily Collins backs out of ‘Emily in Paris’ event over fanboy JD Vance invite
+CFP first round winners and losers: Miami wins thriller, Group of Six has no chance
+Timothée Chalamet calls for AI guardrails while hosting ‘SNL’
+Miami 35-33 Texas Tech (Dec 19, 2026) Game Recap
+Somali Refugees Feel Fresh Fear After Rubio Deportation Threat
+Erika Jayne Settles Divorce From Tom Girardi After His Embezzlement Case, Incarceration
+Braylon Staley posts heartbreaking message on Instagram after drop vs Iowa
+Serbia seeks international help investigating factory blast amid reports of Russian involvement
+The S&P 500 Is Sitting On A Powder Keg: My Market Outlook Prediction For 2027 (SPY)
+Horoscope for Sunday, December 20, 2026
+NFL playoff picture: What Bills win over Bears means in Week 15
 Hezbollah stages massive Beirut rally, supporters call Lebanese PM a 'Zionist' | Live
 Oklahoma becomes first state to sue DOJ for records under new Epstein files law
 iPhone owners can claim up to $95 by Monday in the Apple smartphone settlement
@@ -95,10 +126,8 @@ Paul Finebaum unloads on Curt Cignetti in bizarre Big Ten sermon: 'Absolute evil
 PFL Lyon results: Taylor Lapilus melts Mitch McKee in 16 seconds to win title
 iPhone 18, iPhone 18e, and iPhone Air 2 dummy units leak
 Serbia seeks international help to investigate blasts at an explosives factory
-Small crowds in France defy bans on cost of living protests as 70,000 police are deployed
 3 people survive US military strike on alleged drug-smuggling vessel in eastern Pacific
 Dolphins activate Malik Willis for Sunday vs. Packers
-EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
 3 people rescued after U.S. strike on alleged drug boat near Colombia
 Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
 Kyler Kasper Sent Video of Curt Cignetti Diss to BYU Defense Ahead of CFP Game vs. Indiana
@@ -221,29 +250,3 @@ Live updates: Luigi Mangione sentenced to just over 35 years in prison
 ‘Leanne’ Eyeing Move To CBS As Netflix Cancels Leanne Morgan Sitcom After 2 Seasons
 Soldier Accused of Betting on Maduro Capture Acquitted of Most Charges
 Nvidia’s Board Tells Congress It Had to Bring Jensen Huang Back
-The Star of Bethlehem may not have been a star at all — or any other cosmic object
-Jessica Biel ‘wanted to choke’ Justin Timberlake when he was ‘disappearing’ after birth of their first child
-Bucs rule RB Bucky Irving out with his 'safety and well-being' a priority
-Smartphones have been two-handed devices for years—wide foldables make it official
-Live Updates: Mamdani and Hochul Attend Jacky Liang’s Funeral in Brooklyn
-With Trump’s veto overridden, Epstein accusers sue Blanche over mishandling of files
-Stock Market Today: Major Indexes Extend Gains Even as Micron Shares Slide — Live Updates
-‘Emily In Paris’ Star Lily Collins Dropped Out Of Event Over JD Vance Attendance, Report
-Fantasy Football Start 'Em Sit 'Em: Justin Boone's Week 15 lineup advice
-Leaked specs reveal a better processor and battery life for the Google Pixel 11a
-Prediction market odds of Lutnick leaving Commerce fall after Senate hearing
-Nike to Freeze Hiring, Cut Back on Travel in Effort to Offset Weak Sales
-How many gigantic sandworms exist in Dune? Seismology has an answer
-Mike Evans’s new Achilles injury “didn’t seem as bad” as previous one
-This Browser Extension Blocks Google's AI Overviews for Good
-In the fight over the Epstein files, Thomas Massie gets the last word over Trump
-Congress passes farm bill for first time in 8 years, delaying SNAP cuts
-Anthropic soars 12% to close above $2 trillion market cap for the first time
-The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere
-Justin Timberlake doc director responds to backlash that singer is a ‘narcissist’
-Ahead of Luigi Mangione's sentencing, Brian Thompson's family voices sorrow and loss
-Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido
-Dow gains 600 points, Nasdaq rises almost 2% to cap three-day rebound: Live updates
-‘Leanne’ Canceled at Netflix After Two Seasons
-Commentary: Howard Lutnick just made the chips scandal look even worse
-Ukraine again strikes Kerch bridge linking Russia to Crimea, Moscow-appointed governor says
