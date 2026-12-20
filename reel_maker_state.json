@@ -13,10 +13,11 @@
       ]
     },
     "2026-12-20": {
-      "count": 2,
+      "count": 3,
       "topics": [
         "ChatGPT’s Skydive voice control comes to Windows and cheaper plans",
-        "OpenAI brings ChatGPT's Skydive to Windows, offers free access to Plus users"
+        "OpenAI brings ChatGPT's Skydive to Windows, offers free access to Plus users",
+        "Microsoft has a fix for Windows 11 update errors: Reinstall the OS — but it's not as bad as it sounds"
       ]
     }
   },
@@ -24,7 +25,8 @@
     "How to speed up a slow Windows PC by turning off startup apps",
     "Windows 11 December update fails at 99% and Microsoft says reinstall Windows",
     "ChatGPT’s Skydive voice control comes to Windows and cheaper plans",
-    "OpenAI brings ChatGPT's Skydive to Windows, offers free access to Plus users"
+    "OpenAI brings ChatGPT's Skydive to Windows, offers free access to Plus users",
+    "Microsoft has a fix for Windows 11 update errors: Reinstall the OS — but it's not as bad as it sounds"
   ],
   "failed": [
     "Why your PC gets slower every month and how to stop it",

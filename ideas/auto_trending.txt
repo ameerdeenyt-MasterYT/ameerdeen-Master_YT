@@ -1,42 +1,69 @@
 # Auto-found popular topics from Google News (newest first).
 # These are added to trending videos automatically.
+'SNL' reveals host, musical guest ahead of Christmas show. Guess who?
+NBA: Bucks guilty of circumventing cap with Gary Trent Jr.'s deal
+Galaxy S27 Ultra Release Date: Samsung’s Price Problem Gets Worse
+Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
+JD Vance Is Jeered During Speech at Conservative Conference
+Wall Street’s China Stock Bets Go Awry After 20% Market Rout
+Gravitational wave discoveries reveal black hole mysteries
+Jennifer Lopez's Ex Casper Smart Arrested for Alleged Domestic Violence
+Congress Gives Final Approval to Landmark College Sports Bill
+Motorola Razr Flex 27's new live images give us our best look at it yet, US price surfaces - GSMArena.com news
+Vance fights through jeers and boos to give populist speech at Turning Point convention
+US intelligence sees Russian involvement in Serbian factory explosion: Report
+Trump officials approve $6B arms sale to Israel over Democratic objections
+Nvidia Stock Is at $141. Can It Get Back to $240 in 2027?
+First images from Roman telescope foretell bright future
+AEW Worlds End Results 12/19/26 W/ Live Updates: TNT Championship Three-Way
+Boise State Broncos vs. Texas Longhorns Live Score and Stats - December 19, 2026 Gametracker
+Christmas Countdown 19 – Wallpapers from Astartes II
+Powerful Christmas week storm threatens holiday travel for millions with snow, severe storms and flooding
+France deploys 70,000 police to stanch protests over high costs
+ICE prepares for nationwide arrests of Somali refugees following Rubio directive
+The Streets at Southpoint crowded with last-minute holiday shoppers on Super Saturday
+SpaceX launches 24 Amazon internet satellites to orbit from Florida (video, photos)
+Kylie Jenner Is “Feeling Alive” as She Unveils Her Shortest Hair Transformation in Years
+What George MacIntyre said after Vols' loss to Iowa in College Football Playoff
+GTA 6 Online Year-End Bet Sits at 1% as 77% of Market Volume Lands in 24 Hours
+A U.S. soldier was convicted of fraud over Maduro raid bets. Here's what to know
+Japan announces record defence spending as it tells citizens to prepare for conflict
+New York Subway Killing Case Puts Spotlight on Youth Offender Laws
+New details emerge about Trump administration’s role in Nvidia CEO’s reinstatement
+Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
+The 26 Defining Moments of 2026
+Bills playoff picture: AFC East clinched, No. 1 seed next on wish list
+The security nightmare hiding inside OpenAI's Skydive
+Diplomats sounded alarms months before Commerce added suspect firm to official chip smuggling blacklist
+Magnitude 7.2 earthquake strikes off northern Japan
+How To Stop AI-Enabled Hackers From Stealing Your Money
+‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
+‘Avengers: Doomsday’ Gets ‘B’ CinemaScore, Tying ‘The Marvels’ and ‘Ant-Man and the Wasp: Quantumania’
+Week 15 recap: Chicago Bears winning streak ends at 8 as Buffalo Bills rally for a 34-28 victory
 ‘Avengers: Doomsday’ Heads for a Box Office Record Despite Poor Reviews
 Seahawks 25-17 Eagles (Dec 19, 2026) Game Recap
-Christmas Countdown 19 – Wallpapers from Astartes II
-Vance fights through jeers and boos to give populist speech at Turning Point convention
-Netanyahu calls for toppling of Eisenkot's government, as Tel Aviv protests again turn violent
 JD Vance booed and heckled at Turning Point conference
-The Streets at Southpoint crowded with last-minute holiday shoppers on Super Saturday
-‘A closer moon, a brighter moon’: cold supermoon to usher in Christmas Eve
 China scraps ‘Dune’ premiere amid Dalai Lama-inspired costume controversy
 No. 7 Miami 7, No. 10 Texas Tech 3: Live Scores, Updates From College Football Playoff First Round
 James Bond Will Return In a ‘007 First Light’ Sequel
 'Pack your patience,' DOT says, as storms threaten holiday travel
 Poland Says Russia Paid Teenagers to Deface Monuments With Incendiary Graffiti
-ICE prepares for nationwide arrests of Somali refugees following Rubio directive
 Taiwan to Probe Firms Sanctioned by US Over Chip Diversion
-First images from Roman telescope foretell bright future
 Kim Kardashian Mixes Leather and Fur for an Edgy Holiday Party Outfit
 Everything Josh Heupel said after Tennessee’s 25-24 College Football Playoff loss to Iowa
 The 12 Best Family-Friendly Video Games Of 2026 To Play With Your Kids Or Siblings
 Supreme Court ups ante in battle with DOJ over Dobbs leak: NYT
-France deploys 70,000 police to stanch protests over high costs
-New York Subway Killing Case Puts Spotlight on Youth Offender Laws
 The Top Stocks to Double Up on for 2027
 SpaceX launches Amazon Leo satellites from Florida
 15 Best TV Shows Of 2026, Ranked
 Miami vs. Texas Tech live updates: Hurricanes host Red Raiders to close out CFP first-round games
-The security nightmare hiding inside OpenAI's Skydive
 Rubio Targets Somali Refugees for Deportation
 Japan approves sweeping overhaul of its security policy
 Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel
 AI Breather or Bust? A $4.5 Trillion Debate Looms Over Market
-Northern Lights Alert: 20 States May See Aurora This Solstice Weekend
-Kylie Jenner Is “Feeling Alive” as She Unveils Her Shortest Hair Transformation in Years
 Sources: NBA finds Bucks guilty of circumventing cap with Trent's deal
 Google launches Gemini Helium AI model that can cut coding costs
 Sweden's immigration U-turn yields results after decades of open-door policies
-New details emerge about Trump administration’s role in Nvidia CEO’s reinstatement
 APOD: 2026 December 19 - Pinhole Panorama Solargraph
 Review: With Dune Part III , we have a sci-fi trilogy for the ages
 Paul Finebaum unloads on Curt Cignetti in bizarre Big Ten sermon: 'Absolute evilness'
@@ -46,13 +73,9 @@ iPhone 18, iPhone 18e, and iPhone Air 2 dummy units leak
 Serbia seeks international help to investigate blasts at an explosives factory
 Small crowds in France defy bans on cost of living protests as 70,000 police are deployed
 3 people survive US military strike on alleged drug-smuggling vessel in eastern Pacific
-APOD: 2026 December 19 - Pinhole Panorama Solargraph
-Review: With Dune Part III , we have a sci-fi trilogy for the ages
 Dolphins activate Malik Willis for Sunday vs. Packers
 EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension
 3 people rescued after U.S. strike on alleged drug boat near Colombia
-Japan approves sweeping overhaul of its security policy
-Top Democrat 'outraged' by US plan to ship $6bn in arms to Israel
 Astronomer searches for true biblical 'Star of Bethlehem' in study of 1.5 billion orbits
 Kyler Kasper Sent Video of Curt Cignetti Diss to BYU Defense Ahead of CFP Game vs. Indiana
 Moto Razr Flex pictured next to iPhone Duo, vivo S70 arrives, Week 51 in review - GSMArena.com news
@@ -184,7 +207,6 @@ Jessica Biel ‘wanted to choke’ Justin Timberlake when he was ‘disappearing
 Bucs rule RB Bucky Irving out with his 'safety and well-being' a priority
 Smartphones have been two-handed devices for years—wide foldables make it official
 Live Updates: Mamdani and Hochul Attend Jacky Liang’s Funeral in Brooklyn
-Japan announces record defence spending as it tells citizens to prepare for conflict
 With Trump’s veto overridden, Epstein accusers sue Blanche over mishandling of files
 Stock Market Today: Major Indexes Extend Gains Even as Micron Shares Slide — Live Updates
 ‘Emily In Paris’ Star Lily Collins Dropped Out Of Event Over JD Vance Attendance, Report
@@ -196,7 +218,6 @@ How many gigantic sandworms exist in Dune? Seismology has an answer
 Mike Evans’s new Achilles injury “didn’t seem as bad” as previous one
 This Browser Extension Blocks Google's AI Overviews for Good
 In the fight over the Epstein files, Thomas Massie gets the last word over Trump
-Magnitude 7.2 earthquake strikes off northern Japan
 Congress passes farm bill for first time in 8 years, delaying SNAP cuts
 Anthropic soars 12% to close above $2 trillion market cap for the first time
 The super El Niño is spurring an ‘unprecedented’ surge of CO2 in Earth’s atmosphere
@@ -229,34 +250,3 @@ The Snap Specs are a disaster
 Congress passes long-awaited farm bill, with 2-year delay to federal SNAP cuts
 A quake recording magnitude 7.2 shakes eastern Hokkaido, Japan’s weather agency says
 Senate passes farm bill that delays some SNAP cuts, sending measure to Trump
-Stock Market Today: Major Indexes Extend Gains Even as Micron Shares Slide
-NASA targeting Jan. 19 for bounceback launch of Boeing's Starliner astronaut taxi
-‘Dune: Part Three’ is out today. The search for 70mm theaters is underway.
-Every record Brock Purdy, Christian McCaffrey, 49ers set in demolition of Chargers
-Pixel 11a may have just been leaked by an Australian electronics store
-Luigi Mangione sentencing live updates: Feds seek life for UnitedHealthcare CEO killing
-Secretary-General António Guterres bids farewell to the U.N. 'deeply troubled'
-Trump’s Nvidia problem grows as Senate seeks more Cabinet testimony
-Airlines bet on the rich like never before to fuel profits for years to come
-Nick Cannon reveals what led to the demise of his marriage with ‘dream girl’ Mariah Carey
-Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like
-ChatGPT On The Apple Watch Gives You Access To OpenAI's Dots Personal Agents
-What smart people are saying about Howard Lutnick's Senate grilling over Nvidia chip smuggling
-Mourners gather at funeral to remember Chinese chef fatally beaten in subway station
-Darden Restaurants stock rises on Uber Eats partnership, Olive Garden rebound
-Justin Timberlake recalls feeling 'abandoned' when Jessica Biel signed up for TV role
-Trevor Lawrence ruled out for Week 15, Quinn Ewers to start vs. Texans
-Google is taking away a useful feature from third-party Android launchers
-Reading First was called flawed, upending literacy education. Turns out, it works
-Arkansas Supreme Court suspends chief justice amid bar exam scandal
-NYC Council votes to overhaul Amazon's delivery model, defying threats of price hikes
-‘Billions of pixels’: zoom in and explore Nasa’s astounding new images of the cosmos
-Here's what happens in 'Avengers: Doomsday's exclusive post-credits scene
-'Avengers: Doomsday' Conquers All-Time Preview Record With $72M+; 'Dune 3' At $19M+
-MVP leader Brock Purdy, 49ers deliver jolt to Chargers
-Android 18 Beta 2 prepares new Pixel HiLight functionality, tools for forgotten PINs, and more
-A day of Republican defiance exposes the limits of Trump's power
-UK PM Burnham wants consensus on new Senate after rare intervention by King
-Trump’s 11th-hour veto gives his biggest Republican foe the last laugh
-Elizabeth Holmes asks to be freed from prison in new challenge to Theranos conviction
-The Star of Bethlehem may not have been a real star
