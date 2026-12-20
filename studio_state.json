@@ -60,7 +60,8 @@
       "the post office has letters addressed to you dated next year",
       "every family in town owns the same old key",
       "the arcade game shows your name on the high score before you play",
-      "there is a school bus that only kids can see"
+      "there is a school bus that only kids can see",
+      "every kid in town wears the same shoes on the first day of school"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -71,7 +72,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Real Madrid beat Osasuna 5-0 in La Liga",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
       "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
@@ -121,7 +121,9 @@
       "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
       "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
       "Manchester United and RB Leipzig drew 1-1 in the Champions League",
-      "Roma and Sporting CP drew 0-0 in the Champions League"
+      "Roma and Sporting CP drew 0-0 in the Champions League",
+      "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
+      "Hull beat Tottenham Hotspur 2-0 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -180,7 +182,8 @@
       "How to fix a Windows PC that will not turn on",
       "‘Avengers: Doomsday’ Flies to Record $180M Opening Day, Topping ‘Spider-Man: Brand New Day’",
       "‘Dunesday’ Brings Marvel and Dune Fans to Sold-Out Screenings",
-      "How to fix a keyboard that types the wrong letters"
+      "How to fix a keyboard that types the wrong letters",
+      "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it"
     ]
   },
   "generated": [
@@ -1407,6 +1410,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-20T04:59:22+00:00"
+    },
+    {
+      "file": "trending-20261220-062516-969609.mp4",
+      "style": "trending",
+      "idea": "Timothée Chalamet hosts the last ‘SNL’ of 2026—Here’s where to watch it",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T06:42:21+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261220-064221-761332.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every kid in town wears the same shoes on the first day of school",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T07:02:17+00:00"
+    },
+    {
+      "file": "soccer-20261220-070221-091990.mp4",
+      "style": "soccer",
+      "idea": "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T07:22:31+00:00"
+    },
+    {
+      "file": "soccer-20261220-072233-395919.mp4",
+      "style": "soccer",
+      "idea": "Hull beat Tottenham Hotspur 2-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-20T07:42:45+00:00"
     }
   ],
   "used_custom": {
