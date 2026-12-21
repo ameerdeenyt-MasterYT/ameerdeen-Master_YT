@@ -52,13 +52,8 @@ def main(argv: list[str]) -> int:
             continue
         i += 1
 
-    import pc_parts_videos
     import reel_maker
-    import reel_maker_edits
-
-    passcode = os.environ.get("REEL_MAKER_PASSCODE", "").strip()
-    name = os.environ.get("REEL_MAKER_NAME", "").strip() or reel_maker.DEFAULT_NAME
-    name = re.sub(r"[^A-Za-z0-9 .'_-]", "", name)[:24] or reel_maker.DEFAULT_NAME
+    import rig_notes
 
     def step(label, fn):
         try:
@@ -69,19 +64,10 @@ def main(argv: list[str]) -> int:
             return 0
 
     try:
-        pc_made = step(
-            "Reel Maker PC video",
-            lambda: reel_maker.fill_pc_videos(
-                minutes=minutes, upload=True, passcode=passcode, name=name,
-                max_videos=videos_limit,
-            ),
-        ) or 0
-        # Exactly one normal PC video: the Reel Maker PC video if it was made,
-        # otherwise one PC parts leaderboard video.
-        parts_to_make = parts_limit if pc_made <= 0 else 0
-        if parts_to_make > 0:
-            step("PC parts leaderboard", lambda: pc_parts_videos.fill(limit=parts_to_make))
-        step("Reel Maker PC edits", lambda: reel_maker_edits.fill(limit=edits_limit))
+        # Every PC video is a Rig Notes 13-second ranking card. One shared
+        # headless Chrome renders the frames for all cards in this run.
+        total = max(0, int(edits_limit)) + max(0, int(videos_limit))
+        step("Rig Notes PC ranking cards", lambda: rig_notes.fill(limit=total))
     finally:
         starts = reel_maker.browser_start_count()
         reel_maker.close_browser()
