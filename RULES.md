@@ -40,4 +40,4 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## Limits
 - YouTube accepts about 100 uploads per day per channel. Extra videos wait in `queue/` and post when the limit resets.
-- FotMob has a limited number of recent finished matches (top European leagues, last 14 days). Soccer videos stop when no unused fixture is left. They do not repeat.
+- Soccer matches come from FotMob: 18 leagues (top 5 leagues, Champions League, Europa League, Conference League, Championship, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Superligaen, Eliteserien, MLS, Saudi Pro League, Coppa Italia), last 14 days. Small-club matches also count, and new FotMob clubs are added automatically. Soccer videos stop when no unused fixture is left. They do not repeat.

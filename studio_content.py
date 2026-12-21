@@ -10,6 +10,9 @@ The studio rotates templates by posting hour, so videos look different.
 """
 
 import re
+import threading
+
+_SOCCER_CLUB_LOCK = threading.RLock()
 
 
 def _loop_scene(first_scene, line, move=None, voice=None):
@@ -829,28 +832,80 @@ for _small_name in (
     _aliases = {
         "Crystal Palace": ("crystal palace", "palace"),
         "Hull": ("hull", "hull city"),
-        "Wolves": ("wolves", "wolverhampton"),
-        "Brighton": ("brighton", "brighton and hove albion"),
+        "Wolves": ("wolves", "wolverhampton", "wolverhampton wanderers"),
+        "Brighton": ("brighton", "brighton and hove albion", "brighton & hove albion"),
         "Bournemouth": ("bournemouth", "afc bournemouth"),
         "Nottingham Forest": ("nottingham forest", "forest"),
         "Sheffield United": ("sheffield united", "sheffield utd"),
         "West Brom": ("west brom", "west bromwich albion"),
+        "West Ham": ("west ham", "west ham united"),
+        "QPR": ("qpr", "queens park rangers"),
+        "Leeds": ("leeds", "leeds united"),
+        "Norwich": ("norwich", "norwich city"),
+        "Stoke": ("stoke", "stoke city"),
+        "Swansea": ("swansea", "swansea city"),
+        "Cardiff": ("cardiff", "cardiff city"),
+        "Derby": ("derby", "derby county"),
+        "Preston": ("preston", "preston north end"),
+        "Blackburn": ("blackburn", "blackburn rovers"),
+        "Birmingham": ("birmingham", "birmingham city"),
+        "Coventry": ("coventry", "coventry city"),
+        "Ipswich": ("ipswich", "ipswich town"),
+        "Leicester": ("leicester", "leicester city"),
     }.get(_small_name, (_small_name,))
     SOCCER_CLUBS.append(_soccer_club(_small_name, _aliases, False))
 
+for _big_name, _big_aliases in (
+    ("PSV Eindhoven", ("psv eindhoven", "psv")),
+    ("Feyenoord", ("feyenoord",)),
+    ("Braga", ("braga", "sc braga")),
+    ("Beşiktaş", ("beşiktaş", "besiktas")),
+    ("Trabzonspor", ("trabzonspor",)),
+    ("Al Hilal", ("al hilal",)),
+    ("Al Ittihad", ("al ittihad",)),
+    ("Al Ahli", ("al ahli",)),
+):
+    SOCCER_CLUBS.append(_soccer_club(_big_name, _big_aliases, True))
+
 SOCCER_CLUB_INFO = {c["name"]: c for c in SOCCER_CLUBS}
+
+
+def register_soccer_club(name, aliases=(), big=False):
+    """Add a real club found on FotMob so new leagues can make videos."""
+    clean = " ".join(str(name or "").split())
+    if not clean:
+        return ""
+    low = clean.lower()
+    with _SOCCER_CLUB_LOCK:
+        if clean in SOCCER_CLUB_INFO:
+            return clean
+        for info in SOCCER_CLUBS:
+            if low == info["name"].lower() or low in info.get("aliases", ()):
+                return info["name"]
+        info = _soccer_club(clean, (low,) + tuple(a.lower() for a in aliases if a), big)
+        SOCCER_CLUBS.append(info)
+        SOCCER_CLUB_INFO[clean] = info
+        return clean
+
 
 SOCCER_COMPETITIONS = (
     ("Champions League", ("champions league", "ucl")),
-    ("Europa League", ("europa league",)),
-    ("Conference League", ("conference league",)),
+    ("Europa League", ("europa league", "uel")),
+    ("Conference League", ("conference league", "uecl")),
     ("Premier League", ("premier league", "epl")),
+    ("Championship", ("championship", "efl championship")),
     ("Carabao Cup", ("carabao cup", "efl cup")),
     ("FA Cup", ("fa cup",)),
     ("La Liga", ("la liga", "laliga")),
     ("Serie A", ("serie a",)),
     ("Bundesliga", ("bundesliga",)),
     ("Ligue 1", ("ligue 1",)),
+    ("Eredivisie", ("eredivisie", "dutch eredivisie")),
+    ("Liga Portugal", ("liga portugal", "primeira liga", "liga betclic")),
+    ("Süper Lig", ("süper lig", "super lig", "turkey super lig")),
+    ("Premiership", ("premiership", "scottish premiership")),
+    ("Superligaen", ("superligaen", "danish superliga")),
+    ("Eliteserien", ("eliteserien", "norwegian eliteserien")),
     ("Coppa Italia", ("coppa italia", "coppa")),
     ("Copa del Rey", ("copa del rey",)),
     ("DFB-Pokal", ("dfb-pokal", "dfb pokal")),
