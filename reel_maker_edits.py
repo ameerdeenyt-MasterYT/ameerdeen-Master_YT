@@ -33,7 +33,7 @@ SITE_URL = "https://reel-maker-jr.web.app/"
 EDITS = [
     {
         "id": "gpu_vram_edit",
-        "title": "Best GPUs for Local AI: Top 10 Ranked by VRAM #shorts #pcparts #pcbuild #nvidia",
+        "title": "Top 10 GPUs for Local AI Edit | Most VRAM #shorts",
         "art_word": "GPU",
         "hook": ("BEST GPUs FOR LOCAL AI", "TOP 10 RANKED BY VRAM"),
         "outro": ("WHICH GPU FOR LOCAL AI?", "FOLLOW FOR MORE PC EDITS"),
@@ -690,6 +690,330 @@ EDITS = [
             ("#1", "CLEAR AIR PATH", "FRONT TO BACK FLOW", "AIR", "#818cf8"),
         ],
     },
+    {
+        "id": "bottleneck_edit",
+        "title": "Top 10 PC Bottleneck Signs Edit | Fix Slow PC #shorts",
+        "art_word": "SLOW",
+        "hook": ("TOP 10 BOTTLENECK SIGNS", "IS YOUR PC HOLDING BACK?"),
+        "outro": ("WHICH PART BOTTLENECKS YOU?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 signs your PC has a bottleneck.\n\n"
+            "1. 8GB RAM in 2026 — too small for new games\n"
+            "2. New GPU, same old FPS — the CPU cannot feed the GPU\n"
+            "3. Desktop lag while a game runs — too little RAM or CPU cores\n"
+            "4. Loud fans but low FPS — check the cooler and power limit\n"
+            "5. One CPU core at 100% — one thread limits the game\n"
+            "6. RAM near full in games — the game uses all memory\n"
+            "7. Slow load times — an old drive holds you back\n"
+            "8. Stutter and frame spikes — check RAM, CPU and drive\n"
+            "9. Big FPS drops in busy scenes — check CPU and RAM\n"
+            "10. GPU usage low, CPU usage high — the CPU is the limit\n\n"
+            "Check your parts in Task Manager while you game.\n"
+            "#shorts #pc #gaming #pcparts #bottleneck #pctips #edit #phonk"
+        ),
+        "tags": ["PC bottleneck", "PC tips", "gaming PC", "PC upgrade", "GPU", "CPU",
+                 "RAM", "FPS", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "GPU USAGE LOW", "CPU IS WORKING TOO HARD", "GPU", "#fb923c"),
+            ("#9", "FPS DROPS IN FIGHTS", "BIG SPIKES IN BUSY SCENES", "FPS", "#fb923c"),
+            ("#8", "STUTTER AND SPIKES", "FRAME TIME IS NOT SMOOTH", "FPS", "#facc15"),
+            ("#7", "SLOW LOAD TIMES", "OLD DRIVE HOLDS YOU BACK", "SSD", "#facc15"),
+            ("#6", "RAM NEAR FULL", "GAME USES ALL MEMORY", "RAM", "#a3e635"),
+            ("#5", "ONE CORE AT 100%", "ONE THREAD LIMITS THE GAME", "CPU", "#4ade80"),
+            ("#4", "LOUD FANS, LOW FPS", "CHECK COOLER AND POWER LIMIT", "TEMP", "#2dd4bf"),
+            ("#3", "DESKTOP LAG IN GAME", "TOO LITTLE RAM OR CORES", "PC", "#22d3ee"),
+            ("#2", "NEW GPU, OLD FPS", "CPU CANNOT FEED THE GPU", "GPU", "#38bdf8"),
+            ("#1", "8GB RAM IN 2026", "TOO SMALL FOR NEW GAMES", "RAM", "#818cf8"),
+        ],
+    },
+    {
+        "id": "free_upgrade_edit",
+        "title": "Top 10 Free PC Upgrades Edit | More FPS #shorts",
+        "art_word": "FREE",
+        "hook": ("TOP 10 FREE PC UPGRADES", "MORE FPS FOR ZERO COST"),
+        "outro": ("WHICH FREE UPGRADE HELPED?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 free things that make your PC faster.\n\n"
+            "1. New thermal paste — stop CPU throttling\n"
+            "2. Clean cable airflow — cooler parts run faster\n"
+            "3. Turn on Game Mode — fewer background tasks\n"
+            "4. Turn off extra overlays — fewer stutters\n"
+            "5. Free disk space — keep 15% of the SSD empty\n"
+            "6. Enable XMP or EXPO — full RAM speed in BIOS\n"
+            "7. Set the high power plan — full CPU speed\n"
+            "8. Update drivers — fixes and new features\n"
+            "9. Close startup apps — faster boot and more free RAM\n"
+            "10. Clean the dust — less heat, more speed\n\n"
+            "All of these cost nothing but a few minutes.\n"
+            "#shorts #pc #gaming #pctips #fps #pcbuild #edit #phonk"
+        ),
+        "tags": ["free PC upgrade", "PC tips", "more FPS", "gaming PC", "PC speed", "XMP",
+                 "EXPO", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "CLEAN THE DUST", "LESS HEAT, MORE SPEED", "AIR", "#fb923c"),
+            ("#9", "CLOSE STARTUP APPS", "FASTER BOOT, MORE RAM", "WIN", "#fb923c"),
+            ("#8", "UPDATE DRIVERS", "FIXES AND NEW FEATURES", "WIN", "#facc15"),
+            ("#7", "HIGH POWER PLAN", "FULL CPU SPEED", "WIN", "#facc15"),
+            ("#6", "XMP OR EXPO", "FULL RAM SPEED IN BIOS", "RAM", "#a3e635"),
+            ("#5", "FREE DISK SPACE", "KEEP 15% OF SSD EMPTY", "SSD", "#4ade80"),
+            ("#4", "OFF EXTRA OVERLAYS", "FEWER STUTTERS", "FPS", "#2dd4bf"),
+            ("#3", "GAME MODE ON", "FEWER BACKGROUND TASKS", "WIN", "#22d3ee"),
+            ("#2", "CLEAN CABLE AIRFLOW", "COOLER PARTS RUN FASTER", "AIR", "#38bdf8"),
+            ("#1", "NEW THERMAL PASTE", "STOP CPU THROTTLING", "PASTE", "#818cf8"),
+        ],
+    },
+    {
+        "id": "myths_edit",
+        "title": "Top 10 PC Myths Edit | Don't Waste Money #shorts",
+        "art_word": "MYTH",
+        "hook": ("TOP 10 PC MYTHS", "DO NOT WASTE YOUR MONEY"),
+        "outro": ("WHICH MYTH DID YOU BELIEVE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 common PC myths, checked.\n\n"
+            "1. Price always equals performance — check real benchmarks first\n"
+            "2. 16GB is always enough — some new games need 32GB\n"
+            "3. An AIO cooler adds FPS — only if the CPU overheats\n"
+            "4. Higher Hz means more FPS — the monitor shows frames, the GPU makes them\n"
+            "5. RGB makes it faster — lights do not add FPS\n"
+            "6. An expensive PSU adds FPS — a good PSU is safe, not fast\n"
+            "7. A bottleneck is always the GPU — CPU and RAM count too\n"
+            "8. More cores means better games — games love fast cores\n"
+            "9. An SSD makes games faster — it cuts load times, not raises FPS\n"
+            "10. More RAM means more FPS — only when RAM is full\n\n"
+            "Simple advice from Master_YT. Check benchmarks before you buy.\n"
+            "#shorts #pc #gaming #pctips #pcbuild #pcmyths #edit #phonk"
+        ),
+        "tags": ["PC myths", "PC tips", "gaming PC", "PC build", "PC parts", "GPU", "CPU",
+                 "RAM", "SSD", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "MORE RAM = MORE FPS", "ONLY WHEN RAM IS FULL", "RAM", "#fb923c"),
+            ("#9", "SSD = MORE FPS", "IT CUTS LOADS, NOT RAISES FPS", "SSD", "#fb923c"),
+            ("#8", "MORE CORES = BETTER", "GAMES LOVE FAST CORES", "CPU", "#facc15"),
+            ("#7", "BOTTLENECK IS GPU", "CPU AND RAM COUNT TOO", "PC", "#facc15"),
+            ("#6", "BIG PSU = MORE FPS", "A GOOD PSU IS SAFE, NOT FAST", "PSU", "#a3e635"),
+            ("#5", "RGB MAKES IT FAST", "LIGHTS DO NOT ADD FPS", "RGB", "#4ade80"),
+            ("#4", "HZ = MORE FPS", "HZ SHOWS FRAMES, GPU MAKES THEM", "MON", "#2dd4bf"),
+            ("#3", "AIO = MORE FPS", "ONLY IF THE CPU OVERHEATS", "COOL", "#22d3ee"),
+            ("#2", "16GB IS ENOUGH", "SOME NEW GAMES NEED 32GB", "RAM", "#38bdf8"),
+            ("#1", "PRICE = PERFORMANCE", "CHECK REAL BENCHMARKS FIRST", "GPU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "quiet_edit",
+        "title": "Top 10 Ways to Make Your PC Quieter Edit #shorts",
+        "art_word": "QUIET",
+        "hook": ("TOP 10 PC QUIET TIPS", "SILENT PC, SAME SPEED"),
+        "outro": ("IS YOUR PC LOUD?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 ways to make your PC quieter.\n\n"
+            "1. Set an FPS limit — it can stop GPU coil whine\n"
+            "2. Use an airflow case — less restriction, less noise\n"
+            "3. Use a big quiet cooler — big fans spin slower\n"
+            "4. Set fans by temperature — use a fan control app\n"
+            "5. Make a quiet fan curve — lower fan speed at idle\n"
+            "6. Undervolt the GPU — less power, less noise\n"
+            "7. Use good case feet — less desk rumble\n"
+            "8. Use soft fan mounts — less vibration noise\n"
+            "9. Use an SSD, no hard drive — an SSD is silent\n"
+            "10. Move the PC off the floor — less dust and less noise\n\n"
+            "Quiet fans need good airflow first.\n"
+            "#shorts #pc #gaming #pctips #quietpc #pcbuild #edit #phonk"
+        ),
+        "tags": ["quiet PC", "PC noise", "fan curve", "PC tips", "PC cooling", "gaming PC",
+                 "undervolt", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "PC OFF THE FLOOR", "LESS DUST AND LESS NOISE", "AIR", "#fb923c"),
+            ("#9", "NO HARD DRIVE", "AN SSD IS SILENT", "SSD", "#fb923c"),
+            ("#8", "SOFT FAN MOUNTS", "LESS VIBRATION NOISE", "AIR", "#facc15"),
+            ("#7", "GOOD CASE FEET", "LESS DESK RUMBLE", "CASE", "#facc15"),
+            ("#6", "UNDERVOLT THE GPU", "LESS POWER, LESS NOISE", "GPU", "#a3e635"),
+            ("#5", "QUIET FAN CURVE", "LOWER SPEED AT IDLE", "AIR", "#4ade80"),
+            ("#4", "FAN CONTROL APP", "SET FANS BY TEMPERATURE", "APP", "#2dd4bf"),
+            ("#3", "BIG QUIET COOLER", "BIG FANS SPIN SLOWER", "COOL", "#22d3ee"),
+            ("#2", "AIRFLOW CASE", "LESS RESTRICTION, LESS NOISE", "CASE", "#38bdf8"),
+            ("#1", "SET AN FPS LIMIT", "CAN STOP GPU COIL WHINE", "GPU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "win11_settings_edit",
+        "title": "Top 10 Windows 11 Speed Settings Edit | Faster PC #shorts",
+        "art_word": "WIN",
+        "hook": ("TOP 10 WINDOWS 11 SETTINGS", "MAKE YOUR PC FASTER"),
+        "outro": ("WHICH SETTING WILL YOU CHANGE?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 Windows 11 settings that help PC speed.\n\n"
+            "1. Update your graphics driver — new fixes and speed\n"
+            "2. Turn on Game Mode — fewer background tasks\n"
+            "3. Set the high power mode — full CPU performance\n"
+            "4. Turn off notifications — no popups in games\n"
+            "5. Limit Delivery Optimization — stop extra uploads\n"
+            "6. Clean startup apps — faster boot\n"
+            "7. Pause OneDrive sync while you game\n"
+            "8. Turn off animations — snappy Windows\n"
+            "9. Turn off transparency — less GPU load on the desktop\n"
+            "10. Turn on Storage Sense — keep space free\n\n"
+            "Simple Windows tips from Master_YT.\n"
+            "#shorts #pc #windows11 #pctips #fasterpc #gaming #edit #phonk"
+        ),
+        "tags": ["Windows 11", "Windows tips", "faster PC", "PC tips", "PC speed", "gaming PC",
+                 "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "STORAGE SENSE", "KEEP SPACE FREE", "WIN", "#fb923c"),
+            ("#9", "OFF TRANSPARENCY", "LESS GPU LOAD ON DESKTOP", "WIN", "#fb923c"),
+            ("#8", "OFF ANIMATIONS", "SNAPPY WINDOWS", "WIN", "#facc15"),
+            ("#7", "PAUSE ONEDRIVE", "NO SYNC WHILE YOU GAME", "WIN", "#facc15"),
+            ("#6", "CLEAN STARTUP APPS", "FASTER BOOT", "WIN", "#a3e635"),
+            ("#5", "DELIVERY OPTIMIZATION", "STOP EXTRA UPLOADS", "WIN", "#4ade80"),
+            ("#4", "OFF NOTIFICATIONS", "NO POPUPS IN GAMES", "WIN", "#2dd4bf"),
+            ("#3", "HIGH POWER MODE", "FULL CPU PERFORMANCE", "WIN", "#22d3ee"),
+            ("#2", "GAME MODE ON", "FEWER BACKGROUND TASKS", "WIN", "#38bdf8"),
+            ("#1", "GPU DRIVER UPDATE", "NEW FIXES AND SPEED", "GPU", "#818cf8"),
+        ],
+    },
+    {
+        "id": "laptop_edit",
+        "title": "Top 10 Gaming Laptop Tips Edit | More FPS #shorts",
+        "art_word": "LAP",
+        "hook": ("TOP 10 GAMING LAPTOP TIPS", "MORE FPS WHILE PLUGGED IN"),
+        "outro": ("WHAT LAPTOP DO YOU GAME ON?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 tips for more FPS on a gaming laptop.\n\n"
+            "1. Use 1080p or 1440p, not 4K — the laptop screen is small\n"
+            "2. Check for dual channel RAM — it is a big laptop FPS boost\n"
+            "3. Set an FPS limit — less heat and steady frames\n"
+            "4. Use performance mode — full fan and power limit\n"
+            "5. Plug in the power — battery mode cuts FPS\n"
+            "6. Update the GPU driver — laptop drivers matter\n"
+            "7. Turn off the keyboard light — saves power and heat\n"
+            "8. Lower game settings — easier for the small cooler\n"
+            "9. Clean the vents — dust blocks airflow\n"
+            "10. Raise the back edge — more air for the fans\n\n"
+            "Simple laptop tips from Master_YT.\n"
+            "#shorts #pc #gaminglaptop #laptop #pctips #fps #edit #phonk"
+        ),
+        "tags": ["gaming laptop", "laptop tips", "more FPS", "PC tips", "FPS", "gaming PC",
+                 "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "RAISE THE BACK", "MORE AIR FOR THE FANS", "LAP", "#fb923c"),
+            ("#9", "CLEAN THE VENTS", "DUST BLOCKS AIRFLOW", "LAP", "#fb923c"),
+            ("#8", "LOWER GAME SETTINGS", "EASIER FOR SMALL COOLING", "FPS", "#facc15"),
+            ("#7", "OFF KEYBOARD LIGHT", "SAVES POWER AND HEAT", "LAP", "#facc15"),
+            ("#6", "UPDATE GPU DRIVER", "LAPTOP DRIVERS MATTER", "GPU", "#a3e635"),
+            ("#5", "PLUG IN POWER", "BATTERY MODE CUTS FPS", "PWR", "#4ade80"),
+            ("#4", "PERFORMANCE MODE", "FULL FAN AND POWER LIMIT", "PWR", "#2dd4bf"),
+            ("#3", "FPS LIMIT ON", "LESS HEAT, STEADY FRAMES", "FPS", "#22d3ee"),
+            ("#2", "DUAL CHANNEL RAM", "BIG FPS BOOST ON LAPTOPS", "RAM", "#38bdf8"),
+            ("#1", "1080P OR 1440P", "NOT 4K ON A SMALL SCREEN", "LAP", "#818cf8"),
+        ],
+    },
+    {
+        "id": "pc_terms_edit",
+        "title": "Top 10 PC Terms Every Gamer Should Know Edit #shorts",
+        "art_word": "TERM",
+        "hook": ("TOP 10 PC TERMS", "KNOW YOUR PARTS"),
+        "outro": ("WHICH TERM CONFUSED YOU?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 PC terms every gamer should know.\n\n"
+            "1. FPS — frames per second\n"
+            "2. Frame time — the time to make one frame\n"
+            "3. NVMe SSD — fast M.2 storage\n"
+            "4. DLSS or FSR — upscaling for more FPS\n"
+            "5. XMP or EXPO — the full RAM speed setting in BIOS\n"
+            "6. Overclock — run a part faster than stock\n"
+            "7. Bottleneck — one part limits the whole PC\n"
+            "8. Hz — monitor refreshes per second\n"
+            "9. VRAM — memory on the graphics card\n"
+            "10. PSU — power supply unit\n\n"
+            "Simple PC words from Master_YT.\n"
+            "#shorts #pc #pctips #pcparts #gaming #pcbuild #edit #phonk"
+        ),
+        "tags": ["PC terms", "PC basics", "PC tips", "PC parts", "FPS", "VRAM", "PSU",
+                 "PC build", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "PSU", "POWER SUPPLY UNIT", "PSU", "#fb923c"),
+            ("#9", "VRAM", "MEMORY ON THE GRAPHICS CARD", "GPU", "#fb923c"),
+            ("#8", "HZ", "MONITOR REFRESHES PER SECOND", "MON", "#facc15"),
+            ("#7", "BOTTLENECK", "ONE PART LIMITS THE WHOLE PC", "PC", "#facc15"),
+            ("#6", "OVERCLOCK", "RUN A PART FASTER THAN STOCK", "PC", "#a3e635"),
+            ("#5", "XMP OR EXPO", "FULL RAM SPEED SETTING", "RAM", "#4ade80"),
+            ("#4", "DLSS OR FSR", "UPSCALING FOR MORE FPS", "GPU", "#2dd4bf"),
+            ("#3", "NVME SSD", "FAST M.2 STORAGE", "SSD", "#22d3ee"),
+            ("#2", "FRAME TIME", "TIME TO MAKE ONE FRAME", "FPS", "#38bdf8"),
+            ("#1", "FPS", "FRAMES PER SECOND", "FPS", "#818cf8"),
+        ],
+    },
+    {
+        "id": "cheap_upgrade_edit",
+        "title": "Top 10 Cheap PC Upgrades Edit | Under $50 #shorts",
+        "art_word": "DEAL",
+        "hook": ("TOP 10 CHEAP PC UPGRADES", "UNDER $50 EACH"),
+        "outro": ("WHICH UPGRADE IS WORTH IT?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 cheap PC upgrades under $50 each.\n\n"
+            "1. 16GB RAM kit — most games need it\n"
+            "2. Second RAM stick — dual channel FPS boost\n"
+            "3. Used GPU deal — big FPS for little money\n"
+            "4. USB WiFi adapter — stable online play\n"
+            "5. USB hub — more ports\n"
+            "6. Cable ties — clean airflow\n"
+            "7. Mouse pad — smoother aim\n"
+            "8. Case fans — better airflow\n"
+            "9. SATA SSD — fast boot for old PCs\n"
+            "10. Thermal paste — cheap cooling reset\n\n"
+            "Prices change; check local deals before you buy.\n"
+            "#shorts #pc #budgetpc #pcupgrade #pctips #pcparts #edit #phonk"
+        ),
+        "tags": ["cheap PC upgrade", "budget PC", "PC upgrade", "PC tips", "PC parts", "RAM",
+                 "SSD", "case fans", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "THERMAL PASTE", "CHEAP COOLING RESET", "PASTE", "#fb923c"),
+            ("#9", "SATA SSD", "FAST BOOT FOR OLD PCS", "SSD", "#fb923c"),
+            ("#8", "CASE FANS", "BETTER AIRFLOW", "FAN", "#facc15"),
+            ("#7", "MOUSE PAD", "SMOOTHER AIM", "MOUSE", "#facc15"),
+            ("#6", "CABLE TIES", "CLEAN AIRFLOW", "CASE", "#a3e635"),
+            ("#5", "USB HUB", "MORE PORTS", "USB", "#4ade80"),
+            ("#4", "WIFI ADAPTER", "STABLE ONLINE PLAY", "WIFI", "#2dd4bf"),
+            ("#3", "USED GPU DEAL", "BIG FPS FOR LITTLE MONEY", "GPU", "#22d3ee"),
+            ("#2", "SECOND RAM STICK", "DUAL CHANNEL FPS BOOST", "RAM", "#38bdf8"),
+            ("#1", "16GB RAM KIT", "MOST GAMES NEED IT", "RAM", "#818cf8"),
+        ],
+    },
+    {
+        "id": "first_boot_edit",
+        "title": "Top 10 New PC Setup Tips Edit | First Boot #shorts",
+        "art_word": "BOOT",
+        "hook": ("TOP 10 NEW PC SETUP TIPS", "FIRST BOOT CHECKLIST"),
+        "outro": ("WHAT DID YOU FORGET?", "FOLLOW FOR MORE PC EDITS"),
+        "description": (
+            "Fast PC edit with loud Phonk beat: 10 things to do after you build a new PC.\n\n"
+            "1. Install the GPU driver — before you game\n"
+            "2. Check the resolution — match your monitor\n"
+            "3. Install the monitor driver — full features\n"
+            "4. Test all ports — USB, HDMI and audio\n"
+            "5. Set a fan curve — cool and quiet\n"
+            "6. Clean startup apps — faster boot\n"
+            "7. Enable XMP or EXPO — full RAM speed\n"
+            "8. Check temps — idle and in games\n"
+            "9. Set the screen Hz — do not stay at 60Hz\n"
+            "10. Install updates — Windows and drivers\n\n"
+            "Simple first boot tips from Master_YT.\n"
+            "#shorts #pc #pcbuild #newpc #pctips #firstboot #edit #phonk"
+        ),
+        "tags": ["new PC", "first boot", "PC setup", "PC build", "PC tips", "GPU driver",
+                 "XMP", "EXPO", "PC edit", "phonk edit", "shorts"],
+        "parts": [
+            ("#10", "INSTALL UPDATES", "WINDOWS AND DRIVERS", "WIN", "#fb923c"),
+            ("#9", "SET SCREEN HZ", "DO NOT STAY AT 60HZ", "MON", "#fb923c"),
+            ("#8", "CHECK TEMPS", "IDLE AND IN GAMES", "TEMP", "#facc15"),
+            ("#7", "XMP OR EXPO", "FULL RAM SPEED", "RAM", "#facc15"),
+            ("#6", "CLEAN STARTUP APPS", "FASTER BOOT", "WIN", "#a3e635"),
+            ("#5", "SET FAN CURVE", "COOL AND QUIET", "AIR", "#4ade80"),
+            ("#4", "TEST ALL PORTS", "USB, HDMI AND AUDIO", "PC", "#2dd4bf"),
+            ("#3", "MONITOR DRIVER", "FULL MONITOR FEATURES", "MON", "#22d3ee"),
+            ("#2", "CHECK RESOLUTION", "MATCH YOUR MONITOR", "MON", "#38bdf8"),
+            ("#1", "INSTALL GPU DRIVER", "BEFORE YOU GAME", "GPU", "#818cf8"),
+        ],
+    },
 ]
 
 # One different original Phonk beat for each edit: (BPM, bass root MIDI note, pattern seed).
@@ -712,6 +1036,15 @@ PHONK_TRACKS = {
     "monitor_edit": (134.0, 37, 16),
     "budget_edit": (127.0, 21, 17),
     "airflow_edit": (141.0, 38, 18),
+    "bottleneck_edit": (133.0, 39, 19),
+    "free_upgrade_edit": (143.0, 40, 20),
+    "myths_edit": (126.0, 20, 21),
+    "quiet_edit": (131.0, 30, 22),
+    "win11_settings_edit": (148.0, 33, 23),
+    "laptop_edit": (123.0, 28, 24),
+    "pc_terms_edit": (137.0, 26, 25),
+    "cheap_upgrade_edit": (145.0, 42, 26),
+    "first_boot_edit": (130.0, 24, 27),
 }
 
 
@@ -987,8 +1320,9 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     slides: list[tuple[str, Path]] = []
     hook_rank, hook_sub = edit["hook"]
     slides.append((_card_html("10", edit["art_word"], "#22d3ee", hook_sub), work / "bg-00-hook.png"))
+    podium = {"#1": "#facc15", "#2": "#cbd5e1", "#3": "#d97706"}
     for i, (rank, _cap, _cap2, word, accent) in enumerate(edit["parts"], start=1):
-        slides.append((_card_html(rank, word, accent), work / f"bg-{i:02d}.png"))
+        slides.append((_card_html(rank, word, podium.get(rank, accent)), work / f"bg-{i:02d}.png"))
     outro_rank, outro_sub = edit["outro"]
     slides.append((_card_html("PC", edit["art_word"], "#4ade80", outro_sub), work / "bg-99-outro.png"))
     render_slides(slides)
@@ -1301,7 +1635,12 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
         if qday == day:
             in_use.add(qt)
     made = 0
-    start = int(rec.get("count") or 0) % len(EDITS)
+    # Change the edit set each day: the start point follows the date, so all
+    # topics get used and each day looks different.
+    try:
+        start = (datetime.now(timezone.utc).date().toordinal() * max(1, int(limit))) % len(EDITS)
+    except (TypeError, ValueError):
+        start = 0
     order = EDITS[start:] + EDITS[:start]
     for edit in order:
         if made >= remaining:

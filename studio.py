@@ -400,6 +400,17 @@ def style_for(cfg, style_name=None):
                 "story_builder", "music_volume", "music_twist_volume"):
         if key in custom:
             style[key] = custom[key]
+    if name == "roblox_in_this_town":
+        # "In this town" is always Roblox: blocky Roblox avatars in a Roblox
+        # town, never real humans or live-action footage.
+        style["motion_art"] = "roblox"
+        low = " ".join(str(style.get(k) or "") for k in ("image_prefix", "image_style", "no_roblox")).lower()
+        if ("no roblox" in low or "photorealistic" in low or "real human" in low
+                or "live-action" in low):
+            patch = studio_content.STYLE_PATCH.get("roblox_in_this_town") or {}
+            for key in ("image_prefix", "image_style", "scene_suffix", "no_roblox"):
+                if key in patch:
+                    style[key] = patch[key]
     return style
 
 
