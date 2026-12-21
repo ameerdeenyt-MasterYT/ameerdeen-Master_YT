@@ -592,6 +592,44 @@ def remove_from_queue(path):
             pass
 
 
+def title_key(text):
+    """Normalize a video title for duplicate checks."""
+    return " ".join(str(text or "").lower().split())
+
+
+def channel_title_keys(token):
+    """Return normalized titles of every video already on the channel
+    (public, private and scheduled), read from the uploads playlist."""
+    keys = set()
+    try:
+        data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
+        items = data.get("items") or []
+        if not items:
+            log("Duplicate check: channel uploads playlist not found; using local state only.")
+            return keys
+        uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        page_token = ""
+        pages = 0
+        while True:
+            params = {"part": "snippet", "playlistId": uploads, "maxResults": 50}
+            if page_token:
+                params["pageToken"] = page_token
+            page = api_get(token, "playlistItems", params)
+            for item in page.get("items") or []:
+                snippet = item.get("snippet") or {}
+                k = title_key(snippet.get("title"))
+                if k:
+                    keys.add(k)
+            page_token = page.get("nextPageToken") or ""
+            pages += 1
+            if not page_token or pages >= 60:
+                break
+        log(f"Duplicate check: {len(keys)} existing title(s) on the channel.")
+    except Exception as e:
+        log(f"Duplicate check could not read channel titles: {e}")
+    return keys
+
+
 def _next_free_slot(cfg, taken, after):
     """First slot at or after `after` that is not in `taken`.
     Prefer daytime and evening hours (11:00-23:00 local) for better views."""
@@ -637,16 +675,20 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         pc_first = 0 if style.startswith("pc_") else 1
         return (pc_first, pm[1].get("slot") or "9999", pm[0].name)
     items.sort(key=queue_rank)
-    # Never upload the same title twice, even if an old run was cancelled
-    # before it could save its used-topic state.
-    def title_key(text):
-        return " ".join(str(text or "").lower().split())
-    seen_titles = {title_key(v.get("title")) for v in state["scheduled"].values()}
+    # Never upload the same title twice: check the saved state and every title
+    # already on the channel (public, private and scheduled). This also catches
+    # repeats after a cancelled run lost its local state.
+    token = None
+    remote_titles = set()
+    if not dry_run:
+        token = access_token()
+        remote_titles = channel_title_keys(token)
+    seen_titles = {title_key(v.get("title")) for v in state["scheduled"].values()} | remote_titles
     unique_items = []
     for path, meta in items:
         k = title_key(meta["snippet"]["title"])
         if k and k in seen_titles:
-            log(f"Skipping duplicate upload {path.name}: same title is already scheduled.")
+            log(f"Skipping duplicate upload {path.name}: same title is already scheduled or on the channel.")
             remove_from_queue(path)
             continue
         seen_titles.add(k)
@@ -680,7 +722,6 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
                   f"    publish: {slot.isoformat(timespec='seconds')} ({slot.tzname()})")
         return
 
-    token = None
     for path, slot, meta in plans:
         if token is None:
             token = access_token()
