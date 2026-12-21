@@ -78,3 +78,35 @@ YouTube upload limit reached. New video stays in queue/.
 [rig_notes 2026-12-21T18:49:19+00:00] Making Rig Notes video: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts
 [rig_notes 2026-12-21T18:49:19+00:00] Rendering ranking card: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts (10 rows)
 [rig_notes 2026-12-21T18:49:44+00:00] Rendered 90/390 frames for amd_1440p.
+PC cards: making 26 Rig Notes card(s) with one shared Chrome.
+[2026-12-21T18:53:17+00:00] PC cards: making 26 Rig Notes card(s) with one shared Chrome.
+[rig_notes 2026-12-21T18:53:18+00:00] Making Rig Notes video: AMD GPU Ranking: Best 1080p + 1440p Gaming Cards #shorts
+[rig_notes 2026-12-21T18:53:18+00:00] Rendering ranking card: AMD GPU Ranking: Best 1080p + 1440p Gaming Cards #shorts (10 rows)
+[2026-12-21T18:53:18+00:00] Shared Chrome: started headless Chrome (1 open) for all PC videos in this run.
+[rig_notes 2026-12-21T18:53:48+00:00] Rendered 90/390 frames for amd_avg1080_1440.
+[rig_notes 2026-12-21T18:54:24+00:00] Rendered 180/390 frames for amd_avg1080_1440.
+[rig_notes 2026-12-21T18:54:56+00:00] Rendered 270/390 frames for amd_avg1080_1440.
+[rig_notes 2026-12-21T18:55:18+00:00] Rendered 360/390 frames for amd_avg1080_1440.
+[rig_notes 2026-12-21T18:55:31+00:00] Done: AMD GPU Ranking: Best 1080p + 1440p Gaming Cards #shorts • 13.0s • 3.1 MB • 133.6s build • pc_rig-amd_avg1080_1440-20261221-185531-678750.mp4
+  2026-12-21T11:47:00-08:00  pc_rig-amd_avg1080_1440-20261221-185531-678750.mp4
+[rig_notes 2026-12-21T18:55:31+00:00] Making Rig Notes video: 10 Best AMD GPUs for 1440p Gaming (2026 List) #shorts
+[rig_notes 2026-12-21T18:55:31+00:00] Rendering ranking card: 10 Best AMD GPUs for 1440p Gaming (2026 List) #shorts (10 rows)
+[2026-12-21T18:55:31+00:00] Shared Chrome: reusing the same headless Chrome; no new Chrome window.
+[rig_notes 2026-12-21T18:56:01+00:00] Rendered 90/390 frames for amd_1440p.
+[rig_notes 2026-12-21T18:56:37+00:00] Rendered 180/390 frames for amd_1440p.
+[rig_notes 2026-12-21T18:57:09+00:00] Rendered 270/390 frames for amd_1440p.
+[rig_notes 2026-12-21T18:57:30+00:00] Rendered 360/390 frames for amd_1440p.
+[rig_notes 2026-12-21T18:57:43+00:00] Done: 10 Best AMD GPUs for 1440p Gaming (2026 List) #shorts • 13.0s • 3.2 MB • 132.0s build • pc_rig-amd_1440p-20261221-185743-760484.mp4
+  2026-12-21T12:52:00-08:00  pc_rig-amd_1440p-20261221-185743-760484.mp4
+[rig_notes 2026-12-21T18:57:43+00:00] Making Rig Notes video: Best 1440p + 4K NVIDIA Gaming GPUs 2026 | Ranked #shorts
+[rig_notes 2026-12-21T18:57:43+00:00] Rendering ranking card: Best 1440p + 4K NVIDIA Gaming GPUs 2026 | Ranked #shorts (10 rows)
+[rig_notes 2026-12-21T18:58:13+00:00] Rendered 90/390 frames for nvidia_avg1440_4k.
+[rig_notes 2026-12-21T18:58:50+00:00] Rendered 180/390 frames for nvidia_avg1440_4k.
+[rig_notes 2026-12-21T18:59:22+00:00] Rendered 270/390 frames for nvidia_avg1440_4k.
+[rig_notes 2026-12-21T18:59:43+00:00] Rendered 360/390 frames for nvidia_avg1440_4k.
+[rig_notes 2026-12-21T18:59:56+00:00] Done: Best 1440p + 4K NVIDIA Gaming GPUs 2026 | Ranked #shorts • 13.0s • 3.2 MB • 132.7s build • pc_rig-nvidia_avg1440_4k-20261221-185956-543983.mp4
+  2026-12-21T13:19:00-08:00  pc_rig-nvidia_avg1440_4k-20261221-185956-543983.mp4
+[rig_notes 2026-12-21T18:59:56+00:00] Making Rig Notes video: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts
+[rig_notes 2026-12-21T18:59:56+00:00] Rendering ranking card: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts (10 rows)
+[rig_notes 2026-12-21T19:00:26+00:00] Rendered 90/390 frames for amd_1440p.
+[rig_notes 2026-12-21T19:01:02+00:00] Rendered 180/390 frames for amd_1440p.
