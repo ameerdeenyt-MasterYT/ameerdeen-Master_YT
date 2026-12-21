@@ -2719,6 +2719,24 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             "Single scene, cinematic lighting, high detail, no text, no captions, no watermark."
             if human else "Single scene, raw Roblox gameplay screenshot, bright flat game lighting, crisp graphics, no text, no captions, no watermark."
         ))
+        if style_name == "roblox_in_this_town":
+            # "In this town" is always Roblox: blocky Roblox avatars in a Roblox
+            # town, never real humans or live-action footage.
+            human = False
+            low_style = (img_prefix + " " + img_style + " " + no_roblox).lower()
+            if (not img_style or "photorealistic" in low_style or "live-action" in low_style
+                    or "real human" in low_style or "no roblox" in low_style):
+                img_prefix = ("Vertical 9:16 Roblox Studio cinematic story scene, "
+                              "classic blocky Roblox avatars with classic yellow heads")
+                img_style = ("Roblox Studio night-time mystery story look, classic blocky Roblox avatars "
+                             "with classic yellow heads, dark foggy town street at night, warm glowing "
+                             "street lamps, moody blue moonlight, old brick houses and dark trees, "
+                             "cinematic spooky lighting, high detail, not bright daytime, "
+                             "not realistic humans, not a movie poster")
+                no_roblox = ("Raw Roblox Studio cinematic night story style, classic blocky Roblox avatars, "
+                             "dark night town, not bright daylight.")
+                scene_suffix = ("Single scene, Roblox Studio cinematic night lighting, moody fog, "
+                                "classic blocky Roblox avatars, high detail, no text, no captions, no watermark.")
         images = []
         if images_dir:
             folder = Path(images_dir)
