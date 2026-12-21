@@ -1,18 +1,3 @@
 {
-  "days": {
-    "2026-12-21": {
-      "count": 9,
-      "titles": [
-        "Best GPUs for Gaming 2026 | 1080p FPS #shorts",
-        "Top 10 GPUs by 1440p FPS | Gaming 2026 #shorts",
-        "4K GPU Ranking: Best Gaming GPUs 2026 #shorts",
-        "Best NVIDIA GPUs 2026 | 1080p FPS Ranked #shorts",
-        "Top 10 NVIDIA GPUs by 1440p FPS | 2026 #shorts",
-        "NVIDIA GPU Ranking: Best 4K Gaming Cards #shorts",
-        "Best AMD GPUs 2026 | 1080p FPS Ranked #shorts",
-        "Top 10 AMD GPUs by 1440p FPS | 2026 #shorts",
-        "AMD GPU Ranking: Best 4K Gaming Cards #shorts"
-      ]
-    }
-  }
+  "days": {}
 }

@@ -224,6 +224,11 @@ def _cards() -> list[dict]:
                 "nvidia": "BEST NVIDIA GPUs",
                 "amd": "BEST AMD GPUs",
             }[scope]
+            lines = {
+                "all": ("BEST GPUs", "FOR GAMING"),
+                "nvidia": ("BEST NVIDIA", "GPUs FOR GAMING"),
+                "amd": ("BEST AMD", "GPUs FOR GAMING"),
+            }[scope]
             prefix = "gpu" if scope == "all" else scope
             cards.append({
                 "id": f"{prefix}_{res}",
@@ -231,7 +236,9 @@ def _cards() -> list[dict]:
                 "scope": scope,
                 "resolution": res,
                 "headline": headline,
-                "subtitle": f"{res} average FPS",
+                "line1": lines[0],
+                "line2": lines[1],
+                "subtitle": f"Ranked by {res} avg FPS",
                 "source": SOURCE_LINE,
                 "prompt": "Which one are you running?",
                 "button": f"FOLLOW {CHANNEL_HANDLE}",
@@ -253,6 +260,8 @@ def card_for_video(card: dict, day_ord: int, idx: int) -> dict:
         "id": card["id"],
         "title": titled,
         "headline": card["headline"],
+        "line1": card["line1"],
+        "line2": card["line2"],
         "subtitle": card["subtitle"],
         "source": card["source"],
         "prompt": card["prompt"],
@@ -308,6 +317,8 @@ def _html_escape_json(obj: dict) -> str:
 def _page_html(video: dict, meta: dict) -> str:
     data = {
         "headline": video["headline"],
+        "line1": video["line1"],
+        "line2": video["line2"],
         "subtitle": video["subtitle"],
         "source": video["source"],
         "prompt": video["prompt"],
@@ -345,6 +356,19 @@ const METAL=[
  {border:'#e08a4a', hi:'#ffc79a', bg1:'#27180c', bg2:'#422610', glow:'rgba(224,138,74,0.30)'}
 ];
 function brandColor(b){ b=(b||'').toLowerCase(); if(b.indexOf('nvidia')>=0) return '#7ed957'; if(b.indexOf('amd')>=0) return '#ff5c5c'; if(b.indexOf('intel')>=0) return '#5aa2ff'; return C.theme.accent; }
+const RANK_TILE=[
+ {a:'#ffe066', b:'#f5b400', txt:'#1a1200'},
+ {a:'#f1f5f9', b:'#cbd5e1', txt:'#0f172a'},
+ {a:'#fdba74', b:'#ea8a3c', txt:'#211205'}
+];
+const ROW_COLORS=['#ef4444','#fb7185','#ec4899','#3b82f6','#6366f1','#8b5cf6','#a855f7'];
+function slantText(text, x, y, px, color, maxW){
+  ctx.save(); let s=px; ctx.font=fnt(s,900);
+  while(ctx.measureText(text).width*0.90>maxW && s>18){ s-=1; ctx.font=fnt(s,900); }
+  ctx.translate(x,y); ctx.transform(1,0,-0.16,1,0,0); ctx.scale(0.92,1);
+  ctx.fillStyle=color; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillText(text,0,0); ctx.restore();
+}
 
 function drawBackground(t){
   const g=ctx.createLinearGradient(0,0,W,H);
@@ -359,95 +383,125 @@ function drawBackground(t){
 
 function drawHeader(){
   ctx.save(); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.fillStyle=hexA(C.theme.accent,0.95); ctx.font=fnt(24,800);
-  ctx.fillText('RIG NOTES  \u2022  GPU BENCHMARK RANKING', 56, 78);
-  const hs=fit(C.headline, 960, 88, 900);
-  const hg=ctx.createLinearGradient(0, 104, 0, 190);
-  hg.addColorStop(0,'#ffffff'); hg.addColorStop(1,'#c7d2fe');
-  ctx.fillStyle=hg; ctx.font=fnt(hs,900); ctx.fillText(C.headline, 56, 180);
-  ctx.fillStyle='#a9b6e6'; ctx.font=fnt(38,700); ctx.fillText(C.subtitle, 56, 240);
-  const ug=ctx.createLinearGradient(56,0,276,0); ug.addColorStop(0,C.theme.accent); ug.addColorStop(1,hexA(C.theme.accent,0));
-  ctx.fillStyle=ug; rr(56, 264, 220, 5, 2.5); ctx.fill();
+  ctx.fillStyle=hexA(C.theme.accent,0.95); ctx.font=fnt(23,800);
+  ctx.fillText('RIG NOTES  \u2022  GPU BENCHMARK RANKING', 56, 76);
+  slantText(C.line1, 56, 160, 86, '#ffffff', 966);
+  slantText(C.line2, 56, 244, 86, C.theme.accent, 966);
+  ctx.fillStyle=C.theme.accent2; ctx.beginPath(); ctx.arc(66, 280, 6, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle='#c7d2e8'; ctx.font=fnt(26,800);
+  ctx.fillText(String(C.subtitle).toUpperCase(), 84, 290);
   ctx.restore();
 }
 
-function drawBadge(text, leftX, topY, t, phase){
+function drawBadge(text, leftX, topY, t, phase, h, fs){
   const col=brandColor(text);
+  const bh=h||42, ff=fs||23;
   const pulse=0.5+0.5*Math.sin(2*Math.PI*0.5*t + phase);
-  ctx.save(); ctx.font=fnt(25,900); ctx.textAlign='left'; ctx.textBaseline='middle';
-  const tw=ctx.measureText(text).width; const w=tw+40, h=46, r=12;
+  ctx.save(); ctx.font=fnt(ff,900); ctx.textAlign='left'; ctx.textBaseline='middle';
+  const tw=ctx.measureText(text).width; const w=tw+32, r=Math.round(bh*0.28);
   ctx.shadowColor=hexA(col,0.75); ctx.shadowBlur=7+12*pulse;
-  rr(leftX, topY, w, h, r);
-  const bg=ctx.createLinearGradient(leftX, topY, leftX+w, topY+h);
+  rr(leftX, topY, w, bh, r);
+  const bg=ctx.createLinearGradient(leftX, topY, leftX+w, topY+bh);
   bg.addColorStop(0, hexA(col, 0.17+0.07*pulse)); bg.addColorStop(1, hexA(col, 0.07+0.04*pulse));
   ctx.fillStyle=bg; ctx.fill();
   ctx.shadowBlur=0;
-  rr(leftX, topY, w, h, r); ctx.lineWidth=2; ctx.strokeStyle=hexA(col, 0.62+0.30*pulse); ctx.stroke();
-  ctx.fillStyle=col; ctx.fillText(text, leftX+20, topY+h/2+1);
+  rr(leftX, topY, w, bh, r); ctx.lineWidth=2; ctx.strokeStyle=hexA(col, 0.62+0.30*pulse); ctx.stroke();
+  ctx.fillStyle=col; ctx.fillText(text, leftX+16, topY+bh/2+1);
   ctx.restore();
   return w;
 }
 
-function drawPodiumCard(row, x, y, w, h, metal, t, u){
+function drawPodiumCard(row, pos, x, y, w, h, metal, t, u){
   const eu=ease(u); if(eu<=0) return;
+  const m=RANK_TILE[pos]||RANK_TILE[2];
   ctx.save(); ctx.globalAlpha=eu; ctx.translate(0,(1-eu)*26);
-  ctx.save(); ctx.shadowColor=metal.glow; ctx.shadowBlur=42;
-  rr(x,y,w,h,30);
-  const bg=ctx.createLinearGradient(0,y,0,y+h); bg.addColorStop(0,metal.bg1); bg.addColorStop(1,metal.bg2);
+  ctx.save(); ctx.shadowColor=metal.glow; ctx.shadowBlur=40;
+  rr(x,y,w,h,26);
+  const bg=ctx.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,metal.bg1); bg.addColorStop(1,metal.bg2);
   ctx.fillStyle=bg; ctx.fill(); ctx.restore();
-  ctx.save(); rr(x,y,w,h,30); ctx.clip();
-  const sh=ctx.createLinearGradient(0,y,0,y+160); sh.addColorStop(0,'rgba(255,255,255,0.11)'); sh.addColorStop(1,'rgba(255,255,255,0)');
-  ctx.fillStyle=sh; ctx.fillRect(x,y,w,180); ctx.restore();
-  rr(x+1.5,y+1.5,w-3,h-3,29); ctx.lineWidth=3; ctx.strokeStyle=metal.border; ctx.stroke();
-  // Rank number (top-left)
+  ctx.save(); rr(x,y,w,h,26); ctx.clip();
+  const sh=ctx.createLinearGradient(0,y,0,y+90); sh.addColorStop(0,'rgba(255,255,255,0.12)'); sh.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sh; ctx.fillRect(x,y,w,100); ctx.restore();
+  rr(x+1.5,y+1.5,w-3,h-3,25); ctx.lineWidth=3; ctx.strokeStyle=metal.border; ctx.stroke();
+  // Rank tile (left)
+  const ts=104, tx=x+22, ty=y+(h-ts)/2;
+  rr(tx,ty,ts,ts,20);
+  const tg=ctx.createLinearGradient(tx,ty,tx+ts,ty+ts); tg.addColorStop(0,m.a); tg.addColorStop(1,m.b);
+  ctx.save(); ctx.shadowColor=hexA(m.b,0.5); ctx.shadowBlur=14; ctx.fillStyle=tg; ctx.fill(); ctx.restore();
+  rr(tx+2,ty+2,ts-4,ts-4,18); ctx.lineWidth=2; ctx.strokeStyle='rgba(255,255,255,0.35)'; ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font=fnt(fit(row.rank, ts-18, 46, 900),900); ctx.fillStyle=m.txt;
+  ctx.fillText(row.rank, tx+ts/2, ty+ts/2+2);
+  // Brand chip, GPU name, small data line
+  const bx=tx+ts+20;
+  const pw=214, ph=60, px=x+w-22-pw, py=y+30;
+  const maxName=w-(bx-x)-pw-58;
+  drawBadge(row.brand, bx, y+26, t, row.pos*0.9, 36, 20);
   ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.font=fnt(fit(row.rank, 124, 46, 900),900); ctx.fillStyle=metal.hi; ctx.fillText(row.rank, x+24, y+68);
-  // FPS number (top-right)
-  ctx.textAlign='right';
-  ctx.font=fnt(fit(row.fps, w-160, 58, 900),900); ctx.fillStyle='#ffffff'; ctx.fillText(row.fps, x+w-22, y+74);
-  ctx.font=fnt(21,700); ctx.fillStyle='rgba(255,255,255,0.58)'; ctx.fillText('FPS', x+w-22, y+104);
-  // GPU name on the first line
-  ctx.textAlign='left';
-  const ns=fit(row.name, w-44, 34, 900);
-  ctx.font=fnt(ns,900); ctx.fillStyle='#ffffff'; ctx.fillText(row.name, x+24, y+h-116);
-  // Brand badge on the second line
-  drawBadge(row.brand, x+24, y+h-88, t, row.pos*0.9);
+  ctx.font=fnt(fit(row.name, maxName, 46, 900),900); ctx.fillStyle='#ffffff';
+  ctx.fillText(row.name, bx, y+h-50);
+  ctx.font=fnt(20,700); ctx.fillStyle='rgba(255,255,255,0.56)';
+  ctx.fillText(row.rank.charAt(0)==='T' ? 'Tied rank \u00b7 within ~3 FPS' : 'Average FPS \u00b7 Ultra, native raster', bx, y+h-20);
+  // FPS pill (right)
+  rr(px,py,pw,ph,16);
+  const pg=ctx.createLinearGradient(px,py,px,py+ph); pg.addColorStop(0,'#ffe066'); pg.addColorStop(1,'#f5b400');
+  ctx.save(); ctx.shadowColor='rgba(245,180,0,0.45)'; ctx.shadowBlur=16; ctx.fillStyle=pg; ctx.fill(); ctx.restore();
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#191300';
+  ctx.font=fnt(fit(row.fps+' FPS', pw-24, 36, 900),900);
+  ctx.fillText(row.fps+' FPS', px+pw/2, py+ph/2+2);
+  ctx.textAlign='right'; ctx.textBaseline='alphabetic'; ctx.fillStyle='rgba(255,255,255,0.62)';
+  ctx.font=fnt(20,800);
+  const pct=Math.round(parseFloat(row.fps)/parseFloat(C.rows[0].fps)*100);
+  ctx.fillText(pct+'% of #1', x+w-24, py+ph+28);
   ctx.restore();
 }
 
 function drawRow(row, pos, t, u){
   const eu=ease(u); if(eu<=0) return;
-  const x=56, w=968, h=122, y=724+(pos-3)*135;
+  const x=56, w=968, h=94, y=910+(pos-3)*104;
   ctx.save(); ctx.globalAlpha=eu; ctx.translate(0,(1-eu)*24);
-  ctx.save(); ctx.shadowColor='rgba(0,0,0,0.45)'; ctx.shadowBlur=18; ctx.shadowOffsetY=8;
-  rr(x,y,w,h,22);
-  const bg=ctx.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,'rgba(21,29,52,0.96)'); bg.addColorStop(1,'rgba(11,16,32,0.96)');
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,0.45)'; ctx.shadowBlur=16; ctx.shadowOffsetY=7;
+  rr(x,y,w,h,20);
+  const bg=ctx.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,'rgba(22,32,58,0.97)'); bg.addColorStop(1,'rgba(11,16,32,0.97)');
   ctx.fillStyle=bg; ctx.fill(); ctx.restore();
-  rr(x,y,w,h,22); ctx.lineWidth=2; ctx.strokeStyle='rgba(139,156,255,0.20)'; ctx.stroke();
-  const col=brandColor(row.brand);
-  const pulse=0.5+0.5*Math.sin(2*Math.PI*0.5*t + pos*0.6);
-  ctx.save(); ctx.shadowColor=col; ctx.shadowBlur=9+7*pulse; rr(x+3,y+28,7,h-56,3.5); ctx.fillStyle=hexA(col,0.9); ctx.fill(); ctx.restore();
-  // Rank
-  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.font=fnt(fit(row.rank, 100, 36, 900),900);
-  ctx.fillStyle=(row.rank.charAt(0)==='T') ? '#ffd76a' : '#e2e8f7';
-  ctx.fillText(row.rank, x+66, y+68);
-  // GPU name
-  ctx.textAlign='left';
-  ctx.font=fnt(fit(row.name, 440, 38, 900),900); ctx.fillStyle='#f4f7ff'; ctx.fillText(row.name, x+128, y+66);
-  // Brand badge
-  drawBadge(row.brand, x+586, y+38, t, pos*0.7);
-  // FPS
-  ctx.textAlign='right'; ctx.font=fnt(46,900); ctx.fillStyle='#ffffff'; ctx.fillText(row.fps, x+w-26, y+68);
-  ctx.font=fnt(18,700); ctx.fillStyle='rgba(255,255,255,0.50)'; ctx.fillText('FPS', x+w-26, y+96);
+  rr(x,y,w,h,20); ctx.lineWidth=2; ctx.strokeStyle='rgba(139,156,255,0.22)'; ctx.stroke();
+  // Colored rank tile
+  const ts=66, tx=x+16, ty=y+14;
+  const rc=ROW_COLORS[(pos-3)%ROW_COLORS.length];
+  rr(tx,ty,ts,ts,16);
+  const rg=ctx.createLinearGradient(tx,ty,tx+ts,ty+ts); rg.addColorStop(0,hexA(rc,0.95)); rg.addColorStop(1,hexA(rc,0.62));
+  ctx.fillStyle=rg; ctx.fill();
+  rr(tx+1.5,ty+1.5,ts-3,ts-3,14); ctx.lineWidth=1.5; ctx.strokeStyle='rgba(255,255,255,0.25)'; ctx.stroke();
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#ffffff';
+  ctx.font=fnt(fit(row.rank, ts-12, 30, 900),900); ctx.fillText(row.rank, tx+ts/2, ty+ts/2+2);
+  // GPU name, brand chip, small data line
+  const nx=tx+ts+16;
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  const ns=fit(row.name, 430, 32, 900);
+  ctx.font=fnt(ns,900); ctx.fillStyle='#f4f7ff'; ctx.fillText(row.name, nx, y+42);
+  const nw=ctx.measureText(row.name).width;
+  drawBadge(row.brand, nx+nw+14, y+15, t, pos*0.7, 32, 17);
+  ctx.textAlign='left'; ctx.font=fnt(19,700); ctx.fillStyle='rgba(255,255,255,0.50)';
+  ctx.fillText(row.rank.charAt(0)==='T' ? 'Tied rank \u00b7 within ~3 FPS' : 'Average FPS \u00b7 Ultra, native raster', nx, y+76);
+  // FPS pill (right)
+  const pw=172, ph=44, px=x+w-20-pw, py=y+12;
+  rr(px,py,pw,ph,12);
+  const pg=ctx.createLinearGradient(px,py,px,py+ph); pg.addColorStop(0,'#ffe066'); pg.addColorStop(1,'#f5b400');
+  ctx.fillStyle=pg; ctx.fill();
+  ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#191300';
+  ctx.font=fnt(fit(row.fps+' FPS', pw-18, 28, 900),900); ctx.fillText(row.fps+' FPS', px+pw/2, py+ph/2+1);
+  ctx.textAlign='right'; ctx.textBaseline='alphabetic'; ctx.fillStyle='rgba(255,255,255,0.55)';
+  ctx.font=fnt(18,800);
+  const pct=Math.round(parseFloat(row.fps)/parseFloat(C.rows[0].fps)*100);
+  ctx.fillText(pct+'% of #1', x+w-22, y+80);
   ctx.restore();
 }
 
 function drawSweep(t){
-  const x=382, y=276, w=316, h=414;
+  const x=56, y=316, w=968, h=184;
   [3.55, 6.35].forEach(function(s){
     const u=(t-s)/0.95; if(u<0||u>1) return;
-    ctx.save(); rr(x,y,w,h,30); ctx.clip();
+    ctx.save(); rr(x,y,w,h,26); ctx.clip();
     const a=Math.pow(Math.sin(Math.PI*u),1.2)*0.40;
     const px=x-150 + u*(w+300);
     ctx.translate(px, y+h/2); ctx.rotate(-0.42);
@@ -460,12 +514,24 @@ function drawSweep(t){
   });
 }
 
+function drawPrompt(){
+  ctx.save();
+  const text=C.prompt+'  \u00b7  Comment it';
+  const fs=fit(text, 760, 25, 800); ctx.font=fnt(fs,800);
+  ctx.textAlign='left'; ctx.textBaseline='middle';
+  const tw=ctx.measureText(text).width, w=tw+76, h=48, x=540-w/2, y=1640;
+  rr(x,y,w,h,24); ctx.fillStyle='rgba(13,19,38,0.94)'; ctx.fill();
+  rr(x,y,w,h,24); ctx.lineWidth=2; ctx.strokeStyle=hexA(C.theme.accent,0.55); ctx.stroke();
+  ctx.fillStyle='#e7efff'; ctx.fillText(text, x+38, y+h/2+1);
+  ctx.restore();
+}
+
 function drawFooter(){
   ctx.save(); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.fillStyle='#94a3c4'; ctx.font=fnt(21,700);
-  ctx.fillText('Ties: cards within ~3 FPS share a tied rank.', 56, 1716);
-  ctx.fillText('Tied ranks are within measurement noise.', 56, 1746);
-  ctx.fillStyle='#7c8bb0'; ctx.font=fnt(21,700);
+  ctx.fillStyle='#94a3c4'; ctx.font=fnt(20,700);
+  ctx.fillText('Ties: cards within ~3 FPS share a tied rank.', 56, 1726);
+  ctx.fillText('Tied ranks are within measurement noise.', 56, 1752);
+  ctx.fillStyle='#7c8bb0'; ctx.font=fnt(20,700);
   ctx.fillText(C.source, 56, 1784);
   ctx.restore();
 }
@@ -515,17 +581,18 @@ function drawAt(t){
   ctx.clearRect(0,0,W,H);
   const z=1 + 0.035*clamp(t/DUR,0,1);
   ctx.save();
-  ctx.translate(540,900); ctx.scale(z,z); ctx.translate(-540,-900);
+  ctx.translate(540,960); ctx.scale(z,z); ctx.translate(-540,-960);
   drawBackground(t); drawHeader();
   const rows=C.rows;
   for(let pos=9; pos>=3; pos--){
     const at=0.40+(9-pos)*0.30;
     drawRow(rows[pos], pos, t, (t-at)/0.27);
   }
-  drawPodiumCard(rows[1], 56, 302, 304, 388, METAL[1], t, (t-(0.40+(9-1)*0.30))/0.27);
-  drawPodiumCard(rows[0], 382, 276, 316, 414, METAL[0], t, (t-(0.40+(9-0)*0.30))/0.27);
-  drawPodiumCard(rows[2], 720, 302, 304, 388, METAL[2], t, (t-(0.40+(9-2)*0.30))/0.27);
+  drawPodiumCard(rows[2], 2, 56, 708, 968, 184, METAL[2], t, (t-(0.40+(9-2)*0.30))/0.27);
+  drawPodiumCard(rows[1], 1, 56, 512, 968, 184, METAL[1], t, (t-(0.40+(9-1)*0.30))/0.27);
+  drawPodiumCard(rows[0], 0, 56, 316, 968, 184, METAL[0], t, (t-(0.40+(9-0)*0.30))/0.27);
   drawSweep(t);
+  drawPrompt();
   drawFooter();
   ctx.restore();
   if(t>=8.0) drawOverlay(t);
@@ -732,7 +799,7 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path) -> Path:
         "idea": meta["title"],
         "style": "pc_rig_notes",
         "slot": "",
-        "motion_version": 4,
+        "motion_version": 5,
         "quality_mode": True,
         "thumbnail": thumb_name,
         "rig_notes": {
