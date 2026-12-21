@@ -459,7 +459,8 @@ def custom_prompts_left(style_name):
     used_map = load_studio_state().get("used_custom") or {}
     used = set(used_map.get(style_name, [])) if isinstance(used_map, dict) else set()
     return [idea for idea in load_custom_ideas(style_name)
-            if idea not in used and not free_engine.contains_sexual_content(idea)]
+            if idea not in used and not free_engine.contains_sexual_content(idea)
+            and not free_engine.contains_ad_content(idea)]
 
 
 TRENDING_RSS = (
@@ -555,6 +556,11 @@ TRENDING_WEIRD_WORDS = (
     "demon", "demons", "satanic", "possessed", "paranormal", "cursed", "haunting", "mysterious",
     "unrest", "clashes", "clash", "drone", "drones", "airstrike", "ceasefire", "militant",
     "militants", "insurgent", "insurgents", "coup", "embassy", "struck", "coalition", "strike",
+    "ad", "ads", "advert", "adverts", "advertising", "advertisement", "advertisements",
+    "sponsor", "sponsors", "sponsored", "sponsorship", "promo", "promos", "promotion",
+    "promotional", "affiliate", "affiliates", "coupon", "coupons", "giveaway", "giveaways",
+    "brand deal", "brand deals", "paid partnership", "product placement", "buy now", "shop now",
+    "clickbait", "spam", "infomercial",
 )
 _TRENDING_CLEAN_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(w) for w in TRENDING_CLEAN_WORDS) + r")\b", re.I
@@ -999,6 +1005,7 @@ def next_idea(cfg, style_name, exclude=None):
     excluded = set(exclude or [])
     left = [x for x in custom_prompts_left(style_name)
             if _topic_key(x) not in excluded and not free_engine.contains_sexual_content(x)
+            and not free_engine.contains_ad_content(x)
             and (style_name != "trending" or is_clean_trending_topic(x))]
     if left:
         return left[0], False, "custom"
@@ -1040,7 +1047,8 @@ def next_idea(cfg, style_name, exclude=None):
         pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "trending"
 
-    ideas = [x for x in load_ideas(cfg, style_name) if not free_engine.contains_sexual_content(x)]
+    ideas = [x for x in load_ideas(cfg, style_name)
+             if not free_engine.contains_sexual_content(x) and not free_engine.contains_ad_content(x)]
     fresh = [idea for idea in ideas if idea not in used_set and cross_ok(idea)]
     if fresh:
         return fresh[0], False, "auto"
@@ -1315,6 +1323,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         _log_soccer_research(research)
     if free_engine.contains_sexual_content(idea):
         raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
+    if free_engine.contains_ad_content(idea):
+        raise channel.ChannelError("Blocked ad topic: advertisements and sponsored content are not allowed.")
     if name == "trending" and not is_clean_trending_topic(idea):
         raise channel.ChannelError("Blocked weird trending topic: only clean topics are allowed.")
     # Different posting slots pick different story templates, hooks and title styles.
@@ -1322,6 +1332,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
     if free_engine.contains_sexual_content(title) or free_engine.contains_sexual_content(description):
         raise channel.ChannelError("Blocked unsafe post: sexual or nudity content is not allowed.")
+    if free_engine.contains_ad_content(title) or free_engine.contains_ad_content(description):
+        raise channel.ChannelError("Blocked ad post: advertisements and sponsored content are not allowed.")
 
     payload = {"prompt": prompt}
     payload.update(cfg["model_options"])
@@ -2083,7 +2095,10 @@ def cmd_batch(dry_run=False, hours=None):
             _ps = str(pending_meta.get("style") or "")
             _bad = (free_engine.contains_sexual_content(_pt)
                     or free_engine.contains_sexual_content(_pi)
-                    or free_engine.contains_sexual_content(_pd))
+                    or free_engine.contains_sexual_content(_pd)
+                    or free_engine.contains_ad_content(_pt)
+                    or free_engine.contains_ad_content(_pi)
+                    or free_engine.contains_ad_content(_pd))
             if _ps == "trending":
                 _allowed_trend = set(curated_trending_topics()) | set(load_custom_ideas("trending"))
                 if (_pi not in _allowed_trend
