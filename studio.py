@@ -2105,6 +2105,67 @@ def next_video_size_estimate():
     return 12 * 1024 * 1024
 
 
+def cmd_pc_cards(hours=None, limit=60):
+    """Make all free PC Rig Notes cards for today in one batch with one shared Chrome.
+    When today's PC slots are already planned, Chrome is not opened at all."""
+    cfg = load_settings()
+    if not cfg["enabled"]:
+        print("Automation is paused (enabled is false in settings.json).")
+        return 0
+    ch_cfg = channel.load_config()
+    slot_styles = cfg.get("slot_styles") or {}
+    pc_slots = {t: s for t, s in slot_styles.items() if s == "pc_rig_notes"}
+    if not pc_slots:
+        print("No PC slots today.")
+        return 0
+    tz = channel.get_tz(ch_cfg)
+    now = datetime.now(tz)
+    if hours is None:
+        end = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(seconds=1)
+        hours = max(0.01, (end - now).total_seconds() / 3600.0)
+    pc_cfg = dict(cfg)
+    pc_cfg["slot_styles"] = pc_slots
+    todo = planned_free_slots(pc_cfg, ch_cfg, float(hours), int(limit))
+    if not todo:
+        print("PC cards for today are already planned. Chrome not opened.")
+        return 0
+    msg = f"PC cards: making {len(todo)} Rig Notes card(s) with one shared Chrome."
+    print(msg)
+    channel.log(msg)
+    import rig_notes
+    made = 0
+    failed = False
+    repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
+    try:
+        for s in todo:
+            if repo_size_bytes() + next_video_size_estimate() > repo_limit:
+                msg = (f"Queue is about to reach the {repo_limit // 1000000} MB limit "
+                       f"({repo_size_bytes() // 1000000} MB now). Stop making PC cards.")
+                print(msg)
+                channel.log(msg)
+                break
+            try:
+                path = rig_notes.queue_for_slot(slot=s)
+                made += 1
+                print(f"  {s.isoformat(timespec='seconds')}  {path.name}")
+            except Exception as e:
+                print(f"Error: PC card failed for {s.isoformat(timespec='seconds')}: {e}", file=sys.stderr)
+                channel.log(f"PC card failed for {s.isoformat(timespec='seconds')}: {e}")
+                failed = True
+    finally:
+        try:
+            import reel_maker
+            starts = reel_maker.browser_start_count()
+            reel_maker.close_browser()
+            line = f"Headless Chrome opened {starts} time(s) in this run."
+            print(line, flush=True)
+            channel.log(line)
+        except Exception:
+            pass
+    print(f"PC cards finished: {made} video(s).")
+    return 1 if (failed and made == 0) else 0
+
+
 def cmd_batch(dry_run=False, hours=None):
     """Daily batch: upload waiting videos one by one (stop cleanly at YouTube's
     limit). If uploads are blocked, keep building a waiting queue up to
@@ -2123,13 +2184,18 @@ def cmd_batch(dry_run=False, hours=None):
         channel.log(f"Analytics quality tuning skipped: {e}")
     slot_styles = cfg.get("slot_styles") or {}
     cfg["slot_styles"] = slot_styles
+    # PC cards are made once a day in one batch with one shared Chrome
+    # (studio.py pc-cards). This batch makes only soccer videos, so it
+    # does not open Chrome on every 30-minute run.
+    soccer_cfg = dict(cfg)
+    soccer_cfg["slot_styles"] = {t: s for t, s in slot_styles.items() if s == "soccer"}
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
     daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
 
     def plan(plan_horizon):
-        return planned_free_slots(cfg, ch_cfg, plan_horizon, max_videos)
+        return planned_free_slots(soccer_cfg, ch_cfg, plan_horizon, max_videos)
 
     if dry_run:
         todo = plan(horizon)
@@ -2148,7 +2214,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town.")
+    channel.log("Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town. PC cards use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
@@ -2401,6 +2467,9 @@ def main(argv=None):
     p_gen.add_argument("--dry-run", action="store_true", help="Show the prompt, do not call the API.")
     p_gen.add_argument("--style", choices=list(STYLES), help="Override the style in settings.json.")
     p_gen.add_argument("--images", help="Folder with scene1.jpg ... sceneN.jpg pictures to use instead of the free web picture service.")
+    p_pc = sub.add_parser("pc-cards", help="Make today's PC Rig Notes cards in one batch with one shared Chrome.")
+    p_pc.add_argument("--hours", type=float, help="How far ahead to fill PC slots (default rest of today).")
+    p_pc.add_argument("--limit", type=int, default=60, help="Maximum PC cards to make in this run (default 60).")
     sub.add_parser("auto", help="Top up the queue, upload and schedule (for cron).")
     p_batch = sub.add_parser("batch", help="Make the next 3 videos (one per series) and schedule them (for cron at 12:00).")
     p_batch.add_argument("--dry-run", action="store_true", help="Show which slots and styles would be made.")
@@ -2419,6 +2488,8 @@ def main(argv=None):
             if args.count < 1:
                 raise channel.ChannelError("--count must be 1 or more.")
             cmd_generate(args.count, args.dry_run, style_name=args.style, images_dir=args.images)
+        elif args.cmd == "pc-cards":
+            return cmd_pc_cards(hours=args.hours, limit=args.limit)
         elif args.cmd == "auto":
             return cmd_auto()
         elif args.cmd == "batch":
