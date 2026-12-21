@@ -1018,7 +1018,7 @@ def _extract_soccer_topic(title):
     return idea, idx, result
 
 
-def fetch_soccer_topics(limit=60, timeout=30):
+def fetch_soccer_topics(limit=400, timeout=30):
     """Recent finished football matches verified by FotMob (no RSS guesswork)."""
     return soccer_research.recent_match_topics(limit=limit, timeout=timeout)
 
@@ -1027,7 +1027,7 @@ def soccer_news_topics():
     now = datetime.now().astimezone()
     key = now.strftime("%Y-%m-%d-") + str(now.hour // 4)
     if _SOCCER_NEWS_CACHE.get("key") != key:
-        _SOCCER_NEWS_CACHE["items"] = fetch_soccer_topics()
+        _SOCCER_NEWS_CACHE["items"] = fetch_soccer_topics(limit=400)
         _SOCCER_NEWS_CACHE["key"] = key
     return list(_SOCCER_NEWS_CACHE["items"])
 

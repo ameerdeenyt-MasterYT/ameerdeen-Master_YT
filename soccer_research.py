@@ -32,6 +32,18 @@ FOTMOB_LEAGUES = (
     (54, "bundesliga"),
     (53, "ligue-1"),
     (42, "champions-league"),
+    (73, "europa-league"),
+    (10216, "conference-league"),
+    (48, "championship"),
+    (57, "eredivisie"),
+    (61, "liga-portugal"),
+    (71, "super-lig"),
+    (64, "premiership"),
+    (46, "superligaen"),
+    (59, "eliteserien"),
+    (130, "mls"),
+    (536, "saudi-pro-league"),
+    (141, "coppa-italia"),
 )
 RECENT_DAYS = 14
 MATCHES_TTL_SECONDS = 30 * 60
@@ -94,17 +106,24 @@ def _club_for_name(name):
     low = _norm(name)
     if not low:
         return None
+    clubs = list(studio_content.SOCCER_CLUBS)
+    # Exact name or alias first, so a name like "Milan" always maps to AC Milan.
+    for info in clubs:
+        for alias in [info["name"]] + list(info.get("aliases", ())):
+            if _norm(alias) == low:
+                return info["name"]
+    tokens = low.split()
     best = None
-    for info in studio_content.SOCCER_CLUBS:
-        names = [info["name"]] + list(info.get("aliases", ()))
-        for alias in names:
+    for info in clubs:
+        for alias in [info["name"]] + list(info.get("aliases", ())):
             a = _norm(alias)
             if not a:
                 continue
-            hit = a == low or re.search(
-                r"(?<![a-z0-9])" + re.escape(a) + r"(?![a-z0-9])", low
-            )
-            if hit:
+            # A short one-word alias (for example "inter") must not grab a
+            # longer different club name (for example "Inter Club d'Escaldes").
+            if len(a) < 6 and len(tokens) > 2:
+                continue
+            if re.search(r"(?<![a-z0-9])" + re.escape(a) + r"(?![a-z0-9])", low):
                 rank = (len(a), 1 if a == low else 0)
                 if best is None or rank > best[0]:
                     best = (rank, info["name"])
@@ -186,8 +205,8 @@ def _fetch_league_candidates(league_id, slug, now, timeout):
             continue
         home_name = (item.get("home") or {}).get("name")
         away_name = (item.get("away") or {}).get("name")
-        home_club = _club_for_name(home_name)
-        away_club = _club_for_name(away_name)
+        home_club = _club_for_name(home_name) or studio_content.register_soccer_club(home_name)
+        away_club = _club_for_name(away_name) or studio_content.register_soccer_club(away_name)
         if not home_club or not away_club or home_club == away_club:
             continue
         hs, as_ = parsed_score
@@ -258,13 +277,18 @@ def _recent_candidates(timeout=30, force=False):
         return []
     big_small = [x for x in all_items if x.get("match_type") == "big_small"]
     big_big = [x for x in all_items if x.get("match_type") == "big_big"]
-    ordered = _interleave_by_big_team(big_small) + _interleave_by_big_team(big_big)
+    small_small = [x for x in all_items if x.get("match_type") == "small_small"]
+    ordered = (
+        _interleave_by_big_team(big_small)
+        + _interleave_by_big_team(big_big)
+        + _interleave_by_big_team(small_small)
+    )
     _CACHE["matches"] = ordered
     _CACHE["matches_at"] = now_ts
     return list(ordered)
 
 
-def recent_match_topics(limit=60, timeout=30):
+def recent_match_topics(limit=400, timeout=30):
     """Recent finished FotMob matches as (idea, club_index, result) tuples."""
     out = []
     seen = set()
