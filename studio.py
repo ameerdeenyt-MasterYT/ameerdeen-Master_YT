@@ -1881,6 +1881,9 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
     lookahead = int(slots_per_day * (horizon / 24.0) * 1.5) + max_videos * 2
     free = channel.plan_slots(ch_cfg, merged, max(60, lookahead))
     free = [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon]
+    slots_for_styles = cfg.get("slot_styles") or {}
+    if slots_for_styles:
+        free = [s for s in free if s.strftime("%H:%M") in slots_for_styles]
     if not free:
         return []
     # Prefer busy daytime and evening hours and spread uploads out, so each
