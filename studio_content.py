@@ -2927,8 +2927,15 @@ STYLE_PATCH = {
             "Topic: {idea}. Funny exaggerated expressions, clear action, one single moment in each picture, real faces, natural stadium lighting, "
             "no split panels, no collage, no Roblox, no cartoon, no anime. No text overlays, no watermarks."
         ),
-        "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
-        "title_variants": ["Wait... {Idea}! 😱⚽ #soccer #football #shorts"],
+        "title": "{Idea} 😱⚽ #soccer #football #shorts",
+        "title_variants": [
+            "{Idea} 😱⚽ #soccer #football #shorts",
+            "{Idea}! ⚽🔥 #soccer #shorts",
+            "{Idea} — what a game! ⚽🔥 #soccer #shorts",
+            "{Idea} 👀⚽ Who called it? #soccer #shorts",
+            "{Idea} 🤯⚽ #soccer #football #shorts",
+            "{Idea} in one clip! 🎬⚽ #soccer #shorts",
+        ],
         "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\nFollow @Master_YT for more football videos!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },

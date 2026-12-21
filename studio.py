@@ -118,9 +118,14 @@ STYLES = {
             "Photorealistic live-action, real humans only, no Roblox, no cartoon, excited narrator. "
             "No text overlays, no watermarks."
         ),
-        "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+        "title": "{Idea} 😱⚽ #soccer #football #shorts",
         "title_variants": [
-            "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+            "{Idea} 😱⚽ #soccer #football #shorts",
+            "{Idea}! ⚽🔥 #soccer #shorts",
+            "{Idea} — what a game! ⚽🔥 #soccer #shorts",
+            "{Idea} 👀⚽ Who called it? #soccer #shorts",
+            "{Idea} 🤯⚽ #soccer #football #shorts",
+            "{Idea} in one clip! 🎬⚽ #soccer #shorts",
         ],
         "description": "{idea}\n\nAI football debate shorts every day! Follow @Master_YT so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
@@ -1032,7 +1037,21 @@ def soccer_news_topics():
     return list(_SOCCER_NEWS_CACHE["items"])
 
 
-def next_idea(cfg, style_name, exclude=None):
+def _soccer_match_rank(idea):
+    """0 = two big clubs, 1 = one big club, 2 = small clubs only."""
+    try:
+        parsed = studio_content.parse_soccer_match(str(idea or ""))
+    except Exception:
+        return 2
+    kind = (parsed or {}).get("match_type")
+    if kind == "big_big":
+        return 0
+    if kind == "big_small":
+        return 1
+    return 2
+
+
+def next_idea(cfg, style_name, exclude=None, prefer=None):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
     next. For 'soccer', today's real match result is used next. Each style also
@@ -1082,10 +1101,25 @@ def next_idea(cfg, style_name, exclude=None):
 
         fresh = [idea for idea, _club, _result in topics
                  if idea not in used_set and cross_ok(idea) and fixture_ok(idea)]
-        if fresh:
-            return fresh[0], False, "soccer_news"
         cands = [idea for idea, _club, _result in topics
                  if cross_ok(idea) and fixture_ok(idea)]
+
+        def with_preference(items):
+            # Evening slots ask for big-club matches first. Other slots ask for
+            # small-league matches first. Both fall back to what is left.
+            if prefer == "big":
+                out = [x for x in items if _soccer_match_rank(x) < 2]
+                out.sort(key=_soccer_match_rank)
+                return out or items
+            if prefer == "small":
+                out = [x for x in items if _soccer_match_rank(x) == 2]
+                return out or items
+            return items
+
+        fresh = with_preference(fresh)
+        cands = with_preference(cands)
+        if fresh:
+            return fresh[0], False, "soccer_news"
         if not cands:
             raise channel.ChannelError("No unused soccer fixtures are left for this batch.")
         pick = _least_recent_topic(cands, used_list) or cands[0]
@@ -2324,17 +2358,29 @@ def cmd_batch(dry_run=False, hours=None):
             print(f"  {s.isoformat(timespec='seconds')}  {name}")
         # Pick each topic once here, before workers start. This keeps two
         # videos in the same batch from choosing the same idea or title.
+        # Big-club soccer matches get the evening slots first. Small-league
+        # matches fill the other slots. Jobs stay in slot-time order.
         jobs = []
         reserved = set()
-        for s in todo:
+        tz = channel.get_tz(ch_cfg)
+        prime_start = int(cfg.get("soccer_prime_start_hour", 17) or 17)
+        prime_end = int(cfg.get("soccer_prime_end_hour", 24) or 24)
+
+        def _is_prime(slot):
+            hour = slot.astimezone(tz).hour
+            return prime_start <= hour < prime_end
+
+        pick_order = sorted(todo, key=lambda s: (0 if _is_prime(s) else 1, s))
+        for s in pick_order:
             style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             if style_name not in ALLOWED_STYLES:
                 raise channel.ChannelError(f"Style '{style_name}' is off for slot {s.strftime('%H:%M')}. Only PC Rig Notes and soccer are allowed.")
             if style_name == "pc_rig_notes":
                 jobs.append((s, style_name, "", "rig_notes"))
                 continue
+            prefer = "big" if _is_prime(s) else "small"
             try:
-                idea, _new_cycle, source = next_idea(cfg, style_name, exclude=reserved)
+                idea, _new_cycle, source = next_idea(cfg, style_name, exclude=reserved, prefer=prefer)
             except channel.ChannelError as e:
                 print(f"Error: could not pick a topic for {style_name}: {e}", file=sys.stderr)
                 channel.log(f"Batch topic pick failed for {style_name}: {e}")
@@ -2347,6 +2393,7 @@ def cmd_batch(dry_run=False, hours=None):
             if fx:
                 reserved.add(fx)
             jobs.append((s, style_name, idea, source))
+        jobs.sort(key=lambda job: job[0])
         channel.log(f"Batch: {len(jobs)} video(s) planned, making {workers} at the same time.")
 
         def _generate_job(job):
