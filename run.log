@@ -1,12 +1,8 @@
-[2026-12-21T18:40:26+00:00] Analytics quality boost: latest 100 avg views 0.4 (target 30, previous day 0.6). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-21T18:40:26+00:00] Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town.
-[2026-12-21T18:40:26+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
-[2026-12-21T18:40:30+00:00] Duplicate check: 703 existing title(s) on the channel.
-[2026-12-21T18:40:30+00:00] Skipping duplicate upload soccer-20261221-165647-294698.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-21T18:40:30+00:00] Skipping duplicate upload soccer-20261221-172331-068626.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-21T18:40:30+00:00] Skipping duplicate upload soccer-20261221-174413-376914.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-21T18:40:30+00:00] Skipping duplicate upload soccer-20261221-175356-513613.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-21T18:45:23+00:00] Analytics quality boost: latest 100 avg views 0.4 (target 30, previous day 0.6). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-21T18:45:23+00:00] Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town.
+[2026-12-21T18:45:23+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
+Queue is empty. Nothing to upload.
 Daily batch: making 24 video(s):
   2026-12-21T11:08:00-08:00  soccer
   2026-12-21T11:21:00-08:00  pc_rig_notes
@@ -32,47 +28,53 @@ Daily batch: making 24 video(s):
   2026-12-21T22:02:00-08:00  pc_rig_notes
   2026-12-21T22:41:00-08:00  soccer
   2026-12-21T22:55:00-08:00  pc_rig_notes
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-21T18:40:38+00:00] Batch: 12 video(s) planned, making 3 at the same time.
-[rig_notes 2026-12-21T18:40:38+00:00] Making Rig Notes video: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts
-[rig_notes 2026-12-21T18:40:38+00:00] Rendering ranking card: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts (10 rows)
-[2026-12-21T18:40:50+00:00] Shared Chrome: started headless Chrome (1 open) for all PC videos in this run.
-[rig_notes 2026-12-21T18:41:20+00:00] Rendered 90/390 frames for amd_1080p.
-[rig_notes 2026-12-21T18:41:56+00:00] Rendered 180/390 frames for amd_1080p.
-[rig_notes 2026-12-21T18:42:28+00:00] Rendered 270/390 frames for amd_1080p.
-[rig_notes 2026-12-21T18:42:49+00:00] Rendered 360/390 frames for amd_1080p.
-[rig_notes 2026-12-21T18:43:02+00:00] Done: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts • 13.0s • 3.2 MB • 144.4s build • pc_rig-amd_1080p-20261221-184302-616472.mp4
-[2026-12-21T18:43:02+00:00] Made PC Rig Notes video for slot 2026-12-21T11:21:00-08:00: pc_rig-amd_1080p-20261221-184302-616472.mp4
-[rig_notes 2026-12-21T18:43:02+00:00] Making Rig Notes video: Best AMD Cards for 1440p + 4K Gaming in 2026 #shorts
-[rig_notes 2026-12-21T18:43:02+00:00] Rendering ranking card: Best AMD Cards for 1440p + 4K Gaming in 2026 #shorts (10 rows)
-[2026-12-21T18:43:02+00:00] Shared Chrome: reusing the same headless Chrome; no new Chrome window.
-[2026-12-21T18:43:06+00:00] Duplicate check: 703 existing title(s) on the channel.
-[2026-12-21T18:43:06+00:00] Uploading pc_rig-amd_1080p-20261221-184302-616472.mp4 -> publish at 2026-12-21T11:21:00-08:00 (America/Los_Angeles)
-[2026-12-21T18:43:06+00:00] Upload limit reached. Stopped cleanly. pc_rig-amd_1080p-20261221-184302-616472.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
+[2026-12-21T18:45:29+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-21T18:45:29+00:00] Batch: 12 video(s) planned, making 3 at the same time.
+[rig_notes 2026-12-21T18:45:29+00:00] Making Rig Notes video: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts
+[rig_notes 2026-12-21T18:45:29+00:00] Rendering ranking card: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts (10 rows)
+[2026-12-21T18:45:35+00:00] Shared Chrome: started headless Chrome (1 open) for all PC videos in this run.
+[rig_notes 2026-12-21T18:46:02+00:00] Rendered 90/390 frames for amd_1080p.
+[rig_notes 2026-12-21T18:46:32+00:00] Rendered 180/390 frames for amd_1080p.
+[rig_notes 2026-12-21T18:46:59+00:00] Rendered 270/390 frames for amd_1080p.
+[rig_notes 2026-12-21T18:47:17+00:00] Rendered 360/390 frames for amd_1080p.
+[rig_notes 2026-12-21T18:47:28+00:00] Done: Best AMD GPUs 2026 | 1080p FPS Ranked #shorts • 13.0s • 3.2 MB • 118.7s build • pc_rig-amd_1080p-20261221-184728-302969.mp4
+[2026-12-21T18:47:28+00:00] Made PC Rig Notes video for slot 2026-12-21T11:21:00-08:00: pc_rig-amd_1080p-20261221-184728-302969.mp4
+[rig_notes 2026-12-21T18:47:28+00:00] Making Rig Notes video: Best AMD Cards for 1440p + 4K Gaming in 2026 #shorts
+[rig_notes 2026-12-21T18:47:28+00:00] Rendering ranking card: Best AMD Cards for 1440p + 4K Gaming in 2026 #shorts (10 rows)
+[2026-12-21T18:47:28+00:00] Shared Chrome: reusing the same headless Chrome; no new Chrome window.
+[2026-12-21T18:47:33+00:00] Duplicate check: 703 existing title(s) on the channel.
+[2026-12-21T18:47:33+00:00] Uploading pc_rig-amd_1080p-20261221-184728-302969.mp4 -> publish at 2026-12-21T11:21:00-08:00 (America/Los_Angeles)
+[2026-12-21T18:47:33+00:00] Upload limit reached. Stopped cleanly. pc_rig-amd_1080p-20261221-184728-302969.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
 YouTube upload limit reached. New video stays in queue/.
-[2026-12-21T18:43:06+00:00] YouTube upload limit reached. New video stays in queue/.
-[rig_notes 2026-12-21T18:43:32+00:00] Rendered 90/390 frames for amd_avg1440_4k.
-[rig_notes 2026-12-21T18:44:08+00:00] Rendered 180/390 frames for amd_avg1440_4k.
-[rig_notes 2026-12-21T18:44:39+00:00] Rendered 270/390 frames for amd_avg1440_4k.
+[2026-12-21T18:47:33+00:00] YouTube upload limit reached. New video stays in queue/.
+[rig_notes 2026-12-21T18:47:53+00:00] Rendered 90/390 frames for amd_avg1440_4k.
+[rig_notes 2026-12-21T18:48:23+00:00] Rendered 180/390 frames for amd_avg1440_4k.
+[rig_notes 2026-12-21T18:48:50+00:00] Rendered 270/390 frames for amd_avg1440_4k.
+[rig_notes 2026-12-21T18:49:08+00:00] Rendered 360/390 frames for amd_avg1440_4k.
+[rig_notes 2026-12-21T18:49:19+00:00] Done: Best AMD Cards for 1440p + 4K Gaming in 2026 #shorts • 13.0s • 3.1 MB • 110.8s build • pc_rig-amd_avg1440_4k-20261221-184919-173646.mp4
+[2026-12-21T18:49:19+00:00] Made PC Rig Notes video for slot 2026-12-21T12:26:00-08:00: pc_rig-amd_avg1440_4k-20261221-184919-173646.mp4
+[rig_notes 2026-12-21T18:49:19+00:00] Making Rig Notes video: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts
+[rig_notes 2026-12-21T18:49:19+00:00] Rendering ranking card: Top 10 AMD GPUs by 1440p FPS | 2026 #shorts (10 rows)
+[rig_notes 2026-12-21T18:49:44+00:00] Rendered 90/390 frames for amd_1440p.
