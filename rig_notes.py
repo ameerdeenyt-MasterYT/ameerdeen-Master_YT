@@ -26,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import wave
 from datetime import datetime, timezone
@@ -34,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 QUEUE_DIR = ROOT / "queue"
 STATE_FILE = ROOT / "rig_notes_state.json"
+_RENDER_LOCK = threading.Lock()
 if str(ROOT / ".vendor") not in sys.path:
     sys.path.insert(0, str(ROOT / ".vendor"))
 
@@ -195,7 +197,13 @@ def _titles(scope: str, res: str) -> list[str]:
             f"NVIDIA GPUs Ranked: Best {res} Gaming FPS 2026 #shorts",
             f"Top NVIDIA GPUs for {res} Gaming | FPS List 2026 #shorts",
             f"Best NVIDIA Cards for {res} Gaming in 2026 #shorts",
-        ]
+        f"{res} GPU Ranking 2026: Top 10 NVIDIA GPUs #shorts",
+        f"10 Best NVIDIA GPUs for {res} Gaming (2026 List) #shorts",
+        f"Which {res} NVIDIA GPU Wins? Top 10 Ranked #shorts",
+        f"2026 {res} NVIDIA GPU Tier List: Top 10 #shorts",
+        f"Best {res} NVIDIA Gaming GPUs 2026 | Ranked #shorts",
+        f"{res} FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
+    ]
     if scope == "amd":
         return [
             f"Best AMD GPUs 2026 | {res} FPS Ranked #shorts",
@@ -204,6 +212,12 @@ def _titles(scope: str, res: str) -> list[str]:
             f"AMD GPUs Ranked: Best {res} Gaming FPS 2026 #shorts",
             f"Top AMD GPUs for {res} Gaming | FPS List 2026 #shorts",
             f"Best AMD Cards for {res} Gaming in 2026 #shorts",
+            f"{res} GPU Ranking 2026: Top 10 AMD GPUs #shorts",
+            f"10 Best AMD GPUs for {res} Gaming (2026 List) #shorts",
+            f"Which {res} AMD GPU Wins? Top 10 Ranked #shorts",
+            f"2026 {res} AMD GPU Tier List: Top 10 #shorts",
+            f"Best {res} AMD Gaming GPUs 2026 | Ranked #shorts",
+            f"{res} FPS Chart: Top 10 AMD GPUs in 2026 #shorts",
         ]
     return [
         f"Best GPUs for Gaming 2026 | {res} FPS #shorts",
@@ -212,6 +226,12 @@ def _titles(scope: str, res: str) -> list[str]:
         f"GPU Tier List 2026: Best {res} Gaming Cards #shorts",
         f"Top 10 Gaming GPUs for {res} in 2026 #shorts",
         f"Best {res} Gaming GPUs Ranked | FPS 2026 #shorts",
+        f"{res} GPU Ranking 2026: Top 10 Gaming GPUs #shorts",
+        f"10 Best GPUs for {res} Gaming (2026 List) #shorts",
+        f"Which {res} GPU Wins? Top 10 Ranked in 2026 #shorts",
+        f"2026 {res} GPU Tier List: Top 10 Gaming Cards #shorts",
+        f"Best {res} Gaming GPUs 2026 | Ranked by FPS #shorts",
+        f"{res} FPS Chart: Top 10 GPUs in 2026 #shorts",
     ]
 
 
@@ -258,7 +278,63 @@ def _cards() -> list[dict]:
     return cards
 
 
-CARDS = _cards()
+def _derived_cards() -> list[dict]:
+    """More accurate GPU ranking cards from the same Tom's Hardware FPS data."""
+    out = []
+    by_res = {res: {name: float(fps) for name, _brand, fps in rows}
+              for res, rows in GPU_FPS.items()}
+    all_names = [name for name, _b, _f in GPU_FPS["1080p"]]
+    brand_of = {name: brand for name, brand, _f in GPU_FPS["1080p"]}
+    metrics = (
+        ("avg3", "Overall", "Ranked by avg FPS across 1080p, 1440p, 4K",
+         lambda n: (by_res["1080p"][n] + by_res["1440p"][n] + by_res["4K"][n]) / 3.0),
+        ("avg1080_1440", "1080p + 1440p", "Ranked by avg FPS: 1080p and 1440p",
+         lambda n: (by_res["1080p"][n] + by_res["1440p"][n]) / 2.0),
+        ("avg1440_4k", "1440p + 4K", "Ranked by avg FPS: 1440p and 4K",
+         lambda n: (by_res["1440p"][n] + by_res["4K"][n]) / 2.0),
+    )
+    for metric_id, res_label, subtitle, fn in metrics:
+        for scope in ("all", "nvidia", "amd"):
+            names = list(all_names)
+            if scope == "nvidia":
+                names = [n for n in names if brand_of[n] == "NVIDIA"]
+            elif scope == "amd":
+                names = [n for n in names if brand_of[n] == "AMD"]
+            rows = [(n, brand_of[n], round(fn(n), 1)) for n in names]
+            rows = sorted(rows, key=lambda r: -float(r[2]))[:10]
+            if len(rows) < 10:
+                continue
+            prefix = "gpu" if scope == "all" else scope
+            headline = {
+                "all": "BEST GPUs FOR GAMING",
+                "nvidia": "BEST NVIDIA GPUs",
+                "amd": "BEST AMD GPUs",
+            }[scope]
+            lines = {
+                "all": ("BEST GPUs", "FOR GAMING"),
+                "nvidia": ("BEST NVIDIA", "GPUs FOR GAMING"),
+                "amd": ("BEST AMD", "GPUs FOR GAMING"),
+            }[scope]
+            out.append({
+                "id": f"{prefix}_{metric_id}",
+                "card_id": f"{prefix}_{metric_id}",
+                "scope": scope,
+                "resolution": res_label,
+                "headline": headline,
+                "line1": lines[0],
+                "line2": lines[1],
+                "subtitle": subtitle,
+                "source": SOURCE_LINE,
+                "prompt": "Which one are you running?",
+                "button": f"FOLLOW {CHANNEL_HANDLE}",
+                "pill": f"+ FOLLOW {CHANNEL_HANDLE}",
+                "titles": _titles(scope, res_label),
+                "raw": rows,
+            })
+    return out
+
+
+CARDS = _cards() + _derived_cards()
 
 
 def card_for_video(card: dict, day_ord: int, idx: int) -> dict:
@@ -290,6 +366,14 @@ def build_description(card: dict, video: dict) -> str:
         intro = f"The 10 fastest AMD GPUs for gaming in 2026, ranked by {res} average FPS."
     else:
         intro = f"The 10 fastest GPUs for gaming in 2026, ranked by {res} average FPS."
+    if res in ("Overall", "1080p + 1440p", "1440p + 4K"):
+        intro = intro.replace(f"ranked by {res} average FPS", f"ranked by {res} average FPS")
+        intro = intro.replace("in 2026, ranked by Overall average FPS",
+                              "in 2026, ranked by average FPS across 1080p, 1440p and 4K")
+        intro = intro.replace("in 2026, ranked by 1080p + 1440p average FPS",
+                              "in 2026, ranked by average FPS across 1080p and 1440p")
+        intro = intro.replace("in 2026, ranked by 1440p + 4K average FPS",
+                              "in 2026, ranked by average FPS across 1440p and 4K")
     lines = [intro, ""]
     for r in video["rows"]:
         lines.append(f"{r['rank'].lstrip('#')}. {r['name']} ({r['brand']}) — {r['fps_text']} FPS")
@@ -297,7 +381,7 @@ def build_description(card: dict, video: dict) -> str:
         "",
         "Ties: cards within about 3 FPS share a tied rank. Tied ranks are within measurement noise.",
         f"Source: Tom's Hardware GPU Benchmarks Hierarchy 2026 — {res} Ultra average FPS, "
-        "native rasterization (no upscaling, no frame generation). "
+        "native rasterization (no upscaling, no frame generation). " 
         f"{SOURCE_URL}",
         "Music: original slowed + reverbed phonk beat made locally (no samples, no voice).",
         "Graphic made by me. Editing is automated with AI help.",
@@ -788,9 +872,9 @@ def save_state(state: dict) -> None:
     tmp.replace(STATE_FILE)
 
 
-def _queue_video(meta: dict, mp4: Path, thumb: Path) -> Path:
+def _queue_video(meta: dict, mp4: Path, thumb: Path, slot_text: str = "") -> Path:
     QUEUE_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     path = QUEUE_DIR / f"pc_rig-{meta['id']}-{stamp}.mp4"
     tmp = path.with_suffix(".mp4.part")
     shutil.copyfile(mp4, tmp)
@@ -807,7 +891,7 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path) -> Path:
         "made_for_kids": False,
         "idea": meta["title"],
         "style": "pc_rig_notes",
-        "slot": "",
+        "slot": slot_text,
         "motion_version": 5,
         "quality_mode": True,
         "thumbnail": thumb_name,
@@ -825,6 +909,85 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path) -> Path:
         json.dumps(qmeta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return path
+
+
+def _used_titles() -> set[str]:
+    """Titles already used by Rig Notes cards (saved state, queue, channel state)."""
+    used = set()
+    for rec in (load_state().get("days") or {}).values():
+        for t in (rec.get("titles") or []):
+            s = str(t or "").strip().lower()
+            if s:
+                used.add(s)
+    for qmeta in QUEUE_DIR.glob("*.json"):
+        try:
+            meta = json.loads(qmeta.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        s = str(meta.get("title") or "").strip().lower()
+        if s:
+            used.add(s)
+    for fname, keys in (("state.json", ("scheduled",)), ("studio_state.json", ("used",))):
+        try:
+            data = json.loads((ROOT / fname).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if fname == "state.json":
+            for entry in (data.get("scheduled") or {}).values():
+                s = str(entry.get("title") or "").strip().lower()
+                if s:
+                    used.add(s)
+        else:
+            for t in (data.get("used") or {}).get("pc_rig_notes", []) or []:
+                s = str(t or "").strip().lower()
+                if s:
+                    used.add(s)
+    return used
+
+
+def queue_for_slot(slot=None) -> Path:
+    """Make one new Rig Notes card for a posting slot and put it in the queue.
+    Never repeats a title that was already used. Runs one card at a time."""
+    now = datetime.now(timezone.utc)
+    day = now.date().isoformat()
+    day_ord = now.date().toordinal()
+    base_idx = ((slot.hour * 60 + slot.minute) if slot is not None
+                else (now.hour * 60 + now.minute))
+    with _RENDER_LOCK:
+        used = _used_titles()
+        state = load_state()
+        rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "titles": []})
+        order = CARDS[day_ord % len(CARDS):] + CARDS[:day_ord % len(CARDS)]
+        attempts = max(len(CARDS) * 12, 12)
+        for off in range(attempts):
+            idx = base_idx + off
+            card = order[idx % len(order)]
+            video = card_for_video(card, day_ord, idx)
+            title_key = video["title"].strip().lower()
+            if title_key in used:
+                continue
+            log(f"Making Rig Notes video: {video['title']}")
+            tmp = Path(tempfile.mkdtemp(prefix="rig-notes-out-"))
+            try:
+                mp4 = tmp / f"{card['id']}.mp4"
+                thumb = tmp / f"{card['id']}-cover.png"
+                info = build_video(card, idx, day_ord, mp4, thumb)
+                slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
+                queued = _queue_video(info, mp4, thumb, slot_text=slot_text)
+                rec["count"] = int(rec.get("count") or 0) + 1
+                rec.setdefault("titles", []).append(info["title"])
+                save_state(state)
+                log(
+                    f"Done: {info['title']} • {info['seconds']}s • "
+                    f"{round(info['size'] / 1_000_000, 1)} MB • {info['took_seconds']}s build • "
+                    f"{queued.name}"
+                )
+                return queued
+            except Exception:
+                raise
+            finally:
+                shutil.rmtree(tmp, ignore_errors=True)
+    raise RuntimeError("No unused Rig Notes card is left; no duplicate PC video was made.")
 
 
 def fill(limit: int = 9, out_dir: Path | None = None) -> int:

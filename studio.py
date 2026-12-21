@@ -184,6 +184,20 @@ STYLES = {
 }
 
 
+STYLES["pc_rig_notes"] = {
+    "label": "PC Rig Notes ranking card",
+    "category_id": "28",
+    "prompt": "Rig Notes GPU ranking card short.",
+    "title": "Best GPUs 2026 #shorts",
+    "description": "GPU ranking card by Rig Notes.\n#gpu #pcgaming #shorts",
+    "tags": ["GPU", "PC gaming", "shorts"],
+}
+
+# Channel rule: only 60 PC Rig Notes cards and 50 soccer videos per day.
+# Trending topics and In this town are off.
+ALLOWED_STYLES = ("pc_rig_notes", "soccer")
+
+
 import studio_content
 
 for _style_name, _patch in studio_content.STYLE_PATCH.items():
@@ -268,7 +282,7 @@ def load_settings():
 
     cfg.setdefault("enabled", True)
     cfg.setdefault("engine", "free")
-    cfg.setdefault("style", "roblox_in_this_town")
+    cfg.setdefault("style", "soccer")
     cfg.setdefault("model", "alibaba/wan-3.0/text-to-video")
     cfg.setdefault("model_options", {})
     cfg.setdefault("keep_ready", 1)
@@ -347,17 +361,18 @@ def load_settings():
         raise channel.ChannelError(
             f"settings.json: unknown engine '{cfg['engine']}'. Use 'free' or 'wavespeed'."
         )
-    if cfg["style"] not in STYLES:
+    if cfg["style"] not in ALLOWED_STYLES:
         raise channel.ChannelError(
-            f"settings.json: unknown style '{cfg['style']}'. Use one of: {', '.join(STYLES)}"
+            f"settings.json: style '{cfg['style']}' is off. Only these styles are allowed: "
+            f"{', '.join(ALLOWED_STYLES)}"
         )
     if not isinstance(cfg["slot_styles"], dict):
-        raise channel.ChannelError("settings.json: slot_styles must be an object like {\"06:00\": \"roblox_in_this_town\"}.")
+        raise channel.ChannelError("settings.json: slot_styles must be an object like {\"06:00\": \"soccer\"}.")
     for slot_time, slot_style in cfg["slot_styles"].items():
-        if slot_style not in STYLES:
+        if slot_style not in ALLOWED_STYLES:
             raise channel.ChannelError(
-                f"settings.json: slot_styles {slot_time} has unknown style '{slot_style}'. "
-                f"Use one of: {', '.join(STYLES)}"
+                f"settings.json: slot_styles {slot_time} has style '{slot_style}'. "
+                f"Only these styles are allowed: {', '.join(ALLOWED_STYLES)}"
             )
     if not isinstance(cfg["model_options"], dict):
         raise channel.ChannelError("settings.json: model_options must be an object like {\"duration\": 8}.")
@@ -607,6 +622,25 @@ def curated_trending_topics():
 
 def _topic_key(text):
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
+
+
+def soccer_fixture_key(text):
+    """Key for the two clubs in a soccer story, in any order.
+    Same fixture with a new title, score or score order gets the same key."""
+    try:
+        clubs = studio_content._soccer_find_clubs(str(text or ""))
+    except Exception:
+        clubs = []
+    names = []
+    for item in clubs:
+        if len(item) < 3:
+            continue
+        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
+        if name and name not in names:
+            names.append(name)
+        if len(names) == 2:
+            break
+    return "|".join(sorted(names)) if len(names) == 2 else ""
 
 
 def _is_pc_topic(text):
@@ -1028,15 +1062,32 @@ def next_idea(cfg, style_name, exclude=None):
                 "FotMob has no recent finished soccer matches right now. "
                 "No soccer video was made until the result can be checked."
             )
+        # Never make two videos for the same two teams in the recent window.
+        used_fixtures = set()
+        for x in used_list:
+            fx = soccer_fixture_key(x)
+            if fx:
+                used_fixtures.add(fx)
+        try:
+            for entry in (channel.load_state().get("scheduled") or {}).values():
+                fx = soccer_fixture_key(entry.get("title") or "")
+                if fx:
+                    used_fixtures.add(fx)
+        except Exception:
+            pass
+
+        def fixture_ok(idea):
+            fx = soccer_fixture_key(idea)
+            return not fx or (fx not in used_fixtures and fx not in excluded)
+
         fresh = [idea for idea, _club, _result in topics
-                 if idea not in used_set and cross_ok(idea)]
+                 if idea not in used_set and cross_ok(idea) and fixture_ok(idea)]
         if fresh:
             return fresh[0], False, "soccer_news"
-        # All recent verified results were used: start a fresh cycle with real matches,
-        # oldest-used first, so the same result does not repeat immediately.
-        cands = [idea for idea, _club, _result in topics if cross_ok(idea)]
+        cands = [idea for idea, _club, _result in topics
+                 if cross_ok(idea) and fixture_ok(idea)]
         if not cands:
-            raise channel.ChannelError("No unused soccer topics are left for this batch.")
+            raise channel.ChannelError("No unused soccer fixtures are left for this batch.")
         pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "soccer_news"
 
@@ -1307,6 +1358,20 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     """
     apply_low_views_quality_tuning(cfg)
     name = style_name or cfg["style"]
+    if name not in ALLOWED_STYLES:
+        raise channel.ChannelError(
+            f"Style '{name}' is off. Only PC Rig Notes cards and soccer videos are allowed."
+        )
+    if name == "pc_rig_notes":
+        if dry_run:
+            print("Style: pc_rig_notes (PC Rig Notes ranking card)")
+            print("Idea:  GPU ranking card from Tom's Hardware 2026 numbers")
+            return None
+        import rig_notes
+        path = rig_notes.queue_for_slot(slot=slot)
+        slot_text = slot.isoformat(timespec="seconds") if slot else ""
+        channel.log(f"Made PC Rig Notes video for slot {slot_text or 'next free'}: {path.name}")
+        return path
     style = style_for(cfg, name)
     if idea_override is not None:
         idea = str(idea_override)
@@ -1846,6 +1911,11 @@ def cmd_preview():
             name = slot_styles.get(nxt.strftime("%H:%M")) or name
         except channel.ChannelError:
             pass
+    if name == "pc_rig_notes":
+        print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
+        print("Style:      pc_rig_notes (PC Rig Notes ranking card)")
+        print("Idea:       GPU ranking card from Tom's Hardware 2026 numbers")
+        return
     style = style_for(cfg, name)
     idea, new_cycle, source = next_idea(cfg, name)
     if name == "soccer":
@@ -2045,11 +2115,12 @@ def cmd_batch(dry_run=False, hours=None):
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
+    # Keep the fixed rule mix (60 PC + 50 soccer) but still boost quality when views are low.
     try:
-        slot_styles = tuned_slot_styles(cfg)
+        apply_low_views_quality_tuning(cfg)
     except Exception as e:
-        slot_styles = cfg.get("slot_styles") or {}
-        channel.log(f"Analytics tuning skipped: {e}")
+        channel.log(f"Analytics quality tuning skipped: {e}")
+    slot_styles = cfg.get("slot_styles") or {}
     cfg["slot_styles"] = slot_styles
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
@@ -2076,7 +2147,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Trending videos use only the hand-picked clean topic list; live news headlines are not used.")
+    channel.log("Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
@@ -2091,9 +2162,9 @@ def cmd_batch(dry_run=False, hours=None):
                 continue
             _pname = pending_path.name
             _pstyle = str(pending_meta.get("style") or "")
-            if _pstyle not in ("pc_rig_notes", "soccer", "roblox_in_this_town", "trending") or (
+            if _pstyle not in ALLOWED_STYLES or (
                     _pname.startswith("pc_") and _pstyle != "pc_rig_notes"):
-                channel.log(f"Removing old non-Rig-Notes queued video: {_pname}")
+                channel.log(f"Removing off-rule queued video: {_pname} (style {_pstyle or 'unknown'})")
                 channel.remove_from_queue(pending_path)
                 continue
             if _pstyle == "pc_rig_notes" and int(pending_meta.get("motion_version", 0) or 0) < 5:
@@ -2179,8 +2250,11 @@ def cmd_batch(dry_run=False, hours=None):
         reserved = set()
         for s in todo:
             style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
-            if style_name not in STYLES:
-                raise channel.ChannelError(f"Unknown style '{style_name}' for slot {s.strftime('%H:%M')}.")
+            if style_name not in ALLOWED_STYLES:
+                raise channel.ChannelError(f"Style '{style_name}' is off for slot {s.strftime('%H:%M')}. Only PC Rig Notes and soccer are allowed.")
+            if style_name == "pc_rig_notes":
+                jobs.append((s, style_name, "", "rig_notes"))
+                continue
             try:
                 idea, _new_cycle, source = next_idea(cfg, style_name, exclude=reserved)
             except channel.ChannelError as e:
@@ -2191,11 +2265,16 @@ def cmd_batch(dry_run=False, hours=None):
             key = _topic_key(idea)
             if key:
                 reserved.add(key)
+            fx = soccer_fixture_key(idea)
+            if fx:
+                reserved.add(fx)
             jobs.append((s, style_name, idea, source))
         channel.log(f"Batch: {len(jobs)} video(s) planned, making {workers} at the same time.")
 
         def _generate_job(job):
             s, style_name, idea, source = job
+            if style_name == "pc_rig_notes":
+                return generate_one(cfg, style_name=style_name, slot=s)
             return generate_one(cfg, style_name=style_name, slot=s,
                                 idea_override=idea, source_override=source)
 
@@ -2263,6 +2342,15 @@ def cmd_batch(dry_run=False, hours=None):
                     if not stop_making and next_job[0] < len(jobs):
                         fill_workers()
     finally:
+        try:
+            import reel_maker
+            _starts = reel_maker.browser_start_count()
+            reel_maker.close_browser()
+            if _starts:
+                print(f"Headless Chrome opened {_starts} time(s) in this run.", flush=True)
+                channel.log(f"Headless Chrome opened {_starts} time(s) in this run.")
+        except Exception:
+            pass
         release_lock()
     return 1 if failed else 0
 

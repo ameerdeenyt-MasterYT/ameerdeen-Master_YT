@@ -615,13 +615,36 @@ def topic_key(text):
     return " ".join(t.split())
 
 
-def is_duplicate_title(title, seen_titles, seen_topics):
-    """True when the exact title or the same story is already used."""
+def soccer_fixture_key(text):
+    """Key for the two clubs in a soccer story, in any order.
+    A new score, title template or word order for the same match keeps the same key."""
+    try:
+        import studio_content
+        clubs = studio_content._soccer_find_clubs(str(text or ""))
+    except Exception:
+        return ""
+    names = []
+    for item in clubs:
+        if len(item) < 3:
+            continue
+        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
+        if name and name not in names:
+            names.append(name)
+        if len(names) == 2:
+            break
+    return "|".join(sorted(names)) if len(names) == 2 else ""
+
+
+def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
+    """True when the exact title, the same story or the same soccer fixture is already used."""
     k = title_key(title)
     tk = topic_key(title)
     if k and k in seen_titles:
         return True
-    return bool(tk and tk in seen_topics)
+    if tk and tk in seen_topics:
+        return True
+    fx = soccer_fixture_key(title)
+    return bool(fx and seen_fixtures and fx in seen_fixtures)
 
 
 def channel_title_keys(token):
@@ -760,16 +783,35 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         seen_titles.add(title_key(t))
         if topic_key(t):
             seen_topics.add(topic_key(t))
+    # Recent soccer fixtures come from the saved schedule and studio history,
+    # so the same two teams never get two videos close together.
+    seen_fixtures = set()
+    for entry in state["scheduled"].values():
+        fx = soccer_fixture_key(entry.get("title") or "")
+        if fx:
+            seen_fixtures.add(fx)
+    try:
+        studio_state = json.loads((ROOT / "studio_state.json").read_text(encoding="utf-8"))
+        for key_name in ("used", "used_custom"):
+            for t in (studio_state.get(key_name) or {}).get("soccer", []) or []:
+                fx = soccer_fixture_key(t)
+                if fx:
+                    seen_fixtures.add(fx)
+    except (OSError, ValueError, AttributeError):
+        pass
     unique_items = []
     for path, meta in items:
         title = meta["snippet"]["title"]
-        if is_duplicate_title(title, seen_titles, seen_topics):
-            log(f"Skipping duplicate upload {path.name}: same title or story is already scheduled or on the channel.")
+        if is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures):
+            log(f"Skipping duplicate upload {path.name}: same title, story or soccer fixture is already scheduled or on the channel.")
             remove_from_queue(path)
             continue
         seen_titles.add(title_key(title))
         if topic_key(title):
             seen_topics.add(topic_key(title))
+        fx = soccer_fixture_key(title)
+        if fx:
+            seen_fixtures.add(fx)
         unique_items.append((path, meta))
     items = unique_items
     plans = []

@@ -1,0 +1,32 @@
+# Master_YT rules
+
+These rules are active for the cloud job (`Studio auto post`) and the local scripts.
+
+## Video mix (per day)
+- 60 PC videos. Each PC video is a 13-second Rig Notes GPU ranking card (`rig_notes.py`, `motion_version` 5).
+- 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
+- 110 posting slots per day (`config.json`), split 60 PC + 50 soccer (`settings.json` `slot_styles`).
+
+## Off
+- No trending topics.
+- No "In this town" (Roblox) videos.
+- No other styles.
+
+## Quality
+- Use 5 video makers (workers) at the same time: `batch_workers` 5, `queue_build_workers` 5.
+- Motion, accuracy, thumbnail and hook checks are always on:
+  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`.
+- Soccer scores and facts must be checked on FotMob before a video is made.
+- PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
+- No nudity, no sexual content, no ads, no weird stories.
+
+## No duplicates
+- Never post the same title twice.
+- Never post the same story twice.
+- Never post the same soccer fixture (same two clubs) twice in the recent window.
+- Rig Notes cards never repeat a used title.
+- The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
+
+## Limits
+- YouTube accepts about 100 uploads per day per channel. Extra videos wait in `queue/` and post when the limit resets.
+- FotMob has a limited number of recent finished matches (top European leagues, last 14 days). Soccer videos stop when no unused fixture is left. They do not repeat.
