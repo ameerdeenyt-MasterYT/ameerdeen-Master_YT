@@ -2114,7 +2114,7 @@ def cmd_batch(dry_run=False, hours=None):
         slow_queue = upload_blocked or done_today >= daily_goal
         if slow_queue:
             max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
-            workers = max(1, min(2, int(cfg.get("queue_build_workers", 1) or 1)))
+            workers = max(1, min(3, int(cfg.get("queue_build_workers", 1) or 1)))
             msg = (f"Upload limit reached or daily goal met ({done_today}/{daily_goal}). "
                    f"Slow queue build: up to {max_videos} video(s) per run.")
             print(msg)

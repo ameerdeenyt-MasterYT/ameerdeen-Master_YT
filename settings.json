@@ -106,12 +106,12 @@
   },
   "keep_ready": 1,
   "auto_window_hours": 5,
-  "batch_horizon_hours": 50,
-  "batch_max_videos": 20,
+  "batch_horizon_hours": 96,
+  "batch_max_videos": 24,
   "batch_workers": 3,
   "daily_upload_goal": 100,
-  "queue_build_videos_per_run": 4,
-  "queue_build_workers": 1,
+  "queue_build_videos_per_run": 12,
+  "queue_build_workers": 3,
   "trending_refresh_hours": 4,
   "views_target_avg": 30,
   "analytics_min_style_videos": 7,
@@ -206,6 +206,6 @@
     "generate_audio": true,
     "enable_prompt_expansion": false
   },
-  "auto_horizon_hours": 26,
-  "auto_videos_per_run": 3
+  "auto_horizon_hours": 72,
+  "auto_videos_per_run": 8
 }
