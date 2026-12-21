@@ -145,6 +145,10 @@ jobs:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed video without follow @Master_YT " + video.name)
                   continue
+              if style == "pc_rig_notes" and int(meta.get("phonk_version", 0) or 0) < 2:
+                  channel.remove_from_queue(video)
+                  print("Cloud safety block: removed PC video with old phonk " + video.name)
+                  continue
               bad = (free_engine.contains_sexual_content(title)
                      or free_engine.contains_sexual_content(idea)
                      or free_engine.contains_sexual_content(desc)

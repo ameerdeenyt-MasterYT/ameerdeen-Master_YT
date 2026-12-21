@@ -2245,6 +2245,10 @@ def cmd_batch(dry_run=False, hours=None):
                 channel.log(f"Removing queued video without follow @Master_YT: {_pname}")
                 channel.remove_from_queue(pending_path)
                 continue
+            if _pstyle == "pc_rig_notes" and int(pending_meta.get("phonk_version", 0) or 0) < 2:
+                channel.log(f"Removing queued PC video with old phonk: {_pname}")
+                channel.remove_from_queue(pending_path)
+                continue
             _pt = str(pending_meta.get("title") or "")
             _pi = str(pending_meta.get("idea") or "")
             _pd = str(pending_meta.get("description") or "")

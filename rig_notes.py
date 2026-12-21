@@ -757,23 +757,27 @@ def _render_frames(video: dict, meta: dict, work: Path, thumbnail_out: Path | No
     return total
 
 
-def _make_audio(idx: int, day_ord: int, work: Path) -> Path:
-    """Original slowed + reverbed phonk beat (no samples, no voice)."""
+def _make_audio(idx: int, day_ord: int, work: Path, variant: int | None = None) -> Path:
+    """Original slowed + reverbed phonk beat (no samples, no voice).
+    Every PC video gets its own tempo, key, drum pattern and reverb settings."""
     from reel_maker_edits import write_phonk
     if not FFMPEG:
         raise RuntimeError("ffmpeg is not available.")
     raw = work / "phonk_raw.wav"
-    bpm = 118.0 + float((day_ord * 7 + idx * 13) % 17)
-    root = 22 + (day_ord * 5 + idx * 3) % 12
-    seed = 100 + day_ord * 11 + idx * 7
+    n = int(variant) if variant is not None else (day_ord * 97 + idx)
+    bpm = 104.0 + float((n * 5) % 23) * 2.0
+    root = 20 + (n * 7) % 12
+    seed = 1000 + n
     write_phonk(raw, bpm, root, seed, seconds=22.0)
-    slow = (0.82, 0.86, 0.90)[(day_ord + idx) % 3]
-    delay1 = 70 + (idx * 9 + day_ord) % 30
+    slow = (0.80, 0.83, 0.86, 0.89, 0.92)[n % 5]
+    atempo = 0.93 + float(n % 5) * 0.01
+    delay1 = 60 + (n * 13) % 55
     delay2 = delay1 * 2
+    lowpass = 5000 + (n * 137) % 1800
     af = (
-        f"asetrate=32000*{slow:.2f},aresample=44100,atempo=0.96,"
+        f"asetrate=32000*{slow:.2f},aresample=44100,atempo={atempo:.2f},"
         f"aecho=0.82:0.88:{delay1}|{delay2}:0.32|0.20,"
-        "lowpass=f=6200,"
+        f"lowpass=f={lowpass},"
         "afade=t=in:st=0:d=0.08,"
         "afade=t=out:st=12.05:d=0.95,"
         "volume=1.65,alimiter=limit=0.92"
@@ -816,7 +820,7 @@ def _probe_seconds(path: Path) -> float:
 
 
 def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
-                thumbnail_out: Path | None = None) -> dict:
+                thumbnail_out: Path | None = None, phonk_seq: int | None = None) -> dict:
     """Build one 13-second Rig Notes ranking-card Short."""
     started = time.time()
     video = card_for_video(card, day_ord, idx)
@@ -831,7 +835,7 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
     try:
         log(f"Rendering ranking card: {video['title']} ({len(video['rows'])} rows)")
         frames = _render_frames(video, meta, work, thumbnail_out)
-        audio = _make_audio(idx, day_ord, work)
+        audio = _make_audio(idx, day_ord, work, variant=phonk_seq)
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
         _encode(frames, audio, out_mp4, work)
         seconds = _probe_seconds(out_mp4)
@@ -847,7 +851,8 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
             "took_seconds": round(time.time() - started, 1),
             "rows": [{"rank": r["rank"], "name": r["name"], "brand": r["brand"], "fps": r["fps_text"]}
                      for r in video["rows"]],
-            "music": "original slowed + reverbed phonk (no voice)",
+            "music": f"original slowed + reverbed phonk #{phonk_seq if phonk_seq is not None else (day_ord * 97 + idx)} (no voice)",
+            "phonk_seq": int(phonk_seq) if phonk_seq is not None else (day_ord * 97 + idx),
         }
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -893,6 +898,8 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path, slot_text: str = "") -> Pat
         "style": "pc_rig_notes",
         "slot": slot_text,
         "follow_handle": CHANNEL_HANDLE,
+        "phonk_version": 2,
+        "phonk_seq": meta.get("phonk_seq"),
         "motion_version": 5,
         "quality_mode": True,
         "thumbnail": thumb_name,
@@ -958,6 +965,9 @@ def queue_for_slot(slot=None) -> Path:
         used = _used_titles()
         state = load_state()
         rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "titles": []})
+        # A new phonk track number for every PC video, so the music always changes.
+        phonk_seq = int(state.get("phonk_seq") or 0) + 1
+        state["phonk_seq"] = phonk_seq
         order = CARDS[day_ord % len(CARDS):] + CARDS[:day_ord % len(CARDS)]
         attempts = max(len(CARDS) * 12, 12)
         for off in range(attempts):
@@ -972,7 +982,7 @@ def queue_for_slot(slot=None) -> Path:
             try:
                 mp4 = tmp / f"{card['id']}.mp4"
                 thumb = tmp / f"{card['id']}-cover.png"
-                info = build_video(card, idx, day_ord, mp4, thumb)
+                info = build_video(card, idx, day_ord, mp4, thumb, phonk_seq=phonk_seq)
                 slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
                 queued = _queue_video(info, mp4, thumb, slot_text=slot_text)
                 rec["count"] = int(rec.get("count") or 0) + 1
