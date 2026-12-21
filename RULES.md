@@ -14,6 +14,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## One Chrome
 - All PC Rig Notes cards for a day are made in one batch (`studio.py pc-cards`) with one shared headless Chrome.
+- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2).
 - When today's PC cards are already planned, Chrome is not opened.
 - Soccer videos and upload runs do not open Chrome.
 
