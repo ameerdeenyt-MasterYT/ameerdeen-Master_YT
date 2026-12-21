@@ -139,7 +139,19 @@
       "Newcastle United beat Brentford 4-1 in the Premier League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Manchester City beat Hull 2-1 in the Premier League",
-      "Porto beat Liverpool 2-1 in the Champions League"
+      "Porto beat Liverpool 2-1 in the Champions League",
+      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
+      "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig",
+      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
+      "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
+      "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
+      "Rangers beat Heart of Midlothian 4-1 in the Premiership",
+      "FC Twente beat Feyenoord 4-1 in the Eredivisie",
+      "Celtic beat Aberdeen 3-0 in the Premiership",
+      "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
+      "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
+      "Lazio beat Frosinone 6-2 in Serie A",
+      "Sevilla beat Racing Santander 4-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -1896,6 +1908,102 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-21T18:35:29+00:00"
+    },
+    {
+      "file": "soccer-20261221-201330-273275.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T20:40:24+00:00"
+    },
+    {
+      "file": "soccer-20261221-201329-960301.mp4",
+      "style": "soccer",
+      "idea": "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T21:00:15+00:00"
+    },
+    {
+      "file": "soccer-20261221-201330-102366.mp4",
+      "style": "soccer",
+      "idea": "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T21:10:50+00:00"
+    },
+    {
+      "file": "soccer-20261221-204026-331927.mp4",
+      "style": "soccer",
+      "idea": "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T21:11:00+00:00"
+    },
+    {
+      "file": "soccer-20261221-210025-166898.mp4",
+      "style": "soccer",
+      "idea": "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T21:30:13+00:00"
+    },
+    {
+      "file": "soccer-20261221-211052-584190.mp4",
+      "style": "soccer",
+      "idea": "Rangers beat Heart of Midlothian 4-1 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T21:50:43+00:00"
+    },
+    {
+      "file": "soccer-20261221-211102-228408.mp4",
+      "style": "soccer",
+      "idea": "FC Twente beat Feyenoord 4-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:01:07+00:00"
+    },
+    {
+      "file": "soccer-20261221-213016-042849.mp4",
+      "style": "soccer",
+      "idea": "Celtic beat Aberdeen 3-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:01:15+00:00"
+    },
+    {
+      "file": "soccer-20261221-215056-854631.mp4",
+      "style": "soccer",
+      "idea": "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:10:45+00:00"
+    },
+    {
+      "file": "soccer-20261221-221047-126276.mp4",
+      "style": "soccer",
+      "idea": "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:41:00+00:00"
+    },
+    {
+      "file": "soccer-20261221-220117-680479.mp4",
+      "style": "soccer",
+      "idea": "Lazio beat Frosinone 6-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:51:30+00:00"
+    },
+    {
+      "file": "soccer-20261221-220110-047594.mp4",
+      "style": "soccer",
+      "idea": "Sevilla beat Racing Santander 4-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T22:51:52+00:00"
     }
   ],
   "used_custom": {
