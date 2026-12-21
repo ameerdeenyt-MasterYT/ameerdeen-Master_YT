@@ -33,6 +33,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## No duplicates
 - Never post the same title twice.
+- Soccer titles use several patterns. The team names and the score come first, before emojis and hashtags.
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window.
 - Rig Notes cards never repeat a used title.

@@ -118,9 +118,14 @@ STYLES = {
             "Photorealistic live-action, real humans only, no Roblox, no cartoon, excited narrator. "
             "No text overlays, no watermarks."
         ),
-        "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+        "title": "{Idea} 😱⚽ #soccer #football #shorts",
         "title_variants": [
-            "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
+            "{Idea} 😱⚽ #soccer #football #shorts",
+            "{Idea}! ⚽🔥 #soccer #shorts",
+            "{Idea} — what a game! ⚽🔥 #soccer #shorts",
+            "{Idea} 👀⚽ Who called it? #soccer #shorts",
+            "{Idea} 🤯⚽ #soccer #football #shorts",
+            "{Idea} in one clip! 🎬⚽ #soccer #shorts",
         ],
         "description": "{idea}\n\nAI football debate shorts every day! Follow @Master_YT so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
