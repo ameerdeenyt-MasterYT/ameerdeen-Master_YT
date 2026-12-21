@@ -12,6 +12,11 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - No "In this town" (Roblox) videos.
 - No other styles.
 
+## Follow handle
+- Every video says and shows: follow @Master_YT.
+- Rig Notes cards show FOLLOW @Master_YT and + FOLLOW @Master_YT.
+- Soccer videos say it in the last scene and in the description.
+
 ## Quality
 - Use 5 video makers (workers) at the same time: `batch_workers` 5, `queue_build_workers` 5.
 - Motion, accuracy, thumbnail and hook checks are always on:

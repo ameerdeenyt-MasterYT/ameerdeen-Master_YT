@@ -1925,17 +1925,17 @@ def build_soccer_story(style, idea, variant=0):
 
     # Different ending formats: some loop, some ask a question, some tease the next match.
     if c['draw']:
-        winner_question = f"Was {c['team_a']} versus {c['team_b']} a fair draw? Tell us in the comments and follow for more football chaos!"
-        loser_react = f"{ds['name']} said: Nobody talk to me until the next win. Who are you backing? Comment below!"
+        winner_question = f"Was {c['team_a']} versus {c['team_b']} a fair draw? Tell us in the comments and follow @Master_YT for more football chaos!"
+        loser_react = f"{ds['name']} said: Nobody talk to me until the next win. Who are you backing? Comment below and follow @Master_YT!"
     else:
-        winner_question = f"Did {c['winner']} deserve it, or was {c['loser']} robbed? Tell us in the comments and follow for more football chaos!"
-        loser_react = f"{c['loser']} fans, are you backing your team next time? Tell us in the comments!"
+        winner_question = f"Did {c['winner']} deserve it, or was {c['loser']} robbed? Tell us in the comments and follow @Master_YT for more football chaos!"
+        loser_react = f"{c['loser']} fans, are you backing your team next time? Tell us in the comments and follow @Master_YT!"
     ending_lines = (
-        f"Back to the start: {rs}. Who was right? Tell us in the comments.",
+        f"Back to the start: {rs}. Who was right? Tell us in the comments and follow @Master_YT!",
         winner_question,
-        "Next matchday, the chaos continues. Who will be the star? Tell us in the comments.",
+        "Next matchday, the chaos continues. Who will be the star? Tell us in the comments and follow @Master_YT!",
         loser_react,
-        f"One thing is sure: {rl}. What did you think of the game? Tell us in the comments!",
+        f"One thing is sure: {rl}. What did you think of the game? Tell us in the comments and follow @Master_YT!",
     )
     ending_positions = (0, 6, 7, 4, 5)
     ending_mode = (v * 2 + v // 4) % len(ending_lines)
@@ -1945,6 +1945,12 @@ def build_soccer_story(style, idea, variant=0):
     else:
         ending = dict(full[end_pos])
         ending['line'] = ending_lines[ending_mode]
+    # Every soccer video says the channel handle in the last scene.
+    ending['line'] = re.sub(
+        r"follow for more[^.!]*!", "follow @Master_YT for more football!", ending['line'], flags=re.I
+    )
+    if "@master_yt" not in ending['line'].lower():
+        ending['line'] = ending['line'].rstrip() + " Follow @Master_YT!"
     compact.append(ending)
     return compact
 
@@ -2868,7 +2874,7 @@ STYLE_PATCH = {
         ),
         "title": "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
         "title_variants": ["Wait... {Idea}! 😱⚽ #soccer #football #shorts"],
-        "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\n#soccer #football #footballcomedy #shorts #ai",
+        "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\nFollow @Master_YT for more football videos!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },
     "trending": {
