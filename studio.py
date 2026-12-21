@@ -552,13 +552,16 @@ _TRENDING_WEIRD_RE = re.compile(
 
 def is_clean_trending_topic(text):
     """True only for normal, safe trending topics. Blocks weird, scary, sexual
-    or political topics. Trending videos use only topics that pass this check."""
+    or political topics. Trending videos use only topics that pass this check.
+    PC topics are blocked here too: every PC video is a Rig Notes ranking card."""
     line = " ".join(str(text or "").split())
     if not line or _is_unsafe_text(line):
         return False
     if not _TRENDING_CLEAN_RE.search(line):
         return False
     if _TRENDING_WEIRD_RE.search(line):
+        return False
+    if _is_pc_topic(line):
         return False
     return True
 
@@ -571,9 +574,10 @@ def _is_pc_topic(text):
     """True for PC tip or PC fix topics."""
     low = str(text or "").lower()
     return bool(re.search(
-        r"\b(pc|pcs|windows|laptop|desktop|keyboard|monitor|gpu|graphics card|"
-        r"wifi|wi-fi|task manager|blue screen|driver|drivers|update|updates|"
-        r"ssd|ram|cpu|motherboard|bios|file explorer|overheating|fps|gaming pc|startup|hard drive)\b",
+        r"\b(pcs?|windows|laptops?|desktops?|keyboards?|monitors?|gpus?|graphics cards?|"
+        r"wifi|wi-fi|task manager|blue screen|drivers?|updates?|"
+        r"ssds?|ram|cpus?|motherboards?|bios|file explorer|overheating|fps|gaming pcs?|startup|hard drives?|"
+        r"gpu benchmarks?|gpu ranking|gpu tier list)\b",
         low,
     ))
 
@@ -2071,6 +2075,13 @@ def cmd_batch(dry_run=False, hours=None):
             try:
                 pending_meta = json.loads(meta_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
+                continue
+            _pname = pending_path.name
+            _pstyle = str(pending_meta.get("style") or "")
+            if _pstyle not in ("pc_rig_notes", "soccer", "roblox_in_this_town", "trending") or (
+                    _pname.startswith("pc_") and _pstyle != "pc_rig_notes"):
+                channel.log(f"Removing old non-Rig-Notes queued video: {_pname}")
+                channel.remove_from_queue(pending_path)
                 continue
             _pt = str(pending_meta.get("title") or "")
             _pi = str(pending_meta.get("idea") or "")
