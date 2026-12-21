@@ -458,7 +458,8 @@ def load_custom_ideas(style_name):
 def custom_prompts_left(style_name):
     used_map = load_studio_state().get("used_custom") or {}
     used = set(used_map.get(style_name, [])) if isinstance(used_map, dict) else set()
-    return [idea for idea in load_custom_ideas(style_name) if idea not in used]
+    return [idea for idea in load_custom_ideas(style_name)
+            if idea not in used and not free_engine.contains_sexual_content(idea)]
 
 
 TRENDING_RSS = (
@@ -476,10 +477,21 @@ TRENDING_AUTO_PATH = IDEAS_DIR / "auto_trending.txt"
 
 
 UNSAFE_TOPIC_WORDS = (
-    "murder", "shooting", "shoot", "shot ", "killed", "kills", "dead", "dies", "died",
+    "murder", "shooting", "shoot", "shot ", "killed", "kills", "killing", "killer", "dead", "dies", "died",
     "death", "rape", "assault", "attack", "stabbing", "abuse", "suicide", "war ",
     "missile", "bomb", "crash", "hostage", "kidnap", "terror", "massacre",
+    "nudity", "nude", "naked", "sex", "sexual", "sexy", "porn", "nsfw", "erotic",
+    "lingerie", "bikini", "topless", "onlyfans", "stripper", "seduce", "sensual",
+    "intimate", "sentenced", "sentencing", "prison", "jail", "arrest", "homicide",
 )
+
+
+def _is_unsafe_text(text):
+    """True for sex, nudity or violent crime topics. Such videos are never made."""
+    if free_engine.contains_unsafe_content(text):
+        return True
+    low = str(text or "").lower()
+    return any(w in low for w in UNSAFE_TOPIC_WORDS)
 
 
 def _topic_key(text):
@@ -576,8 +588,7 @@ def save_auto_trending_topics(topics, limit=250):
             continue
         if len(text) < 25 or len(text) > 110:
             continue
-        low = text.lower()
-        if any(w in low for w in UNSAFE_TOPIC_WORDS):
+        if _is_unsafe_text(text):
             continue
         if _looks_like_soccer_topic(text):
             continue
@@ -628,8 +639,7 @@ def fetch_trending_topics(limit=40, timeout=25):
             title = " ".join((item.findtext("title") or "").split())
             if " - " in title:
                 title = title.rsplit(" - ", 1)[0].strip()
-            low = title.lower()
-            if any(w in low for w in UNSAFE_TOPIC_WORDS):
+            if _is_unsafe_text(title):
                 continue
             if _looks_like_soccer_topic(title):
                 continue
@@ -715,7 +725,8 @@ def trending_topics(cfg, used=None):
                 f"{added} new topic(s) added to ideas/auto_trending.txt"
             )
     topics = cache.get("topics") if isinstance(cache, dict) else []
-    return [str(t) for t in (topics or []) if str(t).strip() and not _looks_like_soccer_topic(t)]
+    return [str(t) for t in (topics or [])
+            if str(t).strip() and not _looks_like_soccer_topic(t) and not _is_unsafe_text(t)]
 
 
 SOCCER_NEWS_RSS = (
@@ -883,7 +894,8 @@ def next_idea(cfg, style_name, exclude=None):
     after all fresh topics are gone. `exclude` holds topic keys already picked
     by other videos being made at the same time."""
     excluded = set(exclude or [])
-    left = [x for x in custom_prompts_left(style_name) if _topic_key(x) not in excluded]
+    left = [x for x in custom_prompts_left(style_name)
+            if _topic_key(x) not in excluded and not free_engine.contains_sexual_content(x)]
     if left:
         return left[0], False, "custom"
     st = load_studio_state()
@@ -915,12 +927,18 @@ def next_idea(cfg, style_name, exclude=None):
 
     ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
+        ideas = [x for x in ideas if not _is_unsafe_text(x)]
+    else:
+        ideas = [x for x in ideas if not free_engine.contains_sexual_content(x)]
+    if style_name == "trending":
         trend = trending_topics(cfg, used_set)
         auto = load_auto_trending_topics()
         trend_set = set(trend) | set(auto)
         combined = []
         seen = set()
         for t in trend + auto + ideas:
+            if _is_unsafe_text(t):
+                continue
             k = _topic_key(t)
             if t and k and k not in seen:
                 seen.add(k)
@@ -1206,6 +1224,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     """
     apply_low_views_quality_tuning(cfg)
     name = style_name or cfg["style"]
+    if name == "trending":
+        raise channel.ChannelError("Trending news videos are stopped for safety.")
     style = style_for(cfg, name)
     if idea_override is not None:
         idea = str(idea_override)
@@ -1225,9 +1245,13 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         style = dict(style)
         style["research"] = research
         _log_soccer_research(research)
+    if free_engine.contains_sexual_content(idea):
+        raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
     # Different posting slots pick different story templates, hooks and title styles.
     story_variant = _story_variant(cfg, name, slot, idea)
     prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
+    if free_engine.contains_sexual_content(title) or free_engine.contains_sexual_content(description):
+        raise channel.ChannelError("Blocked unsafe post: sexual or nudity content is not allowed.")
 
     payload = {"prompt": prompt}
     payload.update(cfg["model_options"])
@@ -1978,6 +2002,13 @@ def cmd_batch(dry_run=False, hours=None):
             try:
                 pending_meta = json.loads(meta_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
+                continue
+            if (pending_meta.get("style") == "trending"
+                    or free_engine.contains_unsafe_content(pending_meta.get("title"))
+                    or free_engine.contains_unsafe_content(pending_meta.get("idea"))
+                    or free_engine.contains_unsafe_content(pending_meta.get("description"))):
+                channel.log(f"Removing blocked unsafe queued video: {pending_path.name}")
+                channel.remove_from_queue(pending_path)
                 continue
             if int(pending_meta.get("motion_version", 0) or 0) < 3:
                 channel.log(f"Removing old queued video without constant motion: {pending_path.name}")

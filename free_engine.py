@@ -44,6 +44,41 @@ USER_AGENT = "mychannel/1.0"
 # Safety mode: only approved providers and HTTPS download hosts are used.
 SAFE_IMAGE_PROVIDERS = ("agnes", "pollinations", "aihorde")
 SAFE_VIDEO_PROVIDERS = ("agnes",)
+
+# Content safety: never make videos about sex, nudity or violent crime.
+SEXUAL_CONTENT_RE = re.compile(
+    r"\b(?:nud(?:e|es|ity|ist)?|naked|sex|sexual|sexy|sext(?:ing)?|porn(?:o|ography)?|nsfw|"
+    r"erotic(?:a)?|lingerie|bikini|topless|underwear|panties|bra|breasts?|boobs?|onlyfans|"
+    r"stripper|striptease|prostitut(?:e|ion|es)|escort|brothel|camgirl|orgasm|"
+    r"seduct(?:ion|ive)?|sensual|intimate|rape|molest(?:ation)?|grop(?:e|ed|ing)|"
+    r"trafficking|indecent|lewd|obscene|explicit|hookup|tinder|grindr|condom|"
+    r"contracept(?:ion|ive)?|abortion|virgin|masturbat(?:e|ion)|dildo|vibrator|fetish|"
+    r"bondage|bdsm|hentai)\b",
+    re.I,
+)
+VIOLENT_CRIME_RE = re.compile(
+    r"\b(?:killing|killer|killers|murder(?:ed|er|s)?|homicide|sentenc(?:e|ed|ing)|"
+    r"prison|prisoner|jail|arrest(?:ed|s)?|shooting|stab(?:bed|bing)?|corpse|massacre|"
+    r"terror(?:ist|ism)?|kidnap(?:ped|ping)?|hostage|missile|bomb(?:ing)?|crash(?:ed|es)?|"
+    r"suicide|abuse|assault(?:ed)?|shoot(?:ing|s)?|shot|killed|kills|dead|dies|died|death|"
+    r"wars?|attack(?:ed|s|ing)?)\b",
+    re.I,
+)
+SAFE_PROMPT_SUFFIX = (
+    " All people are fully clothed in normal outfits. Family-friendly, safe for work, "
+    "no nudity, no lingerie, no sexual content, no blood, no gore."
+)
+
+
+def contains_sexual_content(text):
+    """True for nudity or sexual topics. These are blocked in every video."""
+    return bool(SEXUAL_CONTENT_RE.search(" ".join(str(text or "").lower().split())))
+
+
+def contains_unsafe_content(text):
+    """True for sexual, nudity or violent crime topics (used for news topics)."""
+    low = " ".join(str(text or "").lower().split())
+    return bool(SEXUAL_CONTENT_RE.search(low) or VIOLENT_CRIME_RE.search(low))
 # Pollinations free limit is 1 image every 45 seconds per network. All worker
 # threads share one lock so they never trip the limit together.
 _pollinations_lock = threading.Lock()
@@ -882,7 +917,8 @@ def motion_prompt(description, human=False, action="", quality=False):
             "their arms, legs, heads and bodies move visibly, faces change expression and mouths move as if talking. "
             "The camera moves slightly. Keep the same people, faces, clothes, realistic photo style, "
             "colours and setting as the picture. Photorealistic real humans only. "
-            "No Roblox, no blocky bodies, no cartoon, no text, no captions, no watermark, no still image."
+            "No Roblox, no blocky bodies, no cartoon, no text, no captions, no watermark, no still image. "
+            "All people stay fully clothed. Family-friendly, safe for work, no nudity, no sexual content."
         )
     return (
         f"{start}Animate this vertical Roblox 3D animated story scene: {description}.{act} "
@@ -2566,6 +2602,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     instead of asking the free web picture service.
     """
     free_cfg = cfg["free"]
+    if contains_sexual_content(idea):
+        raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
     ffmpeg = ffmpeg_exe()
     human = style.get("motion_art") == "human"
     quality_mode = bool(free_cfg.get("quality_mode") or free_cfg.get("motion_quality"))
@@ -2607,6 +2645,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
             scene_voices = [None] * len(lines)
             loop_flags = [False] * len(descriptions)
         n_scenes = len(descriptions)
+        for text in list(lines) + list(descriptions):
+            if contains_sexual_content(text):
+                raise channel.ChannelError("Blocked unsafe script: sexual or nudity content is not allowed.")
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
         channel.log(f"Narrator: {voice} ({edge_rate}, {edge_pitch}); music: {style.get('music') or 'none'}")
 
@@ -2797,7 +2838,7 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     continue
                 desc = desc[:1000]
                 dest = work / f"scene{i + 1}.jpg"
-                full_prompt = f"{img_prefix}, {desc}. {img_style}. {no_roblox} {scene_suffix}"
+                full_prompt = f"{img_prefix}, {desc}. {img_style}. {no_roblox} {scene_suffix}{SAFE_PROMPT_SUFFIX}"
                 if (human and key and bool(free_cfg.get("use_agnes_image", True))
                         and not bool(free_cfg.get("reserve_agnes_for_motion", False))):
                     ref_names = player_names_in_prompt(desc)
