@@ -561,6 +561,9 @@ TRENDING_WEIRD_WORDS = (
     "promotional", "affiliate", "affiliates", "coupon", "coupons", "giveaway", "giveaways",
     "brand deal", "brand deals", "paid partnership", "product placement", "buy now", "shop now",
     "clickbait", "spam", "infomercial",
+    "kid who is alone", "under the floor", "no plants", "nobody remembers", "cannot remember",
+    "one drawer", "one extra person", "school trip photo", "calls my name", "without their shadows",
+    "always warm",
 )
 _TRENDING_CLEAN_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(w) for w in TRENDING_CLEAN_WORDS) + r")\b", re.I
@@ -2115,6 +2118,9 @@ def cmd_batch(dry_run=False, hours=None):
                         or free_engine.contains_unsafe_content(_pd)
                         or not is_clean_trending_topic(_pi)):
                     _bad = True
+            if _ps == "roblox_in_this_town" and (
+                    _TRENDING_WEIRD_RE.search(_pi) or _TRENDING_WEIRD_RE.search(_pt)):
+                _bad = True
             if _bad:
                 channel.log(f"Removing blocked unsafe queued video: {pending_path.name}")
                 channel.remove_from_queue(pending_path)

@@ -19,6 +19,7 @@ import http.server
 import json
 import mimetypes
 import os
+import re
 import shlex
 import shutil
 import secrets
@@ -597,6 +598,32 @@ def title_key(text):
     return " ".join(str(text or "").lower().split())
 
 
+def topic_key(text):
+    """Story key for duplicate checks: drop title wrappers, emojis and hashtags.
+    Two videos with different title templates but the same story share a key."""
+    t = str(text or "").lower()
+    t = re.sub(r"#\w+", " ", t)
+    t = re.sub(r"^[^a-z0-9]+\s*", "", t)
+    for pat in (
+        r"^(pov:\s*)?in this town[,:]?\s*",
+        r"^you won'?t believe this town rule:\s*",
+        r"^(wait\.{2,}|look at this result:|final score:|full-time:|"
+        r"today'?s top story:|in the news today:|everyone is talking about this:)\s*",
+    ):
+        t = re.sub(pat, "", t)
+    t = re.sub(r"[^a-z0-9]+\s*", " ", t)
+    return " ".join(t.split())
+
+
+def is_duplicate_title(title, seen_titles, seen_topics):
+    """True when the exact title or the same story is already used."""
+    k = title_key(title)
+    tk = topic_key(title)
+    if k and k in seen_titles:
+        return True
+    return bool(tk and tk in seen_topics)
+
+
 def channel_title_keys(token):
     """Return normalized titles of every video already on the channel
     (public, private and scheduled), read from the uploads playlist."""
@@ -630,6 +657,41 @@ def channel_title_keys(token):
     return keys
 
 
+def prune_missing_scheduled(token, state):
+    """Drop saved schedule entries whose video no longer exists on YouTube,
+    so deleted videos never hold a posting slot."""
+    sched = state.get("scheduled") or {}
+    ids = []
+    for entry in sched.values():
+        vid = str(entry.get("video_id") or "")
+        if vid and vid not in ids:
+            ids.append(vid)
+    if not ids:
+        return 0
+    alive = set()
+    try:
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            data = api_get(token, "videos", {"part": "status", "id": ",".join(chunk)})
+            for item in data.get("items") or []:
+                st = item.get("status") or {}
+                if st.get("uploadStatus") != "deleted":
+                    alive.add(item.get("id"))
+    except Exception as e:
+        log(f"Schedule check skipped: {e}")
+        return 0
+    removed = 0
+    for name in list(sched):
+        vid = str(sched[name].get("video_id") or "")
+        if vid and vid not in alive:
+            del sched[name]
+            removed += 1
+    if removed:
+        save_state(state)
+        log(f"Removed {removed} deleted video(s) from the saved schedule.")
+    return removed
+
+
 def _next_free_slot(cfg, taken, after):
     """First slot at or after `after` that is not in `taken`.
     Prefer daytime and evening hours (11:00-23:00 local) for better views."""
@@ -661,6 +723,10 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         return
 
     after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
+    token = None
+    if not dry_run:
+        token = access_token()
+        prune_missing_scheduled(token, state)
     taken = set()
     for entry in state["scheduled"].values():
         try:
@@ -678,20 +744,32 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # Never upload the same title twice: check the saved state and every title
     # already on the channel (public, private and scheduled). This also catches
     # repeats after a cancelled run lost its local state.
-    token = None
     remote_titles = set()
     if not dry_run:
-        token = access_token()
+        if token is None:
+            token = access_token()
         remote_titles = channel_title_keys(token)
-    seen_titles = {title_key(v.get("title")) for v in state["scheduled"].values()} | remote_titles
+    seen_titles = set()
+    seen_topics = set()
+    for entry in state["scheduled"].values():
+        t = entry.get("title")
+        seen_titles.add(title_key(t))
+        if topic_key(t):
+            seen_topics.add(topic_key(t))
+    for t in remote_titles:
+        seen_titles.add(title_key(t))
+        if topic_key(t):
+            seen_topics.add(topic_key(t))
     unique_items = []
     for path, meta in items:
-        k = title_key(meta["snippet"]["title"])
-        if k and k in seen_titles:
-            log(f"Skipping duplicate upload {path.name}: same title is already scheduled or on the channel.")
+        title = meta["snippet"]["title"]
+        if is_duplicate_title(title, seen_titles, seen_topics):
+            log(f"Skipping duplicate upload {path.name}: same title or story is already scheduled or on the channel.")
             remove_from_queue(path)
             continue
-        seen_titles.add(k)
+        seen_titles.add(title_key(title))
+        if topic_key(title):
+            seen_topics.add(topic_key(title))
         unique_items.append((path, meta))
     items = unique_items
     plans = []
