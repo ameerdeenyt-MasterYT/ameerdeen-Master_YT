@@ -73,7 +73,8 @@
       "my teacher calls my name before I walk into the room",
       "the town clock is always one minute behind my dad's watch",
       "the kids on my street cannot remember last summer",
-      "every family has one drawer that cannot be opened"
+      "every family has one drawer that cannot be opened",
+      "the bus driver never stops for a kid who is alone"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -99,10 +100,6 @@
       "Real Betis beat Atletico Madrid 6-5 in La Liga",
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
-      "Newcastle United beat Brentford 4-1 in the Premier League",
-      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
-      "Porto beat Liverpool 2-1 in the Champions League",
-      "Manchester City beat Hull 2-1 in the Premier League",
       "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
       "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
       "Barcelona beat Manchester City 2-1 in the Champions League",
@@ -138,7 +135,11 @@
       "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
       "Lazio beat Roma 2-1 in Serie A",
       "Manchester City and Chelsea drew 3-3 in the Premier League",
-      "Real Madrid beat Arsenal 4-2 in the Champions League"
+      "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "Newcastle United beat Brentford 4-1 in the Premier League",
+      "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "Manchester City beat Hull 2-1 in the Premier League",
+      "Porto beat Liverpool 2-1 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -210,7 +211,9 @@
       "A pop star surprised fans at a small concert",
       "A famous actor was spotted filming in a small town",
       "A major award show just revealed its nominations",
-      "A classic movie is returning to cinemas"
+      "A classic movie is returning to cinemas",
+      "A popular band just released a surprise new song",
+      "A famous chef opened a free cooking school"
     ]
   },
   "generated": [
@@ -1837,6 +1840,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-21T13:34:09+00:00"
+    },
+    {
+      "file": "trending-20261221-165644-982683.mp4",
+      "style": "trending",
+      "idea": "A popular band just released a surprise new song",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T17:23:28+00:00"
+    },
+    {
+      "file": "soccer-20261221-165647-294698.mp4",
+      "style": "soccer",
+      "idea": "Newcastle United beat Brentford 4-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T17:43:53+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-165645-001072.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the bus driver never stops for a kid who is alone",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T17:44:07+00:00"
+    },
+    {
+      "file": "soccer-20261221-172331-068626.mp4",
+      "style": "soccer",
+      "idea": "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T17:53:54+00:00"
+    },
+    {
+      "file": "trending-20261221-174353-102719.mp4",
+      "style": "trending",
+      "idea": "A famous chef opened a free cooking school",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T18:34:50+00:00"
+    },
+    {
+      "file": "soccer-20261221-175356-513613.mp4",
+      "style": "soccer",
+      "idea": "Manchester City beat Hull 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T18:35:15+00:00"
+    },
+    {
+      "file": "soccer-20261221-174413-376914.mp4",
+      "style": "soccer",
+      "idea": "Porto beat Liverpool 2-1 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T18:35:29+00:00"
     }
   ],
   "used_custom": {
