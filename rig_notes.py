@@ -192,17 +192,26 @@ def _titles(scope: str, res: str) -> list[str]:
             f"Best NVIDIA GPUs 2026 | {res} FPS Ranked #shorts",
             f"Top 10 NVIDIA GPUs by {res} FPS | 2026 #shorts",
             f"NVIDIA GPU Ranking: Best {res} Gaming Cards #shorts",
+            f"NVIDIA GPUs Ranked: Best {res} Gaming FPS 2026 #shorts",
+            f"Top NVIDIA GPUs for {res} Gaming | FPS List 2026 #shorts",
+            f"Best NVIDIA Cards for {res} Gaming in 2026 #shorts",
         ]
     if scope == "amd":
         return [
             f"Best AMD GPUs 2026 | {res} FPS Ranked #shorts",
             f"Top 10 AMD GPUs by {res} FPS | 2026 #shorts",
             f"AMD GPU Ranking: Best {res} Gaming Cards #shorts",
+            f"AMD GPUs Ranked: Best {res} Gaming FPS 2026 #shorts",
+            f"Top AMD GPUs for {res} Gaming | FPS List 2026 #shorts",
+            f"Best AMD Cards for {res} Gaming in 2026 #shorts",
         ]
     return [
         f"Best GPUs for Gaming 2026 | {res} FPS #shorts",
         f"Top 10 GPUs by {res} FPS | Gaming 2026 #shorts",
         f"{res} GPU Ranking: Best Gaming GPUs 2026 #shorts",
+        f"GPU Tier List 2026: Best {res} Gaming Cards #shorts",
+        f"Top 10 Gaming GPUs for {res} in 2026 #shorts",
+        f"Best {res} Gaming GPUs Ranked | FPS 2026 #shorts",
     ]
 
 
