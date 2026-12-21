@@ -43,7 +43,7 @@ jobs:
                       created = datetime.datetime.fromisoformat(str(r.get("created_at") or "").replace("Z", "+00:00"))
                   except Exception:
                       created = None
-                  if created and (now - created).total_seconds() < 45 * 60:
+                  if created and (now - created).total_seconds() < 300 * 60:
                       print("Keeping fresh run", r["id"])
                       continue
                   try:
@@ -105,6 +105,13 @@ jobs:
           key: studio-queue-${{ github.run_id }}
           restore-keys: |
             studio-queue-
+
+      - name: Make today's PC cards with one shared Chrome
+        continue-on-error: true
+        timeout-minutes: 240
+        run: |
+          set -o pipefail
+          python3 studio.py pc-cards 2>&1 | tee -a run.log
 
       - name: Block bad videos in the cloud
         continue-on-error: true

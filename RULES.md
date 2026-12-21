@@ -12,6 +12,11 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - No "In this town" (Roblox) videos.
 - No other styles.
 
+## One Chrome
+- All PC Rig Notes cards for a day are made in one batch (`studio.py pc-cards`) with one shared headless Chrome.
+- When today's PC cards are already planned, Chrome is not opened.
+- Soccer videos and upload runs do not open Chrome.
+
 ## Follow handle
 - Every video says and shows: follow @Master_YT.
 - Rig Notes cards show FOLLOW @Master_YT and + FOLLOW @Master_YT.
