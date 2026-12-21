@@ -64,9 +64,18 @@ VIOLENT_CRIME_RE = re.compile(
     r"wars?|attack(?:ed|s|ing)?)\b",
     re.I,
 )
+AD_CONTENT_RE = re.compile(
+    r"\b(?:ads?|advert(?:s|ising|isement|isements)?|sponsor(?:s|ed|ing|ship|ships)?|"
+    r"promo|promos|promotional|affiliate(?:s)?|coupons?|ad reads?|ad breaks?|"
+    r"brand deals?|paid partnership|paid promotion|product placement|"
+    r"buy now|shop now|order now|limited time offers?|flash sales?|giveaways?|"
+    r"infomercials?|clickbait|spam(?:my)?)\b",
+    re.I,
+)
 SAFE_PROMPT_SUFFIX = (
     " All people are fully clothed in normal outfits. Family-friendly, safe for work, "
-    "no nudity, no lingerie, no sexual content, no blood, no gore."
+    "no nudity, no lingerie, no sexual content, no blood, no gore, "
+    "no advertisements, no promotional signs, no brand logos."
 )
 
 
@@ -75,10 +84,15 @@ def contains_sexual_content(text):
     return bool(SEXUAL_CONTENT_RE.search(" ".join(str(text or "").lower().split())))
 
 
+def contains_ad_content(text):
+    """True for advertisements, sponsorships or promo topics. Blocked in every video."""
+    return bool(AD_CONTENT_RE.search(" ".join(str(text or "").lower().split())))
+
+
 def contains_unsafe_content(text):
-    """True for sexual, nudity or violent crime topics (used for news topics)."""
+    """True for sexual, nudity, violent crime or advertisement topics."""
     low = " ".join(str(text or "").lower().split())
-    return bool(SEXUAL_CONTENT_RE.search(low) or VIOLENT_CRIME_RE.search(low))
+    return bool(SEXUAL_CONTENT_RE.search(low) or VIOLENT_CRIME_RE.search(low) or AD_CONTENT_RE.search(low))
 # Pollinations free limit is 1 image every 45 seconds per network. All worker
 # threads share one lock so they never trip the limit together.
 _pollinations_lock = threading.Lock()
@@ -2604,6 +2618,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
     free_cfg = cfg["free"]
     if contains_sexual_content(idea):
         raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
+    if contains_ad_content(idea):
+        raise channel.ChannelError("Blocked ad topic: advertisements and sponsored content are not allowed.")
     ffmpeg = ffmpeg_exe()
     human = style.get("motion_art") == "human"
     quality_mode = bool(free_cfg.get("quality_mode") or free_cfg.get("motion_quality"))
@@ -2648,6 +2664,8 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
         for text in list(lines) + list(descriptions):
             if contains_sexual_content(text):
                 raise channel.ChannelError("Blocked unsafe script: sexual or nudity content is not allowed.")
+            if contains_ad_content(text):
+                raise channel.ChannelError("Blocked ad script: advertisements and sponsored content are not allowed.")
         channel.log(f"Story ({len(lines)} lines, {n_scenes} scenes): " + " ".join(lines))
         channel.log(f"Narrator: {voice} ({edge_rate}, {edge_pitch}); music: {style.get('music') or 'none'}")
 

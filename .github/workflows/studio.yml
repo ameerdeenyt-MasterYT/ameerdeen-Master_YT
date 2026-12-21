@@ -140,7 +140,10 @@ jobs:
                   continue
               bad = (free_engine.contains_sexual_content(title)
                      or free_engine.contains_sexual_content(idea)
-                     or free_engine.contains_sexual_content(desc))
+                     or free_engine.contains_sexual_content(desc)
+                     or free_engine.contains_ad_content(title)
+                     or free_engine.contains_ad_content(idea)
+                     or free_engine.contains_ad_content(desc))
               if style == "trending":
                   allowed = set(studio.curated_trending_topics()) | set(studio.load_custom_ideas("trending"))
                   if (idea not in allowed
