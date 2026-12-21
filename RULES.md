@@ -36,6 +36,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Soccer titles use several patterns. The team names and the score come first, before emojis and hashtags.
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window.
+- Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
 - Rig Notes cards never repeat a used title.
 - The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
 
