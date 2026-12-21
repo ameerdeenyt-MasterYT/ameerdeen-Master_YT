@@ -68,7 +68,12 @@
       "every doorbell in town rings at the same second on Sunday",
       "the town cinema shows a movie of your whole day",
       "my watch stops every time I walk past the old factory",
-      "all the dogs in town face the same way at sunset"
+      "all the dogs in town face the same way at sunset",
+      "the school trip photo has one kid nobody remembers",
+      "my teacher calls my name before I walk into the room",
+      "the town clock is always one minute behind my dad's watch",
+      "the kids on my street cannot remember last summer",
+      "every family has one drawer that cannot be opened"
     ],
     "soccer": [
       "a 12-year-old kid could outplay every professional player in the world?",
@@ -79,13 +84,6 @@
       "Manchester City rout Bradford",
       "Bayern Munich rout Barça",
       "Inter lose to Torino",
-      "Liverpool and Leeds drew 0-0 in the Premier League",
-      "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
-      "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
-      "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
-      "Elche and Sevilla drew 0-0 in La Liga",
-      "Inter Milan beat Lecce 5-1 in Serie A",
-      "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
       "AC Milan beat Parma 1-0 in Serie A",
       "Juventus beat Udinese 4-0 in Serie A",
       "Lazio and Atalanta drew 2-2 in Serie A",
@@ -100,10 +98,6 @@
       "Sunderland beat Newcastle United 1-0 in the Premier League",
       "Real Betis beat Atletico Madrid 6-5 in La Liga",
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
-      "Napoli and AC Milan drew 1-1 in Serie A",
-      "Lazio beat Roma 2-1 in Serie A",
-      "Manchester City and Chelsea drew 3-3 in the Premier League",
-      "Real Madrid beat Arsenal 4-2 in the Champions League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Newcastle United beat Brentford 4-1 in the Premier League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
@@ -132,7 +126,19 @@
       "Arsenal beat Bournemouth 4-1 in the Premier League",
       "Inter Milan and Torino drew 3-3 in Serie A",
       "Atalanta and Napoli drew 2-2 in Serie A",
-      "Newcastle United beat Ipswich 3-0 in the Premier League"
+      "Newcastle United beat Ipswich 3-0 in the Premier League",
+      "Atletico Madrid and Valencia drew 2-2 in La Liga",
+      "Liverpool and Leeds drew 0-0 in the Premier League",
+      "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
+      "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
+      "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
+      "Elche and Sevilla drew 0-0 in La Liga",
+      "Inter Milan beat Lecce 5-1 in Serie A",
+      "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
+      "Napoli and AC Milan drew 1-1 in Serie A",
+      "Lazio beat Roma 2-1 in Serie A",
+      "Manchester City and Chelsea drew 3-3 in the Premier League",
+      "Real Madrid beat Arsenal 4-2 in the Champions League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -199,7 +205,12 @@
       "Avengers Doomsday Breaks Opening Weekend Record With $365 Million",
       "How to stop pop-up ads on a Windows PC safely",
       "‘Avengers: Doomsday’ Box Office: All the Records Smashed in Opening Weekend",
-      "A famous singer just announced a world tour"
+      "A famous singer just announced a world tour",
+      "A new superhero movie just broke the box office record",
+      "A pop star surprised fans at a small concert",
+      "A famous actor was spotted filming in a small town",
+      "A major award show just revealed its nominations",
+      "A classic movie is returning to cinemas"
     ]
   },
   "generated": [
@@ -1650,6 +1661,182 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-21T02:27:36+00:00"
+    },
+    {
+      "file": "soccer-20261221-030741-811944.mp4",
+      "style": "soccer",
+      "idea": "Atletico Madrid and Valencia drew 2-2 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T03:26:55+00:00"
+    },
+    {
+      "file": "trending-20261221-030739-777430.mp4",
+      "style": "trending",
+      "idea": "A new superhero movie just broke the box office record",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T03:46:48+00:00"
+    },
+    {
+      "file": "soccer-20261221-030742-458513.mp4",
+      "style": "soccer",
+      "idea": "Liverpool and Leeds drew 0-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T03:57:35+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-032659-122421.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the school trip photo has one kid nobody remembers",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T03:57:39+00:00"
+    },
+    {
+      "file": "soccer-20261221-034658-142665.mp4",
+      "style": "soccer",
+      "idea": "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T04:07:17+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-035746-942177.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "my teacher calls my name before I walk into the room",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T04:47:55+00:00"
+    },
+    {
+      "file": "soccer-20261221-040723-368095.mp4",
+      "style": "soccer",
+      "idea": "Paris Saint-Germain beat Paris FC 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T04:48:32+00:00"
+    },
+    {
+      "file": "soccer-20261221-035741-518367.mp4",
+      "style": "soccer",
+      "idea": "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T04:48:43+00:00"
+    },
+    {
+      "file": "trending-20261221-044804-002432.mp4",
+      "style": "trending",
+      "idea": "A pop star surprised fans at a small concert",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T05:08:57+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-044846-343315.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the town clock is always one minute behind my dad's watch",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T05:39:55+00:00"
+    },
+    {
+      "file": "soccer-20261221-044843-593055.mp4",
+      "style": "soccer",
+      "idea": "Elche and Sevilla drew 0-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T05:40:26+00:00"
+    },
+    {
+      "file": "soccer-20261221-050906-400482.mp4",
+      "style": "soccer",
+      "idea": "Inter Milan beat Lecce 5-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T05:40:38+00:00"
+    },
+    {
+      "file": "soccer-20261221-054036-049191.mp4",
+      "style": "soccer",
+      "idea": "Bayern Munich beat Werder Bremen 2-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T06:07:14+00:00"
+    },
+    {
+      "file": "trending-20261221-054003-757320.mp4",
+      "style": "trending",
+      "idea": "A famous actor was spotted filming in a small town",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T06:27:14+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-054046-273136.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "the kids on my street cannot remember last summer",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T06:37:36+00:00"
+    },
+    {
+      "file": "soccer-20261221-060725-151475.mp4",
+      "style": "soccer",
+      "idea": "Napoli and AC Milan drew 1-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T06:38:02+00:00"
+    },
+    {
+      "file": "soccer-20261221-062729-526714.mp4",
+      "style": "soccer",
+      "idea": "Lazio beat Roma 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T06:57:45+00:00"
+    },
+    {
+      "file": "trending-20261221-063745-054092.mp4",
+      "style": "trending",
+      "idea": "A major award show just revealed its nominations",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T07:17:33+00:00"
+    },
+    {
+      "file": "roblox_in_this_town-20261221-063811-249304.mp4",
+      "style": "roblox_in_this_town",
+      "idea": "every family has one drawer that cannot be opened",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T07:27:53+00:00"
+    },
+    {
+      "file": "soccer-20261221-065756-336133.mp4",
+      "style": "soccer",
+      "idea": "Manchester City and Chelsea drew 3-3 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T07:28:24+00:00"
+    },
+    {
+      "file": "soccer-20261221-071744-163035.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Arsenal 4-2 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T07:37:51+00:00"
+    },
+    {
+      "file": "trending-20261221-072800-959870.mp4",
+      "style": "trending",
+      "idea": "A classic movie is returning to cinemas",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T08:08:01+00:00"
     }
   ],
   "used_custom": {
