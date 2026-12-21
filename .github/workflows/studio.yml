@@ -133,15 +133,22 @@ jobs:
               idea = str(meta.get("idea") or "")
               desc = str(meta.get("description") or "")
               style = str(meta.get("style") or "")
+              if style not in ("pc_rig_notes", "soccer", "roblox_in_this_town", "trending") or (
+                      video.name.startswith("pc_") and style != "pc_rig_notes"):
+                  channel.remove_from_queue(video)
+                  print("Cloud safety block: removed old non-Rig-Notes video " + video.name)
+                  continue
               bad = (free_engine.contains_sexual_content(title)
                      or free_engine.contains_sexual_content(idea)
                      or free_engine.contains_sexual_content(desc))
-              if style == "trending" and (
-                      free_engine.contains_unsafe_content(title)
-                      or free_engine.contains_unsafe_content(idea)
-                      or free_engine.contains_unsafe_content(desc)
-                      or not studio.is_clean_trending_topic(idea)):
-                  bad = True
+              if style == "trending":
+                  allowed = set(studio.curated_trending_topics()) | set(studio.load_custom_ideas("trending"))
+                  if (idea not in allowed
+                          or free_engine.contains_unsafe_content(title)
+                          or free_engine.contains_unsafe_content(idea)
+                          or free_engine.contains_unsafe_content(desc)
+                          or not studio.is_clean_trending_topic(idea)):
+                      bad = True
               if bad:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed " + video.name)
