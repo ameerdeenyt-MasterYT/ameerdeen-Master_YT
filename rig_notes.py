@@ -46,7 +46,7 @@ except Exception:  # pragma: no cover
     FFMPEG = shutil.which("ffmpeg") or ""
 
 CHANNEL_NAME = "Rig Notes"
-CHANNEL_HANDLE = "@RigNotes"
+CHANNEL_HANDLE = "@Master_YT"
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
@@ -892,6 +892,7 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path, slot_text: str = "") -> Pat
         "idea": meta["title"],
         "style": "pc_rig_notes",
         "slot": slot_text,
+        "follow_handle": CHANNEL_HANDLE,
         "motion_version": 5,
         "quality_mode": True,
         "thumbnail": thumb_name,

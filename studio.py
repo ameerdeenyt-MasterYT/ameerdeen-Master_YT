@@ -122,7 +122,7 @@ STYLES = {
         "title_variants": [
             "Wait... {Idea}! 😱⚽ #soccer #football #shorts",
         ],
-        "description": "{idea}\n\nAI football debate shorts every day! Follow so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
+        "description": "{idea}\n\nAI football debate shorts every day! Follow @Master_YT so you miss nothing ⚽🔥\n#soccer #football #championsleague #shorts",
         "tags": ["soccer", "football", "football debate", "soccer shorts", "shorts"],
         "image_style": HUMAN_IMAGE_STYLE,
         "story": [
@@ -139,7 +139,7 @@ STYLES = {
             {"image": "a real human football coach in a dark suit standing between Leo in the red jersey and Marco in the blue jersey in a press room, holding up a golden football trophy, realistic humans, photorealistic",
              "line": "Then the coach walked in with the trophy and said one thing: settle it on the pitch."},
             {"image": "Leo in the red jersey and Marco in the blue jersey kicking the ball on the pitch during a Champions League style night match in a packed stadium, floodlights, celebration, realistic humans, photorealistic",
-             "line": "So on Saturday, only one of them can be right. Who is your pick? Tell us in the comments."},
+             "line": "So on Saturday, only one of them can be right. Who is your pick? Tell us in the comments and follow @Master_YT!"},
         ],
     },
     "trending": {
@@ -1476,6 +1476,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         "idea": idea,
         "style": name,
         "slot": slot.isoformat(timespec="seconds") if slot else "",
+        "follow_handle": "@Master_YT",
         "motion_version": 3,
         "quality_mode": bool(cfg.get("quality_mode") or cfg.get("free", {}).get("quality_mode")),
     }
@@ -2169,6 +2170,10 @@ def cmd_batch(dry_run=False, hours=None):
                 continue
             if _pstyle == "pc_rig_notes" and int(pending_meta.get("motion_version", 0) or 0) < 5:
                 channel.log(f"Removing old-design Rig Notes queued video: {_pname}")
+                channel.remove_from_queue(pending_path)
+                continue
+            if str(pending_meta.get("follow_handle") or "") != "@Master_YT":
+                channel.log(f"Removing queued video without follow @Master_YT: {_pname}")
                 channel.remove_from_queue(pending_path)
                 continue
             _pt = str(pending_meta.get("title") or "")

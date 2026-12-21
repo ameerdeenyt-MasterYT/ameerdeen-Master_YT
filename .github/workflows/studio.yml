@@ -134,6 +134,10 @@ jobs:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed old-design Rig Notes video " + video.name)
                   continue
+              if str(meta.get("follow_handle") or "") != "@Master_YT":
+                  channel.remove_from_queue(video)
+                  print("Cloud safety block: removed video without follow @Master_YT " + video.name)
+                  continue
               bad = (free_engine.contains_sexual_content(title)
                      or free_engine.contains_sexual_content(idea)
                      or free_engine.contains_sexual_content(desc)
