@@ -129,6 +129,44 @@
           "avg_views": 0.3
         }
       }
+    },
+    {
+      "date": "2026-12-21",
+      "captured_at_utc": "2026-12-21T13:42:08Z",
+      "captured_at_pst": "2026-12-21T05:42:08-08:00",
+      "channel_views": 470573,
+      "video_views_sum": 469270,
+      "likes": 6147,
+      "comments": 165,
+      "subscribers": 353,
+      "uploads_total": 799,
+      "public_videos": 761,
+      "latest_100_views": 39,
+      "latest_100_avg_views": 0.4,
+      "latest_100_public": 69,
+      "latest_100_scheduled": 31,
+      "latest_100_by_style": {
+        "other": {
+          "count": 49,
+          "views": 27,
+          "avg_views": 0.6
+        },
+        "trending": {
+          "count": 16,
+          "views": 6,
+          "avg_views": 0.4
+        },
+        "roblox_in_this_town": {
+          "count": 16,
+          "views": 0,
+          "avg_views": 0.0
+        },
+        "soccer": {
+          "count": 19,
+          "views": 6,
+          "avg_views": 0.3
+        }
+      }
     }
   ]
 }
