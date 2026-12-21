@@ -156,6 +156,10 @@ jobs:
                           or free_engine.contains_unsafe_content(desc)
                           or not studio.is_clean_trending_topic(idea)):
                       bad = True
+              if style == "roblox_in_this_town" and (
+                      studio._TRENDING_WEIRD_RE.search(idea)
+                      or studio._TRENDING_WEIRD_RE.search(title)):
+                  bad = True
               if bad:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed " + video.name)
