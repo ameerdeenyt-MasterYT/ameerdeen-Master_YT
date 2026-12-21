@@ -104,6 +104,40 @@ jobs:
           REEL_MAKER_NAME: Master_YT
         run: python3 pc_pipeline.py --minutes 7 --videos 1 --parts 1 --edits 9
 
+      - name: Block bad videos in the cloud
+        continue-on-error: true
+        run: |
+          python3 - <<'EOF'
+          import json
+          from pathlib import Path
+          import channel, free_engine, studio
+
+          queue = Path("queue")
+          for video in sorted(queue.glob("*.mp4")):
+              meta_path = video.with_name(video.name + ".json")
+              try:
+                  meta = json.loads(meta_path.read_text(encoding="utf-8"))
+              except Exception:
+                  continue
+              title = str(meta.get("title") or "")
+              idea = str(meta.get("idea") or "")
+              desc = str(meta.get("description") or "")
+              style = str(meta.get("style") or "")
+              bad = (free_engine.contains_sexual_content(title)
+                     or free_engine.contains_sexual_content(idea)
+                     or free_engine.contains_sexual_content(desc))
+              if style == "trending" and (
+                      free_engine.contains_unsafe_content(title)
+                      or free_engine.contains_unsafe_content(idea)
+                      or free_engine.contains_unsafe_content(desc)
+                      or not studio.is_clean_trending_topic(idea)):
+                  bad = True
+              if bad:
+                  channel.remove_from_queue(video)
+                  print("Cloud safety block: removed " + video.name)
+          print("Cloud safety block check finished.")
+          EOF
+
       - name: Upload waiting videos and make new ones
         run: |
           set -o pipefail

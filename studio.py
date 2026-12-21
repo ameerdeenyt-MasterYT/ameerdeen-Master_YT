@@ -494,6 +494,75 @@ def _is_unsafe_text(text):
     return any(w in low for w in UNSAFE_TOPIC_WORDS)
 
 
+# Trending news is limited to normal, safe topics only (tech, games, movies,
+# music, sports, science, business). Weird, scary, sexual or political topics
+# are blocked before a video can be made.
+TRENDING_CLEAN_WORDS = (
+    "ai", "openai", "chatgpt", "gemini", "chatbot", "apple", "iphone", "ipad", "ios", "mac",
+    "macbook", "android", "samsung", "google", "microsoft", "windows", "pc", "pcs", "laptop",
+    "laptops", "computer", "computers", "gpu", "nvidia", "amd", "intel", "chip", "chips", "robot",
+    "robots", "app", "apps", "software", "update", "updates", "browser", "chrome", "wifi", "internet",
+    "tech", "technology", "game", "games", "gaming", "playstation", "xbox", "nintendo", "steam",
+    "minecraft", "fortnite", "roblox", "movie", "movies", "film", "films", "box office", "trailer",
+    "trailers", "netflix", "disney", "marvel", "avengers", "actor", "actors", "actress", "actresses",
+    "singer", "singers", "album", "albums", "song", "songs", "concert", "concerts", "music", "band",
+    "bands", "tour", "tv", "series", "show", "shows", "season", "episode", "episodes", "streaming",
+    "oscar", "oscars", "grammy", "grammys", "anime", "book", "books", "author", "snl", "box",
+    "football", "soccer", "nfl", "nba", "mlb", "nhl", "basketball", "baseball", "tennis", "golf",
+    "cricket", "boxing", "ufc", "f1", "formula 1", "olympic", "olympics", "premier league",
+    "champions league", "la liga", "world cup", "match", "matches", "team", "teams", "player",
+    "players", "coach", "score", "scores", "playoff", "playoffs", "transfer", "league", "stadium",
+    "nasa", "space", "spacex", "planet", "planets", "moon", "mars", "telescope", "rocket", "rockets",
+    "satellite", "satellites", "science", "scientist", "scientists", "study", "studies", "research",
+    "discovery", "fossil", "dinosaur", "dinosaurs", "animal", "animals", "ocean", "climate", "weather",
+    "health", "medical", "vaccine", "brain", "stock", "stocks", "market", "markets", "economy",
+    "inflation", "price", "prices", "company", "earnings", "sales", "business", "billion", "million",
+    "crypto", "bitcoin", "bank", "job", "jobs", "shopping", "deal", "deals", "sale", "tesla", "car",
+    "cars", "electric vehicle", "travel", "airline", "airlines", "flight", "food", "recipe", "holiday",
+    "christmas", "gift", "gifts", "home", "garden", "museum", "train", "building", "city",
+)
+TRENDING_WEIRD_WORDS = (
+    "weird", "bizarre", "creepy", "disturbing", "shocking", "horrifying", "gory", "gore", "graphic",
+    "violent", "violence", "riot", "riots", "protest", "protests", "blast", "explosion", "shooting",
+    "gun", "guns", "rifle", "weapon", "weapons", "military", "troops", "missile", "missiles",
+    "trump", "biden", "vance", "harris", "senate", "congress", "white house", "supreme court",
+    "election", "president", "minister", "government", "netanyahu", "hezbollah", "hamas", "israel",
+    "gaza", "iran", "ukraine", "russia", "putin", "zelensky", "nato", "spy", "spies", "sanctions",
+    "tariff", "tariffs", "politics", "political", "policy", "bill", "vote", "votes",
+    "police", "crime", "criminal", "court", "trial", "judge", "judge", "lawsuit", "sued", "sues",
+    "arrest", "arrested", "jail", "prison", "sentence", "sentenced", "guilty", "plea", "probe",
+    "investigation", "investigating", "raid", "seized", "smuggling", "fraud", "scam", "scams", "hack",
+    "hacked", "hacker", "hackers", "breach", "dead", "dies", "died", "death", "killed", "killing",
+    "murder", "body", "bodies", "missing", "rescue", "injured", "hurt", "hospital", "cancer",
+    "disease", "outbreak", "drug", "drugs", "overdose", "fentanyl", "cocaine", "marijuana", "weed",
+    "vape", "smoking", "alcohol", "drunk", "dui", "gambling", "casino", "betting", "odds", "parlay",
+    "feud", "drama", "scandal", "controversy", "beef", "slam", "slams", "attack", "attacks", "rant",
+    "rants", "apology", "accused", "alleged", "allegations", "affair", "cheating", "divorce", "breakup",
+    "dating", "girlfriend", "boyfriend", "wife", "husband", "pregnant", "sex", "sexual", "sexy",
+    "nude", "naked", "nudity", "porn", "nsfw", "erotic", "lingerie", "bikini", "onlyfans", "stripper",
+    "sect", "cult", "ghost", "haunted", "exorcism", "suicide", "self-harm", "abuse", "assault",
+)
+_TRENDING_CLEAN_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(w) for w in TRENDING_CLEAN_WORDS) + r")\b", re.I
+)
+_TRENDING_WEIRD_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(w) for w in TRENDING_WEIRD_WORDS) + r")\b", re.I
+)
+
+
+def is_clean_trending_topic(text):
+    """True only for normal, safe trending topics. Blocks weird, scary, sexual
+    or political topics. Trending videos use only topics that pass this check."""
+    line = " ".join(str(text or "").split())
+    if not line or _is_unsafe_text(line):
+        return False
+    if not _TRENDING_CLEAN_RE.search(line):
+        return False
+    if _TRENDING_WEIRD_RE.search(line):
+        return False
+    return True
+
+
 def _topic_key(text):
     return "".join(ch for ch in str(text).lower() if ch.isalnum())
 
@@ -588,7 +657,7 @@ def save_auto_trending_topics(topics, limit=250):
             continue
         if len(text) < 25 or len(text) > 110:
             continue
-        if _is_unsafe_text(text):
+        if not is_clean_trending_topic(text):
             continue
         if _looks_like_soccer_topic(text):
             continue
@@ -639,7 +708,7 @@ def fetch_trending_topics(limit=40, timeout=25):
             title = " ".join((item.findtext("title") or "").split())
             if " - " in title:
                 title = title.rsplit(" - ", 1)[0].strip()
-            if _is_unsafe_text(title):
+            if not is_clean_trending_topic(title):
                 continue
             if _looks_like_soccer_topic(title):
                 continue
@@ -726,7 +795,7 @@ def trending_topics(cfg, used=None):
             )
     topics = cache.get("topics") if isinstance(cache, dict) else []
     return [str(t) for t in (topics or [])
-            if str(t).strip() and not _looks_like_soccer_topic(t) and not _is_unsafe_text(t)]
+            if str(t).strip() and not _looks_like_soccer_topic(t) and is_clean_trending_topic(t)]
 
 
 SOCCER_NEWS_RSS = (
@@ -927,7 +996,7 @@ def next_idea(cfg, style_name, exclude=None):
 
     ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
-        ideas = [x for x in ideas if not _is_unsafe_text(x)]
+        ideas = [x for x in ideas if is_clean_trending_topic(x)]
     else:
         ideas = [x for x in ideas if not free_engine.contains_sexual_content(x)]
     if style_name == "trending":
@@ -937,7 +1006,7 @@ def next_idea(cfg, style_name, exclude=None):
         combined = []
         seen = set()
         for t in trend + auto + ideas:
-            if _is_unsafe_text(t):
+            if not is_clean_trending_topic(t):
                 continue
             k = _topic_key(t)
             if t and k and k not in seen:
@@ -1224,8 +1293,6 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     """
     apply_low_views_quality_tuning(cfg)
     name = style_name or cfg["style"]
-    if name == "trending":
-        raise channel.ChannelError("Trending news videos are stopped for safety.")
     style = style_for(cfg, name)
     if idea_override is not None:
         idea = str(idea_override)
@@ -1247,6 +1314,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         _log_soccer_research(research)
     if free_engine.contains_sexual_content(idea):
         raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
+    if name == "trending" and not is_clean_trending_topic(idea):
+        raise channel.ChannelError("Blocked weird trending topic: only clean topics are allowed.")
     # Different posting slots pick different story templates, hooks and title styles.
     story_variant = _story_variant(cfg, name, slot, idea)
     prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
@@ -2003,10 +2072,20 @@ def cmd_batch(dry_run=False, hours=None):
                 pending_meta = json.loads(meta_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
                 continue
-            if (pending_meta.get("style") == "trending"
-                    or free_engine.contains_unsafe_content(pending_meta.get("title"))
-                    or free_engine.contains_unsafe_content(pending_meta.get("idea"))
-                    or free_engine.contains_unsafe_content(pending_meta.get("description"))):
+            _pt = str(pending_meta.get("title") or "")
+            _pi = str(pending_meta.get("idea") or "")
+            _pd = str(pending_meta.get("description") or "")
+            _ps = str(pending_meta.get("style") or "")
+            _bad = (free_engine.contains_sexual_content(_pt)
+                    or free_engine.contains_sexual_content(_pi)
+                    or free_engine.contains_sexual_content(_pd))
+            if _ps == "trending" and (
+                    free_engine.contains_unsafe_content(_pt)
+                    or free_engine.contains_unsafe_content(_pi)
+                    or free_engine.contains_unsafe_content(_pd)
+                    or not is_clean_trending_topic(_pi)):
+                _bad = True
+            if _bad:
                 channel.log(f"Removing blocked unsafe queued video: {pending_path.name}")
                 channel.remove_from_queue(pending_path)
                 continue
