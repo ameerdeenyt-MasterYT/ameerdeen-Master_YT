@@ -657,6 +657,41 @@ def channel_title_keys(token):
     return keys
 
 
+def prune_missing_scheduled(token, state):
+    """Drop saved schedule entries whose video no longer exists on YouTube,
+    so deleted videos never hold a posting slot."""
+    sched = state.get("scheduled") or {}
+    ids = []
+    for entry in sched.values():
+        vid = str(entry.get("video_id") or "")
+        if vid and vid not in ids:
+            ids.append(vid)
+    if not ids:
+        return 0
+    alive = set()
+    try:
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            data = api_get(token, "videos", {"part": "status", "id": ",".join(chunk)})
+            for item in data.get("items") or []:
+                st = item.get("status") or {}
+                if st.get("uploadStatus") != "deleted":
+                    alive.add(item.get("id"))
+    except Exception as e:
+        log(f"Schedule check skipped: {e}")
+        return 0
+    removed = 0
+    for name in list(sched):
+        vid = str(sched[name].get("video_id") or "")
+        if vid and vid not in alive:
+            del sched[name]
+            removed += 1
+    if removed:
+        save_state(state)
+        log(f"Removed {removed} deleted video(s) from the saved schedule.")
+    return removed
+
+
 def _next_free_slot(cfg, taken, after):
     """First slot at or after `after` that is not in `taken`.
     Prefer daytime and evening hours (11:00-23:00 local) for better views."""
@@ -688,6 +723,10 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         return
 
     after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
+    token = None
+    if not dry_run:
+        token = access_token()
+        prune_missing_scheduled(token, state)
     taken = set()
     for entry in state["scheduled"].values():
         try:
@@ -705,10 +744,10 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # Never upload the same title twice: check the saved state and every title
     # already on the channel (public, private and scheduled). This also catches
     # repeats after a cancelled run lost its local state.
-    token = None
     remote_titles = set()
     if not dry_run:
-        token = access_token()
+        if token is None:
+            token = access_token()
         remote_titles = channel_title_keys(token)
     seen_titles = set()
     seen_topics = set()
