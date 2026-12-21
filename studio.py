@@ -520,6 +520,11 @@ TRENDING_CLEAN_WORDS = (
     "crypto", "bitcoin", "bank", "job", "jobs", "shopping", "deal", "deals", "sale", "tesla", "car",
     "cars", "electric vehicle", "travel", "airline", "airlines", "flight", "food", "recipe", "holiday",
     "christmas", "gift", "gifts", "home", "garden", "museum", "train", "building", "city",
+    "phone", "phones", "smartphone", "smartphones", "tablet", "tablets", "camera", "cameras",
+    "screen", "screens", "coffee", "cooking", "chef", "chefs", "recipes", "award", "awards",
+    "winner", "winners", "prize", "prizes", "festival", "festivals", "toy", "toys", "sleep",
+    "bus", "buses", "bike", "bikes", "scooter", "scooters", "smartwatch", "smartwatches",
+    "star", "stars", "galaxy", "nebula", "expansion", "trailer", "flights",
 )
 TRENDING_WEIRD_WORDS = (
     "weird", "bizarre", "creepy", "disturbing", "shocking", "horrifying", "gory", "gore", "graphic",
@@ -541,6 +546,15 @@ TRENDING_WEIRD_WORDS = (
     "dating", "girlfriend", "boyfriend", "wife", "husband", "pregnant", "sex", "sexual", "sexy",
     "nude", "naked", "nudity", "porn", "nsfw", "erotic", "lingerie", "bikini", "onlyfans", "stripper",
     "sect", "cult", "ghost", "haunted", "exorcism", "suicide", "self-harm", "abuse", "assault",
+    "gross", "vulgar", "obscene", "lewd", "indecent", "explicit", "suggestive", "revealing",
+    "seductive", "sensual", "intimate", "orgasm", "sextape", "sex tape", "hookup", "tinder",
+    "grindr", "polyamorous", "polygamy", "swinger", "swingers", "orgy", "threesome", "mistress",
+    "nudes", "flashing", "streaker", "wardrobe malfunction", "kink", "kinky", "fetish", "bdsm",
+    "hentai", "camgirl", "escort", "prostitute", "underwear", "panties", "bra", "breasts", "boobs",
+    "scary", "horror", "alien", "aliens", "ufo", "ufos", "conspiracy", "ritual", "rituals",
+    "demon", "demons", "satanic", "possessed", "paranormal", "cursed", "haunting", "mysterious",
+    "unrest", "clashes", "clash", "drone", "drones", "airstrike", "ceasefire", "militant",
+    "militants", "insurgent", "insurgents", "coup", "embassy", "struck", "coalition", "strike",
 )
 _TRENDING_CLEAN_RE = re.compile(
     r"\b(?:" + "|".join(re.escape(w) for w in TRENDING_CLEAN_WORDS) + r")\b", re.I
@@ -564,6 +578,22 @@ def is_clean_trending_topic(text):
     if _is_pc_topic(line):
         return False
     return True
+
+
+def curated_trending_topics():
+    """Hand-picked clean trending topics only. Live news headlines are never used
+    for videos, so no strange, sexual or scary story can become a trending video."""
+    path = IDEAS_DIR / "trending.txt"
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return []
+    out = []
+    for line in lines:
+        text = line.strip()
+        if text and not text.startswith("#") and is_clean_trending_topic(text):
+            out.append(text)
+    return out
 
 
 def _topic_key(text):
@@ -968,7 +998,8 @@ def next_idea(cfg, style_name, exclude=None):
     by other videos being made at the same time."""
     excluded = set(exclude or [])
     left = [x for x in custom_prompts_left(style_name)
-            if _topic_key(x) not in excluded and not free_engine.contains_sexual_content(x)]
+            if _topic_key(x) not in excluded and not free_engine.contains_sexual_content(x)
+            and (style_name != "trending" or is_clean_trending_topic(x))]
     if left:
         return left[0], False, "custom"
     st = load_studio_state()
@@ -998,52 +1029,18 @@ def next_idea(cfg, style_name, exclude=None):
         pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "soccer_news"
 
-    ideas = load_ideas(cfg, style_name)
     if style_name == "trending":
-        ideas = [x for x in ideas if is_clean_trending_topic(x)]
-    else:
-        ideas = [x for x in ideas if not free_engine.contains_sexual_content(x)]
-    if style_name == "trending":
-        trend = trending_topics(cfg, used_set)
-        auto = load_auto_trending_topics()
-        trend_set = set(trend) | set(auto)
-        combined = []
-        seen = set()
-        for t in trend + auto + ideas:
-            if not is_clean_trending_topic(t):
-                continue
-            k = _topic_key(t)
-            if t and k and k not in seen:
-                seen.add(k)
-                combined.append(t)
+        combined = [t for t in curated_trending_topics() if _topic_key(t) not in excluded]
         fresh = [t for t in combined if t not in used_set and cross_ok(t)]
-        # Keep PC videos in normal rotation: every third trending pick is a PC topic,
-        # and the PC list repeats on a least-recent cycle so it never runs out.
-        used_keys = {_topic_key(t) for t in used_list}
-        picked_count = sum(
-            1 for t in combined
-            if _topic_key(t) in excluded and _topic_key(t) not in used_keys
-        )
-        if (len(used_list) + picked_count) % 3 == 2:
-            pc_candidates = []
-            seen_pc = set()
-            for t in ideas + combined:
-                k = _topic_key(t)
-                if k and k not in seen_pc and _is_pc_topic(t) and cross_ok(t) and k not in excluded:
-                    seen_pc.add(k)
-                    pc_candidates.append(t)
-            if pc_candidates:
-                pc_fresh = [t for t in pc_candidates if t not in used_set]
-                pick = pc_fresh[0] if pc_fresh else (_least_recent_topic(pc_candidates, used_list) or pc_candidates[0])
-                return pick, False, ("trending" if pick in trend_set else "auto")
         if fresh:
-            return fresh[0], False, ("trending" if fresh[0] in trend_set else "auto")
+            return fresh[0], False, "trending"
         cands = [t for t in combined if cross_ok(t)]
         if not cands:
-            raise channel.ChannelError("No unused trending topics are left for this batch.")
+            raise channel.ChannelError("No unused clean trending topics are left for this batch.")
         pick = _least_recent_topic(cands, used_list) or cands[0]
-        return pick, True, ("trending" if pick in trend_set else "auto")
+        return pick, True, "trending"
 
+    ideas = [x for x in load_ideas(cfg, style_name) if not free_engine.contains_sexual_content(x)]
     fresh = [idea for idea in ideas if idea not in used_set and cross_ok(idea)]
     if fresh:
         return fresh[0], False, "auto"
@@ -2060,10 +2057,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    try:
-        trending_topics(cfg, used=set())  # refresh daily/nightly and save new popular topics
-    except Exception as e:
-        channel.log(f"Trending topic harvest skipped: {e}")
+    channel.log("Trending videos use only the hand-picked clean topic list; live news headlines are not used.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
@@ -2090,12 +2084,14 @@ def cmd_batch(dry_run=False, hours=None):
             _bad = (free_engine.contains_sexual_content(_pt)
                     or free_engine.contains_sexual_content(_pi)
                     or free_engine.contains_sexual_content(_pd))
-            if _ps == "trending" and (
-                    free_engine.contains_unsafe_content(_pt)
-                    or free_engine.contains_unsafe_content(_pi)
-                    or free_engine.contains_unsafe_content(_pd)
-                    or not is_clean_trending_topic(_pi)):
-                _bad = True
+            if _ps == "trending":
+                _allowed_trend = set(curated_trending_topics()) | set(load_custom_ideas("trending"))
+                if (_pi not in _allowed_trend
+                        or free_engine.contains_unsafe_content(_pt)
+                        or free_engine.contains_unsafe_content(_pi)
+                        or free_engine.contains_unsafe_content(_pd)
+                        or not is_clean_trending_topic(_pi)):
+                    _bad = True
             if _bad:
                 channel.log(f"Removing blocked unsafe queued video: {pending_path.name}")
                 channel.remove_from_queue(pending_path)
