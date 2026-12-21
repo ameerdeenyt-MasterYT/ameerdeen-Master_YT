@@ -1006,6 +1006,7 @@ def next_idea(cfg, style_name, exclude=None):
     left = [x for x in custom_prompts_left(style_name)
             if _topic_key(x) not in excluded and not free_engine.contains_sexual_content(x)
             and not free_engine.contains_ad_content(x)
+            and not (style_name == "roblox_in_this_town" and _TRENDING_WEIRD_RE.search(x))
             and (style_name != "trending" or is_clean_trending_topic(x))]
     if left:
         return left[0], False, "custom"
@@ -1048,7 +1049,8 @@ def next_idea(cfg, style_name, exclude=None):
         return pick, True, "trending"
 
     ideas = [x for x in load_ideas(cfg, style_name)
-             if not free_engine.contains_sexual_content(x) and not free_engine.contains_ad_content(x)]
+             if not free_engine.contains_sexual_content(x) and not free_engine.contains_ad_content(x)
+             and not (style_name == "roblox_in_this_town" and _TRENDING_WEIRD_RE.search(x))]
     fresh = [idea for idea in ideas if idea not in used_set and cross_ok(idea)]
     if fresh:
         return fresh[0], False, "auto"
@@ -1325,6 +1327,8 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
         raise channel.ChannelError("Blocked unsafe topic: sexual or nudity content is not allowed.")
     if free_engine.contains_ad_content(idea):
         raise channel.ChannelError("Blocked ad topic: advertisements and sponsored content are not allowed.")
+    if name == "roblox_in_this_town" and _TRENDING_WEIRD_RE.search(idea):
+        raise channel.ChannelError("Blocked weird Roblox topic: only normal, clean topics are allowed.")
     if name == "trending" and not is_clean_trending_topic(idea):
         raise channel.ChannelError("Blocked weird trending topic: only clean topics are allowed.")
     # Different posting slots pick different story templates, hooks and title styles.
