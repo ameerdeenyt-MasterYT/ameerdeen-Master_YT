@@ -46,5 +46,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
 
 ## Limits
+- Each cloud run is short so uploads never wait long: the job limit is 150 min. Uploads run first, before PC cards. PC cards stop after 50 min (`pc_cards_time_budget_minutes`), and the soccer batch stops after 45 min (`batch_time_budget_minutes`). A run ends cleanly and the next run continues.
+- The wait for the shared Agnes motion slot is capped: 180 s per montage and 300 s per video (`agnes_montage_wait_seconds`, `montage_total_wait_seconds`).
 - YouTube accepts about 100 uploads per day per channel. Extra videos wait in `queue/` and post when the limit resets.
 - Soccer matches come from FotMob: 18 leagues (top 5 leagues, Champions League, Europa League, Conference League, Championship, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Superligaen, Eliteserien, MLS, Saudi Pro League, Coppa Italia), last 14 days. Small-club matches also count, and new FotMob clubs are added automatically. Soccer videos stop when no unused fixture is left. They do not repeat.

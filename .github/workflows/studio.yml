@@ -17,7 +17,7 @@ concurrency:
 jobs:
   studio:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    timeout-minutes: 150
     env:
       REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
       REEL_MAKER_NAME: Master_YT
@@ -110,13 +110,6 @@ jobs:
           restore-keys: |
             studio-queue-
 
-      - name: Make today's PC videos with one shared Chrome
-        continue-on-error: true
-        timeout-minutes: 240
-        run: |
-          set -o pipefail
-          python3 studio.py pc-cards 2>&1 | tee -a run.log
-
       - name: Block bad videos in the cloud
         continue-on-error: true
         run: |
@@ -178,7 +171,27 @@ jobs:
           print("Cloud safety block check finished.")
           EOF
 
+      - name: Upload waiting videos first
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python3 - <<'EOF'
+          import channel
+          try:
+              print("Early upload result:", channel.cmd_run())
+          except Exception as e:
+              print("Early upload skipped:", e)
+          EOF
+
+      - name: Make today's PC videos with one shared Chrome
+        continue-on-error: true
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          python3 studio.py pc-cards 2>&1 | tee -a run.log
+
       - name: Upload waiting videos and make new ones
+        timeout-minutes: 60
         run: |
           set -o pipefail
           python3 studio.py batch 2>&1 | tee run.log

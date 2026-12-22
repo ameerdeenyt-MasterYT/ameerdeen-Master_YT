@@ -144,8 +144,8 @@
     "montage_pose_scenes": 4,
     "montage_long_extra": true,
     "montage_max_groups": 3,
-    "agnes_montage_wait_seconds": 640,
-    "montage_total_wait_seconds": 1320,
+    "agnes_montage_wait_seconds": 180,
+    "montage_total_wait_seconds": 300,
     "agnes_image_cooldown_seconds": 600,
     "quality_mode": true,
     "motion_quality": true,
@@ -216,5 +216,7 @@
     "in_this_town": false,
     "no_duplicate_videos": true,
     "video_makers_workers": 5
-  }
+  },
+  "batch_time_budget_minutes": 45,
+  "pc_cards_time_budget_minutes": 50
 }

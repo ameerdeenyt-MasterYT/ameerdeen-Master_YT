@@ -1678,8 +1678,10 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["montage_pose_scenes"] = 4
     free_cfg["montage_long_extra"] = True
     free_cfg["montage_max_groups"] = max(3, _int("montage_max_groups", 3))
-    free_cfg["agnes_montage_wait_seconds"] = max(640.0, _num("agnes_montage_wait_seconds", 640))
-    free_cfg["montage_total_wait_seconds"] = max(1320.0, _num("montage_total_wait_seconds", 1320))
+    # Cap the wait for the shared Agnes motion slot. The old floors (640 s per
+    # montage and 1320 s per video) made a batch run for hours.
+    free_cfg["agnes_montage_wait_seconds"] = min(240.0, max(60.0, _num("agnes_montage_wait_seconds", 180)))
+    free_cfg["montage_total_wait_seconds"] = min(600.0, max(120.0, _num("montage_total_wait_seconds", 300)))
     free_cfg["pose_variants"] = 2
     free_cfg["min_real_video_clips"] = 0
     try:
@@ -2198,7 +2200,18 @@ def cmd_pc_cards(hours=None, limit=50):
     failed = False
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
     try:
+        pc_budget_min = float(cfg.get("pc_cards_time_budget_minutes", 50) or 0)
+    except (TypeError, ValueError):
+        pc_budget_min = 50.0
+    pc_deadline = time.time() + pc_budget_min * 60 if pc_budget_min > 0 else 0.0
+    try:
         for s in todo:
+            if pc_deadline and time.time() >= pc_deadline:
+                msg = (f"PC cards time budget reached ({pc_budget_min:.0f} min): made "
+                       f"{made} video(s). Stopping cleanly; the next run continues.")
+                print(msg)
+                channel.log(msg)
+                break
             if repo_size_bytes() + next_video_size_estimate() > repo_limit:
                 msg = (f"Queue is about to reach the {repo_limit // 1000000} MB limit "
                        f"({repo_size_bytes() // 1000000} MB now). Stop making PC videos.")
@@ -2260,6 +2273,12 @@ def cmd_batch(dry_run=False, hours=None):
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
     daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
+    started_at = time.time()
+    try:
+        budget_min = float(cfg.get("batch_time_budget_minutes", 45) or 45)
+    except (TypeError, ValueError):
+        budget_min = 45.0
+    deadline = started_at + budget_min * 60 if budget_min > 0 else 0.0
 
     def plan(plan_horizon):
         return planned_free_slots(soccer_cfg, ch_cfg, plan_horizon, max_videos)
@@ -2457,6 +2476,13 @@ def cmd_batch(dry_run=False, hours=None):
 
                 def fill_workers():
                     nonlocal stop_making
+                    if deadline and time.time() >= deadline:
+                        msg = (f"Batch time budget reached ({budget_min:.0f} min). Stopping new "
+                               f"videos cleanly so the next run can upload.")
+                        print(msg)
+                        channel.log(msg)
+                        stop_making = True
+                        return
                     if not slow_queue and upload_blocked:
                         stop_making = True
                         return
@@ -2496,6 +2522,10 @@ def cmd_batch(dry_run=False, hours=None):
                             fill_workers()
                     if not stop_making and next_job[0] < len(jobs):
                         fill_workers()
+            channel.log(
+                f"Batch finished: started {next_job[0]} of {len(jobs)} planned video(s) in "
+                f"{(time.time() - started_at) / 60:.1f} min."
+            )
     finally:
         try:
             import reel_maker
