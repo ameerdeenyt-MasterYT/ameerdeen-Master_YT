@@ -41,7 +41,8 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window.
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
-- Rig Notes cards never repeat a used title.
+- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles) and each Reel Maker edit has 13 title forms (351 titles).
+- Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
 - The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
 
 ## Limits

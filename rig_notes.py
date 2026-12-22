@@ -204,8 +204,14 @@ def _titles(scope: str, res: str) -> list[str]:
         f"Which {res} NVIDIA GPU Wins? Top 10 Ranked #shorts",
         f"2026 {res} NVIDIA GPU Tier List: Top 10 #shorts",
         f"Best {res} NVIDIA Gaming GPUs 2026 | Ranked #shorts",
-        f"{res} FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
-    ]
+                    f"{res} FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
+            f"NVIDIA {res} GPU Guide 2026 | Top 10 FPS #shorts",
+            f"Top 10 NVIDIA Cards: {res} FPS Test 2026 #shorts",
+            f"{res} Gaming: Top 10 NVIDIA GPUs Ranked 2026 #shorts",
+            f"NVIDIA GPU List 2026 | Best {res} Gaming FPS #shorts",
+            f"{res} NVIDIA FPS Ranking: Top 10 Cards #shorts",
+            f"Which NVIDIA GPU Is Best for {res}? 2026 List #shorts",
+        ]
     if scope == "amd":
         return [
             f"Best AMD GPUs 2026 | {res} FPS Ranked #shorts",
@@ -220,6 +226,12 @@ def _titles(scope: str, res: str) -> list[str]:
             f"2026 {res} AMD GPU Tier List: Top 10 #shorts",
             f"Best {res} AMD Gaming GPUs 2026 | Ranked #shorts",
             f"{res} FPS Chart: Top 10 AMD GPUs in 2026 #shorts",
+            f"AMD {res} GPU Guide 2026 | Top 10 FPS #shorts",
+            f"Top 10 AMD Cards: {res} FPS Test 2026 #shorts",
+            f"{res} Gaming: Top 10 AMD GPUs Ranked 2026 #shorts",
+            f"AMD GPU List 2026 | Best {res} Gaming FPS #shorts",
+            f"{res} AMD FPS Ranking: Top 10 Cards #shorts",
+            f"Which AMD GPU Is Best for {res}? 2026 List #shorts",
         ]
     return [
         f"Best GPUs for Gaming 2026 | {res} FPS #shorts",
@@ -234,6 +246,12 @@ def _titles(scope: str, res: str) -> list[str]:
         f"2026 {res} GPU Tier List: Top 10 Gaming Cards #shorts",
         f"Best {res} Gaming GPUs 2026 | Ranked by FPS #shorts",
         f"{res} FPS Chart: Top 10 GPUs in 2026 #shorts",
+        f"GPU Guide 2026 | Top 10 Cards for {res} #shorts",
+        f"Top 10 Gaming GPUs: {res} FPS Test 2026 #shorts",
+        f"{res} Gaming GPU Ranking 2026 | Top 10 #shorts",
+        f"Best GPUs for {res} Gaming | 2026 Ranking #shorts",
+        f"{res} GPU FPS Ranking: Top 10 Cards 2026 #shorts",
+        f"Which GPU Is Best for {res} Gaming? 2026 List #shorts",
     ]
 
 
@@ -1068,11 +1086,21 @@ def queue_for_slot(slot=None) -> Path:
         phonk_seq = int(state.get("phonk_seq") or 0) + 1
         state["phonk_seq"] = phonk_seq
         order = CARDS[day_ord % len(CARDS):] + CARDS[:day_ord % len(CARDS)]
-        attempts = max(len(CARDS) * 12, 12)
-        for off in range(attempts):
-            idx = base_idx + off
-            card = order[idx % len(order)]
+        # Try every (card, title) pair. The old loop tied card and title to the
+        # same index, so only 36 of 216 titles were ever reachable per day and
+        # the pool looked empty while 171 good titles were still unused.
+        combos = []
+        for c_pos, card in enumerate(order):
+            n_titles = len(card["titles"])
+            for t_off in range(n_titles):
+                t_idx = (day_ord + base_idx + t_off) % n_titles
+                combos.append((c_pos, card, t_idx))
+        start_at = len(combos) and (base_idx % len(combos))
+        combos = combos[start_at:] + combos[:start_at]
+        for c_pos, card, t_idx in combos:
+            idx = base_idx + c_pos
             video = card_for_video(card, day_ord, idx)
+            video["title"] = card["titles"][t_idx]
             title_key = video["title"].strip().lower()
             if title_key in used:
                 continue
