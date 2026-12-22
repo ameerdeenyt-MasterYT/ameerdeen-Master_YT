@@ -3,7 +3,7 @@
 These rules are active for the cloud job (`Studio auto post`) and the local scripts.
 
 ## Video mix (per day)
-- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 6, hook caption for the first 3 seconds).
+- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
 - 100 posting slots per day (`config.json`), split 10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
@@ -14,7 +14,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## One Chrome
 - All PC videos for a day (10 Reel Maker PC edits + 40 Rig Notes cards) are made in one batch (`studio.py pc-cards`) with one shared headless Chrome. Reel Maker PC edits use the Reel Maker site with the passcode from the `REEL_MAKER_PASSCODE` secret.
-- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2).
+- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2). Rig Notes cards pulse on the phonk beat. Reel Maker PC edits cut on the phonk beat.
 - When today's PC cards are already planned, Chrome is not opened.
 - Soccer videos and upload runs do not open Chrome.
 
