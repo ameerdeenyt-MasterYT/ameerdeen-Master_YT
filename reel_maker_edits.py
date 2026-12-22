@@ -1237,10 +1237,13 @@ def save_state(state: dict) -> None:
     tmp.replace(STATE_FILE)
 
 
-def _card_html(rank: str, word: str, accent: str, kicker: str = "MASTER_YT • PC EDIT") -> str:
+def _card_html(rank: str, word: str, accent: str = "", kicker: str = "RIG NOTES • PC EDIT") -> str:
+    """1080x1920 background card in the same blue-purple Rig Notes look."""
     esc = html.escape
     rank_text = esc(str(rank).replace("#", ""))
     chip = {"COOLER": "AIR", "KEYBOARD": "KEY", "MONITOR": "MON", "BOARD": "MB"}.get(word.upper(), word[:3].upper())
+    metal = {"1": "#f5c451", "2": "#cbd5e1", "3": "#e08a4a"}
+    tone = metal.get(rank_text, "#8b9cff")
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 html, body {{ width: 1080px; height: 1920px; overflow: hidden; }}
@@ -1248,59 +1251,59 @@ body {{
   font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
   color: #f8fbff; position: relative;
   background:
-    radial-gradient(900px 700px at 86% 10%, {accent}44, transparent 62%),
-    radial-gradient(900px 700px at 8% 92%, #6366f155, transparent 64%),
-    linear-gradient(160deg, #050b14 0%, #0a1728 48%, #050b14 100%);
+    radial-gradient(760px 620px at 18% 8%, rgba(64,96,255,0.22), transparent 62%),
+    radial-gradient(820px 700px at 92% 82%, rgba(124,58,237,0.20), transparent 64%),
+    linear-gradient(160deg, #04050b 0%, #080a16 48%, #070812 100%);
 }}
 body::before {{
   content: ""; position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(130, 190, 255, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(130, 190, 255, .07) 1px, transparent 1px);
+    linear-gradient(rgba(139,156,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,156,255,.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }}
 .top {{
-  position: absolute; left: 58px; right: 58px; top: 92px;
+  position: absolute; left: 56px; right: 56px; top: 76px;
   display: flex; justify-content: space-between; align-items: center;
 }}
 .pill {{
-  padding: 14px 26px; border-radius: 999px; font-size: 25px; font-weight: 800;
-  letter-spacing: 2px; color: {accent}; background: rgba(8, 22, 38, .82);
-  border: 2px solid {accent}88;
+  padding: 12px 24px; border-radius: 999px; font-size: 23px; font-weight: 800;
+  letter-spacing: 2px; color: #8b9cff; background: rgba(13,17,36,.88);
+  border: 2px solid rgba(139,156,255,.62);
 }}
-.year {{ font-size: 27px; font-weight: 800; color: #8ea7c0; letter-spacing: 2px; }}
+.year {{ font-size: 24px; font-weight: 800; color: #7c8bb0; letter-spacing: 2px; }}
 .stage {{
   position: absolute; left: 0; right: 0; top: 230px; display: flex;
   flex-direction: column; align-items: center; text-align: center;
 }}
 .rank {{
   font-size: 430px; line-height: .82; font-weight: 900; letter-spacing: -18px;
-  background: linear-gradient(180deg, #ffffff 4%, {accent} 58%, #48ffd0 100%);
+  background: linear-gradient(180deg, #ffffff 4%, {tone} 62%, #a78bfa 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 46px {accent}55);
+  filter: drop-shadow(0 0 46px {tone}55);
 }}
 .rank-label {{
-  margin-top: 8px; font-size: 29px; font-weight: 800; letter-spacing: 11px; color: #8ea7c0;
+  margin-top: 8px; font-size: 29px; font-weight: 800; letter-spacing: 11px; color: #7c8bb0;
 }}
 .word {{
   margin-top: 70px; font-size: 150px; line-height: .9; font-weight: 900;
   letter-spacing: -5px; text-transform: uppercase; color: #ffffff;
-  text-shadow: 0 0 44px {accent}66, 0 8px 0 rgba(0,0,0,.35);
+  text-shadow: 0 0 44px {tone}66, 0 8px 0 rgba(0,0,0,.35);
 }}
 .chip {{
   margin-top: 78px; width: 300px; height: 300px; border-radius: 54px;
-  border: 5px solid {accent}aa;
+  border: 5px solid {tone}aa;
   background:
-    radial-gradient(circle at 32% 26%, {accent}44, transparent 55%),
-    linear-gradient(145deg, rgba(16, 46, 72, .92), rgba(6, 16, 28, .94));
-  box-shadow: 0 0 0 26px {accent}12, 0 0 110px {accent}33;
+    radial-gradient(circle at 32% 26%, {tone}44, transparent 55%),
+    linear-gradient(145deg, rgba(20,28,58,.94), rgba(9,12,26,.96));
+  box-shadow: 0 0 0 26px {tone}12, 0 0 110px {tone}33;
   display: flex; align-items: center; justify-content: center;
-  font-size: 104px; font-weight: 900; color: #eaf9ff; letter-spacing: -3px;
+  font-size: 104px; font-weight: 900; color: #eef2ff; letter-spacing: -3px;
 }}
 .word.small {{ font-size: 120px; margin-top: 56px; }}
 .side-line {{
-  position: absolute; left: 58px; top: 700px; width: 10px; height: 520px;
-  border-radius: 999px; background: linear-gradient(180deg, {accent}, transparent);
+  position: absolute; left: 56px; top: 700px; width: 10px; height: 520px;
+  border-radius: 999px; background: linear-gradient(180deg, {tone}, transparent);
 }}
 </style></head><body>
   <div class="top"><div class="pill">{esc(kicker)}</div><div class="year">2026</div></div>
@@ -1318,12 +1321,10 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     """Render one 1080x1920 background card for the hook, 10 ranks and outro."""
     from pc_parts_videos import render_slides
     slides: list[tuple[str, Path]] = []
-    hook_rank, hook_sub = edit["hook"]
-    slides.append((_card_html("10", edit["art_word"], "#22d3ee", hook_sub), work / "bg-00-hook.png"))
-    podium = {"#1": "#facc15", "#2": "#cbd5e1", "#3": "#d97706"}
-    for i, (rank, _cap, _cap2, word, accent) in enumerate(edit["parts"], start=1):
-        slides.append((_card_html(rank, word, podium.get(rank, accent)), work / f"bg-{i:02d}.png"))
-    slides.append((_card_html("PC", edit["art_word"], "#4ade80", "FOLLOW @Master_YT"), work / "bg-99-outro.png"))
+    slides.append((_card_html("10", edit["art_word"]), work / "bg-00-hook.png"))
+    for i, (rank, _cap, _cap2, word, _accent) in enumerate(edit["parts"], start=1):
+        slides.append((_card_html(rank, word), work / f"bg-{i:02d}.png"))
+    slides.append((_card_html("PC", edit["art_word"], kicker="FOLLOW @Master_YT"), work / "bg-99-outro.png"))
     render_slides(slides)
     return [p for _doc, p in slides]
 

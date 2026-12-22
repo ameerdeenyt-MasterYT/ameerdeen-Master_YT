@@ -269,7 +269,7 @@ def _cards() -> list[dict]:
                 "headline": headline,
                 "line1": lines[0],
                 "line2": lines[1],
-                "subtitle": f"Ranked by {res} avg FPS",
+                "subtitle": f"{res} average FPS",
                 "source": SOURCE_LINE,
                 "prompt": "Which one are you running?",
                 "button": f"FOLLOW {CHANNEL_HANDLE}",
@@ -288,11 +288,11 @@ def _derived_cards() -> list[dict]:
     all_names = [name for name, _b, _f in GPU_FPS["1080p"]]
     brand_of = {name: brand for name, brand, _f in GPU_FPS["1080p"]}
     metrics = (
-        ("avg3", "Overall", "Ranked by avg FPS across 1080p, 1440p, 4K",
+        ("avg3", "Overall", "1080p, 1440p and 4K average FPS",
          lambda n: (by_res["1080p"][n] + by_res["1440p"][n] + by_res["4K"][n]) / 3.0),
-        ("avg1080_1440", "1080p + 1440p", "Ranked by avg FPS: 1080p and 1440p",
+        ("avg1080_1440", "1080p + 1440p", "1080p and 1440p average FPS",
          lambda n: (by_res["1080p"][n] + by_res["1440p"][n]) / 2.0),
-        ("avg1440_4k", "1440p + 4K", "Ranked by avg FPS: 1440p and 4K",
+        ("avg1440_4k", "1440p + 4K", "1440p and 4K average FPS",
          lambda n: (by_res["1440p"][n] + by_res["4K"][n]) / 2.0),
     )
     for metric_id, res_label, subtitle, fn in metrics:
@@ -548,16 +548,16 @@ function drawPodiumCard(row, pos, x, y, w, h, metal, t, u){
   ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.font=fnt(fit(row.rank, ts-18, 46, 900),900); ctx.fillStyle=m.txt;
   ctx.fillText(row.rank, tx+ts/2, ty+ts/2+2);
-  // Brand chip, GPU name, small data line
+  // GPU name on the first line, brand badge on the second line, small data line
   const bx=tx+ts+20;
   const pw=214, ph=60, px=x+w-22-pw, py=y+30;
   const maxName=w-(bx-x)-pw-58;
-  drawBadge(row.brand, bx, y+26, t, row.pos*0.9, 36, 20);
   ctx.textAlign='left'; ctx.textBaseline='alphabetic';
   ctx.font=fnt(fit(row.name, maxName, 46, 900),900); ctx.fillStyle='#ffffff';
-  ctx.fillText(row.name, bx, y+h-50);
-  ctx.font=fnt(20,700); ctx.fillStyle='rgba(255,255,255,0.56)';
-  ctx.fillText(row.rank.charAt(0)==='T' ? 'Tied rank \u00b7 within ~3 FPS' : 'Average FPS \u00b7 Ultra, native raster', bx, y+h-20);
+  ctx.fillText(row.name, bx, y+68);
+  drawBadge(row.brand, bx, y+82, t, row.pos*0.9, 32, 18);
+  ctx.font=fnt(19,700); ctx.fillStyle='rgba(255,255,255,0.56)';
+  ctx.fillText(row.rank.charAt(0)==='T' ? 'Tied rank \u00b7 within ~3 FPS' : 'Average FPS \u00b7 Ultra, native raster', bx, y+156);
   // FPS pill (right)
   rr(px,py,pw,ph,16);
   const pg=ctx.createLinearGradient(px,py,px,py+ph); pg.addColorStop(0,'#ffe066'); pg.addColorStop(1,'#f5b400');
