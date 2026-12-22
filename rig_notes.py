@@ -51,6 +51,8 @@ WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 DURATION = 13.0
+HOOK_SECONDS = 3.0
+PC_MOTION_VERSION = 6
 TIE_TOLERANCE = 3.0
 SOURCE_LINE = "Source: Tom's Hardware GPU Benchmarks Hierarchy 2026"
 SOURCE_URL = "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
@@ -337,13 +339,31 @@ def _derived_cards() -> list[dict]:
 CARDS = _cards() + _derived_cards()
 
 
+def hook_lines(video: dict) -> list[str]:
+    """Big, short, accurate hook for the first seconds of the card."""
+    res = video["resolution"]
+    scope = video["scope"]
+    who = {"all": "GPU", "nvidia": "NVIDIA GPU", "amd": "AMD GPU"}[scope]
+    many = {"all": "GPUs", "nvidia": "NVIDIA GPUs", "amd": "AMD GPUs"}[scope]
+    top = video["rows"][0]
+    if res in ("1080p", "1440p", "4K"):
+        first = f"WHICH {who} WINS AT {res}?"
+        third = f"{top['name'].upper()} HITS {top['fps_text']} FPS"
+    else:
+        first = f"WHICH {who} WINS IN 2026?"
+        third = f"{top['name'].upper()} HITS {top['fps_text']} AVG FPS"
+    return [first, f"TOP 10 {many.upper()} RANKED", third]
+
+
 def card_for_video(card: dict, day_ord: int, idx: int) -> dict:
     """Apply the per-video rotation (title, theme, music) and rank the rows."""
     titled = card["titles"][(day_ord + idx) % len(card["titles"])]
     ranked = tied_rows(card["raw"])
-    return {
+    video = {
         "id": card["id"],
         "title": titled,
+        "scope": card["scope"],
+        "resolution": card["resolution"],
         "headline": card["headline"],
         "line1": card["line1"],
         "line2": card["line2"],
@@ -355,6 +375,8 @@ def card_for_video(card: dict, day_ord: int, idx: int) -> dict:
         "rows": ranked,
         "theme": THEMES[(day_ord + idx) % len(THEMES)],
     }
+    video["hook"] = hook_lines(video)
+    return video
 
 
 def build_description(card: dict, video: dict) -> str:
@@ -421,6 +443,7 @@ def _page_html(video: dict, meta: dict) -> str:
                   "pos": r["pos"]}
                  for r in video["rows"]],
         "theme": video["theme"],
+        "hook": [str(x) for x in (video.get("hook") or [])],
     }
     return _HTML.replace("__CARD__", _html_escape_json(data))
 
@@ -433,7 +456,7 @@ canvas{display:block;width:1080px;height:1920px}
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
 const C = __CARD__;
-const W=1080, H=1920, DUR=13.0;
+const W=1080, H=1920, DUR=13.0, HOOK_END=3.0;
 const cv=document.getElementById('c'), ctx=cv.getContext('2d');
 const FF='"DejaVu Sans","Liberation Sans",Arial,Helvetica,sans-serif';
 function fnt(px,w){ return (w||800)+' '+px+'px '+FF; }
@@ -669,6 +692,52 @@ function drawOverlay(t){
   ctx.restore();
 }
 
+function drawHook(t){
+  if(t>=HOOK_END) return;
+  const lines=C.hook||[]; if(!lines.length) return;
+  const fade=clamp((HOOK_END-t)/0.25,0,1);
+  const pop=ease(clamp(t/0.16,0,1));
+  const sc=0.90+0.10*pop;
+  const padX=46, padY=44, gap=18;
+  const baseSizes=[58, 78, 64];
+  const cols=['#ffffff', '#FFE45C', '#FFE45C'];
+  ctx.save();
+  ctx.globalAlpha=fade;
+  ctx.translate(540, 800); ctx.scale(sc, sc); ctx.translate(-540, -800);
+  const laid=[]; let h=padY*2;
+  for(let i=0;i<lines.length;i++){
+    const px=baseSizes[Math.min(i, baseSizes.length-1)];
+    const s=fit(lines[i], 916, px, 900);
+    laid.push({text:lines[i], px:s});
+    h+=s+(i?gap:0);
+  }
+  const bw=1008, bx=36, by=800-h/2;
+  ctx.save();
+  ctx.shadowColor=hexA(C.theme.accent,0.55); ctx.shadowBlur=46;
+  rr(bx,by,bw,h,36);
+  const bg=ctx.createLinearGradient(bx,by,bx+bw,by+h);
+  bg.addColorStop(0,'rgba(5,7,18,0.94)'); bg.addColorStop(1,'rgba(12,17,38,0.94)');
+  ctx.fillStyle=bg; ctx.fill();
+  ctx.restore();
+  rr(bx+2,by+2,bw-4,h-4,34); ctx.lineWidth=4; ctx.strokeStyle='#FFE45C'; ctx.stroke();
+  let y=by+padY;
+  ctx.textAlign='center'; ctx.textBaseline='top'; ctx.lineJoin='round';
+  for(let i=0;i<laid.length;i++){
+    const ln=laid[i];
+    const slide=(1-ease(clamp((t-0.05*i)/0.20,0,1)))*34;
+    ctx.font=fnt(ln.px,900);
+    ctx.save();
+    ctx.translate(540, y+slide);
+    ctx.lineWidth=Math.max(8, ln.px*0.16); ctx.strokeStyle='rgba(0,0,0,0.92)';
+    ctx.strokeText(ln.text,0,0);
+    ctx.fillStyle=cols[Math.min(i, cols.length-1)];
+    ctx.fillText(ln.text,0,0);
+    ctx.restore();
+    y+=ln.px+(i<laid.length-1?gap:0);
+  }
+  ctx.restore();
+}
+
 function drawAt(t){
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
   ctx.clearRect(0,0,W,H);
@@ -690,6 +759,7 @@ function drawAt(t){
   ctx.restore();
   if(t>=8.0) drawOverlay(t);
   drawPill(t);
+  drawHook(t);
 }
 window.drawAt = drawAt;
 drawAt(0);
@@ -824,16 +894,20 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
     """Build one 13-second Rig Notes ranking-card Short."""
     started = time.time()
     video = card_for_video(card, day_ord, idx)
+    hook = list(video.get("hook") or [])
     meta = {
         "id": card["id"],
         "title": video["title"],
         "description": build_description(card, video),
         "pinned_comment": build_pinned_comment(card, video),
         "rows": video["rows"],
+        "hook": hook,
     }
     work = Path(tempfile.mkdtemp(prefix=f"rig-notes-{card['id']}-"))
     try:
         log(f"Rendering ranking card: {video['title']} ({len(video['rows'])} rows)")
+        if hook:
+            log(f"Hook caption: {len(hook)} big line(s) for the first {HOOK_SECONDS:.1f}s.")
         frames = _render_frames(video, meta, work, thumbnail_out)
         audio = _make_audio(idx, day_ord, work, variant=phonk_seq)
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -851,6 +925,7 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
             "took_seconds": round(time.time() - started, 1),
             "rows": [{"rank": r["rank"], "name": r["name"], "brand": r["brand"], "fps": r["fps_text"]}
                      for r in video["rows"]],
+            "hook": hook,
             "music": f"original slowed + reverbed phonk #{phonk_seq if phonk_seq is not None else (day_ord * 97 + idx)} (no voice)",
             "phonk_seq": int(phonk_seq) if phonk_seq is not None else (day_ord * 97 + idx),
         }
@@ -900,7 +975,10 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path, slot_text: str = "") -> Pat
         "follow_handle": CHANNEL_HANDLE,
         "phonk_version": 2,
         "phonk_seq": meta.get("phonk_seq"),
-        "motion_version": 5,
+        "motion_version": PC_MOTION_VERSION,
+        "hook_version": 1,
+        "hook_caption": True,
+        "hook": meta.get("hook") or [],
         "quality_mode": True,
         "thumbnail": thumb_name,
         "rig_notes": {

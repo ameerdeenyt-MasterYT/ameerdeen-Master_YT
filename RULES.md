@@ -3,7 +3,7 @@
 These rules are active for the cloud job (`Studio auto post`) and the local scripts.
 
 ## Video mix (per day)
-- 50 PC videos. Each PC video is a 13-second Rig Notes GPU ranking card (`rig_notes.py`, `motion_version` 5).
+- 50 PC videos. Each PC video is a 13-second Rig Notes GPU ranking card (`rig_notes.py`, `motion_version` 6) with a big hook caption for the first 3 seconds.
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
 - 100 posting slots per day (`config.json`), split 50 PC + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
