@@ -52,7 +52,7 @@ HEIGHT = 1920
 FPS = 30
 DURATION = 13.0
 HOOK_SECONDS = 3.0
-PC_MOTION_VERSION = 6
+PC_MOTION_VERSION = 7  # Rig Notes look + phonk beat pulse
 TIE_TOLERANCE = 3.0
 SOURCE_LINE = "Source: Tom's Hardware GPU Benchmarks Hierarchy 2026"
 SOURCE_URL = "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
@@ -444,6 +444,7 @@ def _page_html(video: dict, meta: dict) -> str:
                  for r in video["rows"]],
         "theme": video["theme"],
         "hook": [str(x) for x in (video.get("hook") or [])],
+        "beat": float(meta.get("beat_seconds") or 0.72),
     }
     return _HTML.replace("__CARD__", _html_escape_json(data))
 
@@ -456,7 +457,8 @@ canvas{display:block;width:1080px;height:1920px}
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
 const C = __CARD__;
-const W=1080, H=1920, DUR=13.0, HOOK_END=3.0;
+const W=1080, H=1920, DUR=13.0, HOOK_END=3.0, BEAT=Number(C.beat)||0.72;
+let BEAT_PULSE=0;
 const cv=document.getElementById('c'), ctx=cv.getContext('2d');
 const FF='"DejaVu Sans","Liberation Sans",Arial,Helvetica,sans-serif';
 function fnt(px,w){ return (w||800)+' '+px+'px '+FF; }
@@ -531,7 +533,7 @@ function drawPodiumCard(row, pos, x, y, w, h, metal, t, u){
   const eu=ease(u); if(eu<=0) return;
   const m=RANK_TILE[pos]||RANK_TILE[2];
   ctx.save(); ctx.globalAlpha=eu; ctx.translate(0,(1-eu)*26);
-  ctx.save(); ctx.shadowColor=metal.glow; ctx.shadowBlur=40;
+  ctx.save(); ctx.shadowColor=metal.glow; ctx.shadowBlur=40+22*BEAT_PULSE;
   rr(x,y,w,h,26);
   const bg=ctx.createLinearGradient(x,y,x+w,y+h); bg.addColorStop(0,metal.bg1); bg.addColorStop(1,metal.bg2);
   ctx.fillStyle=bg; ctx.fill(); ctx.restore();
@@ -713,7 +715,7 @@ function drawHook(t){
   }
   const bw=1008, bx=36, by=800-h/2;
   ctx.save();
-  ctx.shadowColor=hexA(C.theme.accent,0.55); ctx.shadowBlur=46;
+  ctx.shadowColor=hexA(C.theme.accent,0.55); ctx.shadowBlur=46+18*BEAT_PULSE;
   rr(bx,by,bw,h,36);
   const bg=ctx.createLinearGradient(bx,by,bx+bw,by+h);
   bg.addColorStop(0,'rgba(5,7,18,0.94)'); bg.addColorStop(1,'rgba(12,17,38,0.94)');
@@ -741,7 +743,9 @@ function drawHook(t){
 function drawAt(t){
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
   ctx.clearRect(0,0,W,H);
-  const z=1 + 0.035*clamp(t/DUR,0,1);
+  const bp=Math.pow(1-((t/BEAT)%1),3);
+  BEAT_PULSE=bp;
+  const z=(1 + 0.035*clamp(t/DUR,0,1)) * (1 + 0.012*bp);
   ctx.save();
   ctx.translate(540,960); ctx.scale(z,z); ctx.translate(-540,-960);
   drawBackground(t); drawHeader();
@@ -757,6 +761,7 @@ function drawAt(t){
   drawPrompt();
   drawFooter();
   ctx.restore();
+  if(bp>0.01){ ctx.save(); ctx.fillStyle='rgba(190,205,255,'+(0.020*bp)+')'; ctx.fillRect(0,0,W,H); ctx.restore(); }
   if(t>=8.0) drawOverlay(t);
   drawPill(t);
   drawHook(t);
@@ -827,6 +832,16 @@ def _render_frames(video: dict, meta: dict, work: Path, thumbnail_out: Path | No
     return total
 
 
+def _phonk_timing(idx: int, day_ord: int, variant: int | None = None) -> tuple[float, float]:
+    """Beat length in seconds and BPM of the slowed + reverbed phonk track."""
+    n = int(variant) if variant is not None else (day_ord * 97 + idx)
+    bpm = 104.0 + float((n * 5) % 23) * 2.0
+    slow = (0.80, 0.83, 0.86, 0.89, 0.92)[n % 5]
+    atempo = 0.93 + float(n % 5) * 0.01
+    out_bpm = bpm * slow * atempo
+    return 60.0 / out_bpm, out_bpm
+
+
 def _make_audio(idx: int, day_ord: int, work: Path, variant: int | None = None) -> Path:
     """Original slowed + reverbed phonk beat (no samples, no voice).
     Every PC video gets its own tempo, key, drum pattern and reverb settings."""
@@ -895,6 +910,7 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
     started = time.time()
     video = card_for_video(card, day_ord, idx)
     hook = list(video.get("hook") or [])
+    beat_seconds, out_bpm = _phonk_timing(idx, day_ord, phonk_seq)
     meta = {
         "id": card["id"],
         "title": video["title"],
@@ -902,12 +918,15 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
         "pinned_comment": build_pinned_comment(card, video),
         "rows": video["rows"],
         "hook": hook,
+        "beat_seconds": round(beat_seconds, 4),
+        "phonk_bpm": round(out_bpm, 1),
     }
     work = Path(tempfile.mkdtemp(prefix=f"rig-notes-{card['id']}-"))
     try:
         log(f"Rendering ranking card: {video['title']} ({len(video['rows'])} rows)")
         if hook:
             log(f"Hook caption: {len(hook)} big line(s) for the first {HOOK_SECONDS:.1f}s.")
+        log(f"Phonk beat: {out_bpm:.1f} BPM, pulse every {beat_seconds:.2f}s.")
         frames = _render_frames(video, meta, work, thumbnail_out)
         audio = _make_audio(idx, day_ord, work, variant=phonk_seq)
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -928,6 +947,7 @@ def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
             "hook": hook,
             "music": f"original slowed + reverbed phonk #{phonk_seq if phonk_seq is not None else (day_ord * 97 + idx)} (no voice)",
             "phonk_seq": int(phonk_seq) if phonk_seq is not None else (day_ord * 97 + idx),
+            "phonk_bpm": round(out_bpm, 1),
         }
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -975,6 +995,7 @@ def _queue_video(meta: dict, mp4: Path, thumb: Path, slot_text: str = "") -> Pat
         "follow_handle": CHANNEL_HANDLE,
         "phonk_version": 2,
         "phonk_seq": meta.get("phonk_seq"),
+        "phonk_bpm": meta.get("phonk_bpm"),
         "motion_version": PC_MOTION_VERSION,
         "hook_version": 1,
         "hook_caption": True,

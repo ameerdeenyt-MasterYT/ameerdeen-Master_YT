@@ -3,7 +3,7 @@
 These rules are active for the cloud job (`Studio auto post`) and the local scripts.
 
 ## Video mix (per day)
-- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 6, hook caption for the first 3 seconds).
+- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
 - 100 posting slots per day (`config.json`), split 10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
@@ -14,7 +14,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## One Chrome
 - All PC videos for a day (10 Reel Maker PC edits + 40 Rig Notes cards) are made in one batch (`studio.py pc-cards`) with one shared headless Chrome. Reel Maker PC edits use the Reel Maker site with the passcode from the `REEL_MAKER_PASSCODE` secret.
-- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2).
+- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2). Rig Notes cards pulse on the phonk beat. Reel Maker PC edits cut on the phonk beat.
 - When today's PC cards are already planned, Chrome is not opened.
 - Soccer videos and upload runs do not open Chrome.
 
@@ -27,8 +27,11 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Quality
 - Use 5 video makers (workers) at the same time: `batch_workers` 5, `queue_build_workers` 5.
 - Motion, accuracy, thumbnail and hook checks are always on:
-  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`.
-- Soccer scores and facts must be checked on FotMob before a video is made.
+  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`. This applies to soccer recaps, soccer skits and PC videos.
+- Soccer scores and facts must be checked on FotMob before a video is made. The league page and the match page must agree on the teams and the score.
+- Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
+- Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
+- Thumbnails use big centered hook text, a bright grade and a sharpened picture.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 

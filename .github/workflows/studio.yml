@@ -141,7 +141,7 @@ jobs:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed off-rule video " + video.name)
                   continue
-              if style == "pc_rig_notes" and int(meta.get("motion_version", 0) or 0) < 6:
+              if style == "pc_rig_notes" and int(meta.get("motion_version", 0) or 0) < 7:
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed old-design Rig Notes video " + video.name)
                   continue

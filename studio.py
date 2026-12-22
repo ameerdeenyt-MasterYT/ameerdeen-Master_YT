@@ -1668,8 +1668,8 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["require_all_scenes_motion"] = True
     free_cfg["thumbnail_quality"] = True
     free_cfg["hook_caption"] = True
-    # Use up to 2 real video clips per video; pose cycles cover the other scenes.
-    free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 2)))
+    # Use up to 3 real video clips per video; pose cycles cover the other scenes.
+    free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 3)))
     free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
     free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
     # Keep the rare Agnes image slot for character motion: one 2x2 montage
@@ -2176,7 +2176,7 @@ def cmd_pc_cards(hours=None, limit=50):
         except (OSError, json.JSONDecodeError):
             continue
         if (str(pending_meta.get("style") or "") == "pc_rig_notes"
-                and int(pending_meta.get("motion_version", 0) or 0) < 6):
+                and int(pending_meta.get("motion_version", 0) or 0) < 7):
             channel.log(f"Removing old-design Rig Notes queued video: {pending_path.name}")
             channel.remove_from_queue(pending_path)
     tz = channel.get_tz(ch_cfg)
@@ -2301,7 +2301,7 @@ def cmd_batch(dry_run=False, hours=None):
                 channel.log(f"Removing off-rule queued video: {_pname} (style {_pstyle or 'unknown'})")
                 channel.remove_from_queue(pending_path)
                 continue
-            if _pstyle == "pc_rig_notes" and int(pending_meta.get("motion_version", 0) or 0) < 6:
+            if _pstyle == "pc_rig_notes" and int(pending_meta.get("motion_version", 0) or 0) < 7:
                 channel.log(f"Removing old-design Rig Notes queued video: {_pname}")
                 channel.remove_from_queue(pending_path)
                 continue
