@@ -1580,6 +1580,12 @@ def _title_variants(edit: dict) -> list[str]:
         f"2026 PC Edit: {core} #shorts",
         f"{core} | Quick PC Guide #shorts",
         f"{core} | PC Build Guide #shorts",
+        f"PC Edit 2026: {core} #shorts",
+        f"{core} | Gaming PC Tips #shorts",
+        f"{core} | Easy PC Guide #shorts",
+        f"{core} | Must-Know PC Tips #shorts",
+        f"{core} | PC Tips 2026 #shorts",
+        f"{core} | Setup Guide 2026 #shorts",
     ):
         cand = " ".join(cand.split())
         if cand and len(cand) <= 100 and cand not in out:

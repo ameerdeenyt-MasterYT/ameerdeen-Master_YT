@@ -170,29 +170,29 @@
     },
     {
       "date": "2026-12-22",
-      "captured_at_utc": "2026-12-22T11:50:55Z",
-      "captured_at_pst": "2026-12-22T03:50:55-08:00",
-      "channel_views": 470850,
-      "video_views_sum": 472797,
-      "likes": 6178,
-      "comments": 164,
+      "captured_at_utc": "2026-12-22T17:22:28Z",
+      "captured_at_pst": "2026-12-22T09:22:28-08:00",
+      "channel_views": 471041,
+      "video_views_sum": 469802,
+      "likes": 6125,
+      "comments": 161,
       "subscribers": 353,
-      "uploads_total": 751,
-      "public_videos": 739,
-      "latest_100_views": 268,
-      "latest_100_avg_views": 2.7,
-      "latest_100_public": 91,
-      "latest_100_scheduled": 9,
+      "uploads_total": 763,
+      "public_videos": 752,
+      "latest_100_views": 310,
+      "latest_100_avg_views": 3.1,
+      "latest_100_public": 92,
+      "latest_100_scheduled": 8,
       "latest_100_by_style": {
-        "soccer": {
-          "count": 35,
-          "views": 14,
-          "avg_views": 0.4
-        },
         "other": {
-          "count": 65,
-          "views": 254,
-          "avg_views": 3.9
+          "count": 84,
+          "views": 295,
+          "avg_views": 3.5
+        },
+        "soccer": {
+          "count": 16,
+          "views": 15,
+          "avg_views": 0.9
         }
       }
     }
