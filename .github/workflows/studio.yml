@@ -106,9 +106,12 @@ jobs:
           restore-keys: |
             studio-queue-
 
-      - name: Make today's PC cards with one shared Chrome
+      - name: Make today's PC videos with one shared Chrome
         continue-on-error: true
         timeout-minutes: 240
+        env:
+          REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
+          REEL_MAKER_NAME: Master_YT
         run: |
           set -o pipefail
           python3 studio.py pc-cards 2>&1 | tee -a run.log
@@ -132,8 +135,9 @@ jobs:
               idea = str(meta.get("idea") or "")
               desc = str(meta.get("description") or "")
               style = str(meta.get("style") or "")
-              if style not in ("pc_rig_notes", "soccer") or (
-                      video.name.startswith("pc_") and style != "pc_rig_notes"):
+              if style not in ("pc_rig_notes", "pc_reelmaker_edit", "soccer") or (
+                      video.name.startswith("pc_") and style not in ("pc_rig_notes", "pc_reelmaker_edit")) or (
+                      style == "pc_reelmaker_edit" and not video.name.startswith("pc_reeledit-")):
                   channel.remove_from_queue(video)
                   print("Cloud safety block: removed off-rule video " + video.name)
                   continue

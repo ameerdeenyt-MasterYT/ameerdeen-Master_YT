@@ -198,9 +198,18 @@ STYLES["pc_rig_notes"] = {
     "tags": ["GPU", "PC gaming", "shorts"],
 }
 
-# Channel rule: only 50 PC Rig Notes cards and 50 soccer videos per day.
-# Trending topics and In this town are off.
-ALLOWED_STYLES = ("pc_rig_notes", "soccer")
+STYLES["pc_reelmaker_edit"] = {
+    "label": "Reel Maker PC edit",
+    "category_id": "28",
+    "prompt": "Reel Maker PC edit short with phonk.",
+    "title": "Top 10 PC Tips Edit #shorts",
+    "description": "PC edit short made on Reel Maker.\n#pc #pcgaming #shorts",
+    "tags": ["PC", "PC gaming", "PC edit", "phonk", "shorts"],
+}
+
+# Channel rule: 50 PC videos (10 Reel Maker PC edits + 40 Rig Notes cards)
+# and 50 soccer videos per day. Trending topics and In this town are off.
+ALLOWED_STYLES = ("pc_rig_notes", "pc_reelmaker_edit", "soccer")
 
 
 import studio_content
@@ -1949,10 +1958,12 @@ def cmd_preview():
             name = slot_styles.get(nxt.strftime("%H:%M")) or name
         except channel.ChannelError:
             pass
-    if name == "pc_rig_notes":
+    if name in ("pc_rig_notes", "pc_reelmaker_edit"):
         print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
-        print("Style:      pc_rig_notes (PC Rig Notes ranking card)")
-        print("Idea:       GPU ranking card from Tom's Hardware 2026 numbers")
+        print(f"Style:      {name} ({STYLES[name]['label']})")
+        idea_text = ("GPU ranking card from Tom's Hardware 2026 numbers"
+                     if name == "pc_rig_notes" else "PC edit made on Reel Maker with phonk")
+        print(f"Idea:       {idea_text}")
         return
     style = style_for(cfg, name)
     idea, new_cycle, source = next_idea(cfg, name)
@@ -2143,15 +2154,17 @@ def next_video_size_estimate():
 
 
 def cmd_pc_cards(hours=None, limit=50):
-    """Make all free PC Rig Notes cards for today in one batch with one shared Chrome.
-    When today's PC slots are already planned, Chrome is not opened at all."""
+    """Make all free PC videos for today in one batch with one shared Chrome:
+    10 Reel Maker PC edits and 40 Rig Notes cards. When today's PC slots are
+    already planned, Chrome is not opened at all."""
     cfg = load_settings()
     if not cfg["enabled"]:
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
     slot_styles = cfg.get("slot_styles") or {}
-    pc_slots = {t: s for t, s in slot_styles.items() if s == "pc_rig_notes"}
+    pc_slots = {t: s for t, s in slot_styles.items()
+                if s in ("pc_rig_notes", "pc_reelmaker_edit")}
     if not pc_slots:
         print("No PC slots today.")
         return 0
@@ -2175,9 +2188,9 @@ def cmd_pc_cards(hours=None, limit=50):
     pc_cfg["slot_styles"] = pc_slots
     todo = planned_free_slots(pc_cfg, ch_cfg, float(hours), int(limit))
     if not todo:
-        print("PC cards for today are already planned. Chrome not opened.")
+        print("PC videos for today are already planned. Chrome not opened.")
         return 0
-    msg = f"PC cards: making {len(todo)} Rig Notes card(s) with one shared Chrome."
+    msg = f"PC videos: making {len(todo)} video(s) with one shared Chrome."
     print(msg)
     channel.log(msg)
     import rig_notes
@@ -2188,17 +2201,22 @@ def cmd_pc_cards(hours=None, limit=50):
         for s in todo:
             if repo_size_bytes() + next_video_size_estimate() > repo_limit:
                 msg = (f"Queue is about to reach the {repo_limit // 1000000} MB limit "
-                       f"({repo_size_bytes() // 1000000} MB now). Stop making PC cards.")
+                       f"({repo_size_bytes() // 1000000} MB now). Stop making PC videos.")
                 print(msg)
                 channel.log(msg)
                 break
             try:
-                path = rig_notes.queue_for_slot(slot=s)
+                slot_style = slot_styles.get(s.strftime("%H:%M")) or "pc_rig_notes"
+                if slot_style == "pc_reelmaker_edit":
+                    import reel_maker_edits
+                    path = reel_maker_edits.queue_for_slot(slot=s)
+                else:
+                    path = rig_notes.queue_for_slot(slot=s)
                 made += 1
-                print(f"  {s.isoformat(timespec='seconds')}  {path.name}")
+                print(f"  {s.isoformat(timespec='seconds')}  {slot_style}  {path.name}")
             except Exception as e:
-                print(f"Error: PC card failed for {s.isoformat(timespec='seconds')}: {e}", file=sys.stderr)
-                channel.log(f"PC card failed for {s.isoformat(timespec='seconds')}: {e}")
+                print(f"Error: PC video failed for {s.isoformat(timespec='seconds')}: {e}", file=sys.stderr)
+                channel.log(f"PC video failed for {s.isoformat(timespec='seconds')}: {e}")
                 failed = True
     finally:
         try:
@@ -2210,7 +2228,7 @@ def cmd_pc_cards(hours=None, limit=50):
             channel.log(line)
         except Exception:
             pass
-    print(f"PC cards finished: {made} video(s).")
+    print(f"PC videos finished: {made} video(s).")
     return 1 if (failed and made == 0) else 0
 
 
@@ -2225,7 +2243,8 @@ def cmd_batch(dry_run=False, hours=None):
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
-    # Keep the fixed rule mix (50 PC + 50 soccer) but still boost quality when views are low.
+    # Keep the fixed rule mix (10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer)
+    # but still boost quality when views are low.
     try:
         apply_low_views_quality_tuning(cfg)
     except Exception as e:
@@ -2262,7 +2281,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Rule: only 50 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town. PC cards use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    channel.log("Rule: 50 PC videos (10 Reel Maker PC edits + 40 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
@@ -2278,7 +2297,7 @@ def cmd_batch(dry_run=False, hours=None):
             _pname = pending_path.name
             _pstyle = str(pending_meta.get("style") or "")
             if _pstyle not in ALLOWED_STYLES or (
-                    _pname.startswith("pc_") and _pstyle != "pc_rig_notes"):
+                    _pname.startswith("pc_") and _pstyle not in ("pc_rig_notes", "pc_reelmaker_edit")):
                 channel.log(f"Removing off-rule queued video: {_pname} (style {_pstyle or 'unknown'})")
                 channel.remove_from_queue(pending_path)
                 continue

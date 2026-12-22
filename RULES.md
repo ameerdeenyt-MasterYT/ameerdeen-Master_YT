@@ -3,9 +3,9 @@
 These rules are active for the cloud job (`Studio auto post`) and the local scripts.
 
 ## Video mix (per day)
-- 50 PC videos. Each PC video is a 13-second Rig Notes GPU ranking card (`rig_notes.py`, `motion_version` 6) with a big hook caption for the first 3 seconds.
+- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 6, hook caption for the first 3 seconds).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
-- 100 posting slots per day (`config.json`), split 50 PC + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
+- 100 posting slots per day (`config.json`), split 10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
 ## Off
 - No trending topics.
@@ -13,7 +13,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - No other styles.
 
 ## One Chrome
-- All PC Rig Notes cards for a day are made in one batch (`studio.py pc-cards`) with one shared headless Chrome.
+- All PC videos for a day (10 Reel Maker PC edits + 40 Rig Notes cards) are made in one batch (`studio.py pc-cards`) with one shared headless Chrome. Reel Maker PC edits use the Reel Maker site with the passcode from the `REEL_MAKER_PASSCODE` secret.
 - Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2).
 - When today's PC cards are already planned, Chrome is not opened.
 - Soccer videos and upload runs do not open Chrome.
@@ -21,6 +21,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Follow handle
 - Every video says and shows: follow @Master_YT.
 - Rig Notes cards show FOLLOW @Master_YT and + FOLLOW @Master_YT.
+- Reel Maker PC edits end with FOLLOW @Master_YT and the description says it too.
 - Soccer videos say it in the last scene and in the description.
 
 ## Quality

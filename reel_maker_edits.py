@@ -1323,8 +1323,7 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     podium = {"#1": "#facc15", "#2": "#cbd5e1", "#3": "#d97706"}
     for i, (rank, _cap, _cap2, word, accent) in enumerate(edit["parts"], start=1):
         slides.append((_card_html(rank, word, podium.get(rank, accent)), work / f"bg-{i:02d}.png"))
-    outro_rank, outro_sub = edit["outro"]
-    slides.append((_card_html("PC", edit["art_word"], "#4ade80", outro_sub), work / "bg-99-outro.png"))
+    slides.append((_card_html("PC", edit["art_word"], "#4ade80", "FOLLOW @Master_YT"), work / "bg-99-outro.png"))
     render_slides(slides)
     return [p for _doc, p in slides]
 
@@ -1353,7 +1352,7 @@ def _build_spec(edit: dict, bg_names: list[str], music_name: str = "") -> dict:
     scenes = [scene(bg_names[0], 4, edit["hook"][0], edit["hook"][1])]
     for i, (_rank, cap, cap2, _word, _accent) in enumerate(edit["parts"], start=1):
         scenes.append(scene(bg_names[i], 3, cap, cap2))
-    scenes.append(scene(bg_names[-1], 4, edit["outro"][0], edit["outro"][1]))
+    scenes.append(scene(bg_names[-1], 4, edit["outro"][0], "FOLLOW @Master_YT"))
     spec = {
         "format": "explainer",
         "edit": True,
@@ -1562,25 +1561,90 @@ def _scheduled_titles() -> set[str]:
     return titles
 
 
-def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict) -> Path:
+def _title_core(title: str) -> str:
+    core = re.sub(r"(\s*#\w+)+\s*$", "", str(title or "")).strip(" -|")
+    return " ".join(core.split())
+
+
+def _title_variants(edit: dict) -> list[str]:
+    """Title forms for one edit, so a new video never repeats a used title."""
+    base = " ".join(str(edit.get("title") or "").split())
+    core = _title_core(base)
+    out: list[str] = []
+    for cand in (
+        base,
+        f"{core} (2026) #shorts",
+        f"{core} | 2026 PC Edit #shorts",
+        f"{core} | PC Tips #shorts",
+        f"2026 PC Edit: {core} #shorts",
+        f"{core} | Quick PC Guide #shorts",
+        f"{core} | PC Build Guide #shorts",
+    ):
+        cand = " ".join(cand.split())
+        if cand and len(cand) <= 100 and cand not in out:
+            out.append(cand)
+    return out
+
+
+def _used_titles() -> set[str]:
+    """Titles already used by Reel Maker edits (saved state, queue, channel state)."""
+    used: set[str] = set()
+    for rec in (load_state().get("days") or {}).values():
+        for t in (rec.get("titles") or []):
+            s = str(t or "").strip().lower()
+            if s:
+                used.add(s)
+    for qmeta in QUEUE_DIR.glob("*.json"):
+        try:
+            meta = json.loads(qmeta.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        s = str(meta.get("title") or "").strip().lower()
+        if s:
+            used.add(s)
+    for fname in ("state.json", "studio_state.json"):
+        try:
+            data = json.loads((ROOT / fname).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if fname == "state.json":
+            for entry in (data.get("scheduled") or {}).values():
+                s = str(entry.get("title") or "").strip().lower()
+                if s:
+                    used.add(s)
+        else:
+            for t in (data.get("used") or {}).get("pc_reelmaker_edit", []) or []:
+                s = str(t or "").strip().lower()
+                if s:
+                    used.add(s)
+    return used
+
+
+def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
+                title: str | None = None, slot_text: str = "") -> Path:
     QUEUE_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     path = QUEUE_DIR / f"pc_reeledit-{edit['id']}-{stamp}.mp4"
     tmp = path.with_suffix(".mp4.part")
     shutil.copyfile(mp4, tmp)
     tmp.replace(path)
     thumb_name = f"pc_reeledit-{edit['id']}-{stamp}-cover.png"
     shutil.copyfile(thumb, QUEUE_DIR / thumb_name)
-    title = edit["title"][:100]
+    title = (title or edit["title"])[:100]
+    description = edit["description"].rstrip() + "\n\nFollow @Master_YT for more PC edits."
     meta = {
         "title": title,
-        "description": edit["description"][:5000],
+        "description": description[:5000],
         "tags": edit["tags"][:20],
         "category_id": "28",
         "made_for_kids": False,
         "idea": title,
         "style": "pc_reelmaker_edit",
-        "slot": "",
+        "slot": slot_text,
+        "follow_handle": "@Master_YT",
+        "hook_version": 1,
+        "hook_caption": True,
+        "hook": list(edit.get("hook") or []),
         "motion_version": 3,
         "quality_mode": True,
         "thumbnail": thumb_name,
@@ -1601,6 +1665,53 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict) -> Path:
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8"
     )
     return path
+
+
+def queue_for_slot(slot=None) -> Path:
+    """Make one Reel Maker PC edit for a posting slot and put it in the queue.
+    Never repeats a title that was already used."""
+    now = datetime.now(timezone.utc)
+    day = now.date().isoformat()
+    day_ord = now.date().toordinal()
+    used = _used_titles()
+    state = load_state()
+    rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "titles": []})
+    made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
+    start = (day_ord * 10) % len(EDITS)
+    order = EDITS[start:] + EDITS[:start]
+    for edit in order:
+        variants = _title_variants(edit)
+        if any(v.strip().lower() in made_today for v in variants):
+            continue  # this edit already has a video today
+        title = ""
+        for cand in variants:
+            if cand.strip().lower() not in used:
+                title = cand
+                break
+        if not title:
+            continue
+        log(f"Making Reel Maker PC edit: {title}")
+        tmp = Path(tempfile.mkdtemp(prefix="reel-edit-out-"))
+        try:
+            mp4 = tmp / f"{edit['id']}.mp4"
+            thumb = tmp / f"{edit['id']}-cover.png"
+            info = build_edit(edit, mp4, thumb)
+            slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
+            queued = _queue_edit(edit, mp4, thumb, info, title=title, slot_text=slot_text)
+            rec["count"] = int(rec.get("count") or 0) + 1
+            rec.setdefault("titles", []).append(title)
+            save_state(state)
+            made_today.add(title.strip().lower())
+            used.add(title.strip().lower())
+            log(
+                f"Done: {title} • {info.get('seconds')}s • "
+                f"{round(info['size'] / 1_000_000, 1)} MB • {info['took_seconds']}s build • "
+                f"{queued.name}"
+            )
+            return queued
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    raise RuntimeError("No unused Reel Maker PC edit title is left; no duplicate PC edit was made.")
 
 
 def fill(limit: int = 2, out_dir: Path | None = None) -> int:
