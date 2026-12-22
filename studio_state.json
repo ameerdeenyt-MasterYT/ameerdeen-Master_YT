@@ -140,29 +140,28 @@
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Manchester City beat Hull 2-1 in the Premier League",
       "Porto beat Liverpool 2-1 in the Champions League",
-      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
-      "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig",
-      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
-      "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
-      "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
-      "Rangers beat Heart of Midlothian 4-1 in the Premiership",
-      "FC Twente beat Feyenoord 4-1 in the Eredivisie",
-      "Celtic beat Aberdeen 3-0 in the Premiership",
-      "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
-      "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
-      "Lazio beat Frosinone 6-2 in Serie A",
-      "Sevilla beat Racing Santander 4-0 in La Liga",
-      "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
+      "Athletic Club beat Real Betis 2-1 in La Liga",
+      "Aston Villa beat Chelsea 2-0 in the Premier League",
+      "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
+      "Benfica beat Braga 3-2 in the Liga Portugal",
+      "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
+      "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
+      "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
+      "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
+      "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
+      "Udinese beat Genoa 2-0 in Serie A",
+      "Getafe beat Levante 1-0 in La Liga",
+      "Alaves beat Elche 2-0 in La Liga",
       "Nacional and Moreirense drew 1-1 in the Liga Portugal",
+      "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
+      "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
       "Freiburg beat Stuttgart 2-1 in the Bundesliga",
       "Brighton beat Ipswich 4-0 in the Premier League",
-      "Nottingham Forest beat Everton 2-1 in the Premier League",
       "Sunderland and Crystal Palace drew 2-2 in the Premier League",
+      "Nottingham Forest beat Everton 2-1 in the Premier League",
       "Torino beat Cagliari 1-0 in Serie A",
       "Monza beat Venezia 2-1 in Serie A",
       "FC Groningen beat Cambuur 2-1 in the Eredivisie",
-      "Bologna beat Fiorentina 3-1 in Serie A",
-      "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
       "Rayo Vallecano beat Málaga 3-2 in La Liga",
       "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
       "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
@@ -2047,178 +2046,106 @@
       "idea": "Alaves beat Elche 2-0 in La Liga",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-21T22:51:52+00:00"
+      "created_at": "2026-12-22T01:29:29+00:00"
     },
     {
-      "file": "soccer-20261222-013516-814875.mp4",
-      "style": "soccer",
-      "idea": "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T01:58:32+00:00"
-    },
-    {
-      "file": "soccer-20261222-013516-670722.mp4",
+      "file": "soccer-20261222-062018-583755.mp4",
       "style": "soccer",
       "idea": "Nacional and Moreirense drew 1-1 in the Liga Portugal",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-22T02:18:31+00:00"
+      "created_at": "2026-12-22T06:44:18+00:00"
     },
     {
-      "file": "soccer-20261222-013516-915496.mp4",
-      "style": "soccer",
-      "idea": "Freiburg beat Stuttgart 2-1 in the Bundesliga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T02:28:46+00:00"
-    },
-    {
-      "file": "soccer-20261222-015839-963386.mp4",
-      "style": "soccer",
-      "idea": "Brighton beat Ipswich 4-0 in the Premier League",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T02:29:02+00:00"
-    },
-    {
-      "file": "soccer-20261222-021841-982398.mp4",
-      "style": "soccer",
-      "idea": "Nottingham Forest beat Everton 2-1 in the Premier League",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T02:48:22+00:00"
-    },
-    {
-      "file": "soccer-20261222-022853-666244.mp4",
-      "style": "soccer",
-      "idea": "Sunderland and Crystal Palace drew 2-2 in the Premier League",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T03:08:53+00:00"
-    },
-    {
-      "file": "soccer-20261222-022909-797468.mp4",
-      "style": "soccer",
-      "idea": "Torino beat Cagliari 1-0 in Serie A",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T03:19:03+00:00"
-    },
-    {
-      "file": "soccer-20261222-024829-728894.mp4",
-      "style": "soccer",
-      "idea": "Monza beat Venezia 2-1 in Serie A",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T03:19:26+00:00"
-    },
-    {
-      "file": "soccer-20261222-030917-325857.mp4",
-      "style": "soccer",
-      "idea": "FC Groningen beat Cambuur 2-1 in the Eredivisie",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T03:28:53+00:00"
-    },
-    {
-      "file": "soccer-20261222-032900-743033.mp4",
-      "style": "soccer",
-      "idea": "Bologna beat Fiorentina 3-1 in Serie A",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T04:10:14+00:00"
-    },
-    {
-      "file": "soccer-20261222-031933-474919.mp4",
-      "style": "soccer",
-      "idea": "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T04:10:24+00:00"
-    },
-    {
-      "file": "soccer-20261222-031911-050440.mp4",
-      "style": "soccer",
-      "idea": "Rayo Vallecano beat Málaga 3-2 in La Liga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T04:10:41+00:00"
-    },
-    {
-      "file": "soccer-20261222-041027-526120.mp4",
-      "style": "soccer",
-      "idea": "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T04:33:01+00:00"
-    },
-    {
-      "file": "soccer-20261222-041031-429791.mp4",
-      "style": "soccer",
-      "idea": "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T04:52:56+00:00"
-    },
-    {
-      "file": "soccer-20261222-041047-800644.mp4",
-      "style": "soccer",
-      "idea": "Arouca and Casa Pia AC drew 1-1 in the Liga Portugal",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:03:23+00:00"
-    },
-    {
-      "file": "soccer-20261222-043307-931727.mp4",
-      "style": "soccer",
-      "idea": "FC Utrecht and SC Heerenveen drew 0-0 in the Eredivisie",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:03:44+00:00"
-    },
-    {
-      "file": "soccer-20261222-045306-486345.mp4",
-      "style": "soccer",
-      "idea": "Gil Vicente beat Alverca 1-0 in the Liga Portugal",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:13:03+00:00"
-    },
-    {
-      "file": "soccer-20261222-051310-217269.mp4",
-      "style": "soccer",
-      "idea": "AZ Alkmaar beat Excelsior 3-1 in the Eredivisie",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:43:23+00:00"
-    },
-    {
-      "file": "soccer-20261222-050351-165829.mp4",
-      "style": "soccer",
-      "idea": "Villarreal beat Osasuna 3-1 in La Liga",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:53:25+00:00"
-    },
-    {
-      "file": "soccer-20261222-050330-588596.mp4",
-      "style": "soccer",
-      "idea": "Sparta Rotterdam beat Fortuna Sittard 2-1 in the Eredivisie",
-      "model": "alibaba/wan-3.0/text-to-video",
-      "task_id": "",
-      "created_at": "2026-12-22T05:53:46+00:00"
-    },
-    {
-      "file": "soccer-20261222-054345-726041.mp4",
+      "file": "soccer-20261222-062018-781309.mp4",
       "style": "soccer",
       "idea": "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
-      "created_at": "2026-12-22T06:13:56+00:00"
+      "created_at": "2026-12-22T07:04:33+00:00"
     },
     {
-      "file": "soccer-20261222-055332-334565.mp4",
+      "file": "soccer-20261222-062018-953819.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T07:14:50+00:00"
+    },
+    {
+      "file": "soccer-20261222-064424-603310.mp4",
+      "style": "soccer",
+      "idea": "Freiburg beat Stuttgart 2-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T07:15:00+00:00"
+    },
+    {
+      "file": "soccer-20261222-070441-579349.mp4",
+      "style": "soccer",
+      "idea": "Brighton beat Ipswich 4-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T07:34:38+00:00"
+    },
+    {
+      "file": "soccer-20261222-071505-136717.mp4",
+      "style": "soccer",
+      "idea": "Sunderland and Crystal Palace drew 2-2 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T07:54:46+00:00"
+    },
+    {
+      "file": "soccer-20261222-071455-712960.mp4",
+      "style": "soccer",
+      "idea": "Nottingham Forest beat Everton 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T08:05:06+00:00"
+    },
+    {
+      "file": "soccer-20261222-073446-105738.mp4",
+      "style": "soccer",
+      "idea": "Torino beat Cagliari 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T08:05:21+00:00"
+    },
+    {
+      "file": "soccer-20261222-075451-578479.mp4",
+      "style": "soccer",
+      "idea": "Monza beat Venezia 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T08:24:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-080515-915016.mp4",
+      "style": "soccer",
+      "idea": "FC Groningen beat Cambuur 2-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T08:45:06+00:00"
+    },
+    {
+      "file": "soccer-20261222-080526-588168.mp4",
+      "style": "soccer",
+      "idea": "Rayo Vallecano beat Málaga 3-2 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T08:54:43+00:00"
+    },
+    {
+      "file": "soccer-20261222-082439-154322.mp4",
+      "style": "soccer",
+      "idea": "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T09:04:52+00:00"
+    },
+    {
+      "file": "soccer-20261222-084514-375796.mp4",
       "style": "soccer",
       "idea": "Porto beat Famalicão 4-3 in the Liga Portugal",
       "model": "alibaba/wan-3.0/text-to-video",
