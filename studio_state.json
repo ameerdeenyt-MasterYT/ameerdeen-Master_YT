@@ -139,7 +139,19 @@
       "Newcastle United beat Brentford 4-1 in the Premier League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Manchester City beat Hull 2-1 in the Premier League",
-      "Porto beat Liverpool 2-1 in the Champions League"
+      "Porto beat Liverpool 2-1 in the Champions League",
+      "Athletic Club beat Real Betis 2-1 in La Liga",
+      "Aston Villa beat Chelsea 2-0 in the Premier League",
+      "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
+      "Benfica beat Braga 3-2 in the Liga Portugal",
+      "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
+      "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
+      "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
+      "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
+      "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
+      "Udinese beat Genoa 2-0 in Serie A",
+      "Getafe beat Levante 1-0 in La Liga",
+      "Alaves beat Elche 2-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -1896,6 +1908,102 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-21T18:35:29+00:00"
+    },
+    {
+      "file": "soccer-20261221-225243-178997.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club beat Real Betis 2-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T23:17:32+00:00"
+    },
+    {
+      "file": "soccer-20261221-225242-939522.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa beat Chelsea 2-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T23:37:40+00:00"
+    },
+    {
+      "file": "soccer-20261221-225243-229883.mp4",
+      "style": "soccer",
+      "idea": "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T23:47:50+00:00"
+    },
+    {
+      "file": "soccer-20261221-231734-670848.mp4",
+      "style": "soccer",
+      "idea": "Benfica beat Braga 3-2 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-21T23:48:02+00:00"
+    },
+    {
+      "file": "soccer-20261221-233745-133158.mp4",
+      "style": "soccer",
+      "idea": "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T00:07:31+00:00"
+    },
+    {
+      "file": "soccer-20261221-234805-001157.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T00:27:59+00:00"
+    },
+    {
+      "file": "soccer-20261221-234752-938508.mp4",
+      "style": "soccer",
+      "idea": "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T00:38:20+00:00"
+    },
+    {
+      "file": "soccer-20261222-000733-778943.mp4",
+      "style": "soccer",
+      "idea": "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T00:38:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-002818-450209.mp4",
+      "style": "soccer",
+      "idea": "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T00:48:03+00:00"
+    },
+    {
+      "file": "soccer-20261222-004805-468107.mp4",
+      "style": "soccer",
+      "idea": "Udinese beat Genoa 2-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T01:28:55+00:00"
+    },
+    {
+      "file": "soccer-20261222-003835-404355.mp4",
+      "style": "soccer",
+      "idea": "Getafe beat Levante 1-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T01:29:14+00:00"
+    },
+    {
+      "file": "soccer-20261222-003822-129016.mp4",
+      "style": "soccer",
+      "idea": "Alaves beat Elche 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T01:29:29+00:00"
     }
   ],
   "used_custom": {
