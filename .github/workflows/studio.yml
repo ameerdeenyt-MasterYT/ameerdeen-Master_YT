@@ -18,6 +18,9 @@ jobs:
   studio:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    env:
+      REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
+      REEL_MAKER_NAME: Master_YT
     steps:
       - name: Cancel older stuck runs
         env:
@@ -109,9 +112,6 @@ jobs:
       - name: Make today's PC videos with one shared Chrome
         continue-on-error: true
         timeout-minutes: 240
-        env:
-          REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
-          REEL_MAKER_NAME: Master_YT
         run: |
           set -o pipefail
           python3 studio.py pc-cards 2>&1 | tee -a run.log
