@@ -167,6 +167,34 @@
           "avg_views": 0.3
         }
       }
+    },
+    {
+      "date": "2026-12-22",
+      "captured_at_utc": "2026-12-22T11:50:55Z",
+      "captured_at_pst": "2026-12-22T03:50:55-08:00",
+      "channel_views": 470850,
+      "video_views_sum": 472797,
+      "likes": 6178,
+      "comments": 164,
+      "subscribers": 353,
+      "uploads_total": 751,
+      "public_videos": 739,
+      "latest_100_views": 268,
+      "latest_100_avg_views": 2.7,
+      "latest_100_public": 91,
+      "latest_100_scheduled": 9,
+      "latest_100_by_style": {
+        "soccer": {
+          "count": 35,
+          "views": 14,
+          "avg_views": 0.4
+        },
+        "other": {
+          "count": 65,
+          "views": 254,
+          "avg_views": 3.9
+        }
+      }
     }
   ]
 }
