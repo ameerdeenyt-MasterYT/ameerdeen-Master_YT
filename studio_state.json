@@ -175,7 +175,31 @@
       "FC Twente beat Feyenoord 4-1 in the Eredivisie",
       "Rangers beat Heart of Midlothian 4-1 in the Premiership",
       "Celtic beat Aberdeen 3-0 in the Premiership",
-      "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig"
+      "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
+      "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
+      "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
+      "Bologna beat Fiorentina 3-1 in Serie A",
+      "Arouca and Casa Pia AC drew 1-1 in the Liga Portugal",
+      "FC Utrecht and SC Heerenveen drew 0-0 in the Eredivisie",
+      "Gil Vicente beat Alverca 1-0 in the Liga Portugal",
+      "Sparta Rotterdam beat Fortuna Sittard 2-1 in the Eredivisie",
+      "Villarreal beat Osasuna 3-1 in La Liga",
+      "AZ Alkmaar beat Excelsior 3-1 in the Eredivisie",
+      "Espanyol beat Valencia 2-0 in La Liga",
+      "Bournemouth and Coventry drew 1-1 in the Premier League",
+      "Leeds beat Fulham 3-0 in the Premier League",
+      "Sevilla beat Racing Santander 4-0 in La Liga",
+      "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
+      "Lazio beat Frosinone 6-2 in Serie A",
+      "Getafe beat Ajax 2-1 in the Conference League",
+      "Braga beat Egnatia 4-2 in the Conference League",
+      "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
+      "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
+      "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
+      "Monza beat Juventus 2-1 in Serie A",
+      "Marseille beat Lyon 2-1 in Ligue 1",
+      "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
+      "Porto beat Estrela da Amadora 3-2 in the Liga Portugal"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2220,6 +2244,198 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-22T11:34:43+00:00"
+    },
+    {
+      "file": "soccer-20261222-172251-545057.mp4",
+      "style": "soccer",
+      "idea": "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T17:48:55+00:00"
+    },
+    {
+      "file": "soccer-20261222-172251-743251.mp4",
+      "style": "soccer",
+      "idea": "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T18:08:55+00:00"
+    },
+    {
+      "file": "soccer-20261222-172251-582326.mp4",
+      "style": "soccer",
+      "idea": "Bologna beat Fiorentina 3-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T18:19:04+00:00"
+    },
+    {
+      "file": "soccer-20261222-174901-795212.mp4",
+      "style": "soccer",
+      "idea": "Arouca and Casa Pia AC drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T18:19:20+00:00"
+    },
+    {
+      "file": "soccer-20261222-180904-360689.mp4",
+      "style": "soccer",
+      "idea": "FC Utrecht and SC Heerenveen drew 0-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T18:39:01+00:00"
+    },
+    {
+      "file": "soccer-20261222-181914-428127.mp4",
+      "style": "soccer",
+      "idea": "Gil Vicente beat Alverca 1-0 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T18:59:19+00:00"
+    },
+    {
+      "file": "soccer-20261222-181927-609094.mp4",
+      "style": "soccer",
+      "idea": "Sparta Rotterdam beat Fortuna Sittard 2-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:09:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-183911-391734.mp4",
+      "style": "soccer",
+      "idea": "Villarreal beat Osasuna 3-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:09:37+00:00"
+    },
+    {
+      "file": "soccer-20261222-185932-814323.mp4",
+      "style": "soccer",
+      "idea": "AZ Alkmaar beat Excelsior 3-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:29:10+00:00"
+    },
+    {
+      "file": "soccer-20261222-190943-749370.mp4",
+      "style": "soccer",
+      "idea": "Espanyol beat Valencia 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:49:30+00:00"
+    },
+    {
+      "file": "soccer-20261222-190945-065538.mp4",
+      "style": "soccer",
+      "idea": "Bournemouth and Coventry drew 1-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:59:40+00:00"
+    },
+    {
+      "file": "soccer-20261222-192918-418783.mp4",
+      "style": "soccer",
+      "idea": "Leeds beat Fulham 3-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T19:59:56+00:00"
+    },
+    {
+      "file": "soccer-20261222-194940-113646.mp4",
+      "style": "soccer",
+      "idea": "Sevilla beat Racing Santander 4-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T20:19:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-200002-763232.mp4",
+      "style": "soccer",
+      "idea": "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T20:39:54+00:00"
+    },
+    {
+      "file": "soccer-20261222-195947-890199.mp4",
+      "style": "soccer",
+      "idea": "Lazio beat Frosinone 6-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T20:50:04+00:00"
+    },
+    {
+      "file": "soccer-20261222-201943-291268.mp4",
+      "style": "soccer",
+      "idea": "Getafe beat Ajax 2-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T20:50:21+00:00"
+    },
+    {
+      "file": "soccer-20261222-204001-101960.mp4",
+      "style": "soccer",
+      "idea": "Braga beat Egnatia 4-2 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T21:09:49+00:00"
+    },
+    {
+      "file": "soccer-20261222-205027-225007.mp4",
+      "style": "soccer",
+      "idea": "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T21:19:51+00:00"
+    },
+    {
+      "file": "soccer-20261222-205015-134921.mp4",
+      "style": "soccer",
+      "idea": "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T21:29:57+00:00"
+    },
+    {
+      "file": "soccer-20261222-210956-258859.mp4",
+      "style": "soccer",
+      "idea": "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T21:40:01+00:00"
+    },
+    {
+      "file": "soccer-20261222-211959-129639.mp4",
+      "style": "soccer",
+      "idea": "Monza beat Juventus 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T21:50:06+00:00"
+    },
+    {
+      "file": "soccer-20261222-213008-423051.mp4",
+      "style": "soccer",
+      "idea": "Marseille beat Lyon 2-1 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T22:00:06+00:00"
+    },
+    {
+      "file": "soccer-20261222-214008-646549.mp4",
+      "style": "soccer",
+      "idea": "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T22:10:44+00:00"
+    },
+    {
+      "file": "soccer-20261222-215013-117722.mp4",
+      "style": "soccer",
+      "idea": "Porto beat Estrela da Amadora 3-2 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T22:10:57+00:00"
     }
   ],
   "used_custom": {
