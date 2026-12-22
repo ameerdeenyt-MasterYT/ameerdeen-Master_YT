@@ -198,7 +198,7 @@ STYLES["pc_rig_notes"] = {
     "tags": ["GPU", "PC gaming", "shorts"],
 }
 
-# Channel rule: only 60 PC Rig Notes cards and 50 soccer videos per day.
+# Channel rule: only 50 PC Rig Notes cards and 50 soccer videos per day.
 # Trending topics and In this town are off.
 ALLOWED_STYLES = ("pc_rig_notes", "soccer")
 
@@ -2142,7 +2142,7 @@ def next_video_size_estimate():
     return 12 * 1024 * 1024
 
 
-def cmd_pc_cards(hours=None, limit=60):
+def cmd_pc_cards(hours=None, limit=50):
     """Make all free PC Rig Notes cards for today in one batch with one shared Chrome.
     When today's PC slots are already planned, Chrome is not opened at all."""
     cfg = load_settings()
@@ -2214,7 +2214,7 @@ def cmd_batch(dry_run=False, hours=None):
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
-    # Keep the fixed rule mix (60 PC + 50 soccer) but still boost quality when views are low.
+    # Keep the fixed rule mix (50 PC + 50 soccer) but still boost quality when views are low.
     try:
         apply_low_views_quality_tuning(cfg)
     except Exception as e:
@@ -2251,7 +2251,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Rule: only 60 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town. PC cards use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    channel.log("Rule: only 50 PC Rig Notes cards and 50 soccer videos per day. No trending topics. No In this town. PC cards use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
