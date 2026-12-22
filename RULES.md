@@ -27,8 +27,11 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Quality
 - Use 5 video makers (workers) at the same time: `batch_workers` 5, `queue_build_workers` 5.
 - Motion, accuracy, thumbnail and hook checks are always on:
-  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`.
-- Soccer scores and facts must be checked on FotMob before a video is made.
+  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`. This applies to soccer recaps, soccer skits and PC videos.
+- Soccer scores and facts must be checked on FotMob before a video is made. The league page and the match page must agree on the teams and the score.
+- Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
+- Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
+- Thumbnails use big centered hook text, a bright grade and a sharpened picture.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 

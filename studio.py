@@ -1668,8 +1668,8 @@ def apply_low_views_quality_tuning(cfg):
     free_cfg["require_all_scenes_motion"] = True
     free_cfg["thumbnail_quality"] = True
     free_cfg["hook_caption"] = True
-    # Use up to 2 real video clips per video; pose cycles cover the other scenes.
-    free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 2)))
+    # Use up to 3 real video clips per video; pose cycles cover the other scenes.
+    free_cfg["animation_max_scenes"] = max(2, min(3, _int("animation_max_scenes", 3)))
     free_cfg["animation_max_failures"] = max(4, _int("animation_max_failures", 2))
     free_cfg["animation_workers"] = min(4, max(3, _int("animation_workers", 2)))
     # Keep the rare Agnes image slot for character motion: one 2x2 montage

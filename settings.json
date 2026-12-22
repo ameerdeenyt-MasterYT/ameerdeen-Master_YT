@@ -137,7 +137,7 @@
     "public_video_timeout_seconds": 80,
     "clip_retry_pause_seconds": 5,
     "animation_max_failures": 4,
-    "animation_max_scenes": 2,
+    "animation_max_scenes": 3,
     "keyframe_motion": true,
     "pose_variants": 2,
     "reserve_agnes_for_motion": true,

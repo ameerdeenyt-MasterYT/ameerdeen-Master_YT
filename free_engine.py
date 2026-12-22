@@ -1830,6 +1830,27 @@ def _clip_hook_text(text):
     return cut.rstrip(" .,!?:;-") + "..."
 
 
+def _soccer_hook_text(idea):
+    """Short, accurate soccer hook from the verified title.
+
+    Drop hashtags, emojis and filler, and keep the teams, score and league.
+    """
+    no_tags = re.sub(r"#[A-Za-z0-9_]+", " ", str(idea or ""))
+    clean = " ".join(_ascii_clean(no_tags).split()).strip(" .,!?:;-")
+    if not clean:
+        return ""
+    first = re.split(r"(?<=[.!?])\s+", clean)[0].strip()
+    first = re.sub(r"\s+in one clip\b", "", first, flags=re.I)
+    first = re.split(
+        r"\s+(?=(?:Who|What|Watch|Which|How|Will|Can|Tell|Comment|Follow)\b)",
+        first,
+    )[0]
+    first = first.strip(" .,!?:;-")
+    if re.search(r"\d", first) and len(first.split()) >= 4:
+        return _clip_hook_text(first)
+    return _clip_hook_text(clean)
+
+
 def hook_text_for(idea, lines, style_name="", variant=0):
     """Short, accurate hook for the thumbnail and the big opening caption.
 
@@ -1837,6 +1858,10 @@ def hook_text_for(idea, lines, style_name="", variant=0):
     when it fits). Keep the whole idea; never cut it in the middle.
     """
     if style_name in ("soccer", "trending"):
+        if style_name == "soccer":
+            short = _soccer_hook_text(idea)
+            if short:
+                return short
         direct = _clip_hook_text(idea)
         if direct:
             return direct
@@ -2301,7 +2326,7 @@ def render_mixed(ffmpeg, entries, durations, audio_path, out_path, width, height
             except channel.ChannelError as e:
                 channel.log(f"Moving pose cycle failed for scene {i + 1} ({e}); using moving camera on a still picture.")
             if cycle_ok:
-                mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.60, 0.42, width, height)
+                mx_expr, my_expr = _motion_crop_xy(mv, i, dur, 0.68, 0.48, width, height)
                 cmd += ["-stream_loop", "-1", "-i", str(cycle)]
                 filters.append(
                     f"[{inp}:v]fps={fps},setpts=PTS-STARTPTS,"
@@ -2533,14 +2558,14 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
         layout = centered[abs(int(variant or 0)) % len(centered)]
     else:
         layout = thumb_layout_for("", "", variant)
-    size = int(round(float(layout["size"]) * (1.08 if quality else 0.76)))
+    size = int(round(float(layout["size"]) * (1.12 if quality else 0.76)))
     # Keep every line inside the 1280 px frame with a safe side margin.
-    max_width = max(20, min(34, int(1130 / max(1.0, size * 0.54))))
+    max_width = max(20, min(34, int(1110 / max(1.0, size * 0.54))))
     lines = _thumbnail_text(hook, width=max_width, max_lines=4)
     vf = ("scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
           f"{layout['grade']}")
     if quality:
-        vf += ",unsharp=5:5:0.8:3:3:0.4"
+        vf += ",eq=contrast=1.06:saturation=1.10,unsharp=5:5:0.8:3:3:0.4"
     font = caption_font()
     tf = None
     if font and lines:
@@ -2548,8 +2573,8 @@ def make_thumbnail(ffmpeg, image_path, hook, out_path, quality=False, variant=0)
         tf.write_text("\n".join(lines), encoding="utf-8")
         safe_font = font.replace("\\", "/").replace(":", "\\:")
         safe_tf = str(tf).replace("\\", "/").replace(":", "\\:")
-        border = 7 if quality else 5
-        shadow = 3 if quality else 2
+        border = 8 if quality else 5
+        shadow = 4 if quality else 2
         vf += (
             f",drawtext=expansion=none:fontfile='{safe_font}':textfile='{safe_tf}':"
             f"fontsize={size}:fontcolor={layout['color']}:borderw={border}:bordercolor=black@0.98:"
