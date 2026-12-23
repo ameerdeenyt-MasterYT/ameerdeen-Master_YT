@@ -330,7 +330,14 @@
       "FK Crvena Zvezda beat Iberia 1999 1-0 in the Conference League",
       "Universitatea Craiova beat Kairat Almaty 3-0 in the Conference League",
       "Al-Faisaly beat Al Khaleej 3-1 in the Saudi Pro League",
-      "Abha and Al Riyadh drew 0-0 in the Saudi Pro League"
+      "Abha and Al Riyadh drew 0-0 in the Saudi Pro League",
+      "Lille beat Stuttgart 1-0 in the Champions League",
+      "Portsmouth beat Preston 1-0 in the Championship",
+      "Shakhtar Donetsk beat Slovan Bratislava 3-0 in the Champions League",
+      "Athletic Club beat Rayo Vallecano 5-0 in La Liga",
+      "Hoffenheim beat Anderlecht 4-1 in the Europa League",
+      "Schalke 04 beat Hamburger SV 3-1 in the Bundesliga",
+      "Getafe beat Inter Club d'Escaldes 4-1 in the Conference League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3551,6 +3558,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T13:26:30+00:00"
+    },
+    {
+      "file": "soccer-20261223-133921-243648.mp4",
+      "style": "soccer",
+      "idea": "Lille beat Stuttgart 1-0 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T13:49:44+00:00"
+    },
+    {
+      "file": "soccer-20261223-133920-978922.mp4",
+      "style": "soccer",
+      "idea": "Portsmouth beat Preston 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:04:13+00:00"
+    },
+    {
+      "file": "soccer-20261223-133921-881469.mp4",
+      "style": "soccer",
+      "idea": "Shakhtar Donetsk beat Slovan Bratislava 3-0 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:05:37+00:00"
+    },
+    {
+      "file": "soccer-20261223-134951-276550.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club beat Rayo Vallecano 5-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:06:14+00:00"
+    },
+    {
+      "file": "soccer-20261223-140624-276158.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Anderlecht 4-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:25:46+00:00"
+    },
+    {
+      "file": "soccer-20261223-140420-769743.mp4",
+      "style": "soccer",
+      "idea": "Schalke 04 beat Hamburger SV 3-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:26:23+00:00"
+    },
+    {
+      "file": "soccer-20261223-140544-173691.mp4",
+      "style": "soccer",
+      "idea": "Getafe beat Inter Club d'Escaldes 4-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T14:29:53+00:00"
     }
   ],
   "used_custom": {
