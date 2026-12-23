@@ -1426,7 +1426,7 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
 
 
 def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
-                bpm: float | None = None) -> dict:
+                bpm: float | None = None, music_len: int = 24) -> dict:
     bpm = float(bpm or phonk_settings(edit)[0])
     beat = 60.0 / bpm
 
@@ -1468,10 +1468,10 @@ def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
         "scenes": scenes,
     }
     if music_name:
-        # The owner's own phonk track: Reel Maker cuts it on the beat grid in this sheet.
+        # Our uploaded phonk track: Reel Maker cuts it on the beat grid in this sheet.
         spec["music_file"] = music_name
         spec["music_start"] = 0
-        spec["music_len"] = 24
+        spec["music_len"] = int(music_len)
     return spec
 
 
@@ -1498,14 +1498,33 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
         bg_names = [p.name for p in bg_paths]
         bpm, root, seed = phonk_settings(edit, phonk_seq)
         style = phonk_style_name(seed)
-        phonk_path = work / f"phonk_{edit['id']}.wav"
-        music_name = ""
+        # Real legal phonk first (CC BY track from Internet Archive / ccMixter).
+        # If the download or check fails, use the made phonk beat.
+        track = None
         try:
-            write_phonk(phonk_path, bpm, root, seed, style=style)
-            music_name = phonk_path.name
+            import phonk_tracks
+            track = phonk_tracks.fetch_track(
+                work, phonk_seq if phonk_seq is not None else seed, log=log
+            )
         except Exception as exc:
-            log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
-        spec = _build_spec(edit, bg_names, music_name=music_name, bpm=bpm)
+            log(f"Legal phonk track skipped ({exc}); using the made phonk beat.")
+        credit = ""
+        music_name = ""
+        if track:
+            bpm = float(track["bpm"])
+            phonk_path = Path(track["path"])
+            music_name = phonk_path.name
+            credit = str(track.get("credit") or "")
+        else:
+            phonk_path = work / f"phonk_{edit['id']}.wav"
+            try:
+                write_phonk(phonk_path, bpm, root, seed, style=style)
+                music_name = phonk_path.name
+            except Exception as exc:
+                log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
+        # 38 beats across the scenes, plus a small tail so the track never cuts early.
+        music_len = max(24, int(math.ceil(38 * 60.0 / float(bpm))) + 3)
+        spec = _build_spec(edit, bg_names, music_name=music_name, bpm=bpm, music_len=music_len)
         spec_path = work / "sheet.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
 
@@ -1551,8 +1570,14 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
         })
         # Audio voice select is unused in edit mode, but pick the default narrator.
         cdp.evaluate("(() => { const v = document.querySelector('#dVoiceSel'); if (v) v.value = 'eric'; return true; })()")
-        music_note = (f"{PHONK_STYLES[style]['label']} {bpm:g} BPM (new track)"
-                      if music_name else "Phonk built-in")
+        if track:
+            music_note = f"{track['label']} • {bpm:g} BPM • {track['source']}"
+        elif music_name:
+            music_note = f"{PHONK_STYLES[style]['label']} {bpm:g} BPM (new track)"
+        else:
+            music_note = "Phonk built-in"
+        if credit:
+            log(f"Music credit: {credit}")
         log(f"Reel Maker edit: building {edit['title']} ({len(spec['scenes'])} cuts, {music_note})")
         cdp.evaluate("document.querySelector('#dBuild').click(); true")
 
@@ -1634,7 +1659,12 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
             "music_file": music_name,
             "phonk_bpm": bpm,
             "phonk_style": style,
-            "phonk_track": f"{PHONK_STYLES[style]['label']} {bpm:g} BPM",
+            "phonk_track": (track["label"] if track
+                            else f"{PHONK_STYLES[style]['label']} {bpm:g} BPM"),
+            "phonk_credit": credit,
+            "phonk_license": (track["license"] if track else ""),
+            "phonk_source": (track["source"] if track else "made"),
+            "phonk_page": (track["page"] if track else ""),
             "notes": meta.get("notes") or [],
             "description": meta.get("description") or "",
         }
@@ -1745,7 +1775,11 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
     thumb_name = f"pc_reeledit-{edit['id']}-{stamp}-cover.png"
     shutil.copyfile(thumb, QUEUE_DIR / thumb_name)
     title = (title or edit["title"])[:100]
-    description = edit["description"].rstrip() + "\n\nFollow @Master_YT for more PC edits."
+    credit = str(info.get("phonk_credit") or "").strip()
+    description = edit["description"].rstrip() + "\n\n"
+    if credit:
+        description += credit + "\n\n"
+    description += "Follow @Master_YT for more PC edits."
     meta = {
         "title": title,
         "description": description[:5000],
@@ -1766,10 +1800,13 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
             "site": SITE_URL,
             "mode": "explainer-edit",
             "music": (
-                f"original {info.get('phonk_track') or 'phonk'}"
-                if info.get("music_file")
-                else "Reel Maker built-in phonk"
+                f"CC BY phonk: {info.get('phonk_track')}" if credit
+                else (f"original {info.get('phonk_track') or 'phonk'}"
+                      if info.get("music_file") else "Reel Maker built-in phonk")
             ),
+            "music_credit": credit,
+            "music_license": info.get("phonk_license") or "",
+            "music_source": info.get("phonk_source") or "",
             "phonk_style": info.get("phonk_style") or "",
             "music_file": info.get("music_file") or "",
             "seconds": info.get("seconds"),
