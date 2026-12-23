@@ -369,7 +369,16 @@
       "Lincoln City beat Stoke 2-0 in the Championship",
       "Lens beat Bodø/Glimt 4-0 in the Champions League",
       "Freiburg beat Mainz 05 4-1 in the Bundesliga",
-      "NEC Nijmegen beat Ararat Armenia 3-2 in the Europa League"
+      "NEC Nijmegen beat Ararat Armenia 3-2 in the Europa League",
+      "Heart of Midlothian beat Borac Banja Luka 1-0 in the Conference League",
+      "Freiburg beat Panathinaikos 2-1 in the Conference League",
+      "Atalanta beat Riga FC 6-1 in the Conference League",
+      "Lugano beat St.Truiden 2-0 in the Conference League",
+      "Heart of Midlothian beat Pafos FC 2-0 in the Conference League",
+      "Panathinaikos and Brighton drew 1-1 in the Conference League",
+      "FC København beat Universitatea Craiova 3-0 in the Conference League",
+      "Lincoln City and Norwich drew 2-2 in the Championship",
+      "Parma beat Fiorentina 1-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3902,6 +3911,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T18:55:35+00:00"
+    },
+    {
+      "file": "soccer-20261223-190528-227712.mp4",
+      "style": "soccer",
+      "idea": "Heart of Midlothian beat Borac Banja Luka 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:20:27+00:00"
+    },
+    {
+      "file": "soccer-20261223-190528-257151.mp4",
+      "style": "soccer",
+      "idea": "Freiburg beat Panathinaikos 2-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:22:28+00:00"
+    },
+    {
+      "file": "soccer-20261223-190528-122742.mp4",
+      "style": "soccer",
+      "idea": "Atalanta beat Riga FC 6-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:30:20+00:00"
+    },
+    {
+      "file": "soccer-20261223-192034-417238.mp4",
+      "style": "soccer",
+      "idea": "Lugano beat St.Truiden 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:35:19+00:00"
+    },
+    {
+      "file": "soccer-20261223-192234-596994.mp4",
+      "style": "soccer",
+      "idea": "Heart of Midlothian beat Pafos FC 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:40:30+00:00"
+    },
+    {
+      "file": "soccer-20261223-193026-264488.mp4",
+      "style": "soccer",
+      "idea": "Panathinaikos and Brighton drew 1-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:45:15+00:00"
+    },
+    {
+      "file": "soccer-20261223-193527-461587.mp4",
+      "style": "soccer",
+      "idea": "FC København beat Universitatea Craiova 3-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:50:38+00:00"
+    },
+    {
+      "file": "soccer-20261223-194521-440577.mp4",
+      "style": "soccer",
+      "idea": "Lincoln City and Norwich drew 2-2 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:54:17+00:00"
+    },
+    {
+      "file": "soccer-20261223-194037-159490.mp4",
+      "style": "soccer",
+      "idea": "Parma beat Fiorentina 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T19:55:07+00:00"
     }
   ],
   "used_custom": {
