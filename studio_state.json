@@ -238,7 +238,10 @@
       "AC Milan beat Sunderland 3-0 in the Europa League",
       "Galatasaray beat Eyüpspor 4-0 in the Süper Lig",
       "LASK and Fenerbahce drew 2-2 in the Champions League",
-      "Ajax beat Cambuur 2-1 in the Eredivisie"
+      "Ajax beat Cambuur 2-1 in the Eredivisie",
+      "Juventus beat Hapoel Beer Sheva 5-1 in the Europa League",
+      "Al Nassr beat Al Shabab 2-1 in the Saudi Pro League",
+      "Lyon and Union St.Gilloise drew 2-2 in the Europa League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2723,6 +2726,30 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T01:03:03+00:00"
+    },
+    {
+      "file": "soccer-20261223-011034-403232.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Hapoel Beer Sheva 5-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T01:21:33+00:00"
+    },
+    {
+      "file": "soccer-20261223-011033-713988.mp4",
+      "style": "soccer",
+      "idea": "Al Nassr beat Al Shabab 2-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T01:26:37+00:00"
+    },
+    {
+      "file": "soccer-20261223-011034-674235.mp4",
+      "style": "soccer",
+      "idea": "Lyon and Union St.Gilloise drew 2-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T01:27:21+00:00"
     }
   ],
   "used_custom": {
