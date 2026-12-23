@@ -1,14 +1,12 @@
-[2026-12-23T20:04:35+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-23T20:04:35+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
-[2026-12-23T20:04:35+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
-[2026-12-23T20:04:41+00:00] Duplicate check: 770 existing title(s) on the channel.
-[2026-12-23T20:04:41+00:00] Skipping duplicate upload pc_rig-amd_4K-20261223-195843-434958.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:04:41+00:00] Skipping duplicate upload pc_rig-nvidia_avg1080_1440-20261223-200140-248643.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:04:41+00:00] Skipping duplicate upload pc_rig-nvidia_avg1440_4k-20261223-200435-550673.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-23T20:53:14+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-23T20:53:14+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-23T20:53:14+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-23T20:53:18+00:00] Duplicate check: 770 existing title(s) on the channel.
+[2026-12-23T20:53:18+00:00] Skipping duplicate upload pc_rig-amd_4K-20261223-204912-823606.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-23T20:53:18+00:00] Skipping duplicate upload pc_rig-nvidia_avg1080_1440-20261223-205114-223072.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-23T20:53:18+00:00] Skipping duplicate upload pc_rig-nvidia_avg1440_4k-20261223-205314-079507.mp4: same title, story or soccer fixture is already scheduled or on the channel.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
 Daily batch: making 24 video(s):
-  2026-12-23T12:39:00-08:00  soccer
-  2026-12-23T13:05:00-08:00  soccer
   2026-12-23T13:32:00-08:00  soccer
   2026-12-23T13:58:00-08:00  soccer
   2026-12-23T14:37:00-08:00  soccer
@@ -31,330 +29,54 @@ Daily batch: making 24 video(s):
   2026-12-23T22:41:00-08:00  soccer
   2026-12-24T11:08:00-08:00  soccer
   2026-12-24T11:34:00-08:00  soccer
-[2026-12-23T20:04:56+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+  2026-12-24T12:13:00-08:00  soccer
+  2026-12-24T12:39:00-08:00  soccer
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:56+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:56+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-23T20:04:57+00:00] Batch: 6 video(s) planned, making 3 at the same time.
-[2026-12-23T20:04:59+00:00] FotMob verified Willem II and ADO Den Haag drew 0-0 in the Eredivisie (match 5781833, 2026-12-13T13:30:00.000Z, source: https://www.fotmob.com/match/5781833)
-[2026-12-23T20:04:59+00:00] FotMob research: FotMob named Mats Lemmens of Willem II Player of the Match with an 8.0 rating.
-[2026-12-23T20:04:59+00:00] FotMob research: FotMob stats show Willem II had 53% possession and ADO Den Haag had 47%. Expected goals: 0.32 to 1.34.
-[2026-12-23T20:04:59+00:00] Match cross-check: score confirmed by 5 news headline(s) and 2 YouTube title(s)
-[2026-12-23T20:04:59+00:00] Making free soccer video: Willem II and ADO Den Haag drew 0-0 in the Eredivisie
-[2026-12-23T20:04:59+00:00] Story (7 lines, 7 scenes): Stop everything! Willem II 0-0 ADO Den Haag! The whole stadium lost its mind. Willem II and ADO Den Haag drew 0-0 in the Eredivisie. Mats Lemmens was Player of the Match for Willem II with a 8.0 rating. Kevin De Bruyne held up his phone and said: Look at this replay! Karim Adeyemi replied: Delete that before my coach sees it! The Willem II number 10 said: We are sharing the trophy. The ADO Den Haag number 10 said: Only until the next match. Jude Bellingham shouted: Say cheese for the fans! The ADO Den Haag captain said: Only if I stand in front. The official result: Willem II and ADO Den Haag drew 0-0 in the Eredivisie. Mats Lemmens said: Put that score on the wall! The ADO Den Haag captain said: Put it in the bin! One thing is sure: Willem II and ADO Den Haag drew 0-0 in the Eredivisie. What did you think of the game? Tell us in the comments and follow @Master_YT!
-[2026-12-23T20:04:59+00:00] Narrator: en-GB-RyanNeural (+16%, +0Hz); music: epic
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:20+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:21+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:21+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-23T20:53:21+00:00] Batch: 2 video(s) planned, making 3 at the same time.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-23T20:04:59+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-23T20:05:00+00:00] FotMob verified Göztepe beat Konyaspor 3-1 in the Süper Lig (match 5904834, 2026-12-13T13:00:00.000Z, source: https://www.fotmob.com/match/5904834)
-[2026-12-23T20:05:00+00:00] FotMob research: FotMob lists the goals: 24' Göztepe goal (Juan), 46' Konyaspor goal (Marko Jevtović), 61' Göztepe goal (André), 77' Göztepe goal (Juan).
-[2026-12-23T20:05:00+00:00] FotMob research: FotMob named Juan of Göztepe Player of the Match with a 9.1 rating.
-[2026-12-23T20:05:00+00:00] FotMob research: FotMob stats show Göztepe had 47% possession and Konyaspor had 53%. Expected goals: 1.29 to 0.91.
-[2026-12-23T20:05:00+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
-[2026-12-23T20:05:00+00:00] Making free soccer video: Göztepe beat Konyaspor 3-1 in the Süper Lig
-[2026-12-23T20:05:00+00:00] Story (6 lines, 6 scenes): Göztepe 3-1 Konyaspor! Juan could not believe it. Göztepe beat Konyaspor 3-1 in the Süper Lig. Juan was Player of the Match for Göztepe with a 9.1 rating. The Göztepe coach said: Next time, we score first. The Konyaspor coach said: Next time, we bring a bigger pizza. Juan was Player of the Match for Göztepe with a 9.1 rating. André reenacted the whole match in the tunnel. Kylian Mbappe said: That is not how it happened! André said: In my version it is. Marko Jevtović said: One photo before we go home! Juan said: Make sure the scoreboard is in the picture! Did Göztepe deserve it, or was Konyaspor robbed? Tell us in the comments and follow @Master_YT for more football chaos!
-[2026-12-23T20:05:00+00:00] Narrator: en-US-AndrewMultilingualNeural (+14%, +0Hz); music: epic
+[2026-12-23T20:53:21+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-23T20:05:01+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-23T20:05:03+00:00] FotMob verified CSKA Sofia beat KuPS 1-0 in the Conference League (match 6112479, 2026-12-10T17:45:00.000Z, source: https://www.fotmob.com/match/6112479)
-[2026-12-23T20:05:03+00:00] FotMob research: FotMob lists the goals: 15' CSKA Sofia goal (Leandro Godoy).
-[2026-12-23T20:05:03+00:00] FotMob research: FotMob named Fedor Lapoukhov of CSKA Sofia Player of the Match with an 8.8 rating.
-[2026-12-23T20:05:03+00:00] FotMob research: FotMob stats show KuPS had 45% possession and CSKA Sofia had 55%. Expected goals: 1.07 to 2.30.
-[2026-12-23T20:05:03+00:00] Match cross-check: score confirmed by 5 news headline(s) and 2 YouTube title(s)
-[2026-12-23T20:05:03+00:00] Making free soccer video: CSKA Sofia beat KuPS 1-0 in the Conference League
-[2026-12-23T20:05:03+00:00] Story (6 lines, 6 scenes): CSKA Sofia beat KuPS 1-0 in the Conference League. Fedor Lapoukhov was Player of the Match for CSKA Sofia with a 8.8 rating. The KuPS captain said: We lost to CSKA Sofia, but at least we made them sweat! Leandro Godoy grabbed the phone and shouted: Who is the real star of KuPS versus CSKA Sofia? Cole Palmer said: Me, obviously! The CSKA Sofia coach opened the pizza box and said: Forget the tactics. Who ordered the pepperoni? Fedor Lapoukhov was Player of the Match for CSKA Sofia with a 8.8 rating. CSKA Sofia beat KuPS 1-0 in the Conference League! The KuPS captain shouted: Next match, we go again! Fedor Lapoukhov said: Only if you bring pizza. Did CSKA Sofia deserve it, or was KuPS robbed? Tell us in the comments and follow @Master_YT for more football chaos!
-[2026-12-23T20:05:03+00:00] Narrator: en-US-GuyNeural (+14%, -1Hz); music: epic
-[2026-12-23T20:05:34+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-23T20:05:34+00:00] Video length: 33.7 seconds, 6 scenes.
-[2026-12-23T20:05:34+00:00] Making the music bed...
-[2026-12-23T20:05:38+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-23T20:05:38+00:00] Video length: 39.1 seconds, 6 scenes.
-[2026-12-23T20:05:38+00:00] Making the music bed...
-[2026-12-23T20:05:42+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-23T20:05:42+00:00] Drawing scene 1/6 from multiple websites...
-[2026-12-23T20:05:42+00:00]   scene1: asking Pollinations...
-[2026-12-23T20:05:46+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-23T20:05:46+00:00] Drawing scene 1/6 from multiple websites...
-[2026-12-23T20:05:46+00:00]   scene1: asking Pollinations...
-[2026-12-23T20:05:46+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-23T20:05:47+00:00]   scene1: pollinations done in 5.2s, quality 27.69
-[2026-12-23T20:05:47+00:00]   scene1: asking AI Horde...
-[2026-12-23T20:05:50+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2843s wait))
-[2026-12-23T20:05:50+00:00] Scene scene1: picked pollinations (quality 27.69)
-[2026-12-23T20:05:50+00:00] Drawing scene 2/6 from multiple websites...
-[2026-12-23T20:05:50+00:00]   scene2: asking Pollinations...
-[2026-12-23T20:06:25+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-23T20:06:25+00:00] Video length: 43.6 seconds, 7 scenes.
-[2026-12-23T20:06:25+00:00] Making the music bed...
-[2026-12-23T20:06:28+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:06:32+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-23T20:06:32+00:00] Drawing scene 1/7 from multiple websites...
-[2026-12-23T20:06:32+00:00]   scene1: asking Pollinations...
-[2026-12-23T20:07:14+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:07:19+00:00]   scene2: pollinations done in 88.6s, quality 21.21
-[2026-12-23T20:07:19+00:00] Scene scene2: picked pollinations (quality 21.21)
-[2026-12-23T20:07:19+00:00] Drawing scene 3/6 from multiple websites...
-[2026-12-23T20:07:19+00:00]   scene3: asking Pollinations...
-[2026-12-23T20:08:00+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:08:05+00:00]   scene1: pollinations done in 93.9s, quality 26.37
-[2026-12-23T20:08:05+00:00]   scene1: asking AI Horde...
-[2026-12-23T20:08:09+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2959s wait))
-[2026-12-23T20:08:09+00:00] Scene scene1: picked pollinations (quality 26.37)
-[2026-12-23T20:08:09+00:00] Drawing scene 2/7 from multiple websites...
-[2026-12-23T20:08:09+00:00]   scene2: asking Pollinations...
-[2026-12-23T20:08:46+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:08:50+00:00]   scene1: pollinations done in 184.0s, quality 26.9
-[2026-12-23T20:08:50+00:00]   scene1: asking AI Horde...
-[2026-12-23T20:08:53+00:00]   scene1: aihorde failed (AI Horde queue busy (about 3054s wait))
-[2026-12-23T20:08:53+00:00] Scene scene1: picked pollinations (quality 26.9)
-[2026-12-23T20:08:53+00:00] Drawing scene 2/6 from multiple websites...
-[2026-12-23T20:08:53+00:00]   scene2: asking Pollinations...
-[2026-12-23T20:09:32+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:09:37+00:00]   scene3: pollinations done in 137.9s, quality 25.2
-[2026-12-23T20:09:37+00:00] Scene scene3: picked pollinations (quality 25.2)
-[2026-12-23T20:09:37+00:00] Drawing scene 4/6 from multiple websites...
-[2026-12-23T20:09:37+00:00]   scene4: asking Pollinations...
-[2026-12-23T20:10:18+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:10:23+00:00]   scene2: pollinations done in 134.1s, quality 26.95
-[2026-12-23T20:10:23+00:00] Scene scene2: picked pollinations (quality 26.95)
-[2026-12-23T20:10:23+00:00] Drawing scene 3/7 from multiple websites...
-[2026-12-23T20:10:23+00:00]   scene3: asking Pollinations...
-[2026-12-23T20:11:04+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:11:50+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:11:53+00:00]   scene4: pollinations done in 136.4s, quality 26.4
-[2026-12-23T20:11:53+00:00] Scene scene4: picked pollinations (quality 26.4)
-[2026-12-23T20:11:53+00:00] Drawing scene 5/6 from multiple websites...
-[2026-12-23T20:11:53+00:00]   scene5: asking Pollinations...
-[2026-12-23T20:12:36+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:12:41+00:00]   scene3: pollinations done in 138.3s, quality 23.92
-[2026-12-23T20:12:41+00:00] Scene scene3: picked pollinations (quality 23.92)
-[2026-12-23T20:12:41+00:00] Drawing scene 4/7 from multiple websites...
-[2026-12-23T20:12:41+00:00]   scene4: asking Pollinations...
-[2026-12-23T20:13:22+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:13:26+00:00]   scene2: pollinations done in 273.0s, quality 28.53
-[2026-12-23T20:13:26+00:00] Scene scene2: picked pollinations (quality 28.53)
-[2026-12-23T20:13:26+00:00] Drawing scene 3/6 from multiple websites...
-[2026-12-23T20:13:26+00:00]   scene3: asking Pollinations...
-[2026-12-23T20:14:08+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:14:13+00:00]   scene5: pollinations done in 139.8s, quality 25.49
-[2026-12-23T20:14:13+00:00] Scene scene5: picked pollinations (quality 25.49)
-[2026-12-23T20:14:13+00:00] Drawing scene 6/6 from multiple websites...
-[2026-12-23T20:14:13+00:00]   scene6: asking Pollinations...
-[2026-12-23T20:14:54+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:14:58+00:00]   scene4: pollinations done in 137.5s, quality 23.38
-[2026-12-23T20:14:58+00:00] Scene scene4: picked pollinations (quality 23.38)
-[2026-12-23T20:14:58+00:00] Drawing scene 5/7 from multiple websites...
-[2026-12-23T20:14:58+00:00]   scene5: asking Pollinations...
-[2026-12-23T20:15:40+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:15:44+00:00]   scene3: pollinations done in 137.7s, quality 28.71
-[2026-12-23T20:15:44+00:00] Scene scene3: picked pollinations (quality 28.71)
-[2026-12-23T20:15:44+00:00] Drawing scene 4/6 from multiple websites...
-[2026-12-23T20:15:44+00:00]   scene4: asking Pollinations...
-[2026-12-23T20:16:26+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:16:31+00:00]   scene6: pollinations done in 137.9s, quality 28.2
-[2026-12-23T20:16:31+00:00] Scene scene6: picked pollinations (quality 28.2)
-[2026-12-23T20:16:31+00:00] Video websites for this video: agnes
-[2026-12-23T20:16:31+00:00] Animating scene 1/6 with Agnes AI video...
-[2026-12-23T20:16:31+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-23T20:16:31+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-23T20:16:31+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-23T20:16:31+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-23T20:16:31+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-23T20:16:31+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-23T20:16:31+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-23T20:16:31+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-23T20:16:44+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-23T20:16:44+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-23T20:16:44+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
-[2026-12-23T20:16:44+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 20:26 UTC).); using the local moving camera for this video.
-[2026-12-23T20:16:44+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-23T20:16:44+00:00] Adding 27 on-screen captions.
-[2026-12-23T20:16:44+00:00] Hook caption: 2 big line(s) for the first 2.9s.
-[2026-12-23T20:16:44+00:00] Rendering video with ffmpeg...
-[2026-12-23T20:17:12+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:17:17+00:00]   scene5: pollinations done in 138.6s, quality 25.79
-[2026-12-23T20:17:17+00:00] Scene scene5: picked pollinations (quality 25.79)
-[2026-12-23T20:17:17+00:00] Drawing scene 6/7 from multiple websites...
-[2026-12-23T20:17:17+00:00]   scene6: asking Pollinations...
-[2026-12-23T20:17:33+00:00] Motion fallback: 4/6 scenes have character motion; local animated camera motion is used for the other scenes.
-[2026-12-23T20:17:33+00:00] Coded motion used for 2/6 scene(s) where no video site worked.
-[2026-12-23T20:17:35+00:00] Motion check: the video moves all the way through (min change 0.7, average 22.34).
-[2026-12-23T20:17:35+00:00] Made thumbnail soccer-20261223-200500-361715.mp4.jpg (quality boost)
-[2026-12-23T20:17:35+00:00] Rendered soccer-20261223-200500-361715.mp4 (6 scenes, 33.7s, 0 animated clip(s), 4 moving scene(s))
-[2026-12-23T20:17:35+00:00] Saved soccer-20261223-200500-361715.mp4 (Göztepe 3-1 Konyaspor! Juan Was Unreal! 🤯⚽ #soccer #shorts)
-[2026-12-23T20:17:40+00:00] Duplicate check: 770 existing title(s) on the channel.
-[2026-12-23T20:17:40+00:00] Skipping duplicate upload soccer-20261223-200500-361715.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:17:42+00:00] FotMob verified FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League (match 6112483, 2026-12-10T17:45:00.000Z, source: https://www.fotmob.com/match/6112483)
-[2026-12-23T20:17:42+00:00] FotMob research: FotMob lists the goals: 17' FC Midtjylland goal (Friday Etim), 60' FC Midtjylland goal (Mileta Rajović), 80' FC Midtjylland goal (Rasmus Kristensen), 89' FC Midtjylland goal (Stanley Iheanacho).
-[2026-12-23T20:17:42+00:00] FotMob research: FotMob named Mileta Rajović of FC Midtjylland Player of the Match with an 8.9 rating.
-[2026-12-23T20:17:42+00:00] FotMob research: FotMob stats show Lincoln Red Imps FC had 48% possession and FC Midtjylland had 52%. Expected goals: 0.27 to 3.44.
-[2026-12-23T20:17:42+00:00] Match cross-check: score confirmed by 1 YouTube title(s)
-[2026-12-23T20:17:42+00:00] Making free soccer video: FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League
-[2026-12-23T20:17:42+00:00] Story (7 lines, 7 scenes): Stop everything! FC Midtjylland 4-0 Lincoln Red Imps FC! The whole stadium lost its mind. FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League. Mileta Rajović was Player of the Match for FC Midtjylland with a 8.9 rating. Virgil van Dijk held up his phone and said: Look at this replay! Kobbie Mainoo replied: Delete that before my coach sees it! Friday Etim said: We are sharing the trophy. The Lincoln Red Imps FC number 10 said: Only until the next match. Cristian Romero shouted: Say cheese for the fans! The Lincoln Red Imps FC captain said: Only if I stand in front. The official result: FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League. Mileta Rajović said: Put that score on the wall! The Lincoln Red Imps FC captain said: Put it in the bin! Lincoln Red Imps FC fans, are you backing your team next time? Tell us in the comments and follow @Master_YT!
-[2026-12-23T20:17:42+00:00] Narrator: en-US-EricNeural (+15%, +0Hz); music: epic
-[2026-12-23T20:17:58+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:18:02+00:00]   scene4: pollinations done in 138.6s, quality 26.89
-[2026-12-23T20:18:02+00:00] Scene scene4: picked pollinations (quality 26.89)
-[2026-12-23T20:18:02+00:00] Drawing scene 5/6 from multiple websites...
-[2026-12-23T20:18:02+00:00]   scene5: asking Pollinations...
-[2026-12-23T20:18:19+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
-[2026-12-23T20:18:19+00:00] Video length: 44.1 seconds, 7 scenes.
-[2026-12-23T20:18:19+00:00] Making the music bed...
-[2026-12-23T20:18:26+00:00] Image websites for this video: pollinations + aihorde
-[2026-12-23T20:18:26+00:00] Drawing scene 1/7 from multiple websites...
-[2026-12-23T20:18:26+00:00]   scene1: asking Pollinations...
-[2026-12-23T20:18:44+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:18:48+00:00]   scene6: pollinations done in 91.1s, quality 28.52
-[2026-12-23T20:18:48+00:00] Scene scene6: picked pollinations (quality 28.52)
-[2026-12-23T20:18:48+00:00] Drawing scene 7/7 from multiple websites...
-[2026-12-23T20:18:48+00:00]   scene7: asking Pollinations...
-[2026-12-23T20:19:30+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:19:36+00:00]   scene5: pollinations failed (picture looks like a collage)
-[2026-12-23T20:19:36+00:00] All picture websites failed for scene 5 (every picture website failed); trying backup picture service...
-[2026-12-23T20:19:36+00:00] Drawing image 5/6...
-[2026-12-23T20:20:16+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:20:22+00:00]   scene1: pollinations done in 115.6s, quality 26.48
-[2026-12-23T20:20:22+00:00]   scene1: asking AI Horde...
-[2026-12-23T20:20:25+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2528s wait))
-[2026-12-23T20:20:25+00:00] Scene scene1: picked pollinations (quality 26.48)
-[2026-12-23T20:20:25+00:00] Drawing scene 2/7 from multiple websites...
-[2026-12-23T20:20:25+00:00]   scene2: asking Pollinations...
-[2026-12-23T20:21:02+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:21:07+00:00]   scene7: pollinations done in 138.7s, quality 25.45
-[2026-12-23T20:21:07+00:00] Scene scene7: picked pollinations (quality 25.45)
-[2026-12-23T20:21:07+00:00] Video websites for this video: agnes
-[2026-12-23T20:21:07+00:00] Animating scene 1/7 with Agnes AI video...
-[2026-12-23T20:21:07+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-23T20:21:07+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-23T20:21:07+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-23T20:21:07+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-23T20:21:07+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-23T20:21:07+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-23T20:21:07+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-23T20:21:07+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-23T20:21:07+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 20:26 UTC).); using the local moving camera for this video.
-[2026-12-23T20:21:07+00:00] Hook scene 1 motion: coded motion.
-[2026-12-23T20:21:07+00:00] Adding 33 on-screen captions.
-[2026-12-23T20:21:07+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-23T20:21:07+00:00] Rendering video with ffmpeg...
-[2026-12-23T20:21:48+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:21:53+00:00] Drawing scene 6/6 from multiple websites...
-[2026-12-23T20:21:53+00:00]   scene6: asking Pollinations...
-[2026-12-23T20:21:59+00:00] Motion fallback: 0/7 scenes have character motion; local animated camera motion is used for the other scenes.
-[2026-12-23T20:21:59+00:00] Coded motion used for 7/7 scene(s) where no video site worked.
-[2026-12-23T20:22:01+00:00] Motion check: the video moves all the way through (min change 9.7, average 30.45).
-[2026-12-23T20:22:01+00:00] Made thumbnail soccer-20261223-200459-765264.mp4.jpg (quality boost)
-[2026-12-23T20:22:02+00:00] Rendered soccer-20261223-200459-765264.mp4 (7 scenes, 43.6s, 0 animated clip(s), 0 moving scene(s))
-[2026-12-23T20:22:02+00:00] Saved soccer-20261223-200459-765264.mp4 (Willem II 0-0 ADO Den Haag! Mats Lemmens Runs the Show! 😱⚽ #soccer #shorts)
-[2026-12-23T20:22:06+00:00] Duplicate check: 770 existing title(s) on the channel.
-[2026-12-23T20:22:06+00:00] Skipping duplicate upload soccer-20261223-200459-765264.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:22:34+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:22:39+00:00]   scene2: pollinations done in 134.1s, quality 22.47
-[2026-12-23T20:22:39+00:00] Scene scene2: picked pollinations (quality 22.47)
-[2026-12-23T20:22:39+00:00] Drawing scene 3/7 from multiple websites...
-[2026-12-23T20:22:39+00:00]   scene3: asking Pollinations...
-[2026-12-23T20:23:20+00:00] Waiting 46s for the free Pollinations image turn...
-[2026-12-23T20:23:25+00:00]   scene6: pollinations done in 91.9s, quality 27.38
-[2026-12-23T20:23:25+00:00] Scene scene6: picked pollinations (quality 27.38)
-[2026-12-23T20:23:25+00:00] Video websites for this video: agnes
-[2026-12-23T20:23:25+00:00] Animating scene 1/6 with Agnes AI video...
-[2026-12-23T20:23:25+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full (cooldown)).
-[2026-12-23T20:23:25+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-23T20:23:25+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-23T20:23:25+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-23T20:23:25+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-23T20:23:25+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-23T20:23:25+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-23T20:23:25+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-23T20:23:25+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 20:26 UTC).); using the local moving camera for this video.
-[2026-12-23T20:23:25+00:00] Hook scene 1 motion: coded motion.
-[2026-12-23T20:23:25+00:00] Adding 29 on-screen captions.
-[2026-12-23T20:23:25+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-23T20:23:25+00:00] Rendering video with ffmpeg...
-[2026-12-23T20:24:06+00:00] Motion fallback: 0/6 scenes have character motion; local animated camera motion is used for the other scenes.
-[2026-12-23T20:24:06+00:00] Coded motion used for 6/6 scene(s) where no video site worked.
-[2026-12-23T20:24:08+00:00] Motion check: the video moves all the way through (min change 3.19, average 13.63).
-[2026-12-23T20:24:08+00:00] Made thumbnail soccer-20261223-200503-157985.mp4.jpg (quality boost)
-[2026-12-23T20:24:08+00:00] Rendered soccer-20261223-200503-157985.mp4 (6 scenes, 39.1s, 0 animated clip(s), 0 moving scene(s))
-[2026-12-23T20:24:08+00:00] Saved soccer-20261223-200503-157985.mp4 (CSKA Sofia 1-0 KuPS! Fedor Lapoukhov Steals the Show! ⚽🔥 #soccer #shorts)
-[2026-12-23T20:24:11+00:00]   scene3: pollinations done in 91.5s, quality 28.22
-[2026-12-23T20:24:11+00:00] Scene scene3: picked pollinations (quality 28.22)
-[2026-12-23T20:24:11+00:00] Drawing scene 4/7 from multiple websites...
-[2026-12-23T20:24:11+00:00]   scene4: asking Pollinations...
-[2026-12-23T20:24:11+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-23T20:24:12+00:00] Duplicate check: 770 existing title(s) on the channel.
-[2026-12-23T20:24:12+00:00] Skipping duplicate upload soccer-20261223-200503-157985.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:24:57+00:00]   scene4: pollinations done in 46.1s, quality 26.32
-[2026-12-23T20:24:57+00:00] Scene scene4: picked pollinations (quality 26.32)
-[2026-12-23T20:24:57+00:00] Drawing scene 5/7 from multiple websites...
-[2026-12-23T20:24:57+00:00]   scene5: asking Pollinations...
-[2026-12-23T20:24:57+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-23T20:25:43+00:00]   scene5: pollinations done in 46.3s, quality 23.7
-[2026-12-23T20:25:43+00:00] Scene scene5: picked pollinations (quality 23.7)
-[2026-12-23T20:25:43+00:00] Drawing scene 6/7 from multiple websites...
-[2026-12-23T20:25:43+00:00]   scene6: asking Pollinations...
-[2026-12-23T20:25:43+00:00] Waiting 41s for the free Pollinations image turn...
-[2026-12-23T20:26:29+00:00]   scene6: pollinations done in 45.4s, quality 29.3
-[2026-12-23T20:26:29+00:00] Scene scene6: picked pollinations (quality 29.3)
-[2026-12-23T20:26:29+00:00] Drawing scene 7/7 from multiple websites...
-[2026-12-23T20:26:29+00:00]   scene7: asking Pollinations...
-[2026-12-23T20:26:29+00:00] Waiting 42s for the free Pollinations image turn...
-[2026-12-23T20:27:14+00:00]   scene7: pollinations done in 45.9s, quality 28.04
-[2026-12-23T20:27:14+00:00] Scene scene7: picked pollinations (quality 28.04)
-[2026-12-23T20:27:14+00:00] Video websites for this video: agnes
-[2026-12-23T20:27:14+00:00] Animating scene 1/7 with Agnes AI video...
-[2026-12-23T20:27:15+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
-[2026-12-23T20:27:15+00:00] Agnes video queue is full; skipping it for the rest of this video.
-[2026-12-23T20:27:15+00:00] Scene 1 video failed; using the moving pose animation for it.
-[2026-12-23T20:27:15+00:00] Scene 2 video failed; using the moving pose animation for it.
-[2026-12-23T20:27:15+00:00] Scene 3 video failed; using the moving pose animation for it.
-[2026-12-23T20:27:15+00:00] Scene 4 video failed; using the moving pose animation for it.
-[2026-12-23T20:27:15+00:00] Free video services are busy; using moving poses for the rest of this video.
-[2026-12-23T20:27:15+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
-[2026-12-23T20:27:28+00:00] Action montage 1 added new action poses for 4/4 scene(s).
-[2026-12-23T20:27:28+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
-[2026-12-23T20:27:28+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
-[2026-12-23T20:27:28+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 20:37 UTC).); using the local moving camera for this video.
-[2026-12-23T20:27:28+00:00] Hook scene 1 motion: moving pose cycle.
-[2026-12-23T20:27:28+00:00] Adding 31 on-screen captions.
-[2026-12-23T20:27:28+00:00] Hook caption: 3 big line(s) for the first 3.0s.
-[2026-12-23T20:27:28+00:00] Rendering video with ffmpeg...
-[2026-12-23T20:28:31+00:00] Motion fallback: 4/7 scenes have character motion; local animated camera motion is used for the other scenes.
-[2026-12-23T20:28:31+00:00] Coded motion used for 3/7 scene(s) where no video site worked.
-[2026-12-23T20:28:34+00:00] Motion check: the video moves all the way through (min change 3.15, average 28.57).
-[2026-12-23T20:28:34+00:00] Made thumbnail soccer-20261223-201742-463095.mp4.jpg (quality boost)
-[2026-12-23T20:28:34+00:00] Rendered soccer-20261223-201742-463095.mp4 (7 scenes, 44.1s, 0 animated clip(s), 4 moving scene(s))
-[2026-12-23T20:28:34+00:00] Saved soccer-20261223-201742-463095.mp4 (FC Midtjylland 4-0 Lincoln Red Imps FC! Mileta Rajović Runs the Show! 😱⚽ #soccer #shorts)
-[2026-12-23T20:28:38+00:00] Duplicate check: 770 existing title(s) on the channel.
-[2026-12-23T20:28:39+00:00] Skipping duplicate upload soccer-20261223-201742-463095.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-23T20:28:39+00:00] Batch finished: started 6 of 6 planned video(s) in 24.1 min.
+[2026-12-23T20:53:21+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-23T20:53:21+00:00] Batch finished: started 2 of 2 planned video(s) in 0.1 min.
