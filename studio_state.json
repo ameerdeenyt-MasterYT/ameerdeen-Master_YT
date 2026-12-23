@@ -359,7 +359,17 @@
       "Vancouver Whitecaps beat St. Louis City 2-0 in the Major League Soccer Playoff",
       "Amed Sportif beat Çorum FK 4-0 in the Süper Lig",
       "Al Diriyah and Al-Fayha drew 1-1 in the Saudi Pro League",
-      "Atalanta beat Genoa 3-0 in Serie A"
+      "Atalanta beat Genoa 3-0 in Serie A",
+      "Nordsjælland beat Hajduk Split 4-0 in the Conference League",
+      "Gent beat Thun 3-2 in the Conference League",
+      "Heart of Midlothian beat Motherwell 3-0 in the Premiership",
+      "FC København and Lugano drew 1-1 in the Conference League",
+      "Al Qadsiah beat Al Fateh FC 2-1 in the Saudi Pro League",
+      "Real Sociedad beat Torreense 3-2 in the Europa League",
+      "Lincoln City beat Stoke 2-0 in the Championship",
+      "Lens beat Bodø/Glimt 4-0 in the Champions League",
+      "Freiburg beat Mainz 05 4-1 in the Bundesliga",
+      "NEC Nijmegen beat Ararat Armenia 3-2 in the Europa League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3812,6 +3822,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T17:51:47+00:00"
+    },
+    {
+      "file": "soccer-20261223-180148-131685.mp4",
+      "style": "soccer",
+      "idea": "Nordsjælland beat Hajduk Split 4-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:15:50+00:00"
+    },
+    {
+      "file": "soccer-20261223-180148-263760.mp4",
+      "style": "soccer",
+      "idea": "Gent beat Thun 3-2 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:17:48+00:00"
+    },
+    {
+      "file": "soccer-20261223-180148-421341.mp4",
+      "style": "soccer",
+      "idea": "Heart of Midlothian beat Motherwell 3-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:18:32+00:00"
+    },
+    {
+      "file": "soccer-20261223-181604-465680.mp4",
+      "style": "soccer",
+      "idea": "FC København and Lugano drew 1-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:33:38+00:00"
+    },
+    {
+      "file": "soccer-20261223-181755-065517.mp4",
+      "style": "soccer",
+      "idea": "Al Qadsiah beat Al Fateh FC 2-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:34:52+00:00"
+    },
+    {
+      "file": "soccer-20261223-181838-269420.mp4",
+      "style": "soccer",
+      "idea": "Real Sociedad beat Torreense 3-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:35:32+00:00"
+    },
+    {
+      "file": "soccer-20261223-183347-679441.mp4",
+      "style": "soccer",
+      "idea": "Lincoln City beat Stoke 2-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:44:56+00:00"
+    },
+    {
+      "file": "soccer-20261223-183459-334052.mp4",
+      "style": "soccer",
+      "idea": "Lens beat Bodø/Glimt 4-0 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:50:16+00:00"
+    },
+    {
+      "file": "soccer-20261223-183538-374575.mp4",
+      "style": "soccer",
+      "idea": "Freiburg beat Mainz 05 4-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:55:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-184504-760131.mp4",
+      "style": "soccer",
+      "idea": "NEC Nijmegen beat Ararat Armenia 3-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T18:55:35+00:00"
     }
   ],
   "used_custom": {
