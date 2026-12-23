@@ -241,7 +241,18 @@
       "Ajax beat Cambuur 2-1 in the Eredivisie",
       "Juventus beat Hapoel Beer Sheva 5-1 in the Europa League",
       "Al Nassr beat Al Shabab 2-1 in the Saudi Pro League",
-      "Lyon and Union St.Gilloise drew 2-2 in the Europa League"
+      "Lyon and Union St.Gilloise drew 2-2 in the Europa League",
+      "Brann beat Braga 1-0 in the Conference League",
+      "Al Kholood and Al Hilal drew 2-2 in the Saudi Pro League",
+      "Trabzonspor beat Jablonec 2-0 in the Conference League",
+      "Brighton and Monaco drew 2-2 in the Conference League",
+      "St.Truiden beat Ajax 2-0 in the Conference League",
+      "Mainz 05 and FC Koln drew 2-2 in the Bundesliga",
+      "Sassuolo beat Parma 4-1 in Serie A",
+      "Swansea and Preston drew 1-1 in the Championship",
+      "Başakşehir and Erzurumspor FK drew 1-1 in the Süper Lig",
+      "Konyaspor beat Eyüpspor 1-0 in the Süper Lig",
+      "Watford beat Bolton Wanderers 3-2 in the Championship"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2750,6 +2761,94 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T01:27:21+00:00"
+    },
+    {
+      "file": "soccer-20261223-020846-776325.mp4",
+      "style": "soccer",
+      "idea": "Brann beat Braga 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:20:59+00:00"
+    },
+    {
+      "file": "soccer-20261223-020847-169081.mp4",
+      "style": "soccer",
+      "idea": "Al Kholood and Al Hilal drew 2-2 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:22:08+00:00"
+    },
+    {
+      "file": "soccer-20261223-020847-012397.mp4",
+      "style": "soccer",
+      "idea": "Trabzonspor beat Jablonec 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:23:40+00:00"
+    },
+    {
+      "file": "soccer-20261223-022214-399689.mp4",
+      "style": "soccer",
+      "idea": "Brighton and Monaco drew 2-2 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:34:49+00:00"
+    },
+    {
+      "file": "soccer-20261223-022105-677124.mp4",
+      "style": "soccer",
+      "idea": "St.Truiden beat Ajax 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:36:49+00:00"
+    },
+    {
+      "file": "soccer-20261223-022347-051935.mp4",
+      "style": "soccer",
+      "idea": "Mainz 05 and FC Koln drew 2-2 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:41:17+00:00"
+    },
+    {
+      "file": "soccer-20261223-023456-034354.mp4",
+      "style": "soccer",
+      "idea": "Sassuolo beat Parma 4-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:48:45+00:00"
+    },
+    {
+      "file": "soccer-20261223-024135-994767.mp4",
+      "style": "soccer",
+      "idea": "Swansea and Preston drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:52:40+00:00"
+    },
+    {
+      "file": "soccer-20261223-023654-912992.mp4",
+      "style": "soccer",
+      "idea": "Başakşehir and Erzurumspor FK drew 1-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T02:53:48+00:00"
+    },
+    {
+      "file": "soccer-20261223-025246-208525.mp4",
+      "style": "soccer",
+      "idea": "Konyaspor beat Eyüpspor 1-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:03:51+00:00"
+    },
+    {
+      "file": "soccer-20261223-024851-271882.mp4",
+      "style": "soccer",
+      "idea": "Watford beat Bolton Wanderers 3-2 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:03:59+00:00"
     }
   ],
   "used_custom": {
