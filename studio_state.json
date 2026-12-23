@@ -252,7 +252,18 @@
       "Swansea and Preston drew 1-1 in the Championship",
       "Başakşehir and Erzurumspor FK drew 1-1 in the Süper Lig",
       "Konyaspor beat Eyüpspor 1-0 in the Süper Lig",
-      "Watford beat Bolton Wanderers 3-2 in the Championship"
+      "Watford beat Bolton Wanderers 3-2 in the Championship",
+      "Cardiff beat Bristol City 4-1 in the Championship",
+      "West Ham beat Birmingham 2-0 in the Championship",
+      "Millwall and Charlton Athletic drew 1-1 in the Championship",
+      "Vancouver Whitecaps beat New England Revolution 1-0 in the Major League Soccer Playoff",
+      "West Brom beat Sheffield United 2-0 in the Championship",
+      "Telstar beat Willem II 2-0 in the Eredivisie",
+      "Amed Sportif beat Göztepe 3-0 in the Süper Lig",
+      "FC Midtjylland and Hajduk Split drew 0-0 in the Conference League",
+      "Nordsjælland beat KuPS 5-1 in the Conference League",
+      "FC Twente beat Kairat Almaty 1-0 in the Conference League",
+      "Gent beat Brann 2-0 in the Conference League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2849,6 +2860,94 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T03:03:59+00:00"
+    },
+    {
+      "file": "soccer-20261223-030805-463309.mp4",
+      "style": "soccer",
+      "idea": "Cardiff beat Bristol City 4-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:18:11+00:00"
+    },
+    {
+      "file": "soccer-20261223-030806-242207.mp4",
+      "style": "soccer",
+      "idea": "West Ham beat Birmingham 2-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:23:19+00:00"
+    },
+    {
+      "file": "soccer-20261223-030806-584675.mp4",
+      "style": "soccer",
+      "idea": "Millwall and Charlton Athletic drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:24:52+00:00"
+    },
+    {
+      "file": "soccer-20261223-031816-720125.mp4",
+      "style": "soccer",
+      "idea": "Vancouver Whitecaps beat New England Revolution 1-0 in the Major League Soccer Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:29:48+00:00"
+    },
+    {
+      "file": "soccer-20261223-032324-668997.mp4",
+      "style": "soccer",
+      "idea": "West Brom beat Sheffield United 2-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:40:26+00:00"
+    },
+    {
+      "file": "soccer-20261223-032457-070975.mp4",
+      "style": "soccer",
+      "idea": "Telstar beat Willem II 2-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:40:39+00:00"
+    },
+    {
+      "file": "soccer-20261223-032954-072203.mp4",
+      "style": "soccer",
+      "idea": "Amed Sportif beat Göztepe 3-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:50:02+00:00"
+    },
+    {
+      "file": "soccer-20261223-034038-511314.mp4",
+      "style": "soccer",
+      "idea": "FC Midtjylland and Hajduk Split drew 0-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:52:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-034044-510949.mp4",
+      "style": "soccer",
+      "idea": "Nordsjælland beat KuPS 5-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T03:55:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-035007-788316.mp4",
+      "style": "soccer",
+      "idea": "FC Twente beat Kairat Almaty 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:02:06+00:00"
+    },
+    {
+      "file": "soccer-20261223-035223-539004.mp4",
+      "style": "soccer",
+      "idea": "Gent beat Brann 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:04:35+00:00"
     }
   ],
   "used_custom": {
