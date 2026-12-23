@@ -337,7 +337,13 @@
       "Athletic Club beat Rayo Vallecano 5-0 in La Liga",
       "Hoffenheim beat Anderlecht 4-1 in the Europa League",
       "Schalke 04 beat Hamburger SV 3-1 in the Bundesliga",
-      "Getafe beat Inter Club d'Escaldes 4-1 in the Conference League"
+      "Getafe beat Inter Club d'Escaldes 4-1 in the Conference League",
+      "Nacional beat Casa Pia AC 1-0 in the Liga Portugal",
+      "Brighton beat Everton 2-1 in the Premier League",
+      "Sunderland and Nottingham Forest drew 2-2 in the Premier League",
+      "Freiburg beat FK Kauno Žalgiris 3-0 in the Conference League",
+      "Samsunspor beat Alanyaspor 2-1 in the Süper Lig",
+      "NEC Nijmegen beat AZ Alkmaar 1-0 in the Eredivisie"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3614,6 +3620,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T14:29:53+00:00"
+    },
+    {
+      "file": "soccer-20261223-144024-291564.mp4",
+      "style": "soccer",
+      "idea": "Nacional beat Casa Pia AC 1-0 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:01:03+00:00"
+    },
+    {
+      "file": "soccer-20261223-144024-641141.mp4",
+      "style": "soccer",
+      "idea": "Brighton beat Everton 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:02:12+00:00"
+    },
+    {
+      "file": "soccer-20261223-150116-375046.mp4",
+      "style": "soccer",
+      "idea": "Sunderland and Nottingham Forest drew 2-2 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:24:54+00:00"
+    },
+    {
+      "file": "soccer-20261223-144024-239176.mp4",
+      "style": "soccer",
+      "idea": "Freiburg beat FK Kauno Žalgiris 3-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:29:03+00:00"
+    },
+    {
+      "file": "soccer-20261223-150219-166527.mp4",
+      "style": "soccer",
+      "idea": "Samsunspor beat Alanyaspor 2-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:31:17+00:00"
+    },
+    {
+      "file": "soccer-20261223-152501-773023.mp4",
+      "style": "soccer",
+      "idea": "NEC Nijmegen beat AZ Alkmaar 1-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T15:40:09+00:00"
     }
   ],
   "used_custom": {
