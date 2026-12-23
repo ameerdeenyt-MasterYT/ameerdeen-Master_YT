@@ -350,7 +350,16 @@
       "Derby beat Blackburn 1-0 in the Championship",
       "Espanyol and Celta Vigo drew 1-1 in La Liga",
       "Middlesbrough beat Preston 3-1 in the Championship",
-      "Southampton and Burnley drew 1-1 in the Championship"
+      "Southampton and Burnley drew 1-1 in the Championship",
+      "Elversberg beat Paderborn 4-1 in the Bundesliga",
+      "Sassuolo beat Lecce 1-0 in Serie A",
+      "St. Mirren beat Dundee United 2-0 in the Premiership",
+      "West Ham beat Bristol City 2-0 in the Championship",
+      "Cardiff beat Southampton 4-1 in the Championship",
+      "Vancouver Whitecaps beat St. Louis City 2-0 in the Major League Soccer Playoff",
+      "Amed Sportif beat Çorum FK 4-0 in the Süper Lig",
+      "Al Diriyah and Al-Fayha drew 1-1 in the Saudi Pro League",
+      "Atalanta beat Genoa 3-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3731,6 +3740,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T16:45:46+00:00"
+    },
+    {
+      "file": "soccer-20261223-165541-750597.mp4",
+      "style": "soccer",
+      "idea": "Elversberg beat Paderborn 4-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:15:12+00:00"
+    },
+    {
+      "file": "soccer-20261223-165542-560325.mp4",
+      "style": "soccer",
+      "idea": "Sassuolo beat Lecce 1-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:21:33+00:00"
+    },
+    {
+      "file": "soccer-20261223-165541-908600.mp4",
+      "style": "soccer",
+      "idea": "St. Mirren beat Dundee United 2-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:25:08+00:00"
+    },
+    {
+      "file": "soccer-20261223-171522-815531.mp4",
+      "style": "soccer",
+      "idea": "West Ham beat Bristol City 2-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:31:38+00:00"
+    },
+    {
+      "file": "soccer-20261223-172140-042929.mp4",
+      "style": "soccer",
+      "idea": "Cardiff beat Southampton 4-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:39:23+00:00"
+    },
+    {
+      "file": "soccer-20261223-172515-844077.mp4",
+      "style": "soccer",
+      "idea": "Vancouver Whitecaps beat St. Louis City 2-0 in the Major League Soccer Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:39:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-173147-956668.mp4",
+      "style": "soccer",
+      "idea": "Amed Sportif beat Çorum FK 4-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:43:54+00:00"
+    },
+    {
+      "file": "soccer-20261223-173929-574307.mp4",
+      "style": "soccer",
+      "idea": "Al Diriyah and Al-Fayha drew 1-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:51:36+00:00"
+    },
+    {
+      "file": "soccer-20261223-173948-908160.mp4",
+      "style": "soccer",
+      "idea": "Atalanta beat Genoa 3-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T17:51:47+00:00"
     }
   ],
   "used_custom": {
