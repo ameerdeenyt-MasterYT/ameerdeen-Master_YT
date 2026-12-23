@@ -44,6 +44,8 @@ TOKEN_PATH = ROOT / "token.json"
 STATE_PATH = ROOT / "state.json"
 ANALYTICS_PATH = ROOT / "analytics_history.json"
 MONTHLY_ANALYTICS_PATH = ROOT / "analytics_monthly.md"
+ANALYTICS_LAST100_PATH = ROOT / "analytics_last100.json"
+ANALYTICS_REPORT_PATH = ROOT / "analytics_last100.md"
 LOG_PATH = ROOT / "upload_log.txt"
 UPLOAD_LOCK_PATH = ROOT / ".upload.lock"
 QUEUE_DIR = ROOT / "queue"
@@ -990,7 +992,97 @@ def write_analytics_monthly_summary(data=None):
     return text
 
 
+def _md_cell(text):
+    return str(text or "").replace("|", "/").replace("\n", " ").strip()
+
+
+def write_last100_report(snapshot, videos):
+    """Write the last-100-videos detail file (JSON) and a short readable report (MD)."""
+    detail = {
+        "date": snapshot.get("date"),
+        "captured_at_utc": snapshot.get("captured_at_utc"),
+        "captured_at_pst": snapshot.get("captured_at_pst"),
+        "total_views": snapshot.get("latest_100_views"),
+        "avg_views": snapshot.get("latest_100_avg_views"),
+        "videos": videos,
+    }
+    tmp = ANALYTICS_LAST100_PATH.with_name(ANALYTICS_LAST100_PATH.name + ".tmp")
+    tmp.write_text(json.dumps(detail, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, ANALYTICS_LAST100_PATH)
+
+    lines = [
+        "# Last 100 Videos Analytics",
+        "",
+        f"Captured: {snapshot.get('captured_at_pst') or snapshot.get('captured_at_utc')} (Pacific)",
+        "",
+        "## Summary",
+        "",
+        f"- Total views: {snapshot.get('latest_100_views')}",
+        f"- Average views per video: {snapshot.get('latest_100_avg_views')}",
+        f"- Public videos: {snapshot.get('latest_100_public')}",
+        f"- Scheduled (not public yet): {snapshot.get('latest_100_scheduled')}",
+        f"- Channel total views: {snapshot.get('channel_views')}",
+        f"- Subscribers: {snapshot.get('subscribers')}",
+        "",
+        "## By video type",
+        "",
+        "| Type | Videos | Views | Avg views | Zero-view videos | Public |",
+        "| --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    by_style = snapshot.get("latest_100_by_style") or {}
+    for name, b in sorted(by_style.items(), key=lambda kv: (-int(kv[1].get("views") or 0), str(kv[0]))):
+        lines.append(
+            f"| {_md_cell(name)} | {b.get('count', 0)} | {b.get('views', 0)} | "
+            f"{float(b.get('avg_views') or 0):.1f} | {b.get('zero_views', 0)} | {b.get('public', 0)} |"
+        )
+    lines += [
+        "",
+        "## Public views by post hour (Pacific)",
+        "",
+        "| Hour (PT) | Videos | Views | Avg views |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    by_hour = snapshot.get("latest_100_by_hour_pt") or {}
+    for hour in sorted(by_hour):
+        b = by_hour[hour]
+        lines.append(f"| {hour}:00 | {b.get('count', 0)} | {b.get('views', 0)} | {float(b.get('avg_views') or 0):.1f} |")
+    lines += [
+        "",
+        "## Top 10 videos",
+        "",
+        "| # | Views | Likes | Type | Posted (PT) | Title |",
+        "| ---: | ---: | ---: | --- | --- | --- |",
+    ]
+    top = sorted(videos, key=lambda v: -int(v.get("views") or 0))[:10]
+    for i, v in enumerate(top, 1):
+        lines.append(
+            f"| {i} | {v.get('views', 0)} | {v.get('likes', 0)} | {_md_cell(v.get('style'))} | "
+            f"{_md_cell(v.get('published_pt'))} | {_md_cell(v.get('title'))} |"
+        )
+    lines += [
+        "",
+        "## All 100 videos (newest first)",
+        "",
+        "| Views | Likes | Comments | Type | Posted (PT) | Status | Title |",
+        "| ---: | ---: | ---: | --- | --- | --- | --- |",
+    ]
+    for v in videos:
+        status = "public" if v.get("privacy") == "public" else str(v.get("privacy") or "scheduled")
+        lines.append(
+            f"| {v.get('views', 0)} | {v.get('likes', 0)} | {v.get('comments', 0)} | "
+            f"{_md_cell(v.get('style'))} | {_md_cell(v.get('published_pt'))} | {_md_cell(status)} | "
+            f"{_md_cell(v.get('title'))} |"
+        )
+    text = "\n".join(lines).rstrip() + "\n"
+    tmp = ANALYTICS_REPORT_PATH.with_name(ANALYTICS_REPORT_PATH.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, ANALYTICS_REPORT_PATH)
+    return text
+
+
 def save_analytics_snapshot(snapshot):
+    snapshot = dict(snapshot)
+    videos = snapshot.pop("latest_100", None)
     data = load_analytics_history()
     snaps = data.setdefault("snapshots", [])
     replaced = False
@@ -1005,7 +1097,32 @@ def save_analytics_snapshot(snapshot):
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, ANALYTICS_PATH)
     write_analytics_monthly_summary(data)
+    if isinstance(videos, list):
+        write_last100_report(snapshot, videos)
     return snapshot
+
+
+def _analytics_style(fname, title):
+    """Guess the video type from its queue file name, else from its title."""
+    name = str(fname or "").lower()
+    if name.startswith(("pc_reeledit", "pc_reelmaker_edit", "pc_reelmaker")):
+        return "pc_reelmaker_edit"
+    if name.startswith("pc_rig"):
+        return "pc_rig_notes"
+    if name.startswith("soccer"):
+        return "soccer"
+    low = str(title or "").lower()
+    if "#soccer" in low or "#football" in low:
+        return "soccer"
+    if name.startswith("pc_"):
+        return "pc_rig_notes"
+    if " edit" in low and "#shorts" in low:
+        return "pc_reelmaker_edit"
+    if "#shorts" in low and re.search(r"\b(gpu|gpus|fps|nvidia|amd|radeon|geforce|rtx|pc|gaming)\b", low):
+        return "pc_rig_notes"
+    if re.search(r"\b(beat|drew|draw|draws)\b.*\bin the\b", low) or "soccer" in low or "football" in low:
+        return "soccer"
+    return "other"
 
 
 def fetch_youtube_analytics(token=None):
@@ -1051,35 +1168,49 @@ def fetch_youtube_analytics(token=None):
             vid = str(entry.get("video_id") or "")
             if not vid:
                 continue
-            for style_name in ("roblox_in_this_town", "soccer", "trending"):
-                if str(fname).startswith(style_name):
-                    style_by_video[vid] = style_name
-                    break
+            style_by_video[vid] = _analytics_style(fname, entry.get("title"))
     except ChannelError:
         pass
 
+    tz = analytics_tz()
     videos = []
     for start in range(0, len(upload_ids), 50):
         batch = upload_ids[start:start + 50]
         data = api_get(token, "videos", {
-            "part": "statistics,status",
+            "part": "snippet,statistics,contentDetails,status",
             "id": ",".join(batch),
             "maxResults": 50,
         })
         by_id = {str(v.get("id")): v for v in (data.get("items") or []) if isinstance(v, dict)}
         for vid in batch:
             item = by_id.get(vid, {})
+            snippet = item.get("snippet") or {}
             st = item.get("statistics") or {}
             status = item.get("status") or {}
+            cd = item.get("contentDetails") or {}
             privacy = str(status.get("privacyStatus") or "")
+            title = str(snippet.get("title") or "")
+            published = str(snippet.get("publishedAt") or "")
+            published_pt = ""
+            if published:
+                try:
+                    when = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                    published_pt = when.astimezone(tz).strftime("%Y-%m-%d %H:%M")
+                except ValueError:
+                    published_pt = ""
+            style = style_by_video.get(vid) or _analytics_style("", title)
             videos.append({
                 "id": vid,
+                "title": title,
                 "views": int(st.get("viewCount") or 0),
                 "likes": int(st.get("likeCount") or 0),
                 "comments": int(st.get("commentCount") or 0),
                 "privacy": privacy,
                 "scheduled": privacy != "public",
-                "style": style_by_video.get(vid, "other"),
+                "published_at": published,
+                "published_pt": published_pt,
+                "duration": str(cd.get("duration") or ""),
+                "style": style,
             })
 
     latest = videos[:100]
@@ -1087,13 +1218,26 @@ def fetch_youtube_analytics(token=None):
     by_style = {}
     for v in latest:
         name = str(v.get("style") or "other")
-        bucket = by_style.setdefault(name, {"count": 0, "views": 0, "avg_views": 0.0})
+        bucket = by_style.setdefault(name, {"count": 0, "views": 0, "avg_views": 0.0, "zero_views": 0, "public": 0})
         bucket["count"] += 1
         bucket["views"] += v["views"]
+        if v["views"] == 0:
+            bucket["zero_views"] += 1
+        if v["privacy"] == "public":
+            bucket["public"] += 1
     for bucket in by_style.values():
         bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
+    by_hour = {}
+    for v in latest:
+        if v["privacy"] != "public" or not v["published_pt"]:
+            continue
+        key = v["published_pt"][11:13]
+        bucket = by_hour.setdefault(key, {"count": 0, "views": 0})
+        bucket["count"] += 1
+        bucket["views"] += v["views"]
+    for bucket in by_hour.values():
+        bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
     now_utc = datetime.now(timezone.utc)
-    tz = analytics_tz()
     local_now = now_utc.astimezone(tz)
     return {
         "date": local_now.strftime("%Y-%m-%d"),
@@ -1111,6 +1255,8 @@ def fetch_youtube_analytics(token=None):
         "latest_100_public": sum(1 for v in latest if v["privacy"] == "public"),
         "latest_100_scheduled": sum(1 for v in latest if v["scheduled"]),
         "latest_100_by_style": by_style,
+        "latest_100_by_hour_pt": by_hour,
+        "latest_100": latest,
     }
 
 
