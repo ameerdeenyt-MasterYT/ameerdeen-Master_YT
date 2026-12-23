@@ -306,7 +306,16 @@
       "Wolves and Millwall drew 1-1 in the Championship",
       "Stuttgart beat Union Berlin 2-1 in the Bundesliga",
       "Al-Ettifaq beat Al Hazem 2-1 in the Saudi Pro League",
-      "Cagliari and Venezia drew 0-0 in Serie A"
+      "Cagliari and Venezia drew 0-0 in Serie A",
+      "Levante and Alaves drew 3-3 in La Liga",
+      "Neom SC and Al-Taawoun drew 0-0 in the Saudi Pro League",
+      "QPR beat Watford 3-2 in the Championship",
+      "Kasımpaşa beat Erzurumspor FK 1-0 in the Süper Lig",
+      "Stoke beat West Brom 1-0 in the Championship",
+      "Académico Viseu and Arouca drew 1-1 in the Liga Portugal",
+      "Bolton Wanderers beat Wrexham 1-0 in the Championship",
+      "Frosinone beat Udinese 3-2 in Serie A",
+      "Auxerre and Toulouse drew 1-1 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3335,6 +3344,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T09:51:29+00:00"
+    },
+    {
+      "file": "soccer-20261223-101712-269804.mp4",
+      "style": "soccer",
+      "idea": "Levante and Alaves drew 3-3 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:31:39+00:00"
+    },
+    {
+      "file": "soccer-20261223-101712-019952.mp4",
+      "style": "soccer",
+      "idea": "Neom SC and Al-Taawoun drew 0-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:32:48+00:00"
+    },
+    {
+      "file": "soccer-20261223-101712-535221.mp4",
+      "style": "soccer",
+      "idea": "QPR beat Watford 3-2 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:37:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-103253-516443.mp4",
+      "style": "soccer",
+      "idea": "Kasımpaşa beat Erzurumspor FK 1-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:47:12+00:00"
+    },
+    {
+      "file": "soccer-20261223-103145-338888.mp4",
+      "style": "soccer",
+      "idea": "Stoke beat West Brom 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:57:11+00:00"
+    },
+    {
+      "file": "soccer-20261223-103729-924513.mp4",
+      "style": "soccer",
+      "idea": "Académico Viseu and Arouca drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T10:58:13+00:00"
+    },
+    {
+      "file": "soccer-20261223-104721-622062.mp4",
+      "style": "soccer",
+      "idea": "Bolton Wanderers beat Wrexham 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:07:10+00:00"
+    },
+    {
+      "file": "soccer-20261223-105717-905520.mp4",
+      "style": "soccer",
+      "idea": "Frosinone beat Udinese 3-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:11:10+00:00"
+    },
+    {
+      "file": "soccer-20261223-105819-273381.mp4",
+      "style": "soccer",
+      "idea": "Auxerre and Toulouse drew 1-1 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:12:42+00:00"
     }
   ],
   "used_custom": {
