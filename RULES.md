@@ -32,12 +32,13 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
 - Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade and a sharpened picture.
+- Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 
 ## No duplicates
 - Never post the same title twice.
-- Soccer titles use several patterns. The team names and the score come first, before emojis and hashtags.
+- Soccer titles put the checked teams and score first, then a real hook from the match: the FotMob Player of the Match or a goalscorer (for example: "Real Madrid 2-1 Barcelona! Mbappe Steals the Show"). Then emojis and hashtags.
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window.
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.

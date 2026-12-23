@@ -1372,6 +1372,42 @@ def _story_variant(cfg, style_name, slot, idea):
     return sum(ord(c) for c in idea)
 
 
+def _soccer_star_title(research, variant=0):
+    """Title hook: checked teams and score first, then a real match star
+    (FotMob Player of the Match or a goalscorer). Returns '' when the facts are
+    not enough, so the caller keeps the normal title."""
+    if not isinstance(research, dict):
+        return ""
+    home = str(research.get("home_club") or "").strip()
+    away = str(research.get("away_club") or "").strip()
+    hs, as_ = research.get("home_score"), research.get("away_score")
+    if not (home and away and isinstance(hs, int) and isinstance(as_, int)):
+        return ""
+    star = str(research.get("player_of_match") or "").strip()
+    if not star:
+        for goal in research.get("goals") or []:
+            if isinstance(goal, dict) and goal.get("player") and not goal.get("own_goal"):
+                star = str(goal["player"]).strip()
+                break
+    if not star or len(star) > 26 or len(home) + len(away) > 40:
+        return ""
+    if as_ > hs:
+        first, second = away, home
+    else:
+        first, second = home, away
+    score_line = f"{first} {max(hs, as_)}-{min(hs, as_)} {second}"
+    endings = (
+        f"{star} Steals the Show! ⚽🔥 #soccer #shorts",
+        f"{star} Runs the Show! 😱⚽ #soccer #shorts",
+        f"{star} Was Unreal! 🤯⚽ #soccer #shorts",
+        f"{star} Puts on a Masterclass! 🔥⚽ #soccer #shorts",
+    )
+    title = f"{score_line}! {endings[abs(int(variant or 0)) % len(endings)]}"
+    if len(title) > 100:
+        title = f"{score_line}! ⚽🔥 #soccer #shorts"
+    return title if len(title) <= 100 else ""
+
+
 def _log_soccer_research(research):
     if not isinstance(research, dict):
         return
@@ -1445,6 +1481,10 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     # Different posting slots pick different story templates, hooks and title styles.
     story_variant = _story_variant(cfg, name, slot, idea)
     prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
+    if name == "soccer" and research:
+        star_title = _soccer_star_title(research, story_variant)
+        if star_title:
+            title = star_title
     if free_engine.contains_sexual_content(title) or free_engine.contains_sexual_content(description):
         raise channel.ChannelError("Blocked unsafe post: sexual or nudity content is not allowed.")
     if free_engine.contains_ad_content(title) or free_engine.contains_ad_content(description):
@@ -1986,6 +2026,10 @@ def cmd_preview():
         if ctx.get("summary"):
             print(f"Check:      {ctx['summary']}")
     prompt, title, description, tags = build_post(cfg, style, idea)
+    if name == "soccer" and isinstance(locals().get("research"), dict):
+        star_title = _soccer_star_title(research)
+        if star_title:
+            title = star_title
     print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
     print(f"Style:      {name} ({style['label']})")
     if slot_styles:
