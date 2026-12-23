@@ -263,7 +263,16 @@
       "FC Midtjylland and Hajduk Split drew 0-0 in the Conference League",
       "Nordsjælland beat KuPS 5-1 in the Conference League",
       "FC Twente beat Kairat Almaty 1-0 in the Conference League",
-      "Gent beat Brann 2-0 in the Conference League"
+      "Gent beat Brann 2-0 in the Conference League",
+      "Al-Taawoun beat Al-Faisaly 2-0 in the Saudi Pro League",
+      "Atalanta beat Mjällby 4-0 in the Conference League",
+      "Al Diriyah beat Al Khaleej 5-1 in the Saudi Pro League",
+      "Al Shabab beat Neom SC 4-2 in the Saudi Pro League",
+      "Riga FC beat Borac Banja Luka 6-0 in the Conference League",
+      "Al Kholood beat Al Fateh FC 2-1 in the Saudi Pro League",
+      "Vitória de Guimarães beat Alverca 2-1 in the Liga Portugal",
+      "Real Sociedad beat Getafe 2-0 in La Liga",
+      "Al Qadsiah beat Al Hazem 6-1 in the Saudi Pro League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2948,6 +2957,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T04:04:35+00:00"
+    },
+    {
+      "file": "soccer-20261223-040806-376377.mp4",
+      "style": "soccer",
+      "idea": "Al-Taawoun beat Al-Faisaly 2-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:21:00+00:00"
+    },
+    {
+      "file": "soccer-20261223-040807-792599.mp4",
+      "style": "soccer",
+      "idea": "Atalanta beat Mjällby 4-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:22:53+00:00"
+    },
+    {
+      "file": "soccer-20261223-040806-633344.mp4",
+      "style": "soccer",
+      "idea": "Al Diriyah beat Al Khaleej 5-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:23:45+00:00"
+    },
+    {
+      "file": "soccer-20261223-042258-837195.mp4",
+      "style": "soccer",
+      "idea": "Al Shabab beat Neom SC 4-2 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:34:46+00:00"
+    },
+    {
+      "file": "soccer-20261223-042106-240150.mp4",
+      "style": "soccer",
+      "idea": "Riga FC beat Borac Banja Luka 6-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:36:55+00:00"
+    },
+    {
+      "file": "soccer-20261223-042351-371456.mp4",
+      "style": "soccer",
+      "idea": "Al Kholood beat Al Fateh FC 2-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:38:58+00:00"
+    },
+    {
+      "file": "soccer-20261223-043700-422873.mp4",
+      "style": "soccer",
+      "idea": "Vitória de Guimarães beat Alverca 2-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:53:37+00:00"
+    },
+    {
+      "file": "soccer-20261223-043906-771249.mp4",
+      "style": "soccer",
+      "idea": "Real Sociedad beat Getafe 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:54:10+00:00"
+    },
+    {
+      "file": "soccer-20261223-043451-384154.mp4",
+      "style": "soccer",
+      "idea": "Al Qadsiah beat Al Hazem 6-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T04:54:34+00:00"
     }
   ],
   "used_custom": {
