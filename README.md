@@ -8,4 +8,4 @@ Free automated Shorts channel: PC Rig Notes GPU ranking cards and soccer skits/m
 - Bot rules: [RULES.md](RULES.md)
 
 The cloud job in `.github/workflows/studio.yml` makes videos and uploads them to the owner's own YouTube channel with YouTube Data API v3.
-Daily mix: 50 PC videos (10 Reel Maker PC edits + 40 Rig Notes cards) and 50 soccer videos. No trending topics. No "In this town".
+Daily mix: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos. No trending topics. No "In this town".

@@ -24,6 +24,8 @@ import wave
 from datetime import datetime, timezone
 from pathlib import Path
 
+from reel_maker_topics import build_extra_edits
+
 ROOT = Path(__file__).resolve().parent
 QUEUE_DIR = ROOT / "queue"
 STATE_FILE = ROOT / "reel_maker_edits_state.json"
@@ -1016,47 +1018,45 @@ EDITS = [
     },
 ]
 
-# One different original Phonk beat for each edit: (BPM, bass root MIDI note, pattern seed).
-PHONK_TRACKS = {
-    "gpu_vram_edit": (135.0, 29, 1),
-    "cpu_edit": (128.0, 31, 2),
-    "parts_edit": (140.0, 27, 3),
-    "gpu_gaming_edit": (132.0, 33, 4),
-    "upgrade_order_edit": (124.0, 26, 5),
-    "pc_mistakes_edit": (138.0, 30, 6),
-    "fps_settings_edit": (130.0, 28, 7),
-    "used_pc_edit": (126.0, 32, 8),
-    "windows_speed_edit": (144.0, 25, 9),
-    "ram_edit": (122.0, 34, 10),
-    "ssd_edit": (136.0, 24, 11),
-    "psu_edit": (142.0, 35, 12),
-    "cooler_edit": (125.0, 23, 13),
-    "case_edit": (146.0, 36, 14),
-    "board_edit": (129.0, 22, 15),
-    "monitor_edit": (134.0, 37, 16),
-    "budget_edit": (127.0, 21, 17),
-    "airflow_edit": (141.0, 38, 18),
-    "bottleneck_edit": (133.0, 39, 19),
-    "free_upgrade_edit": (143.0, 40, 20),
-    "myths_edit": (126.0, 20, 21),
-    "quiet_edit": (131.0, 30, 22),
-    "win11_settings_edit": (148.0, 33, 23),
-    "laptop_edit": (123.0, 28, 24),
-    "pc_terms_edit": (137.0, 26, 25),
-    "cheap_upgrade_edit": (145.0, 42, 26),
-    "first_boot_edit": (130.0, 24, 27),
+# Add the extra PC edit topics (48 more), so 30 fresh edits a day never repeat.
+EDITS += build_extra_edits()
+
+# Phonk sounds modeled on the phonk styles that are popular on Shorts now.
+# Each video gets a new track: new style, BPM, key, melody, drums and pattern.
+PHONK_STYLES = {
+    "drift": {"label": "drift phonk", "bpm": (132.0, 160.0)},
+    "house": {"label": "Brazilian house phonk", "bpm": (124.0, 136.0)},
+    "gym": {"label": "aggressive gym phonk", "bpm": (150.0, 172.0)},
+    "memphis": {"label": "dark Memphis phonk", "bpm": (96.0, 114.0)},
+    "chill": {"label": "chill lo-fi phonk", "bpm": (108.0, 124.0)},
 }
+PHONK_STYLE_ORDER = ("drift", "house", "gym", "memphis", "chill")
 
 
-def phonk_settings(edit: dict) -> tuple[float, int, int]:
-    return PHONK_TRACKS.get(str(edit.get("id") or ""), (135.0, 29, 1))
+def phonk_style_name(seed: int) -> str:
+    return PHONK_STYLE_ORDER[abs(int(seed)) % len(PHONK_STYLE_ORDER)]
 
 
-def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 24.0) -> None:
-    """Write one original Phonk beat (808 bass, kick, clap, hats, cowbell, dark stab).
+def phonk_settings(edit: dict, seq=None) -> tuple[float, int, int]:
+    """New BPM, bass root and pattern seed for every video, not per topic."""
+    eid = str(edit.get("id") or "")
+    base = sum((i + 1) * ord(ch) for i, ch in enumerate(eid))
+    n = int(seq) if seq is not None else base
+    style = phonk_style_name(n)
+    lo, hi = PHONK_STYLES[style]["bpm"]
+    bpm = float(lo + (n * 37 + base * 3) % int(hi - lo + 1))
+    root = 20 + (n * 5 + base) % 12
+    seed = 101 + (n * 7919 + base * 131) % 100000
+    return bpm, root, seed
 
-    Each edit gets its own tempo, key and drum pattern. No samples and no
-    copyrighted audio. Reel Maker uses this track as its custom edit music.
+
+def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 24.0,
+                style: str = "") -> None:
+    """Write one new Phonk track in a popular phonk style.
+
+    Styles: drift, house (Brazilian), gym, Memphis and chill phonk. Each has
+    its own drums, 808 slides, cowbell melody lead and energy curve. No samples
+    and no copyrighted audio, so YouTube never claims the track.
     """
     sr = 32000
     n = int(seconds * sr)
@@ -1064,6 +1064,9 @@ def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 2
     beat = 60.0 / float(bpm)
     bar = beat * 4.0
     hz = lambda m: 440.0 * 2.0 ** ((m - 69) / 12.0)
+    style = str(style or "").strip().lower()
+    if style not in PHONK_STYLES:
+        style = phonk_style_name(seed)
     # Deterministic noise for hats and claps.
     noise = []
     x = 1234567 + int(seed) * 7919
@@ -1071,18 +1074,25 @@ def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 2
         x = (x * 1664525 + 1013904223) & 0xFFFFFFFF
         noise.append((x / 4294967296.0) * 2.0 - 1.0)
 
-    def add_808(t: float, dur: float, midi: int, amp: float) -> None:
+    def add_808(t: float, dur: float, midi: int, amp: float, glide=None) -> None:
         s0 = int(t * sr)
         cnt = int(dur * sr)
         if s0 >= n or cnt <= 0:
             return
         freq = hz(midi)
+        end_freq = hz(glide) if glide is not None else freq
         phase = 0.0
         attack = int(0.004 * sr)
         hold = int(dur * 0.55 * sr)
         decay = max(1, cnt - attack - hold)
-        for k in range(min(cnt, n - s0)):
-            f = freq * (1.0 + 1.2 * math.exp(-k / max(1.0, 0.06 * sr)))
+        limit = min(cnt, n - s0)
+        for k in range(limit):
+            # 808 slide: pitch glides to the next note on held notes.
+            if glide is not None and k > limit * 0.45:
+                g = (k - limit * 0.45) / max(1.0, limit * 0.55)
+                f = freq + (end_freq - freq) * min(1.0, g)
+            else:
+                f = freq * (1.0 + 1.2 * math.exp(-k / max(1.0, 0.06 * sr)))
             phase += 2.0 * math.pi * f / sr
             if k < attack:
                 env = k / attack
@@ -1090,7 +1100,7 @@ def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 2
                 env = 1.0
             else:
                 env = math.exp(-5.0 * (k - attack - hold) / decay)
-            buf[s0 + k] += amp * env * math.tanh(3.2 * math.sin(phase))
+            buf[s0 + k] += amp * env * math.tanh(3.4 * math.sin(phase))
 
     def add_kick(t: float, amp: float) -> None:
         s0 = int(t * sr)
@@ -1123,17 +1133,29 @@ def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 2
         for d, a in ((0.0, 0.5), (0.012, 0.45), (0.024, 0.4), (0.035, 0.7)):
             add_noise(t + d, 0.18 if d > 0.03 else 0.06, amp * a, "clap")
 
-    def add_cowbell(t: float, amp: float) -> None:
+    def add_open_hat(t: float, amp: float) -> None:
         s0 = int(t * sr)
-        cnt = int(0.28 * sr)
+        cnt = int(0.16 * sr)
+        off = (int(t * sr) * 23 + seed * 197) % sr
+        for k in range(min(cnt, n - s0)):
+            u = k / sr
+            nz = noise[(off + k) % sr]
+            val = nz - noise[(off + k - 1) % sr]
+            buf[s0 + k] += amp * math.exp(-u / 0.06) * val
+
+    def add_cowbell(t: float, amp: float, midi: int = 75) -> None:
+        """Square-wave cowbell lead, the main melody sound of phonk."""
+        s0 = int(t * sr)
+        cnt = int(0.30 * sr)
         p1 = 0.0
         p2 = 0.0
-        f1, f2 = 587.0, 845.0
+        f1 = hz(midi)
+        f2 = hz(midi + 7)
         for k in range(min(cnt, n - s0)):
             u = k / sr
             p1 += 2.0 * math.pi * f1 / sr
             p2 += 2.0 * math.pi * f2 / sr
-            env = min(1.0, k / (0.001 * sr)) * math.exp(-u / 0.07)
+            env = min(1.0, k / (0.001 * sr)) * math.exp(-u / 0.085)
             sq = (1.0 if math.sin(p1) >= 0 else -1.0) + (1.0 if math.sin(p2) >= 0 else -1.0)
             buf[s0 + k] += amp * env * 0.5 * sq
 
@@ -1153,48 +1175,122 @@ def write_phonk(path: Path, bpm: float, root: int, seed: int, seconds: float = 2
             env = min(1.0, k / (0.005 * sr)) * math.exp(-u / max(0.06, dur * 0.55))
             buf[s0 + k] += amp * env * v / 3.0
 
-    kick_patterns = (
-        (0.0, 1.75, 2.5, 3.25),
-        (0.0, 1.5, 2.5, 3.0),
-        (0.0, 1.75, 2.75, 3.5),
-        (0.0, 1.5, 2.25, 3.0),
-    )
-    cowbell_patterns = (
-        (0, 2, 3, 5, 7, 10, 12, 14),
-        (0, 2, 4, 6, 8, 10, 13, 15),
-        (0, 1, 3, 5, 6, 9, 11, 14),
-        (0, 3, 4, 6, 8, 11, 12, 15),
-    )
+    # Popular phonk styles: each has its own drums, melody feel and energy.
+    drum_sets = {
+        "drift": {
+            "kick": ((0.0, 1.0, 2.0, 3.0), (0.0, 1.0, 2.0, 3.0, 3.5),
+                     (0.0, 1.0, 1.75, 2.5, 3.0), (0.0, 1.0, 2.0, 2.75, 3.25)),
+            "clap": (1.0, 3.0),
+            "hat": "eighth",
+            "melody": (0, None, 2, None, 3, None, 2, 1, 0, None, 2, 3, 4, None, 3, 2),
+            "melody_amp": 0.30,
+        },
+        "house": {
+            "kick": ((0.0, 1.0, 2.0, 3.0),),
+            "clap": (1.0, 3.0),
+            "hat": "offbeat",
+            "melody": (0, None, None, 2, 3, None, 2, None, 0, None, 4, None, 3, 2, None, 1),
+            "melody_amp": 0.30,
+        },
+        "gym": {
+            "kick": ((0.0, 0.75, 1.5, 2.0, 2.75, 3.5), (0.0, 1.0, 1.75, 2.5, 3.0, 3.5),
+                     (0.0, 0.5, 1.0, 2.0, 2.5, 3.0, 3.5), (0.0, 0.75, 1.5, 2.25, 3.0, 3.75)),
+            "clap": (1.0, 3.0),
+            "hat": "sixteenth",
+            "melody": (4, None, 3, 2, None, 1, 2, None, 4, 3, None, 2, 1, None, 0, None),
+            "melody_amp": 0.26,
+        },
+        "memphis": {
+            "kick": ((0.0, 1.75, 2.5), (0.0, 1.5, 2.0), (0.0, 2.0, 2.75), (0.0, 1.25, 2.5)),
+            "clap": (2.0,),
+            "hat": "triplet",
+            "melody": (0, None, None, None, 3, None, None, 2, None, None, 1, None, None, 4, None, None),
+            "melody_amp": 0.34,
+        },
+        "chill": {
+            "kick": ((0.0, 1.5, 2.5), (0.0, 1.75, 2.5, 3.25), (0.0, 1.5, 2.0, 3.0), (0.0, 1.25, 2.75, 3.5)),
+            "clap": (1.0, 3.0),
+            "hat": "swing",
+            "melody": (0, None, 2, None, None, 3, None, 1, None, 2, None, None, 4, None, 3, None),
+            "melody_amp": 0.28,
+        },
+    }
+    dset = drum_sets[style]
+    kick_pat = dset["kick"][seed % len(dset["kick"])]
+    lead_pat = dset["melody"]
+    lead_shift = (seed // 7) % 3
+    pent = (0, 3, 5, 7, 10, 12, 15, 17)
     root_cycle = (
         (0, 0, 3, -2), (0, 0, 5, -2), (0, 3, 0, -2), (0, 0, 3, 5),
     )
-    kick_pat = kick_patterns[seed % len(kick_patterns)]
-    cow_pat = cowbell_patterns[seed % len(cowbell_patterns)]
     roots = root_cycle[seed % len(root_cycle)]
     bars = int(math.ceil(seconds / bar))
     for b in range(bars):
         t0 = b * bar
         r = root + roots[b % 4]
         drop = b >= 4
-        # 808 bass line with seed-based rhythm variation.
-        add_808(t0, beat * 1.5, r, 0.85)
-        add_808(t0 + beat * 2.5, beat * 0.9, r + (3 if b % 2 else 0), 0.72)
-        if (b + seed) % 2:
-            add_808(t0 + beat * 3.5, beat * 0.4, r + 7, 0.55)
+        # 808 bass line: held notes and slides like popular phonk tracks.
+        if style == "memphis":
+            add_808(t0, beat * 1.9, r, 0.92, glide=r - 2)
+            add_808(t0 + beat * 2.5, beat * 1.2, r + 3, 0.78, glide=r)
+        elif style == "house":
+            add_808(t0, beat * 0.9, r, 0.90)
+            add_808(t0 + beat * 1.5, beat * 0.6, r, 0.82)
+            add_808(t0 + beat * 2.5, beat * 0.9, r + 3, 0.82, glide=r)
+            add_808(t0 + beat * 3.5, beat * 0.5, r + 7, 0.60)
+        elif style == "gym":
+            add_808(t0, beat * 1.3, r, 0.92, glide=r + 3)
+            add_808(t0 + beat * 1.75, beat * 0.8, r + 3, 0.78)
+            add_808(t0 + beat * 2.75, beat * 1.1, r, 0.86, glide=r - 2)
+        else:
+            add_808(t0, beat * 1.5, r, 0.86)
+            add_808(t0 + beat * 2.5, beat * 0.9, r + (3 if b % 2 else 0), 0.74, glide=r)
+            if (b + seed) % 2:
+                add_808(t0 + beat * 3.5, beat * 0.4, r + 7, 0.55)
         for pos in kick_pat:
-            add_kick(t0 + pos * beat, 0.8 if pos == 0 else 0.5)
-        add_clap(t0 + beat, 0.5)
-        add_clap(t0 + beat * 3, 0.5)
-        for i in range(8):
-            add_noise(t0 + i * beat / 2, 0.04, 0.10 if i % 2 else 0.15, "hat")
-        if (b + seed) % 2 == 0:
+            add_kick(t0 + pos * beat, 0.86 if pos == 0 else 0.56)
+        for pos in dset["clap"]:
+            add_clap(t0 + pos * beat, 0.5)
+        # Snare roll into the drop (drift and gym phonk).
+        if style in ("gym", "drift") and b == 3:
+            for i in range(8):
+                add_clap(t0 + beat * 3.5 + i * beat / 16, 0.20 + 0.03 * i)
+        if dset["hat"] == "offbeat":
             for i in range(4):
-                add_noise(t0 + beat * 3.5 + i * beat / 8, 0.035, 0.12, "hat")
-        for i in cow_pat:
-            add_cowbell(t0 + i * beat / 4, 0.19 if drop else 0.14)
+                add_open_hat(t0 + (i + 0.5) * beat, 0.26)
+            for i in range(16):
+                add_noise(t0 + i * beat / 4, 0.035, 0.07, "hat")
+        elif dset["hat"] == "sixteenth":
+            for i in range(16):
+                add_noise(t0 + i * beat / 4, 0.035, 0.10 if i % 4 == 2 else 0.14, "hat")
+            for i in range(4):
+                add_open_hat(t0 + (i + 0.5) * beat, 0.18)
+        elif dset["hat"] == "triplet":
+            for i in range(12):
+                add_noise(t0 + i * beat / 3, 0.035, 0.12 if i % 3 == 0 else 0.08, "hat")
+        elif dset["hat"] == "swing":
+            for i in range(8):
+                off = (0.06 if i % 2 else 0.0) * beat
+                add_noise(t0 + i * beat / 2 + off, 0.04, 0.10 if i % 2 else 0.14, "hat")
+        else:
+            for i in range(8):
+                add_noise(t0 + i * beat / 2, 0.04, 0.10 if i % 2 else 0.15, "hat")
+            for i in range(4):
+                add_open_hat(t0 + (i + 0.5) * beat, 0.16)
+        # Cowbell melody lead (the hook of popular phonk edits), full on the drop.
+        for i, deg in enumerate(lead_pat):
+            if deg is None:
+                continue
+            midi = r + 36 + pent[min(len(pent) - 1, deg + lead_shift)]
+            amp = dset["melody_amp"] * (1.0 if drop else 0.68)
+            add_cowbell(t0 + i * beat / 4, amp, midi=midi)
         if drop or b % 2 == 0:
             add_stab(t0 + beat, beat * 0.9, [r + 24, r + 27, r + 31], 0.20)
             add_stab(t0 + beat * 3.5, beat * 0.45, [r + 24, r + 31], 0.16)
+        # Last bar: one big hit for a clean ending.
+        if b == bars - 1 and drop:
+            add_kick(t0, 0.9)
+            add_808(t0, beat * 1.2, r, 0.9, glide=r - 2)
     peak = max((abs(v) for v in buf), default=1.0) or 1.0
     scale = 0.9 / peak
     fade_in = int(0.005 * sr)
@@ -1329,8 +1425,9 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     return [p for _doc, p in slides]
 
 
-def _build_spec(edit: dict, bg_names: list[str], music_name: str = "") -> dict:
-    bpm, _root, _seed = phonk_settings(edit)
+def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
+                bpm: float | None = None, music_len: int = 24) -> dict:
+    bpm = float(bpm or phonk_settings(edit)[0])
     beat = 60.0 / bpm
 
     def scene(photo: str, beats: int, cap: str, cap2: str) -> dict:
@@ -1371,10 +1468,10 @@ def _build_spec(edit: dict, bg_names: list[str], music_name: str = "") -> dict:
         "scenes": scenes,
     }
     if music_name:
-        # The owner's own phonk track: Reel Maker cuts it on the beat grid in this sheet.
+        # Our uploaded phonk track: Reel Maker cuts it on the beat grid in this sheet.
         spec["music_file"] = music_name
         spec["music_start"] = 0
-        spec["music_len"] = 24
+        spec["music_len"] = int(music_len)
     return spec
 
 
@@ -1390,23 +1487,44 @@ def _wait_selector(cdp, selector: str, timeout: float = 30.0) -> None:
     raise TimeoutError(f"Reel Maker page did not show {selector}")
 
 
-def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> dict:
-    """Build one Reel Maker edit Short and return size/duration details."""
+def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
+               phonk_seq: int | None = None) -> dict:
+    """Build one Reel Maker edit Short with a new phonk track each time."""
     import reel_maker
     started = time.time()
     work = Path(tempfile.mkdtemp(prefix=f"reel-edit-{edit['id']}-"))
     try:
         bg_paths = _render_cards(edit, work)
         bg_names = [p.name for p in bg_paths]
-        bpm, root, seed = phonk_settings(edit)
-        phonk_path = work / f"phonk_{edit['id']}.wav"
-        music_name = ""
+        bpm, root, seed = phonk_settings(edit, phonk_seq)
+        style = phonk_style_name(seed)
+        # Real legal phonk first (CC BY track from Internet Archive / ccMixter).
+        # If the download or check fails, use the made phonk beat.
+        track = None
         try:
-            write_phonk(phonk_path, bpm, root, seed)
-            music_name = phonk_path.name
+            import phonk_tracks
+            track = phonk_tracks.fetch_track(
+                work, phonk_seq if phonk_seq is not None else seed, log=log
+            )
         except Exception as exc:
-            log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
-        spec = _build_spec(edit, bg_names, music_name=music_name)
+            log(f"Legal phonk track skipped ({exc}); using the made phonk beat.")
+        credit = ""
+        music_name = ""
+        if track:
+            bpm = float(track["bpm"])
+            phonk_path = Path(track["path"])
+            music_name = phonk_path.name
+            credit = str(track.get("credit") or "")
+        else:
+            phonk_path = work / f"phonk_{edit['id']}.wav"
+            try:
+                write_phonk(phonk_path, bpm, root, seed, style=style)
+                music_name = phonk_path.name
+            except Exception as exc:
+                log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
+        # 38 beats across the scenes, plus a small tail so the track never cuts early.
+        music_len = max(24, int(math.ceil(38 * 60.0 / float(bpm))) + 3)
+        spec = _build_spec(edit, bg_names, music_name=music_name, bpm=bpm, music_len=music_len)
         spec_path = work / "sheet.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
 
@@ -1452,7 +1570,14 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
         })
         # Audio voice select is unused in edit mode, but pick the default narrator.
         cdp.evaluate("(() => { const v = document.querySelector('#dVoiceSel'); if (v) v.value = 'eric'; return true; })()")
-        music_note = f"Phonk {bpm:g} BPM (custom)" if music_name else "Phonk built-in"
+        if track:
+            music_note = f"{track['label']} • {bpm:g} BPM • {track['source']}"
+        elif music_name:
+            music_note = f"{PHONK_STYLES[style]['label']} {bpm:g} BPM (new track)"
+        else:
+            music_note = "Phonk built-in"
+        if credit:
+            log(f"Music credit: {credit}")
         log(f"Reel Maker edit: building {edit['title']} ({len(spec['scenes'])} cuts, {music_note})")
         cdp.evaluate("document.querySelector('#dBuild').click(); true")
 
@@ -1533,6 +1658,13 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None) -> 
             "ext": ext,
             "music_file": music_name,
             "phonk_bpm": bpm,
+            "phonk_style": style,
+            "phonk_track": (track["label"] if track
+                            else f"{PHONK_STYLES[style]['label']} {bpm:g} BPM"),
+            "phonk_credit": credit,
+            "phonk_license": (track["license"] if track else ""),
+            "phonk_source": (track["source"] if track else "made"),
+            "phonk_page": (track["page"] if track else ""),
             "notes": meta.get("notes") or [],
             "description": meta.get("description") or "",
         }
@@ -1586,6 +1718,11 @@ def _title_variants(edit: dict) -> list[str]:
         f"{core} | Must-Know PC Tips #shorts",
         f"{core} | PC Tips 2026 #shorts",
         f"{core} | Setup Guide 2026 #shorts",
+        f"{core} | 2026 PC Guide #shorts",
+        f"{core} | Handy PC Tips #shorts",
+        f"{core} | PC Checklist #shorts",
+        f"{core} | Tech Tips 2026 #shorts",
+        f"{core} | PC Help 2026 #shorts",
     ):
         cand = " ".join(cand.split())
         if cand and len(cand) <= 100 and cand not in out:
@@ -1638,7 +1775,11 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
     thumb_name = f"pc_reeledit-{edit['id']}-{stamp}-cover.png"
     shutil.copyfile(thumb, QUEUE_DIR / thumb_name)
     title = (title or edit["title"])[:100]
-    description = edit["description"].rstrip() + "\n\nFollow @Master_YT for more PC edits."
+    credit = str(info.get("phonk_credit") or "").strip()
+    description = edit["description"].rstrip() + "\n\n"
+    if credit:
+        description += credit + "\n\n"
+    description += "Follow @Master_YT for more PC edits."
     meta = {
         "title": title,
         "description": description[:5000],
@@ -1659,10 +1800,14 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
             "site": SITE_URL,
             "mode": "explainer-edit",
             "music": (
-                f"original phonk {info.get('phonk_bpm', phonk_settings(edit)[0]):g} BPM"
-                if info.get("music_file")
-                else "Reel Maker built-in phonk"
+                f"CC BY phonk: {info.get('phonk_track')}" if credit
+                else (f"original {info.get('phonk_track') or 'phonk'}"
+                      if info.get("music_file") else "Reel Maker built-in phonk")
             ),
+            "music_credit": credit,
+            "music_license": info.get("phonk_license") or "",
+            "music_source": info.get("phonk_source") or "",
+            "phonk_style": info.get("phonk_style") or "",
             "music_file": info.get("music_file") or "",
             "seconds": info.get("seconds"),
             "notes": info.get("notes") or [],
@@ -1683,8 +1828,12 @@ def queue_for_slot(slot=None) -> Path:
     used = _used_titles()
     state = load_state()
     rec = state.setdefault("days", {}).setdefault(day, {"count": 0, "titles": []})
+    # A new phonk track number for every video, so the music never repeats.
+    phonk_seq = int(state.get("phonk_seq") or 0) + 1
+    state["phonk_seq"] = phonk_seq
     made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
-    start = (day_ord * 10) % len(EDITS)
+    # 31 is coprime with 75 topics, so the 30-a-day window visits all topics.
+    start = (day_ord * 31) % len(EDITS)
     order = EDITS[start:] + EDITS[:start]
     for edit in order:
         variants = _title_variants(edit)
@@ -1702,7 +1851,7 @@ def queue_for_slot(slot=None) -> Path:
         try:
             mp4 = tmp / f"{edit['id']}.mp4"
             thumb = tmp / f"{edit['id']}-cover.png"
-            info = build_edit(edit, mp4, thumb)
+            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq)
             slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
             queued = _queue_edit(edit, mp4, thumb, info, title=title, slot_text=slot_text)
             rec["count"] = int(rec.get("count") or 0) + 1
@@ -1756,7 +1905,7 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
     # Change the edit set each day: the start point follows the date, so all
     # topics get used and each day looks different.
     try:
-        start = (datetime.now(timezone.utc).date().toordinal() * max(1, int(limit))) % len(EDITS)
+        start = (datetime.now(timezone.utc).date().toordinal() * 31) % len(EDITS)
     except (TypeError, ValueError):
         start = 0
     order = EDITS[start:] + EDITS[:start]
@@ -1771,7 +1920,9 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
         try:
             mp4 = tmp / f"{edit['id']}.mp4"
             thumb = tmp / f"{edit['id']}-cover.png"
-            info = build_edit(edit, mp4, thumb)
+            phonk_seq = int(state.get("phonk_seq") or 0) + 1
+            state["phonk_seq"] = phonk_seq
+            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq)
             if out_dir is not None:
                 out_dir.mkdir(parents=True, exist_ok=True)
                 keep = out_dir / f"{edit['id']}.mp4"

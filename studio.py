@@ -207,7 +207,7 @@ STYLES["pc_reelmaker_edit"] = {
     "tags": ["PC", "PC gaming", "PC edit", "phonk", "shorts"],
 }
 
-# Channel rule: 50 PC videos (10 Reel Maker PC edits + 40 Rig Notes cards)
+# Channel rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards)
 # and 50 soccer videos per day. Trending topics and In this town are off.
 ALLOWED_STYLES = ("pc_rig_notes", "pc_reelmaker_edit", "soccer")
 
@@ -2201,7 +2201,7 @@ def next_video_size_estimate():
 
 def cmd_pc_cards(hours=None, limit=50):
     """Make all free PC videos for today in one batch with one shared Chrome:
-    10 Reel Maker PC edits and 40 Rig Notes cards. When today's PC slots are
+    30 Reel Maker PC edits and 20 Rig Notes cards. When today's PC slots are
     already planned, Chrome is not opened at all."""
     cfg = load_settings()
     if not cfg["enabled"]:
@@ -2300,7 +2300,7 @@ def cmd_batch(dry_run=False, hours=None):
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
-    # Keep the fixed rule mix (10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer)
+    # Keep the fixed rule mix (30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer)
     # but still boost quality when views are low.
     try:
         apply_low_views_quality_tuning(cfg)
@@ -2344,7 +2344,7 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Rule: 50 PC videos (10 Reel Maker PC edits + 40 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    channel.log("Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False

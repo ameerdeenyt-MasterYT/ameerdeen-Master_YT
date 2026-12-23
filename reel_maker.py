@@ -38,7 +38,7 @@ SITE_HOST = "reel-maker-jr.web.app"
 API_HOST = "collector-scan-api.collector-scan-api.workers.dev"
 API_URL = "https://" + API_HOST
 ALLOWED_WORK_HOSTS = (SITE_HOST, API_HOST)
-MAX_VIDEOS_PER_DAY = 10
+MAX_VIDEOS_PER_DAY = 30
 DEFAULT_NAME = "Master_YT"
 # High-curiosity PC topics first. They are still practical and true PC help,
 # but they lead with a surprise, warning or strong benefit that travels well.

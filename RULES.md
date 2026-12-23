@@ -3,9 +3,9 @@
 These rules are active for the cloud job (`Studio auto post`) and the local scripts.
 
 ## Video mix (per day)
-- 50 PC videos: 10 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 40 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
+- 50 PC videos: 30 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
-- 100 posting slots per day (`config.json`), split 10 Reel Maker PC edits + 40 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
+- 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
 ## Off
 - No trending topics.
@@ -13,8 +13,10 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - No other styles.
 
 ## One Chrome
-- All PC videos for a day (10 Reel Maker PC edits + 40 Rig Notes cards) are made in one batch (`studio.py pc-cards`) with one shared headless Chrome. Reel Maker PC edits use the Reel Maker site with the passcode from the `REEL_MAKER_PASSCODE` secret.
-- Every PC video gets a new phonk track: new tempo, key, drum pattern and reverb each time (`phonk_version` 2). Rig Notes cards pulse on the phonk beat. Reel Maker PC edits cut on the phonk beat.
+- All PC videos for a day (30 Reel Maker PC edits + 20 Rig Notes cards) are made in one batch (`studio.py pc-cards`) with one shared headless Chrome. Reel Maker PC edits use the Reel Maker site with the passcode from the `REEL_MAKER_PASSCODE` secret.
+- Every PC video gets a new phonk track.
+- Reel Maker PC edits use real royalty-free phonk tracks under Creative Commons Attribution (CC BY 3.0 or 4.0) in `phonk_tracks.py`: Moonwalk phonk beats and D-Forest — Dr Livesey Phonk (Internet Archive, Jamendo catalog) and SkyeJordan phonk tracks (ccMixter). On cycle one track is downloaded per edit from an allow-listed host, checked (MP3 header and decode), cut to 40 s, loudness-normalized and tempo-checked, and the edit cuts on its beat. Total 12 tracks; back-to-back edits never share a track, and each repeat use cuts a new 40 s part. The credit line (artist, license, link) goes in the video description. If the download or check fails, the edit uses the made phonk beat. Never add NC, ND, unknown or re-uploaded commercial tracks. No copyrighted popular songs are used.
+- Rig Notes cards keep the made slowed + reverbed phonk beat (`phonk_version` 2): new tempo, key, cowbell melody and drum pattern each time. The track copies a popular phonk style: drift, Brazilian house, aggressive gym, dark Memphis or chill lo-fi (`PHONK_STYLES` in `reel_maker_edits.py`). Rig Notes cards pulse on the phonk beat.
 - When today's PC cards are already planned, Chrome is not opened.
 - Soccer videos and upload runs do not open Chrome.
 
@@ -42,7 +44,8 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window.
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
-- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles) and each Reel Maker edit has 13 title forms (351 titles).
+- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles).
+- Reel Maker PC edits have 75 topics (27 base + 48 extra in `reel_maker_topics.py`). Each day 30 topics are used and the start point moves every day, so topics stay fresh. Each topic has 13 title forms (975 titles).
 - Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
 - The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
 
