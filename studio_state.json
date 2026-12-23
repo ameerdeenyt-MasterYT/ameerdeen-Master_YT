@@ -323,7 +323,14 @@
       "Salzburg beat Sparta Prague 1-0 in the Europa League",
       "Egnatia beat FK Kauno Žalgiris 3-1 in the Conference League",
       "Pafos FC beat Mjällby 1-0 in the Conference League",
-      "Jagiellonia Białystok and Crystal Palace drew 2-2 in the Europa League"
+      "Jagiellonia Białystok and Crystal Palace drew 2-2 in the Europa League",
+      "Marseille and Celta Vigo drew 1-1 in the Europa League",
+      "Rennes beat Dinamo Zagreb 2-1 in the Europa League",
+      "NK Celje and Olympiacos drew 1-1 in the Europa League",
+      "FK Crvena Zvezda beat Iberia 1999 1-0 in the Conference League",
+      "Universitatea Craiova beat Kairat Almaty 3-0 in the Conference League",
+      "Al-Faisaly beat Al Khaleej 3-1 in the Saudi Pro League",
+      "Abha and Al Riyadh drew 0-0 in the Saudi Pro League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3488,6 +3495,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T12:20:04+00:00"
+    },
+    {
+      "file": "soccer-20261223-123117-699515.mp4",
+      "style": "soccer",
+      "idea": "Marseille and Celta Vigo drew 1-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:47:17+00:00"
+    },
+    {
+      "file": "soccer-20261223-123115-611272.mp4",
+      "style": "soccer",
+      "idea": "Rennes beat Dinamo Zagreb 2-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:50:01+00:00"
+    },
+    {
+      "file": "soccer-20261223-123115-629720.mp4",
+      "style": "soccer",
+      "idea": "NK Celje and Olympiacos drew 1-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:53:45+00:00"
+    },
+    {
+      "file": "soccer-20261223-124722-982690.mp4",
+      "style": "soccer",
+      "idea": "FK Crvena Zvezda beat Iberia 1999 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T13:15:12+00:00"
+    },
+    {
+      "file": "soccer-20261223-125008-490286.mp4",
+      "style": "soccer",
+      "idea": "Universitatea Craiova beat Kairat Almaty 3-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T13:17:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-125351-089364.mp4",
+      "style": "soccer",
+      "idea": "Al-Faisaly beat Al Khaleej 3-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T13:20:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-131521-365456.mp4",
+      "style": "soccer",
+      "idea": "Abha and Al Riyadh drew 0-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T13:26:30+00:00"
     }
   ],
   "used_custom": {
