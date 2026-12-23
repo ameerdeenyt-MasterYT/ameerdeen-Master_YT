@@ -282,7 +282,17 @@
       "Viking beat Hamarkameratene 3-0 in the Eliteserien",
       "Moreirense and Famalicão drew 2-2 in the Liga Portugal",
       "Deportivo A Coruña and Athletic Club drew 1-1 in La Liga",
-      "Lorient beat Lille 2-0 in Ligue 1"
+      "Lorient beat Lille 2-0 in Ligue 1",
+      "Kocaelispor beat Gençlerbirliği 2-1 in the Süper Lig",
+      "Rizespor beat Başakşehir 2-0 in the Süper Lig",
+      "Jablonec beat Iberia 1999 1-0 in the Conference League",
+      "New England Revolution beat Charlotte FC 2-0 in the Major League Soccer Playoff",
+      "Excelsior beat PEC Zwolle 2-0 in the Eredivisie",
+      "Real Betis and Racing Santander drew 1-1 in La Liga",
+      "Angers beat Strasbourg 1-0 in Ligue 1",
+      "Troyes beat Brest 1-0 in Ligue 1",
+      "Como beat Bologna 2-1 in Serie A",
+      "Le Havre beat Le Mans 2-0 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3119,6 +3129,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T05:52:15+00:00"
+    },
+    {
+      "file": "soccer-20261223-055450-016579.mp4",
+      "style": "soccer",
+      "idea": "Kocaelispor beat Gençlerbirliği 2-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:08:39+00:00"
+    },
+    {
+      "file": "soccer-20261223-055449-795254.mp4",
+      "style": "soccer",
+      "idea": "Rizespor beat Başakşehir 2-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:08:54+00:00"
+    },
+    {
+      "file": "soccer-20261223-055449-345292.mp4",
+      "style": "soccer",
+      "idea": "Jablonec beat Iberia 1999 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:10:30+00:00"
+    },
+    {
+      "file": "soccer-20261223-060844-532014.mp4",
+      "style": "soccer",
+      "idea": "New England Revolution beat Charlotte FC 2-0 in the Major League Soccer Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:22:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-061035-078150.mp4",
+      "style": "soccer",
+      "idea": "Excelsior beat PEC Zwolle 2-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:24:09+00:00"
+    },
+    {
+      "file": "soccer-20261223-060900-125112.mp4",
+      "style": "soccer",
+      "idea": "Real Betis and Racing Santander drew 1-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:25:48+00:00"
+    },
+    {
+      "file": "soccer-20261223-062415-065658.mp4",
+      "style": "soccer",
+      "idea": "Angers beat Strasbourg 1-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:39:03+00:00"
+    },
+    {
+      "file": "soccer-20261223-062553-981825.mp4",
+      "style": "soccer",
+      "idea": "Troyes beat Brest 1-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:40:13+00:00"
+    },
+    {
+      "file": "soccer-20261223-062229-930396.mp4",
+      "style": "soccer",
+      "idea": "Como beat Bologna 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:40:58+00:00"
+    },
+    {
+      "file": "soccer-20261223-063908-045059.mp4",
+      "style": "soccer",
+      "idea": "Le Havre beat Le Mans 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T06:45:35+00:00"
     }
   ],
   "used_custom": {
