@@ -229,7 +229,16 @@
       "Motherwell beat Dundee FC 2-0 in the Premiership",
       "St. Mirren and Falkirk drew 2-2 in the Premiership",
       "Augsburg beat Paderborn 3-2 in the Bundesliga",
-      "Elversberg and Hamburger SV drew 1-1 in the Bundesliga"
+      "Elversberg and Hamburger SV drew 1-1 in the Bundesliga",
+      "FC Groningen beat Feyenoord 6-5 in the Eredivisie",
+      "Beşiktaş beat Gaziantep FK 3-1 in the Süper Lig",
+      "Sporting CP beat Estoril 3-1 in the Liga Portugal",
+      "Celtic beat Omonia Nicosia 3-2 in the Europa League",
+      "Barcelona beat Málaga 6-0 in La Liga",
+      "AC Milan beat Sunderland 3-0 in the Europa League",
+      "Galatasaray beat Eyüpspor 4-0 in the Süper Lig",
+      "LASK and Fenerbahce drew 2-2 in the Champions League",
+      "Ajax beat Cambuur 2-1 in the Eredivisie"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2642,6 +2651,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T00:09:00+00:00"
+    },
+    {
+      "file": "soccer-20261223-001253-166087.mp4",
+      "style": "soccer",
+      "idea": "FC Groningen beat Feyenoord 6-5 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:27:37+00:00"
+    },
+    {
+      "file": "soccer-20261223-001252-082561.mp4",
+      "style": "soccer",
+      "idea": "Beşiktaş beat Gaziantep FK 3-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:29:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-001252-035224.mp4",
+      "style": "soccer",
+      "idea": "Sporting CP beat Estoril 3-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:30:20+00:00"
+    },
+    {
+      "file": "soccer-20261223-002742-874257.mp4",
+      "style": "soccer",
+      "idea": "Celtic beat Omonia Nicosia 3-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:44:19+00:00"
+    },
+    {
+      "file": "soccer-20261223-002930-426522.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Málaga 6-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:47:45+00:00"
+    },
+    {
+      "file": "soccer-20261223-003026-051821.mp4",
+      "style": "soccer",
+      "idea": "AC Milan beat Sunderland 3-0 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:50:07+00:00"
+    },
+    {
+      "file": "soccer-20261223-004428-879271.mp4",
+      "style": "soccer",
+      "idea": "Galatasaray beat Eyüpspor 4-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:58:54+00:00"
+    },
+    {
+      "file": "soccer-20261223-004751-111692.mp4",
+      "style": "soccer",
+      "idea": "LASK and Fenerbahce drew 2-2 in the Champions League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T01:02:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-005013-929995.mp4",
+      "style": "soccer",
+      "idea": "Ajax beat Cambuur 2-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T01:03:03+00:00"
     }
   ],
   "used_custom": {
