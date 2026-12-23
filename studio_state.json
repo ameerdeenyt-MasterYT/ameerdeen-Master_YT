@@ -292,7 +292,15 @@
       "Angers beat Strasbourg 1-0 in Ligue 1",
       "Troyes beat Brest 1-0 in Ligue 1",
       "Como beat Bologna 2-1 in Serie A",
-      "Le Havre beat Le Mans 2-0 in Ligue 1"
+      "Le Havre beat Le Mans 2-0 in Ligue 1",
+      "Lens beat Nice 2-1 in Ligue 1",
+      "Rio Ave beat Marítimo 2-1 in the Liga Portugal",
+      "Borussia Monchengladbach and Eintracht Frankfurt drew 2-2 in the Bundesliga",
+      "Estoril beat Santa Clara 2-0 in the Liga Portugal",
+      "Brentford beat Fulham 2-0 in the Premier League",
+      "Birmingham beat Portsmouth 1-0 in the Championship",
+      "Charlton Athletic and Swansea drew 1-1 in the Championship",
+      "Sheffield United beat Burnley 3-0 in the Championship"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3209,6 +3217,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T06:45:35+00:00"
+    },
+    {
+      "file": "soccer-20261223-070916-016954.mp4",
+      "style": "soccer",
+      "idea": "Lens beat Nice 2-1 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:19:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-070916-425218.mp4",
+      "style": "soccer",
+      "idea": "Rio Ave beat Marítimo 2-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:29:27+00:00"
+    },
+    {
+      "file": "soccer-20261223-070915-718756.mp4",
+      "style": "soccer",
+      "idea": "Borussia Monchengladbach and Eintracht Frankfurt drew 2-2 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:30:40+00:00"
+    },
+    {
+      "file": "soccer-20261223-071925-541326.mp4",
+      "style": "soccer",
+      "idea": "Estoril beat Santa Clara 2-0 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:39:38+00:00"
+    },
+    {
+      "file": "soccer-20261223-072934-256035.mp4",
+      "style": "soccer",
+      "idea": "Brentford beat Fulham 2-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:42:02+00:00"
+    },
+    {
+      "file": "soccer-20261223-073949-066820.mp4",
+      "style": "soccer",
+      "idea": "Birmingham beat Portsmouth 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:54:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-073046-659786.mp4",
+      "style": "soccer",
+      "idea": "Charlton Athletic and Swansea drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:54:37+00:00"
+    },
+    {
+      "file": "soccer-20261223-074208-342624.mp4",
+      "style": "soccer",
+      "idea": "Sheffield United beat Burnley 3-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T07:55:53+00:00"
     }
   ],
   "used_custom": {
