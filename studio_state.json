@@ -300,7 +300,13 @@
       "Brentford beat Fulham 2-0 in the Premier League",
       "Birmingham beat Portsmouth 1-0 in the Championship",
       "Charlton Athletic and Swansea drew 1-1 in the Championship",
-      "Sheffield United beat Burnley 3-0 in the Championship"
+      "Sheffield United beat Burnley 3-0 in the Championship",
+      "Falkirk and Aberdeen drew 0-0 in the Premiership",
+      "Kilmarnock beat Dundee FC 3-1 in the Premiership",
+      "Wolves and Millwall drew 1-1 in the Championship",
+      "Stuttgart beat Union Berlin 2-1 in the Bundesliga",
+      "Al-Ettifaq beat Al Hazem 2-1 in the Saudi Pro League",
+      "Cagliari and Venezia drew 0-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3281,6 +3287,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T07:55:53+00:00"
+    },
+    {
+      "file": "soccer-20261223-090823-821910.mp4",
+      "style": "soccer",
+      "idea": "Falkirk and Aberdeen drew 0-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:23:02+00:00"
+    },
+    {
+      "file": "soccer-20261223-090823-869125.mp4",
+      "style": "soccer",
+      "idea": "Kilmarnock beat Dundee FC 3-1 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:27:19+00:00"
+    },
+    {
+      "file": "soccer-20261223-090824-189047.mp4",
+      "style": "soccer",
+      "idea": "Wolves and Millwall drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:29:28+00:00"
+    },
+    {
+      "file": "soccer-20261223-092307-908268.mp4",
+      "style": "soccer",
+      "idea": "Stuttgart beat Union Berlin 2-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:50:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-092725-199346.mp4",
+      "style": "soccer",
+      "idea": "Al-Ettifaq beat Al Hazem 2-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:51:02+00:00"
+    },
+    {
+      "file": "soccer-20261223-092933-828649.mp4",
+      "style": "soccer",
+      "idea": "Cagliari and Venezia drew 0-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T09:51:29+00:00"
     }
   ],
   "used_custom": {
