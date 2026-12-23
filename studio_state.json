@@ -272,7 +272,17 @@
       "Al Kholood beat Al Fateh FC 2-1 in the Saudi Pro League",
       "Vitória de Guimarães beat Alverca 2-1 in the Liga Portugal",
       "Real Sociedad beat Getafe 2-0 in La Liga",
-      "Al Qadsiah beat Al Hazem 6-1 in the Saudi Pro League"
+      "Al Qadsiah beat Al Hazem 6-1 in the Saudi Pro League",
+      "Tromsø beat Lillestrøm 3-0 in the Eliteserien",
+      "CSKA Sofia beat Thun 4-1 in the Conference League",
+      "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
+      "Sandefjord beat Vålerenga 3-0 in the Eliteserien",
+      "Rosenborg beat KFUM 5-1 in the Eliteserien",
+      "Kristiansund beat Start 3-1 in the Eliteserien",
+      "Viking beat Hamarkameratene 3-0 in the Eliteserien",
+      "Moreirense and Famalicão drew 2-2 in the Liga Portugal",
+      "Deportivo A Coruña and Athletic Club drew 1-1 in La Liga",
+      "Lorient beat Lille 2-0 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3029,6 +3039,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T04:54:34+00:00"
+    },
+    {
+      "file": "soccer-20261223-045738-278092.mp4",
+      "style": "soccer",
+      "idea": "Tromsø beat Lillestrøm 3-0 in the Eliteserien",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:08:52+00:00"
+    },
+    {
+      "file": "soccer-20261223-045736-906136.mp4",
+      "style": "soccer",
+      "idea": "CSKA Sofia beat Thun 4-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:10:07+00:00"
+    },
+    {
+      "file": "soccer-20261223-045736-842963.mp4",
+      "style": "soccer",
+      "idea": "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:12:32+00:00"
+    },
+    {
+      "file": "soccer-20261223-051014-047680.mp4",
+      "style": "soccer",
+      "idea": "Sandefjord beat Vålerenga 3-0 in the Eliteserien",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:24:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-050858-511511.mp4",
+      "style": "soccer",
+      "idea": "Rosenborg beat KFUM 5-1 in the Eliteserien",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:25:24+00:00"
+    },
+    {
+      "file": "soccer-20261223-051238-978218.mp4",
+      "style": "soccer",
+      "idea": "Kristiansund beat Start 3-1 in the Eliteserien",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:35:04+00:00"
+    },
+    {
+      "file": "soccer-20261223-052425-192120.mp4",
+      "style": "soccer",
+      "idea": "Viking beat Hamarkameratene 3-0 in the Eliteserien",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:40:50+00:00"
+    },
+    {
+      "file": "soccer-20261223-052530-094369.mp4",
+      "style": "soccer",
+      "idea": "Moreirense and Famalicão drew 2-2 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:48:05+00:00"
+    },
+    {
+      "file": "soccer-20261223-053513-917985.mp4",
+      "style": "soccer",
+      "idea": "Deportivo A Coruña and Athletic Club drew 1-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:50:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-054057-365458.mp4",
+      "style": "soccer",
+      "idea": "Lorient beat Lille 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T05:52:15+00:00"
     }
   ],
   "used_custom": {
