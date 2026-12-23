@@ -315,7 +315,15 @@
       "Académico Viseu and Arouca drew 1-1 in the Liga Portugal",
       "Bolton Wanderers beat Wrexham 1-0 in the Championship",
       "Frosinone beat Udinese 3-2 in Serie A",
-      "Auxerre and Toulouse drew 1-1 in Ligue 1"
+      "Auxerre and Toulouse drew 1-1 in Ligue 1",
+      "Levski Sofia and Lillestrøm drew 3-3 in the Europa League",
+      "Viktoria Plzeň beat Bournemouth 3-2 in the Europa League",
+      "Lech Poznań beat Ferencváros 2-1 in the Europa League",
+      "AGF beat FC Twente 1-0 in the Conference League",
+      "Salzburg beat Sparta Prague 1-0 in the Europa League",
+      "Egnatia beat FK Kauno Žalgiris 3-1 in the Conference League",
+      "Pafos FC beat Mjällby 1-0 in the Conference League",
+      "Jagiellonia Białystok and Crystal Palace drew 2-2 in the Europa League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3416,6 +3424,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T11:12:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-112418-788796.mp4",
+      "style": "soccer",
+      "idea": "Levski Sofia and Lillestrøm drew 3-3 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:39:46+00:00"
+    },
+    {
+      "file": "soccer-20261223-112419-287412.mp4",
+      "style": "soccer",
+      "idea": "Viktoria Plzeň beat Bournemouth 3-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:41:27+00:00"
+    },
+    {
+      "file": "soccer-20261223-112418-875344.mp4",
+      "style": "soccer",
+      "idea": "Lech Poznań beat Ferencváros 2-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:49:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-114133-979823.mp4",
+      "style": "soccer",
+      "idea": "AGF beat FC Twente 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T11:59:49+00:00"
+    },
+    {
+      "file": "soccer-20261223-113953-103849.mp4",
+      "style": "soccer",
+      "idea": "Salzburg beat Sparta Prague 1-0 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:04:32+00:00"
+    },
+    {
+      "file": "soccer-20261223-114949-294887.mp4",
+      "style": "soccer",
+      "idea": "Egnatia beat FK Kauno Žalgiris 3-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:09:57+00:00"
+    },
+    {
+      "file": "soccer-20261223-120000-940024.mp4",
+      "style": "soccer",
+      "idea": "Pafos FC beat Mjällby 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:13:41+00:00"
+    },
+    {
+      "file": "soccer-20261223-120439-664485.mp4",
+      "style": "soccer",
+      "idea": "Jagiellonia Białystok and Crystal Palace drew 2-2 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T12:20:04+00:00"
     }
   ],
   "used_custom": {
