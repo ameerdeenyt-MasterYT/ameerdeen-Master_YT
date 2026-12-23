@@ -378,7 +378,11 @@
       "Panathinaikos and Brighton drew 1-1 in the Conference League",
       "FC København beat Universitatea Craiova 3-0 in the Conference League",
       "Lincoln City and Norwich drew 2-2 in the Championship",
-      "Parma beat Fiorentina 1-0 in Serie A"
+      "Parma beat Fiorentina 1-0 in Serie A",
+      "Göztepe beat Konyaspor 3-1 in the Süper Lig",
+      "Willem II and ADO Den Haag drew 0-0 in the Eredivisie",
+      "CSKA Sofia beat KuPS 1-0 in the Conference League",
+      "FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3983,6 +3987,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T19:55:07+00:00"
+    },
+    {
+      "file": "soccer-20261223-200500-361715.mp4",
+      "style": "soccer",
+      "idea": "Göztepe beat Konyaspor 3-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T20:17:35+00:00"
+    },
+    {
+      "file": "soccer-20261223-200459-765264.mp4",
+      "style": "soccer",
+      "idea": "Willem II and ADO Den Haag drew 0-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T20:22:02+00:00"
+    },
+    {
+      "file": "soccer-20261223-200503-157985.mp4",
+      "style": "soccer",
+      "idea": "CSKA Sofia beat KuPS 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T20:24:08+00:00"
+    },
+    {
+      "file": "soccer-20261223-201742-463095.mp4",
+      "style": "soccer",
+      "idea": "FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T20:28:34+00:00"
     }
   ],
   "used_custom": {
