@@ -343,7 +343,14 @@
       "Sunderland and Nottingham Forest drew 2-2 in the Premier League",
       "Freiburg beat FK Kauno Žalgiris 3-0 in the Conference League",
       "Samsunspor beat Alanyaspor 2-1 in the Süper Lig",
-      "NEC Nijmegen beat AZ Alkmaar 1-0 in the Eredivisie"
+      "NEC Nijmegen beat AZ Alkmaar 1-0 in the Eredivisie",
+      "FC Utrecht beat Fortuna Sittard 1-0 in the Eredivisie",
+      "Villarreal beat Rayo Vallecano 2-0 in La Liga",
+      "AZ Alkmaar beat Sturm Graz 1-0 in the Europa League",
+      "Derby beat Blackburn 1-0 in the Championship",
+      "Espanyol and Celta Vigo drew 1-1 in La Liga",
+      "Middlesbrough beat Preston 3-1 in the Championship",
+      "Southampton and Burnley drew 1-1 in the Championship"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -3668,6 +3675,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T15:40:09+00:00"
+    },
+    {
+      "file": "soccer-20261223-154909-492193.mp4",
+      "style": "soccer",
+      "idea": "FC Utrecht beat Fortuna Sittard 1-0 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:08:18+00:00"
+    },
+    {
+      "file": "soccer-20261223-154909-679783.mp4",
+      "style": "soccer",
+      "idea": "Villarreal beat Rayo Vallecano 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:12:27+00:00"
+    },
+    {
+      "file": "soccer-20261223-154909-597699.mp4",
+      "style": "soccer",
+      "idea": "AZ Alkmaar beat Sturm Graz 1-0 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:21:26+00:00"
+    },
+    {
+      "file": "soccer-20261223-161234-598173.mp4",
+      "style": "soccer",
+      "idea": "Derby beat Blackburn 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:31:20+00:00"
+    },
+    {
+      "file": "soccer-20261223-160823-856535.mp4",
+      "style": "soccer",
+      "idea": "Espanyol and Celta Vigo drew 1-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:35:27+00:00"
+    },
+    {
+      "file": "soccer-20261223-162133-911527.mp4",
+      "style": "soccer",
+      "idea": "Middlesbrough beat Preston 3-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:37:42+00:00"
+    },
+    {
+      "file": "soccer-20261223-163126-611011.mp4",
+      "style": "soccer",
+      "idea": "Southampton and Burnley drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T16:45:46+00:00"
     }
   ],
   "used_custom": {
