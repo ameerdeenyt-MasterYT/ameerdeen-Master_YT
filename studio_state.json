@@ -218,7 +218,18 @@
       "Monza beat Juventus 2-1 in Serie A",
       "Marseille beat Lyon 2-1 in Ligue 1",
       "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
-      "Porto beat Estrela da Amadora 3-2 in the Liga Portugal"
+      "Porto beat Estrela da Amadora 3-2 in the Liga Portugal",
+      "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
+      "Braga beat Académico Viseu 3-2 in the Liga Portugal",
+      "Benfica beat OFI Crete 6-1 in the Europa League",
+      "Al Ittihad beat Al Riyadh 2-0 in the Saudi Pro League",
+      "FK Crvena Zvezda beat Trabzonspor 2-1 in the Conference League",
+      "Al Hilal beat Abha 1-0 in the Saudi Pro League",
+      "PSV Eindhoven beat Telstar 4-1 in the Eredivisie",
+      "Motherwell beat Dundee FC 2-0 in the Premiership",
+      "St. Mirren and Falkirk drew 2-2 in the Premiership",
+      "Augsburg beat Paderborn 3-2 in the Bundesliga",
+      "Elversberg and Hamburger SV drew 1-1 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -2543,6 +2554,94 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-22T22:10:57+00:00"
+    },
+    {
+      "file": "soccer-20261222-231509-588314.mp4",
+      "style": "soccer",
+      "idea": "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:26:48+00:00"
+    },
+    {
+      "file": "soccer-20261222-231510-288020.mp4",
+      "style": "soccer",
+      "idea": "Braga beat Académico Viseu 3-2 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:28:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-231510-720675.mp4",
+      "style": "soccer",
+      "idea": "Benfica beat OFI Crete 6-1 in the Europa League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:29:26+00:00"
+    },
+    {
+      "file": "soccer-20261222-232841-172693.mp4",
+      "style": "soccer",
+      "idea": "Al Ittihad beat Al Riyadh 2-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:40:52+00:00"
+    },
+    {
+      "file": "soccer-20261222-232655-536130.mp4",
+      "style": "soccer",
+      "idea": "FK Crvena Zvezda beat Trabzonspor 2-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:41:33+00:00"
+    },
+    {
+      "file": "soccer-20261222-232932-881747.mp4",
+      "style": "soccer",
+      "idea": "Al Hilal beat Abha 1-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:42:04+00:00"
+    },
+    {
+      "file": "soccer-20261222-234113-020402.mp4",
+      "style": "soccer",
+      "idea": "PSV Eindhoven beat Telstar 4-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:54:10+00:00"
+    },
+    {
+      "file": "soccer-20261222-234140-385703.mp4",
+      "style": "soccer",
+      "idea": "Motherwell beat Dundee FC 2-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:56:39+00:00"
+    },
+    {
+      "file": "soccer-20261222-234212-472440.mp4",
+      "style": "soccer",
+      "idea": "St. Mirren and Falkirk drew 2-2 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-22T23:58:13+00:00"
+    },
+    {
+      "file": "soccer-20261222-235434-309799.mp4",
+      "style": "soccer",
+      "idea": "Augsburg beat Paderborn 3-2 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:07:04+00:00"
+    },
+    {
+      "file": "soccer-20261222-235646-576689.mp4",
+      "style": "soccer",
+      "idea": "Elversberg and Hamburger SV drew 1-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-23T00:09:00+00:00"
     }
   ],
   "used_custom": {
