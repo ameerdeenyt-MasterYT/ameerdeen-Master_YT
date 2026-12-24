@@ -297,6 +297,34 @@ TRACKS = [
         "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/only-human/",
         "url": _fma("M6MKtfnlAnG7z5uPWmlvc2U2rWtcF1HQBp3cQcqZ"),
     },
+    {
+        "id": "holizna_re_adusjtment", "title": "Re Adusjtment", "artist": "HoliznaCC0",
+        "license": "CC0 1.0", "license_url": CC0_1,
+        "source": "Free Music Archive",
+        "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/re-adusjtment/",
+        "url": _fma("rx2RMiReA4ESDaVvxdzbeIPowLcyK1bxhhL2s7Pg"),
+    },
+    {
+        "id": "holizna_pantheon", "title": "Pantheon", "artist": "HoliznaCC0",
+        "license": "CC0 1.0", "license_url": CC0_1,
+        "source": "Free Music Archive",
+        "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/pantheon/",
+        "url": _fma("15yiCDxLujj0mWw7LZHHsSxb33E1qfdAHyzoTqPB"),
+    },
+    {
+        "id": "holizna_phonk_remix", "title": "Phonk Remix", "artist": "HoliznaCC0",
+        "license": "CC0 1.0", "license_url": CC0_1,
+        "source": "Free Music Archive",
+        "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/phonk-remix/",
+        "url": _fma("QO9oU2v7nw6P5fgYRO5ORPKLnygxqRHyqs9cKXPK"),
+    },
+    {
+        "id": "holizna_phonk_ish", "title": "Phonk ish", "artist": "HoliznaCC0",
+        "license": "CC0 1.0", "license_url": CC0_1,
+        "source": "Free Music Archive",
+        "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/phonk-ish/",
+        "url": _fma("RLX0u2cmWIjC0KerQHMzbWSILeGhWLIkxWorpbeQ"),
+    },
 ]
 
 
