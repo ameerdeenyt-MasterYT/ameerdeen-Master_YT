@@ -373,9 +373,9 @@ def hook_lines(video: dict) -> list[str]:
     return [first, f"TOP 10 {many.upper()} RANKED", third]
 
 
-def card_for_video(card: dict, day_ord: int, idx: int) -> dict:
+def card_for_video(card: dict, day_ord: int, idx: int, title: str | None = None) -> dict:
     """Apply the per-video rotation (title, theme, music) and rank the rows."""
-    titled = card["titles"][(day_ord + idx) % len(card["titles"])]
+    titled = title or card["titles"][(day_ord + idx) % len(card["titles"])]
     ranked = tied_rows(card["raw"])
     video = {
         "id": card["id"],
@@ -923,10 +923,11 @@ def _probe_seconds(path: Path) -> float:
 
 
 def build_video(card: dict, idx: int, day_ord: int, out_mp4: Path,
-                thumbnail_out: Path | None = None, phonk_seq: int | None = None) -> dict:
+                thumbnail_out: Path | None = None, phonk_seq: int | None = None,
+                title: str | None = None) -> dict:
     """Build one 13-second Rig Notes ranking-card Short."""
     started = time.time()
-    video = card_for_video(card, day_ord, idx)
+    video = card_for_video(card, day_ord, idx, title=title)
     hook = list(video.get("hook") or [])
     beat_seconds, out_bpm = _phonk_timing(idx, day_ord, phonk_seq)
     meta = {
@@ -1109,7 +1110,8 @@ def queue_for_slot(slot=None) -> Path:
             try:
                 mp4 = tmp / f"{card['id']}.mp4"
                 thumb = tmp / f"{card['id']}-cover.png"
-                info = build_video(card, idx, day_ord, mp4, thumb, phonk_seq=phonk_seq)
+                info = build_video(card, idx, day_ord, mp4, thumb, phonk_seq=phonk_seq,
+                                   title=video["title"])
                 slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
                 queued = _queue_video(info, mp4, thumb, slot_text=slot_text)
                 rec["count"] = int(rec.get("count") or 0) + 1
