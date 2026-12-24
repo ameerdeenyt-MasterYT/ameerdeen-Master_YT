@@ -383,7 +383,18 @@
       "Willem II and ADO Den Haag drew 0-0 in the Eredivisie",
       "CSKA Sofia beat KuPS 1-0 in the Conference League",
       "FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League",
-      "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig"
+      "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig",
+      "Palermo beat Virtus Entella 5-0 in Serie B",
+      "Panathinaikos beat Iraklis 3-1 in the Super League",
+      "Tenerife and Real Oviedo drew 0-0 in LaLiga 2",
+      "Catanzaro and Arezzo drew 1-1 in Serie B",
+      "Mantova beat Juventus 2-1 in Serie B",
+      "RKC Waalwijk beat Ajax 6-1 in the Eerste Divisie",
+      "Juventus beat Padova 2-1 in Serie B",
+      "FC Eindhoven beat PSV Eindhoven 2-1 in the Eerste Divisie",
+      "FC Emmen beat PSV Eindhoven 4-1 in the Eerste Divisie",
+      "Ajax beat MVV Maastricht 4-1 in the Eerste Divisie",
+      "Olympiacos and AEK Athens drew 1-1 in the Super League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4028,11 +4039,112 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-24T06:07:51+00:00"
+    },
+    {
+      "file": "soccer-20261224-222840-977726.mp4",
+      "style": "soccer",
+      "idea": "Palermo beat Virtus Entella 5-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:41:03+00:00"
+    },
+    {
+      "file": "soccer-20261224-222840-944314.mp4",
+      "style": "soccer",
+      "idea": "Panathinaikos beat Iraklis 3-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:42:12+00:00"
+    },
+    {
+      "file": "soccer-20261224-222840-855882.mp4",
+      "style": "soccer",
+      "idea": "Tenerife and Real Oviedo drew 0-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:44:38+00:00"
+    },
+    {
+      "file": "soccer-20261224-224111-568915.mp4",
+      "style": "soccer",
+      "idea": "Catanzaro and Arezzo drew 1-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:54:52+00:00"
+    },
+    {
+      "file": "soccer-20261224-224219-670576.mp4",
+      "style": "soccer",
+      "idea": "Mantova beat Juventus 2-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:57:35+00:00"
+    },
+    {
+      "file": "soccer-20261224-224445-223642.mp4",
+      "style": "soccer",
+      "idea": "RKC Waalwijk beat Ajax 6-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T22:58:18+00:00"
+    },
+    {
+      "file": "soccer-20261224-225742-420652.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Padova 2-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:12:04+00:00"
+    },
+    {
+      "file": "soccer-20261224-225458-533276.mp4",
+      "style": "soccer",
+      "idea": "FC Eindhoven beat PSV Eindhoven 2-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:12:23+00:00"
+    },
+    {
+      "file": "soccer-20261224-225830-152160.mp4",
+      "style": "soccer",
+      "idea": "FC Emmen beat PSV Eindhoven 4-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:13:41+00:00"
+    },
+    {
+      "file": "soccer-20261224-231209-988185.mp4",
+      "style": "soccer",
+      "idea": "Ajax beat MVV Maastricht 4-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:21:46+00:00"
+    },
+    {
+      "file": "soccer-20261224-231229-565441.mp4",
+      "style": "soccer",
+      "idea": "Olympiacos and AEK Athens drew 1-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:22:53+00:00"
     }
   ],
   "used_custom": {
     "roblox_in_this_town": [
       "nobody goes outside after 9 PM"
     ]
+  },
+  "soccer_fixtures": {
+    "palermo|virtus entella": "2026-12-24",
+    "iraklis|panathinaikos": "2026-12-24",
+    "real oviedo|tenerife": "2026-12-24",
+    "arezzo|catanzaro": "2026-12-24",
+    "juventus|mantova": "2026-12-24",
+    "ajax|rkc waalwijk": "2026-12-24",
+    "juventus|padova": "2026-12-24",
+    "fc eindhoven|psv eindhoven": "2026-12-24",
+    "fc emmen|psv eindhoven": "2026-12-24",
+    "ajax|mvv maastricht": "2026-12-24",
+    "aek athens|olympiacos": "2026-12-24"
   }
 }
