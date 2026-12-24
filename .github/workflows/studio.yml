@@ -194,7 +194,7 @@ jobs:
         timeout-minutes: 60
         run: |
           set -o pipefail
-          python3 studio.py batch 2>&1 | tee run.log
+          python3 studio.py batch 2>&1 | tee -a run.log
 
       - name: Save waiting videos
         id: save_queue
