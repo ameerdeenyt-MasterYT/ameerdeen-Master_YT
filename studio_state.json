@@ -382,7 +382,8 @@
       "Göztepe beat Konyaspor 3-1 in the Süper Lig",
       "Willem II and ADO Den Haag drew 0-0 in the Eredivisie",
       "CSKA Sofia beat KuPS 1-0 in the Conference League",
-      "FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League"
+      "FC Midtjylland beat Lincoln Red Imps FC 4-0 in the Conference League",
+      "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4019,6 +4020,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-23T20:28:34+00:00"
+    },
+    {
+      "file": "soccer-20261224-060038-646973.mp4",
+      "style": "soccer",
+      "idea": "Kocaelispor beat Trabzonspor 1-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T06:07:51+00:00"
     }
   ],
   "used_custom": {

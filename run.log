@@ -1,13 +1,12 @@
-[2026-12-24T05:03:10+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-24T05:03:10+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
-[2026-12-24T05:03:10+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
-[2026-12-24T05:03:14+00:00] Duplicate check: 729 existing title(s) on the channel.
-[2026-12-24T05:03:14+00:00] Skipping duplicate upload pc_rig-amd_avg1080_1440-20261224-050053-309451.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-24T05:03:14+00:00] Skipping duplicate upload pc_rig-amd_avg1440_4k-20261224-050310-133078.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T06:00:28+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-24T06:00:28+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-24T06:00:28+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-24T06:00:28+00:00] Removed 11 deleted video(s) from the saved schedule.
+[2026-12-24T06:00:32+00:00] Duplicate check: 728 existing title(s) on the channel.
+[2026-12-24T06:00:32+00:00] Skipping duplicate upload pc_rig-amd_avg1080_1440-20261224-055756-926747.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T06:00:32+00:00] Skipping duplicate upload pc_rig-amd_avg1440_4k-20261224-060028-373762.mp4: same title, story or soccer fixture is already scheduled or on the channel.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
 Daily batch: making 24 video(s):
-  2026-12-23T21:49:00-08:00  soccer
-  2026-12-23T22:15:00-08:00  soccer
   2026-12-23T22:41:00-08:00  soccer
   2026-12-24T11:08:00-08:00  soccer
   2026-12-24T11:34:00-08:00  soccer
@@ -30,52 +29,123 @@ Daily batch: making 24 video(s):
   2026-12-24T19:51:00-08:00  soccer
   2026-12-24T20:17:00-08:00  soccer
   2026-12-24T20:44:00-08:00  soccer
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+  2026-12-24T21:10:00-08:00  soccer
+  2026-12-24T21:49:00-08:00  soccer
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:35+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T05:03:30+00:00] Batch: 2 video(s) planned, making 3 at the same time.
-Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T05:03:31+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T06:00:36+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T06:00:36+00:00] Batch: 3 video(s) planned, making 3 at the same time.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T05:03:32+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T05:03:32+00:00] Batch finished: started 2 of 2 planned video(s) in 0.4 min.
+[2026-12-24T06:00:36+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
+Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T06:00:36+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T06:00:38+00:00] FotMob verified Kocaelispor beat Trabzonspor 1-0 in the Süper Lig (match 5904839, 2026-12-21T17:00:00.000Z, source: https://www.fotmob.com/match/5904839)
+[2026-12-24T06:00:38+00:00] FotMob research: FotMob lists the goals: 90 + 5' Kocaelispor goal (Tobias Gulliksen).
+[2026-12-24T06:00:38+00:00] FotMob research: FotMob named Chibuike Nwaiwu of Trabzonspor Player of the Match with an 8.6 rating.
+[2026-12-24T06:00:38+00:00] FotMob research: FotMob stats show Trabzonspor had 59% possession and Kocaelispor had 41%. Expected goals: 0.98 to 1.19.
+[2026-12-24T06:00:38+00:00] Match cross-check: score confirmed by 5 news headline(s) and 5 YouTube title(s)
+[2026-12-24T06:00:38+00:00] Making free soccer video: Kocaelispor beat Trabzonspor 1-0 in the Süper Lig
+[2026-12-24T06:00:38+00:00] Story (6 lines, 6 scenes): Kocaelispor beat Trabzonspor 1-0 in the Süper Lig. Chibuike Nwaiwu was Player of the Match for Trabzonspor with a 8.6 rating. Chibuike Nwaiwu stared at the scoreboard and said: Kocaelispor 1-0 Trabzonspor? Somebody check that scoreboard twice! The Trabzonspor coach said: Kocaelispor 1-0 Trabzonspor. Now somebody explain the tactics before I lose my voice. The Kocaelispor coach replied: I was watching the pizza. The Trabzonspor number 10 grabbed the phone and shouted: Who is the real star of Trabzonspor versus Kocaelispor? Erling Haaland said: Me, obviously! Kocaelispor beat Trabzonspor 1-0 in the Süper Lig! Tobias Gulliksen shouted: Next match, we go again! Chibuike Nwaiwu said: Only if you bring pizza. One thing is sure: Kocaelispor beat Trabzonspor 1-0 in the Süper Lig. What did you think of the game? Tell us in the comments and follow @Master_YT!
+[2026-12-24T06:00:38+00:00] Narrator: en-US-BrianMultilingualNeural (+16%, +0Hz); music: epic
+[2026-12-24T06:01:11+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-24T06:01:11+00:00] Video length: 43.1 seconds, 6 scenes.
+[2026-12-24T06:01:11+00:00] Making the music bed...
+[2026-12-24T06:01:17+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-24T06:01:17+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-24T06:01:17+00:00]   scene1: asking Pollinations...
+[2026-12-24T06:01:21+00:00]   scene1: pollinations done in 4.3s, quality 23.96
+[2026-12-24T06:01:21+00:00]   scene1: asking AI Horde...
+[2026-12-24T06:01:25+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2278s wait))
+[2026-12-24T06:01:25+00:00] Scene scene1: picked pollinations (quality 23.96)
+[2026-12-24T06:01:25+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-24T06:01:25+00:00]   scene2: asking Pollinations...
+[2026-12-24T06:01:25+00:00] Waiting 39s for the free Pollinations image turn...
+[2026-12-24T06:02:08+00:00]   scene2: pollinations done in 43.3s, quality 25.76
+[2026-12-24T06:02:08+00:00] Scene scene2: picked pollinations (quality 25.76)
+[2026-12-24T06:02:08+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-24T06:02:08+00:00]   scene3: asking Pollinations...
+[2026-12-24T06:02:08+00:00] Waiting 41s for the free Pollinations image turn...
+[2026-12-24T06:03:02+00:00] Waiting 34s for the free Pollinations image turn...
+[2026-12-24T06:03:39+00:00]   scene3: pollinations done in 91.0s, quality 26.27
+[2026-12-24T06:03:39+00:00] Scene scene3: picked pollinations (quality 26.27)
+[2026-12-24T06:03:39+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-24T06:03:39+00:00]   scene4: asking Pollinations...
+[2026-12-24T06:03:39+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-24T06:04:34+00:00] Waiting 34s for the free Pollinations image turn...
+[2026-12-24T06:05:11+00:00]   scene4: pollinations done in 92.1s, quality 22.24
+[2026-12-24T06:05:11+00:00] Scene scene4: picked pollinations (quality 22.24)
+[2026-12-24T06:05:11+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-24T06:05:11+00:00]   scene5: asking Pollinations...
+[2026-12-24T06:05:11+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-24T06:05:58+00:00]   scene5: pollinations done in 46.4s, quality 30.0
+[2026-12-24T06:05:58+00:00] Scene scene5: picked pollinations (quality 30.0)
+[2026-12-24T06:05:58+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-24T06:05:58+00:00]   scene6: asking Pollinations...
+[2026-12-24T06:05:58+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-24T06:06:48+00:00]   scene6: pollinations done in 49.8s, quality 27.11
+[2026-12-24T06:06:48+00:00] Scene scene6: picked pollinations (quality 27.11)
+[2026-12-24T06:06:48+00:00] Video websites for this video: agnes
+[2026-12-24T06:06:48+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-24T06:06:48+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-24T06:06:48+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-24T06:06:48+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-24T06:06:48+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-24T06:06:48+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-24T06:06:48+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-24T06:06:48+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-24T06:06:48+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-24T06:07:01+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-24T06:07:01+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-24T06:07:01+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-24T06:07:01+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 06:16 UTC).); using the local moving camera for this video.
+[2026-12-24T06:07:01+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-24T06:07:01+00:00] Adding 32 on-screen captions.
+[2026-12-24T06:07:01+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-24T06:07:01+00:00] Rendering video with ffmpeg...
+[2026-12-24T06:07:49+00:00] Motion fallback: 4/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-24T06:07:49+00:00] Coded motion used for 2/6 scene(s) where no video site worked.
+[2026-12-24T06:07:51+00:00] Motion check: the video moves all the way through (min change 3.19, average 23.15).
+[2026-12-24T06:07:51+00:00] Made thumbnail soccer-20261224-060038-646973.mp4.jpg (quality boost)
+[2026-12-24T06:07:51+00:00] Rendered soccer-20261224-060038-646973.mp4 (6 scenes, 43.1s, 0 animated clip(s), 4 moving scene(s))
+[2026-12-24T06:07:51+00:00] Saved soccer-20261224-060038-646973.mp4 (Kocaelispor 1-0 Trabzonspor! Chibuike Nwaiwu Steals the Show! ⚽🔥 #soccer #shorts)
+[2026-12-24T06:07:54+00:00] Duplicate check: 728 existing title(s) on the channel.
+[2026-12-24T06:07:54+00:00] Skipping duplicate upload soccer-20261224-060038-646973.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T06:07:54+00:00] Batch finished: started 3 of 3 planned video(s) in 7.4 min.
