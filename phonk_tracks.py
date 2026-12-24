@@ -336,6 +336,41 @@ TRACKS = [
         "page": "https://www.free-stock-music.com/alex-productions-phonk-execution.html",
         "url": _fsm("alex-productions/mp3/alex-productions-phonk-execution.mp3"),
     },
+    {
+        "id": "alex_metaphonk", "title": "Metaphonk", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-metaphonk.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-metaphonk.mp3"),
+    },
+    {
+        "id": "alex_brazilian_phonk", "title": "Brazilian Phonk", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-brazilian-phonk.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-brazilian-phonk.mp3"),
+    },
+    {
+        "id": "alex_fury", "title": "Fury", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-fury.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-fury.mp3"),
+    },
+    {
+        "id": "alex_slay", "title": "SLAY", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-slay.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-slay.mp3"),
+    },
+    {
+        "id": "alex_badly", "title": "Badly", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-badly.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-badly.mp3"),
+    },
 ]
 
 
