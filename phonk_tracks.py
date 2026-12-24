@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Legal, royalty-free phonk tracks for the Master_YT PC edits.
 
-Every track here is Creative Commons Attribution (CC BY 3.0 or 4.0):
+Every track here is Creative Commons Attribution (CC BY 3.0 or 4.0) or CC0 1.0:
 - free for commercial and non-commercial use (YouTube Shorts included);
 - no login, no payment, no account;
 - the artist, the license and the source link go in the video description.
 
 Sources:
-- Internet Archive (Jamendo catalog): Moonwalk phonk beats, D-Forest.
+- Internet Archive (Jamendo catalog): Moonwalk, palaguna, podnebo prod. and D-Forest.
 - ccMixter: SkyeJordan phonk tracks (instrumental).
+- Free Music Archive: HoliznaCC0 phonk tracks (CC0 1.0).
 
 The cloud job downloads one track per PC edit, checks the MP3, trims a fresh
 40-second part (a new start point on each repeat) and estimates its BPM so the
@@ -28,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 CACHE_DIR = Path(tempfile.gettempdir()) / "masteryt_phonk_tracks"
-ALLOWED_HOSTS = ("archive.org", "ccmixter.org")
+ALLOWED_HOSTS = ("archive.org", "ccmixter.org", "freemusicarchive.org", "files.freemusicarchive.org")
 MIN_BYTES = 300 * 1024
 MAX_BYTES = 16 * 1024 * 1024
 TIMEOUT = 45
@@ -37,6 +38,7 @@ UA = "MasterYT-phonk-fetch/1.0 (https://github.com/ameerdeenyt-MasterYT/ameerdee
 
 CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/"
 CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
+CC0_1 = "https://creativecommons.org/publicdomain/zero/1.0/"
 
 
 def _ia(item: str, filename: str) -> str:
@@ -47,7 +49,11 @@ def _cc(user: str, filename: str) -> str:
     return f"https://ccmixter.org/content/{user}/" + urllib.parse.quote(filename, safe="")
 
 
-# Only CC BY 3.0 / 4.0 tracks with a public direct MP3 download are listed.
+def _fma(file_id: str) -> str:
+    return f"https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/{file_id}.mp3"
+
+
+# Only CC BY 3.0 / 4.0 or CC0 1.0 tracks with a public direct MP3 download are listed.
 # Never add tracks that are NC (non-commercial), ND (no derivatives), unknown,
 # or that look like re-uploads of commercial songs.
 TRACKS = [
@@ -284,6 +290,13 @@ TRACKS = [
         "source": "ccMixter", "page": "https://ccmixter.org/files/SkyeJordan/65788",
         "url": _cc("SkyeJordan", "SkyeJordan_-_Santa_s_Fright_Night.mp3"),
     },
+    {
+        "id": "holizna_only_human", "title": "ONLY HUMAN", "artist": "HoliznaCC0",
+        "license": "CC0 1.0", "license_url": CC0_1,
+        "source": "Free Music Archive",
+        "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/only-human/",
+        "url": _fma("M6MKtfnlAnG7z5uPWmlvc2U2rWtcF1HQBp3cQcqZ"),
+    },
 ]
 
 
@@ -330,6 +343,13 @@ def _download(track: dict, dest: Path) -> None:
         raise RuntimeError(f"host is not on the allow list: {url}")
     headers = {"User-Agent": UA}
     if "ccmixter.org" in url:
+        headers["Referer"] = str(track["page"])
+    if "freemusicarchive.org" in url:
+        # The Free Music Archive file host expects a normal browser request.
+        headers["User-Agent"] = (
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+            "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+        )
         headers["Referer"] = str(track["page"])
     req = urllib.request.Request(url, headers=headers)
     tmp = dest.with_suffix(".part")

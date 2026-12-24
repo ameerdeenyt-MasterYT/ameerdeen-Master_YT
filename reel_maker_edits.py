@@ -1818,7 +1818,7 @@ def _queue_edit(edit: dict, mp4: Path, thumb: Path, info: dict,
             "site": SITE_URL,
             "mode": "explainer-edit",
             "music": (
-                f"CC BY phonk: {info.get('phonk_track')}" if credit
+                f"{info.get('phonk_license') or 'CC BY'} phonk: {info.get('phonk_track')}" if credit
                 else (f"original {info.get('phonk_track') or 'phonk'}"
                       if info.get("music_file") else "Reel Maker built-in phonk")
             ),
