@@ -1,14 +1,12 @@
-[2026-12-24T00:18:33+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-24T00:18:33+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
-[2026-12-24T00:18:33+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
-[2026-12-24T00:18:38+00:00] Duplicate check: 769 existing title(s) on the channel.
-[2026-12-24T00:18:38+00:00] Skipping duplicate upload pc_rig-gpu_avg3-20261224-001400-912257.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-24T00:18:38+00:00] Skipping duplicate upload pc_rig-amd_avg1080_1440-20261224-001617-232592.mp4: same title, story or soccer fixture is already scheduled or on the channel.
-[2026-12-24T00:18:38+00:00] Skipping duplicate upload pc_rig-amd_avg1440_4k-20261224-001833-661271.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T01:14:11+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-24T01:14:11+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-24T01:14:11+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-24T01:14:15+00:00] Duplicate check: 769 existing title(s) on the channel.
+[2026-12-24T01:14:15+00:00] Skipping duplicate upload pc_rig-gpu_avg3-20261224-010818-847371.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T01:14:15+00:00] Skipping duplicate upload pc_rig-amd_avg1080_1440-20261224-011115-025149.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T01:14:15+00:00] Skipping duplicate upload pc_rig-amd_avg1440_4k-20261224-011410-910631.mp4: same title, story or soccer fixture is already scheduled or on the channel.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
 Daily batch: making 24 video(s):
-  2026-12-23T17:01:00-08:00  soccer
-  2026-12-23T17:27:00-08:00  soccer
   2026-12-23T17:53:00-08:00  soccer
   2026-12-23T18:20:00-08:00  soccer
   2026-12-23T18:46:00-08:00  soccer
@@ -31,52 +29,54 @@ Daily batch: making 24 video(s):
   2026-12-24T15:03:00-08:00  soccer
   2026-12-24T15:29:00-08:00  soccer
   2026-12-24T15:56:00-08:00  soccer
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+  2026-12-24T16:22:00-08:00  soccer
+  2026-12-24T17:01:00-08:00  soccer
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:53+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:30+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T00:18:54+00:00] Batch: 2 video(s) planned, making 3 at the same time.
+[2026-12-24T01:14:31+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T01:14:31+00:00] Batch: 2 video(s) planned, making 3 at the same time.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T00:18:55+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T01:14:32+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T00:18:55+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T00:18:55+00:00] Batch finished: started 2 of 2 planned video(s) in 0.4 min.
+[2026-12-24T01:14:32+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T01:14:32+00:00] Batch finished: started 2 of 2 planned video(s) in 0.4 min.
