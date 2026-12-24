@@ -1,0 +1,195 @@
+name: Phonk five edit test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: studio-v2
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      REEL_MAKER_PASSCODE: ${{ secrets.REEL_MAKER_PASSCODE }}
+      REEL_MAKER_NAME: Master_YT
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install free tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          python -m pip install --quiet --no-input --target .vendor imageio-ffmpeg==0.8.2 edge-tts==7.4.2 gTTS==2.5.4
+
+      - name: Write secret files
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_TOKEN: ${{ secrets.YOUTUBE_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import os
+          raw = os.environ.get("AGNES_API_KEY", "").replace("\r", "").strip()
+          lines = [line.strip() for line in raw.splitlines() if line.strip()]
+          key = lines[0] if lines else ""
+          for line in lines:
+              if line.startswith("AGNES_API_KEY="):
+                  key = line.split("=", 1)[1]
+                  break
+          key = key.strip().strip('"').strip("'")
+          with open(".env", "w", encoding="utf-8") as f:
+              f.write("AGNES_API_KEY=" + key + "\n")
+          EOF
+          chmod 600 .env
+          printf '%s' "$YOUTUBE_CLIENT_SECRET" > client_secret.json
+          printf '%s' "$YOUTUBE_TOKEN" > token.json
+          chmod 600 client_secret.json token.json
+
+      - name: Build five PC edits with popular phonk tracks and upload them
+        timeout-minutes: 20
+        run: |
+          set -o pipefail
+          python3 - <<'EOF' 2>&1 | tee run_test.log
+          import json, time
+          from datetime import datetime, timedelta
+          import channel, phonk_tracks, reel_maker_edits
+
+          # Put the 5 popular Alex-Productions tracks first so the 5 edits use them.
+          want = ["alex_metaphonk", "alex_brazilian_phonk", "alex_fury", "alex_slay", "alex_badly"]
+          by_id = {t["id"]: t for t in phonk_tracks.TRACKS}
+          forced = [by_id[i] for i in want]
+          for t in forced:
+              phonk_tracks.TRACKS.remove(t)
+          phonk_tracks.TRACKS[:0] = forced
+          st = reel_maker_edits.load_state()
+          st["phonk_seq"] = 0
+          reel_maker_edits.save_state(st)
+          print("TEST forced tracks:", [(t["id"], t["title"], t["license"]) for t in forced], flush=True)
+
+          cfg = channel.load_config()
+          state = channel.load_state()
+          token = channel.access_token()
+          videos = []
+          for n in range(5):
+              after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
+              taken = set()
+              for entry in state["scheduled"].values():
+                  try:
+                      taken.add(datetime.fromisoformat(entry["publish_at"]))
+                  except Exception:
+                      pass
+              slot = channel._next_free_slot(cfg, taken, after)
+              print("TEST edit", n + 1, "slot:", slot.isoformat(timespec="seconds"), flush=True)
+              try:
+                  qpath = reel_maker_edits.queue_for_slot(slot=slot)
+              finally:
+                  try:
+                      import reel_maker
+                      reel_maker.close_browser()
+                  except Exception:
+                      pass
+              meta = channel.load_video_meta(cfg, qpath)
+              rme = meta.get("reel_maker_edit") or {}
+              desc = meta["snippet"]["description"]
+              credit = rme.get("music_credit") or ""
+              print("TEST edit", n + 1, "queued:", qpath.name, flush=True)
+              print("TEST edit", n + 1, "title:", meta["snippet"]["title"], flush=True)
+              print("TEST edit", n + 1, "music:", rme.get("music"), "| license:", rme.get("music_license"), "| source:", rme.get("music_source"), flush=True)
+              print("TEST edit", n + 1, "credit:", credit, flush=True)
+              print("TEST edit", n + 1, "credit in desc:", bool(credit and credit[:80] in desc), flush=True)
+              status = {
+                  "privacyStatus": "private",
+                  "publishAt": slot.isoformat(timespec="seconds"),
+                  "selfDeclaredMadeForKids": meta["selfDeclaredMadeForKids"],
+              }
+              video_id = channel.upload_video(token, qpath, meta["snippet"], status)
+              print("TEST edit", n + 1, "uploaded:", video_id, "https://youtu.be/" + video_id, flush=True)
+              if meta["playlist_id"]:
+                  try:
+                      channel.add_to_playlist(token, video_id, meta["playlist_id"])
+                  except Exception as e:
+                      print("TEST playlist warning:", e)
+              if meta["thumbnail"]:
+                  try:
+                      channel.set_thumbnail(token, video_id, meta["thumbnail"])
+                  except Exception as e:
+                      print("TEST thumbnail warning:", e)
+              state["scheduled"][qpath.name] = {
+                  "video_id": video_id,
+                  "title": meta["snippet"]["title"],
+                  "publish_at": slot.isoformat(timespec="seconds"),
+                  "uploaded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
+              }
+              channel.save_state(state)
+              channel.remove_from_queue(qpath)
+              videos.append((n + 1, video_id, meta["snippet"]["title"], rme.get("music"), slot.isoformat(timespec="seconds")))
+              print("TEST edit", n + 1, "scheduled and queue cleaned.", flush=True)
+
+          for n, video_id, title, music, pub in videos:
+              got = None
+              for attempt in range(12):
+                  time.sleep(6)
+                  try:
+                      d = channel.api_get(token, "videos", {
+                          "part": "status,processingDetails,contentDetails,snippet", "id": video_id})
+                      items = d.get("items") or []
+                      if not items:
+                          continue
+                      it = items[0]
+                      s = it.get("status", {})
+                      pd = it.get("processingDetails", {})
+                      cd = it.get("contentDetails", {})
+                      sn = it.get("snippet", {})
+                      if (s.get("uploadStatus") in ("processed", "failed", "rejected")
+                              or pd.get("processingStatus") in ("succeeded", "failed", "terminated")):
+                          got = (s, pd, cd, sn)
+                          break
+                  except Exception as e:
+                      print("TEST status check error:", e)
+              if got:
+                  s, pd, cd, sn = got
+                  print("TEST RESULT", n,
+                        "| id:", video_id,
+                        "| music:", music,
+                        "| publishAt:", s.get("publishAt"),
+                        "| uploadStatus:", s.get("uploadStatus"),
+                        "| processing:", pd.get("processingStatus"),
+                        "| rejection:", s.get("rejectionReason"),
+                        "| failure:", s.get("failureReason"),
+                        "| privacy:", s.get("privacyStatus"),
+                        "| license:", s.get("license"),
+                        "| embeddable:", s.get("embeddable"),
+                        "| region:", json.dumps(cd.get("regionRestriction")),
+                        "| duration:", cd.get("duration"),
+                        "| def:", cd.get("definition"), flush=True)
+              else:
+                  print("TEST RESULT", n, "| id:", video_id, "| status check timed out", flush=True)
+              print("TEST title", n, ":", title, flush=True)
+          print("TEST note: Content ID claim data is not in the YouTube Data API. Check YouTube Studio for claims.")
+          print("TEST done", flush=True)
+          EOF
+
+      - name: Save progress in the repository
+        if: always()
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "studio-bot@users.noreply.github.com"
+          git add -f state.json reel_maker_edits_state.json run_test.log || true
+          git commit -m "Update studio state after phonk five video test" || echo "No state change"
+          git pull --no-rebase -X ours || true
+          git push || true
