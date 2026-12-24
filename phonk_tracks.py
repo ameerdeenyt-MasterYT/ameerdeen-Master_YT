@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 CACHE_DIR = Path(tempfile.gettempdir()) / "masteryt_phonk_tracks"
-ALLOWED_HOSTS = ("archive.org", "ccmixter.org", "freemusicarchive.org", "files.freemusicarchive.org")
+ALLOWED_HOSTS = ("archive.org", "ccmixter.org", "freemusicarchive.org", "files.freemusicarchive.org", "www.free-stock-music.com")
 MIN_BYTES = 300 * 1024
 MAX_BYTES = 16 * 1024 * 1024
 TIMEOUT = 45
@@ -51,6 +51,10 @@ def _cc(user: str, filename: str) -> str:
 
 def _fma(file_id: str) -> str:
     return f"https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/{file_id}.mp3"
+
+
+def _fsm(rel: str) -> str:
+    return f"https://www.free-stock-music.com/music/{rel}"
 
 
 # Only CC BY 3.0 / 4.0 or CC0 1.0 tracks with a public direct MP3 download are listed.
@@ -325,6 +329,13 @@ TRACKS = [
         "page": "https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/phonk-ish/",
         "url": _fma("RLX0u2cmWIjC0KerQHMzbWSILeGhWLIkxWorpbeQ"),
     },
+    {
+        "id": "alex_phonk_execution", "title": "Phonk Execution", "artist": "Alex-Productions",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Free Stock Music",
+        "page": "https://www.free-stock-music.com/alex-productions-phonk-execution.html",
+        "url": _fsm("alex-productions/mp3/alex-productions-phonk-execution.mp3"),
+    },
 ]
 
 
@@ -372,8 +383,8 @@ def _download(track: dict, dest: Path) -> None:
     headers = {"User-Agent": UA}
     if "ccmixter.org" in url:
         headers["Referer"] = str(track["page"])
-    if "freemusicarchive.org" in url:
-        # The Free Music Archive file host expects a normal browser request.
+    if "freemusicarchive.org" in url or "free-stock-music.com" in url:
+        # These file hosts expect a normal browser request with a referer.
         headers["User-Agent"] = (
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
             "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
