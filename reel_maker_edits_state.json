@@ -83,7 +83,7 @@
       ]
     },
     "2026-12-24": {
-      "count": 30,
+      "count": 35,
       "titles": [
         "Top 10 Laptop Battery Tips Edit | Longer Life #shorts",
         "Top 10 Laptop Cooling Tips Edit #shorts",
@@ -114,7 +114,12 @@
         "Top 10 PC Myths Edit | Don't Waste Money (2026) #shorts",
         "Top 10 Ways to Make Your PC Quieter Edit (2026) #shorts",
         "Top 10 Windows 11 Speed Settings Edit | Faster PC (2026) #shorts",
-        "Top 10 Gaming Laptop Tips Edit | More FPS (2026) #shorts"
+        "Top 10 Gaming Laptop Tips Edit | More FPS (2026) #shorts",
+        "Top 10 PC Terms Every Gamer Should Know Edit (2026) #shorts",
+        "Top 10 Cheap PC Upgrades Edit | Under $50 (2026) #shorts",
+        "Top 10 New PC Setup Tips Edit | First Boot (2026) #shorts",
+        "Top 10 Hidden Windows 11 Features Edit | Nobody Uses These #shorts",
+        "Top 10 Free PC Programs Edit | Better Than Paid #shorts"
       ],
       "tracks": [
         "holizna_only_human",
@@ -146,9 +151,14 @@
         "podnebo_overlay",
         "podnebo_spark",
         "podnebo_lee",
-        "alex_phonk_execution"
+        "alex_phonk_execution",
+        "alex_metaphonk",
+        "alex_brazilian_phonk",
+        "alex_fury",
+        "alex_slay",
+        "alex_badly"
       ]
     }
   },
-  "phonk_seq": 1
+  "phonk_seq": 5
 }
