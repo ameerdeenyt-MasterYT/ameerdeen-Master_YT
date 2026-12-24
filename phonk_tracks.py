@@ -131,6 +131,159 @@ TRACKS = [
         "source": "ccMixter", "page": "https://ccmixter.org/files/SkyeJordan/64884",
         "url": _cc("SkyeJordan", "SkyeJordan_-_Red_Eyed_Beast_1.mp3"),
     },
+    {
+        "id": "moonwalk_the_drum", "title": "The Drum", "artist": "Moonwalk",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/525513",
+        "url": _ia("jamendo-525513", "01-2037734-Moonwalk-The Drum _Piano Hip-Hop Beat_.mp3"),
+    },
+    {
+        "id": "moonwalk_heartbeat", "title": "Heartbeat", "artist": "Moonwalk",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/525516",
+        "url": _ia("jamendo-525516", "01-2037731-Moonwalk-Heartbeat _Piano Hip-Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_nrg", "title": "nrg", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/302912",
+        "url": _ia("jamendo-302912", "01-1471582-palaguna-palaguna - nrg _Hip Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_4e5", "title": "4e5", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/219821",
+        "url": _ia("jamendo-219821", "01-1471570-palaguna-palaguna - 4e5 _Hip Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_amc", "title": "amc", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/265525",
+        "url": _ia("jamendo-265525", "01-1471574-palaguna-palaguna - amc _Hip Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_gns", "title": "gns", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/292039",
+        "url": _ia("jamendo-292039", "01-1471579-palaguna-palaguna - gns _Hip Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_afg", "title": "afg", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/257799",
+        "url": _ia("jamendo-257799", "01-1471573-palaguna-palaguna - afg _Hip Hop Beat_.mp3"),
+    },
+    {
+        "id": "palaguna_f0f", "title": "f0f", "artist": "palaguna",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/282994",
+        "url": _ia("jamendo-282994", "01-1471577-palaguna-palaguna - f0f _Hip Hop Bea_.mp3"),
+    },
+    {
+        "id": "podnebo_raail", "title": "Raail", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/374259",
+        "url": _ia("jamendo-374259", "01-1576129-podnebo prod.-podnebo prod. - Raail _ FREE TYPE BEAT _ 2018 _ FULL _ 141bpm.mp3"),
+    },
+    {
+        "id": "podnebo_wonderland", "title": "Wonderland", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/379150",
+        "url": _ia("jamendo-379150", "01-1587405-podnebo prod.-podnebo prod. - Wonderland _ FREE TYPE BEAT _ 2018 _ FULL _ 100bpm.mp3"),
+    },
+    {
+        "id": "podnebo_opportunity", "title": "OPPORTUNITY", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/380999",
+        "url": _ia("jamendo-380999", "01-1593095-podnebo prod.-podnebo prod. - OPPORTUNITY _ FREE TYPE BEAT _ 2018 _ FULL _ 170bpm.mp3"),
+    },
+    {
+        "id": "podnebo_rumbia", "title": "RUMBIA", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/382383",
+        "url": _ia("jamendo-382383", "01-1597047-podnebo prod.-podnebo prod. - RUMBIA _ FREE TYPE BEAT _ 2018 _ FULL _ 80bpm.mp3"),
+    },
+    {
+        "id": "podnebo_hjugo", "title": "HJUGO", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/386480",
+        "url": _ia("jamendo-386480", "01-1613470-podnebo prod.-podnebo prod. - HJUGO _ FREE TYPE BEAT _ 2019 _ FULL _ 125bpm.mp3"),
+    },
+    {
+        "id": "podnebo_strangers", "title": "strangers", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/393511",
+        "url": _ia("jamendo-393511", "01-1636461-podnebo prod.-podnebo prod. - strangers _ FREE TYPE BEAT _ 2019 _ FULL _ 140bpm.mp3"),
+    },
+    {
+        "id": "podnebo_overlay", "title": "OVERLAY", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/352746",
+        "url": _ia("jamendo-352746", "01-1547995-podnebo prod.-podnebo prod. - OVERLAY _ FREE BEAT _ 2018 _ FULL _ 95bpm.mp3"),
+    },
+    {
+        "id": "podnebo_spark", "title": "spark", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/354470",
+        "url": _ia("jamendo-354470", "01-1547998-podnebo prod.-podnebo prod. - spark _ FREE BEAT _ 2018 _ FULL _ 96bpm.mp3"),
+    },
+    {
+        "id": "podnebo_lee", "title": "Lee", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/390511",
+        "url": _ia("jamendo-390511", "01-1622377-podnebo prod.-podnebo prod. - Lee _ FREE TYPE BEAT _ 2019 _ FULL _ 112bpm.mp3"),
+    },
+    {
+        "id": "podnebo_swan_song", "title": "a swan song", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/391232",
+        "url": _ia("jamendo-391232", "01-1623098-podnebo prod.-podnebo prod. - a swan song _ FREE TYPE BEAT _ 2019 _ FULL _ 110bpm.mp3"),
+    },
+    {
+        "id": "podnebo_naiveer", "title": "NAIVEER", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/393726",
+        "url": _ia("jamendo-393726", "01-1640675-podnebo prod.-podnebo prod. - NAIVEER _ FREE TYPE BEAT _ 2019 _ FULL _ 125bpm.mp3"),
+    },
+    {
+        "id": "podnebo_fantasy", "title": "fantasy", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/398460",
+        "url": _ia("jamendo-398460", "01-1688554-podnebo prod.-podnebo prod. - fantasy _ FREE TYPE BEAT _ 2019 _ FULL _ 160bpm.mp3"),
+    },
+    {
+        "id": "podnebo_end_game", "title": "End Game", "artist": "podnebo prod.",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "Internet Archive (Jamendo catalog)",
+        "page": "https://www.jamendo.com/album/390753",
+        "url": _ia("jamendo-390753", "01-1622652-podnebo prod.-podnebo prod. - End Game _ FREE TYPE BEAT _ 2019 _ FULL _ 120bpm.mp3"),
+    },
+    {
+        "id": "skye_santa_fright_night", "title": "Santa's Fright Night", "artist": "SkyeJordan",
+        "license": "CC BY 3.0", "license_url": CC_BY_3,
+        "source": "ccMixter", "page": "https://ccmixter.org/files/SkyeJordan/65788",
+        "url": _cc("SkyeJordan", "SkyeJordan_-_Santa_s_Fright_Night.mp3"),
+    },
 ]
 
 
@@ -213,70 +366,152 @@ def _decode_ok(path: Path, ffmpeg: str) -> bool:
         return False
 
 
-def estimate_bpm(path: Path, ffmpeg: str, seconds: float = 35.0) -> float:
-    """Rough tempo from the audio onset envelope (folded to 95 to 190 BPM)."""
+def _onset_envelope(path: Path, ffmpeg: str, seconds: float = 32.0):
+    """Return the positive onset strength per frame and the frames per second."""
     try:
         proc = subprocess.run(
             [ffmpeg, "-v", "error", "-t", f"{seconds:.0f}", "-i", str(path),
              "-ac", "1", "-ar", "11025", "-f", "s16le", "-"],
             capture_output=True, timeout=60,
         )
-        if proc.returncode != 0 or len(proc.stdout) < 22050:
-            return 0.0
-        samples = array.array("h")
-        samples.frombytes(proc.stdout[: len(proc.stdout) // 2 * 2])
-        sr = 11025
-        win, hop = 512, 128
-        env = []
-        for start in range(0, len(samples) - win, hop):
-            chunk = samples[start:start + win]
-            env.append(float(sum(x * x for x in chunk)))
-        if len(env) < 200:
-            return 0.0
-        # Onset strength: positive change of log energy, mean removed.
-        onset = [0.0] * len(env)
-        for i in range(1, len(env)):
-            d = math.log(env[i] + 1.0) - math.log(env[i - 1] + 1.0)
-            if d > 0.0:
-                onset[i] = d
-        mean_on = sum(onset) / len(onset)
-        onset = [v - mean_on for v in onset]
-        fps = sr / hop
-        n = len(onset)
-        best_bpm, best_corr = 0.0, 0.0
-        for k in range(251):  # 55.0 to 180.0 BPM, step 0.5
-            bpm = 55.0 + 0.5 * k
-            lag = fps * 60.0 / bpm
-            li = int(lag)
-            if li < 1 or li >= n - 10:
-                continue
-            frac = lag - li
-            m = n - li - 1
-            sxy = sx = sy = sxx = syy = 0.0
-            for i in range(m):
-                a = onset[i]
-                b = onset[i + li] * (1.0 - frac) + onset[i + li + 1] * frac
-                sxy += a * b
-                sx += a
-                sy += b
-                sxx += a * a
-                syy += b * b
-            den = math.sqrt(max(1e-9, (m * sxx - sx * sx) * (m * syy - sy * sy)))
-            corr = (m * sxy - sx * sy) / den if den > 0.0 else 0.0
-            if corr > best_corr:
-                best_bpm, best_corr = bpm, corr
-        if best_corr < 0.03:
-            return 0.0
-        # Fold slow tempos up so the edit keeps a fast Shorts pace; the cuts
-        # still land on the beat because the doubled tempo shares the grid.
-        while best_bpm < 95.0:
-            best_bpm *= 2.0
-        return float(best_bpm)
     except Exception:
+        return [], 0.0
+    if proc.returncode != 0 or len(proc.stdout) < 22050 * 4:
+        return [], 0.0
+    samples = array.array("h")
+    samples.frombytes(proc.stdout[: len(proc.stdout) // 2 * 2])
+    sr, win, hop = 11025, 512, 128
+    env = []
+    for start in range(0, len(samples) - win, hop):
+        chunk = samples[start:start + win]
+        env.append(float(sum(x * x for x in chunk)))
+    lg = [math.log(e + 1.0) for e in env]
+    on = [0.0] * len(lg)
+    for i in range(1, len(lg)):
+        d = lg[i] - lg[i - 1]
+        if d > 0.0:
+            on[i] = d
+    return on, sr / hop
+
+
+def _acf(on: list[float], lag: float) -> float:
+    """Normalized autocorrelation of the onset envelope at a fractional lag."""
+    li = int(lag)
+    if li < 1 or li + 2 >= len(on):
         return 0.0
+    fr = lag - li
+    n = len(on) - li - 1
+    num = da = db = 0.0
+    for i in range(n):
+        a = on[i]
+        b = on[i + li] * (1.0 - fr) + on[i + li + 1] * fr
+        num += a * b
+        da += a * a
+        db += b * b
+    return num / math.sqrt(max(1e-12, da * db))
 
 
-def _trim_segment(raw: Path, out: Path, ffmpeg: str, start: int) -> bool:
+def _beat_pulse(on: list[float], fps: float, bpm: float) -> float:
+    """How well the onset envelope repeats at this tempo (1, 2 and 3 beats)."""
+    p = fps * 60.0 / bpm
+    return _acf(on, p) + 0.5 * _acf(on, 2.0 * p) + 0.25 * _acf(on, 3.0 * p)
+
+
+def _grid_fit(on: list[float], fps: float, bpm: float, nph: int = 48):
+    """Best mean onset strength on a beat grid of this tempo, and its phase."""
+    period = fps * 60.0 / bpm
+    n = len(on)
+    best_v, best_ph = -1.0, 0.0
+    for k in range(nph):
+        x = k * period / nph
+        s = 0.0
+        c = 0
+        while x < n - 1:
+            i = int(x)
+            f = x - i
+            s += on[i] * (1.0 - f) + on[i + 1] * f
+            c += 1
+            x += period
+        if c >= 6:
+            v = s / c
+            if v > best_v:
+                best_v, best_ph = v, k * period / nph
+    return best_v, best_ph / fps
+
+
+def _phase_score(on: list[float], fps: float, bpm: float, phase: float) -> float:
+    period = fps * 60.0 / bpm
+    n = len(on)
+    x = phase * fps
+    s = 0.0
+    c = 0
+    while x < n - 1:
+        i = int(x)
+        f = x - i
+        s += on[i] * (1.0 - f) + on[i + 1] * f
+        c += 1
+        x += period
+    return s / max(1, c)
+
+
+def estimate_beat(path: Path, ffmpeg: str, seconds: float = 32.0) -> tuple[float, float]:
+    """Find the beat tempo in BPM and the time of the first beat in seconds.
+
+    The tempo must both repeat in the onset autocorrelation and put real
+    onsets on the grid points. A doubled tempo shares the same grid, so the
+    score compares them and keeps the pulse with the strongest hits. This
+    stops a slow beat from being reported as 119-120 BPM.
+    """
+    try:
+        on, fps = _onset_envelope(path, ffmpeg, seconds)
+        if len(on) < 400 or fps <= 0.0:
+            return 0.0, 0.0
+        mean = sum(on) / len(on)
+        centred = [v - mean for v in on]
+        cands = []
+        for k in range(1, 312):  # 45.5 to 200.0 BPM, step 0.5
+            bpm = 45.0 + 0.5 * k
+            cands.append((_beat_pulse(centred, fps, bpm), bpm))
+        cands.sort(reverse=True)
+        picked = []
+        for a, bpm in cands:
+            if all(abs(bpm - q[1]) > 6.0 for q in picked):
+                picked.append((a, bpm))
+            if len(picked) >= 6:
+                break
+        best_score, best_bpm, best_phase = 0.0, 0.0, 0.0
+        for a0, b0 in picked:
+            a, b = a0, b0
+            for k in range(-15, 16):
+                bb = b0 + 0.1 * k
+                aa = _beat_pulse(centred, fps, bb)
+                if aa > a:
+                    a, b = aa, bb
+            g, phase = _grid_fit(on, fps, b)
+            gb = b
+            for k in range(-12, 13):
+                bb = b + 0.05 * k
+                v, p = _grid_fit(on, fps, bb, nph=64)
+                if v > g:
+                    g, gb, phase = v, bb, p
+            score = a * g
+            if score > best_score:
+                best_score, best_bpm, best_phase = score, gb, phase
+        if best_score <= 0.0:
+            return 0.0, 0.0
+        period = 60.0 / best_bpm
+        bs = _phase_score(on, fps, best_bpm, best_phase)
+        for k in range(-12, 13):
+            p2 = (best_phase + 0.008 * k) % period
+            v = _phase_score(on, fps, best_bpm, p2)
+            if v > bs:
+                bs, best_phase = v, p2
+        return float(best_bpm), float(best_phase)
+    except Exception:
+        return 0.0, 0.0
+
+
+def _trim_segment(raw: Path, out: Path, ffmpeg: str, start: float) -> bool:
     attempts = [
         [ffmpeg, "-y", "-loglevel", "error", "-ss", str(start), "-t", str(SEGMENT_SECONDS),
          "-i", str(raw), "-af", "loudnorm=I=-12:TP=-1.5:LRA=11",
@@ -294,12 +529,13 @@ def _trim_segment(raw: Path, out: Path, ffmpeg: str, start: int) -> bool:
     return False
 
 
-def fetch_track(work: Path, seq: int, log=print) -> dict | None:
+def fetch_track(work: Path, seq: int, log=print, avoid=None) -> dict | None:
     """Download and prepare one CC BY phonk track, or return None on any failure.
 
     Rotation: seq 1 uses track 1, seq 2 uses track 2, and so on, so back-to-back
-    edits never share a track. Every full cycle moves the 40-second cut to a
-    new start point, so repeat uses sound different.
+    edits never share a track. Tracks in `avoid` (already used today) are skipped.
+    Every full cycle moves the 40-second cut to a new start point, so repeat
+    uses sound different.
     """
     try:
         n = int(seq)
@@ -307,6 +543,17 @@ def fetch_track(work: Path, seq: int, log=print) -> dict | None:
         n = 0
     idx = abs(n - 1) % len(TRACKS)
     cycle = abs(n - 1) // len(TRACKS)
+    avoid_ids = {str(t) for t in (avoid or ())}
+    if avoid_ids:
+        found = False
+        for step in range(len(TRACKS)):
+            cand = (idx + step) % len(TRACKS)
+            if TRACKS[cand]["id"] not in avoid_ids:
+                idx = cand
+                found = True
+                break
+        if not found:
+            cycle += 1  # every track was used today: move to a new cut point
     track = TRACKS[idx]
     try:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -320,16 +567,27 @@ def fetch_track(work: Path, seq: int, log=print) -> dict | None:
             raw.unlink(missing_ok=True)
             raise RuntimeError("download did not decode")
         out = Path(work) / f"phonk_{track['id']}.mp3"
-        bpm = 0.0
-        start = (cycle * 11) % 30
-        if ffmpeg and _trim_segment(raw, out, ffmpeg, start):
-            bpm = estimate_bpm(out, ffmpeg)
+        bpm, phase = 0.0, 0.0
+        base = float((cycle * 11) % 30)
+        start = base
+        if ffmpeg and _trim_segment(raw, out, ffmpeg, base):
+            bpm, phase = estimate_beat(out, ffmpeg)
+            if bpm > 0.0:
+                # Start the cut on a real beat so every scene cut is on beat.
+                period = 60.0 / bpm
+                if 0.02 < phase < period - 0.02:
+                    shifted = round(base + phase, 3)
+                    if _trim_segment(raw, out, ffmpeg, shifted):
+                        start = shifted
+                        b2, p2 = estimate_beat(out, ffmpeg)
+                        if b2 > 0.0:
+                            bpm, phase = b2, p2
         else:
             shutil.copyfile(raw, out)
             if ffmpeg:
-                bpm = estimate_bpm(raw, ffmpeg, seconds=35.0 + start)
-        if not 70.0 <= bpm <= 185.0:
-            bpm = 120.0
+                bpm, phase = estimate_beat(raw, ffmpeg)
+        if not 45.0 <= bpm <= 205.0:
+            bpm, phase = 120.0, 0.0
         result = {
             "id": track["id"],
             "path": out,
@@ -346,7 +604,7 @@ def fetch_track(work: Path, seq: int, log=print) -> dict | None:
         }
         log(
             f"Legal phonk track: {result['label']} • {result['bpm']:g} BPM • "
-            f"from {result['source']} • cut starts at {start}s"
+            f"from {result['source']} • cut starts at {start:g}s"
         )
         return result
     except Exception as exc:

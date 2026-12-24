@@ -1425,10 +1425,24 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
     return [p for _doc, p in slides]
 
 
+def _beat_counts(bpm: float) -> tuple[int, int]:
+    """Beats for the hook/outro scene and for each part.
+
+    Each scene is a whole number of beats, so every cut lands on a beat.
+    Slow beats get 2 beats per scene, fast beats up to 5, so a part stays
+    near 1.5 to 2 seconds.
+    """
+    beat = 60.0 / float(bpm)
+    part_beats = max(2, int(1.5 / beat + 0.5))
+    edge_beats = max(2, int(2.0 / beat + 0.5))
+    return edge_beats, part_beats
+
+
 def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
                 bpm: float | None = None, music_len: int = 24) -> dict:
     bpm = float(bpm or phonk_settings(edit)[0])
     beat = 60.0 / bpm
+    edge_beats, part_beats = _beat_counts(bpm)
 
     def scene(photo: str, beats: int, cap: str, cap2: str) -> dict:
         return {
@@ -1447,10 +1461,10 @@ def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
             "shots": [{"photo": photo, "zoom": 1.03, "zoom2": 1.11, "fx": 0.5, "fy": 0.5}],
         }
 
-    scenes = [scene(bg_names[0], 4, edit["hook"][0], edit["hook"][1])]
+    scenes = [scene(bg_names[0], edge_beats, edit["hook"][0], edit["hook"][1])]
     for i, (_rank, cap, cap2, _word, _accent) in enumerate(edit["parts"], start=1):
-        scenes.append(scene(bg_names[i], 3, cap, cap2))
-    scenes.append(scene(bg_names[-1], 4, edit["outro"][0], "FOLLOW @Master_YT"))
+        scenes.append(scene(bg_names[i], part_beats, cap, cap2))
+    scenes.append(scene(bg_names[-1], edge_beats, edit["outro"][0], "FOLLOW @Master_YT"))
     spec = {
         "format": "explainer",
         "edit": True,
@@ -1488,7 +1502,7 @@ def _wait_selector(cdp, selector: str, timeout: float = 30.0) -> None:
 
 
 def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
-               phonk_seq: int | None = None) -> dict:
+               phonk_seq: int | None = None, avoid_tracks=None) -> dict:
     """Build one Reel Maker edit Short with a new phonk track each time."""
     import reel_maker
     started = time.time()
@@ -1504,7 +1518,8 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
         try:
             import phonk_tracks
             track = phonk_tracks.fetch_track(
-                work, phonk_seq if phonk_seq is not None else seed, log=log
+                work, phonk_seq if phonk_seq is not None else seed, log=log,
+                avoid=avoid_tracks,
             )
         except Exception as exc:
             log(f"Legal phonk track skipped ({exc}); using the made phonk beat.")
@@ -1522,8 +1537,10 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
                 music_name = phonk_path.name
             except Exception as exc:
                 log(f"Phonk synth failed ({exc}); using Reel Maker built-in Phonk instead.")
-        # 38 beats across the scenes, plus a small tail so the track never cuts early.
-        music_len = max(24, int(math.ceil(38 * 60.0 / float(bpm))) + 3)
+        # Whole beats across the scenes, plus a small tail so the track never cuts early.
+        edge_beats, part_beats = _beat_counts(bpm)
+        total_beats = 2 * edge_beats + 10 * part_beats
+        music_len = max(24, int(math.ceil(total_beats * 60.0 / float(bpm))) + 3)
         spec = _build_spec(edit, bg_names, music_name=music_name, bpm=bpm, music_len=music_len)
         spec_path = work / "sheet.json"
         spec_path.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
@@ -1665,6 +1682,7 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
             "phonk_license": (track["license"] if track else ""),
             "phonk_source": (track["source"] if track else "made"),
             "phonk_page": (track["page"] if track else ""),
+            "phonk_id": (track["id"] if track else ""),
             "notes": meta.get("notes") or [],
             "description": meta.get("description") or "",
         }
@@ -1851,11 +1869,14 @@ def queue_for_slot(slot=None) -> Path:
         try:
             mp4 = tmp / f"{edit['id']}.mp4"
             thumb = tmp / f"{edit['id']}-cover.png"
-            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq)
+            avoid_tracks = set(rec.get("tracks") or [])
+            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq, avoid_tracks=avoid_tracks)
             slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
             queued = _queue_edit(edit, mp4, thumb, info, title=title, slot_text=slot_text)
             rec["count"] = int(rec.get("count") or 0) + 1
             rec.setdefault("titles", []).append(title)
+            if info.get("phonk_id"):
+                rec.setdefault("tracks", []).append(str(info["phonk_id"]))
             save_state(state)
             made_today.add(title.strip().lower())
             used.add(title.strip().lower())
@@ -1922,7 +1943,8 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
             thumb = tmp / f"{edit['id']}-cover.png"
             phonk_seq = int(state.get("phonk_seq") or 0) + 1
             state["phonk_seq"] = phonk_seq
-            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq)
+            avoid_tracks = set(rec.get("tracks") or [])
+            info = build_edit(edit, mp4, thumb, phonk_seq=phonk_seq, avoid_tracks=avoid_tracks)
             if out_dir is not None:
                 out_dir.mkdir(parents=True, exist_ok=True)
                 keep = out_dir / f"{edit['id']}.mp4"
@@ -1935,6 +1957,8 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
                 info["path"] = str(queued)
                 rec["count"] = int(rec.get("count") or 0) + 1
                 rec.setdefault("titles", []).append(edit["title"])
+                if info.get("phonk_id"):
+                    rec.setdefault("tracks", []).append(str(info["phonk_id"]))
                 save_state(state)
                 in_use.add(edit["title"].strip().lower())
             made += 1
