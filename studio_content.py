@@ -896,10 +896,18 @@ SOCCER_COMPETITIONS = (
     ("Championship", ("championship", "efl championship")),
     ("Carabao Cup", ("carabao cup", "efl cup")),
     ("FA Cup", ("fa cup",)),
+    ("LaLiga 2", ("laliga2", "la liga 2", "laliga 2", "segunda division")),
     ("La Liga", ("la liga", "laliga")),
     ("Serie A", ("serie a",)),
+    ("2. Bundesliga", ("2. bundesliga", "2 bundesliga", "zweite bundesliga")),
     ("Bundesliga", ("bundesliga",)),
     ("Ligue 1", ("ligue 1",)),
+    ("Ligue 2", ("ligue 2",)),
+    ("Serie B", ("serie b",)),
+    ("Eerste Divisie", ("eerste divisie",)),
+    ("Super League 1", ("super league 1", "greek super league")),
+    ("Ekstraklasa", ("ekstraklasa",)),
+    ("J. League", ("j. league", "j1 league", "j league")),
     ("Eredivisie", ("eredivisie", "dutch eredivisie")),
     ("Liga Portugal", ("liga portugal", "primeira liga", "liga betclic")),
     ("Süper Lig", ("süper lig", "super lig", "turkey super lig")),
@@ -1290,7 +1298,7 @@ def soccer_comp_phrase(comp):
     """Natural phrase for a competition name: 'in La Liga', 'in the Premier League'."""
     if not comp:
         return ""
-    if comp in ("La Liga", "Serie A", "Ligue 1", "MLS"):
+    if comp in ("La Liga", "Serie A", "Ligue 1", "MLS", "LaLiga 2", "Serie B", "Ligue 2"):
         return f" in {comp}"
     return f" in the {comp}"
 

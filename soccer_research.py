@@ -44,6 +44,14 @@ FOTMOB_LEAGUES = (
     (130, "mls"),
     (536, "saudi-pro-league"),
     (141, "coppa-italia"),
+    (146, "2-bundesliga"),
+    (140, "laliga2"),
+    (86, "serie-b"),
+    (110, "ligue-2"),
+    (135, "super-league-1"),
+    (196, "ekstraklasa"),
+    (111, "eerste-divisie"),
+    (223, "j-league"),
 )
 RECENT_DAYS = 14
 MATCHES_TTL_SECONDS = 30 * 60

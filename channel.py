@@ -798,12 +798,13 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         except Exception:
             continue
     items = [(p, load_video_meta(cfg, p)) for p in pending]
-    # PC edits and PC videos go first so they get the next free publish slots;
-    # other videos made for a planned slot go next, in slot order.
+    # Upload in planned slot order so PC edits, Rig Notes and soccer videos
+    # share the daily upload limit fairly, instead of one type taking it all.
     def queue_rank(pm):
         style = str(pm[1].get("style") or "")
-        pc_first = 0 if style.startswith("pc_") else 1
-        return (pc_first, pm[1].get("slot") or "9999", pm[0].name)
+        slot = str(pm[1].get("slot") or "")
+        return (0 if slot else 1, slot or "9999",
+                0 if style.startswith("pc_") else 1, pm[0].name)
     items.sort(key=queue_rank)
     # Never upload the same title twice: check the saved state and every title
     # already on the channel (public, private and scheduled). This also catches
