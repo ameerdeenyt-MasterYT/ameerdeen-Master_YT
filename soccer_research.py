@@ -191,8 +191,18 @@ def _fetch_league_candidates(league_id, slug, now, timeout):
             continue
         if status.get("cancelled") or status.get("awarded"):
             continue
-        reason = (status.get("reason") or {}).get("short")
-        if reason == "PEN":
+        # Skip matches decided on penalties: the match page check refuses them.
+        reason = status.get("reason") or {}
+        if status.get("whoLostOnPenalties"):
+            continue
+        if isinstance(reason, dict):
+            r_short = str(reason.get("short") or "").strip().lower()
+            r_key = str(reason.get("shortKey") or "").strip().lower()
+            r_long = str(reason.get("long") or "").strip().lower()
+            if (r_short in ("pen", "pen.", "pens", "penalties")
+                    or "penalt" in r_key or "penalt" in r_long):
+                continue
+        elif str(reason).strip().lower() in ("pen", "pen."):
             continue
         when = _parse_utc(status.get("utcTime"))
         if not when or when > now:

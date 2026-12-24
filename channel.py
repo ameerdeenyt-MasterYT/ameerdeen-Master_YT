@@ -637,6 +637,45 @@ def soccer_fixture_key(text):
     return "|".join(sorted(names)) if len(names) == 2 else ""
 
 
+SOCCER_FIXTURE_WINDOW_DAYS = 14
+
+
+def _fixture_date_in_window(value, today, days):
+    text = str(value or "").strip()
+    if not text:
+        return False
+    try:
+        day = datetime.fromisoformat(text.replace("Z", "+00:00")).date()
+    except ValueError:
+        return False
+    # Recent days plus a small look-ahead for scheduled videos.
+    delta = (today - day).days
+    return -2 <= delta < int(days)
+
+
+def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
+                               days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Soccer fixtures used inside the recent window (default 14 days).
+    The same two clubs do not get two videos inside this window. After the
+    window, the fixture can return when the teams play again."""
+    today = today or datetime.now().astimezone().date()
+    keys = set()
+    for entry in (scheduled or {}).values():
+        if not isinstance(entry, dict):
+            continue
+        if not _fixture_date_in_window(entry.get("publish_at"), today, days):
+            continue
+        fx = soccer_fixture_key(entry.get("title") or "")
+        if fx:
+            keys.add(fx)
+    fixtures = (studio_state or {}).get("soccer_fixtures")
+    if isinstance(fixtures, dict):
+        for fx, when in fixtures.items():
+            if fx and _fixture_date_in_window(when, today, days):
+                keys.add(str(fx))
+    return keys
+
+
 def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     """True when the exact title, the same story or the same soccer fixture is already used."""
     k = title_key(title)
@@ -774,33 +813,35 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         if token is None:
             token = access_token()
         remote_titles = channel_title_keys(token)
+    # Recent soccer fixtures come from the saved schedule and the dated fixture
+    # history, so the same two teams never get two videos in the recent window.
+    studio_state = {}
+    try:
+        studio_state = json.loads((ROOT / "studio_state.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError, AttributeError):
+        studio_state = {}
+    seen_fixtures = recent_soccer_fixture_keys(state.get("scheduled") or {}, studio_state)
     seen_titles = set()
     seen_topics = set()
+
+    def _seen_story(text):
+        tk = topic_key(text)
+        if not tk:
+            return
+        fx = soccer_fixture_key(text)
+        # An old soccer match outside the recent window can be used again.
+        # The exact title check still blocks an identical title.
+        if fx and fx not in seen_fixtures:
+            return
+        seen_topics.add(tk)
+
     for entry in state["scheduled"].values():
         t = entry.get("title")
         seen_titles.add(title_key(t))
-        if topic_key(t):
-            seen_topics.add(topic_key(t))
+        _seen_story(t)
     for t in remote_titles:
         seen_titles.add(title_key(t))
-        if topic_key(t):
-            seen_topics.add(topic_key(t))
-    # Recent soccer fixtures come from the saved schedule and studio history,
-    # so the same two teams never get two videos close together.
-    seen_fixtures = set()
-    for entry in state["scheduled"].values():
-        fx = soccer_fixture_key(entry.get("title") or "")
-        if fx:
-            seen_fixtures.add(fx)
-    try:
-        studio_state = json.loads((ROOT / "studio_state.json").read_text(encoding="utf-8"))
-        for key_name in ("used", "used_custom"):
-            for t in (studio_state.get(key_name) or {}).get("soccer", []) or []:
-                fx = soccer_fixture_key(t)
-                if fx:
-                    seen_fixtures.add(fx)
-    except (OSError, ValueError, AttributeError):
-        pass
+        _seen_story(t)
     unique_items = []
     for path, meta in items:
         title = meta["snippet"]["title"]

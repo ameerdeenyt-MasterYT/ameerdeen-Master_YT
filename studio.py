@@ -1090,28 +1090,32 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
                 "FotMob has no recent finished soccer matches right now. "
                 "No soccer video was made until the result can be checked."
             )
-        # Never make two videos for the same two teams in the recent window.
-        used_fixtures = set()
-        for x in used_list:
-            fx = soccer_fixture_key(x)
-            if fx:
-                used_fixtures.add(fx)
+        # Never make two videos for the same two teams in the recent window
+        # (14 days). An older fixture can return when the teams play again.
         try:
-            for entry in (channel.load_state().get("scheduled") or {}).values():
-                fx = soccer_fixture_key(entry.get("title") or "")
-                if fx:
-                    used_fixtures.add(fx)
+            scheduled = channel.load_state().get("scheduled") or {}
         except Exception:
-            pass
+            scheduled = {}
+        used_fixtures = channel.recent_soccer_fixture_keys(scheduled, st)
 
         def fixture_ok(idea):
             fx = soccer_fixture_key(idea)
             return not fx or (fx not in used_fixtures and fx not in excluded)
 
+        def batch_ok(idea):
+            fx = soccer_fixture_key(idea)
+            return not fx or fx not in excluded
+
         fresh = [idea for idea, _club, _result in topics
                  if idea not in used_set and cross_ok(idea) and fixture_ok(idea)]
         cands = [idea for idea, _club, _result in topics
                  if cross_ok(idea) and fixture_ok(idea)]
+        # When every recent fixture already has a video inside the window, cycle
+        # through the least recently used matches so soccer videos keep posting.
+        cycle = [idea for idea, _club, _result in topics
+                 if cross_ok(idea) and batch_ok(idea)]
+        if not cands:
+            cands = cycle
 
         def with_preference(items):
             # Evening slots ask for big-club matches first. Other slots ask for
@@ -1590,6 +1594,22 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
                 used.remove(idea)
             used.append(idea)
             del used[:-500]
+            if name == "soccer":
+                fx = soccer_fixture_key(idea)
+                if fx:
+                    fixtures = st.get("soccer_fixtures")
+                    if not isinstance(fixtures, dict):
+                        fixtures = {}
+                    now_day = datetime.now().astimezone().date()
+                    fixtures[fx] = now_day.isoformat()
+                    old_day = now_day - timedelta(days=60)
+                    for key in list(fixtures):
+                        try:
+                            if datetime.fromisoformat(str(fixtures[key])).date() < old_day:
+                                del fixtures[key]
+                        except ValueError:
+                            del fixtures[key]
+                    st["soccer_fixtures"] = fixtures
         st["generated"].append({
             "file": fname,
             "style": name,
