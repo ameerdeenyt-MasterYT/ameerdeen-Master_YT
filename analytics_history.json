@@ -478,6 +478,154 @@
           "avg_views": 1.2
         }
       }
+    },
+    {
+      "date": "2026-12-24",
+      "captured_at_utc": "2026-12-24T09:06:04Z",
+      "captured_at_pst": "2026-12-24T01:06:04-08:00",
+      "channel_views": 475253,
+      "video_views_sum": 477472,
+      "likes": 6227,
+      "comments": 163,
+      "subscribers": 355,
+      "uploads_total": 747,
+      "public_videos": 741,
+      "latest_100_views": 6399,
+      "latest_100_avg_views": 64.0,
+      "latest_100_public": 96,
+      "latest_100_scheduled": 4,
+      "latest_100_by_style": {
+        "soccer": {
+          "count": 15,
+          "views": 84,
+          "avg_views": 5.6,
+          "zero_views": 4,
+          "public": 15
+        },
+        "pc_reelmaker_edit": {
+          "count": 24,
+          "views": 647,
+          "avg_views": 27.0,
+          "zero_views": 2,
+          "public": 24
+        },
+        "other": {
+          "count": 14,
+          "views": 2082,
+          "avg_views": 148.7,
+          "zero_views": 4,
+          "public": 10
+        },
+        "pc_rig_notes": {
+          "count": 47,
+          "views": 3586,
+          "avg_views": 76.3,
+          "zero_views": 0,
+          "public": 47
+        }
+      },
+      "latest_100_by_hour_pt": {
+        "00": {
+          "count": 4,
+          "views": 12,
+          "avg_views": 3.0
+        },
+        "22": {
+          "count": 9,
+          "views": 107,
+          "avg_views": 11.9
+        },
+        "21": {
+          "count": 12,
+          "views": 776,
+          "avg_views": 64.7
+        },
+        "20": {
+          "count": 7,
+          "views": 1081,
+          "avg_views": 154.4
+        },
+        "19": {
+          "count": 7,
+          "views": 929,
+          "avg_views": 132.7
+        },
+        "18": {
+          "count": 9,
+          "views": 440,
+          "avg_views": 48.9
+        },
+        "17": {
+          "count": 4,
+          "views": 458,
+          "avg_views": 114.5
+        },
+        "16": {
+          "count": 4,
+          "views": 654,
+          "avg_views": 163.5
+        },
+        "11": {
+          "count": 2,
+          "views": 80,
+          "avg_views": 40.0
+        },
+        "10": {
+          "count": 3,
+          "views": 51,
+          "avg_views": 17.0
+        },
+        "07": {
+          "count": 1,
+          "views": 17,
+          "avg_views": 17.0
+        },
+        "06": {
+          "count": 4,
+          "views": 115,
+          "avg_views": 28.8
+        },
+        "05": {
+          "count": 1,
+          "views": 15,
+          "avg_views": 15.0
+        },
+        "04": {
+          "count": 2,
+          "views": 17,
+          "avg_views": 8.5
+        },
+        "03": {
+          "count": 2,
+          "views": 11,
+          "avg_views": 5.5
+        },
+        "02": {
+          "count": 4,
+          "views": 52,
+          "avg_views": 13.0
+        },
+        "01": {
+          "count": 5,
+          "views": 35,
+          "avg_views": 7.0
+        },
+        "23": {
+          "count": 8,
+          "views": 117,
+          "avg_views": 14.6
+        },
+        "14": {
+          "count": 2,
+          "views": 35,
+          "avg_views": 17.5
+        },
+        "09": {
+          "count": 6,
+          "views": 1397,
+          "avg_views": 232.8
+        }
+      }
     }
   ]
 }

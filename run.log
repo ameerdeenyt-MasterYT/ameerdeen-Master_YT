@@ -1,8 +1,107 @@
-[2026-12-24T07:08:22+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
-[2026-12-24T07:08:22+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
-[2026-12-24T07:08:22+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-24T09:05:57+00:00] Analytics quality boost: latest 100 avg views 6.2 (target 30, previous day 5.0). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-24T09:06:04+00:00] Daily analytics saved for 2026-12-24: latest 100 videos have 6399 views (average 64.0), 96 public, 4 scheduled.
+[2026-12-24T09:06:04+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-24T09:06:04+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-24T09:06:07+00:00] Duplicate check: 726 existing title(s) on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-amd_avg1080_1440-20261224-081744-422839.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-amd_avg1440_4k-20261224-082041-198655.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-nvidia_1440p-20261224-082415-026315.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-amd_1440p-20261224-082705-757572.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-gpu_avg1080_1440-20261224-083047-349600.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-gpu_avg1440_4k-20261224-083347-366963.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-nvidia_4K-20261224-084020-143290.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Skipping duplicate upload pc_rig-nvidia_1080p-20261224-085304-389646.mp4: same title, story or soccer fixture is already scheduled or on the channel.
+[2026-12-24T09:06:07+00:00] Uploading pc_reeledit-laptop_cooling_edit-20261224-081826-099031.mp4 -> publish at 2026-12-24T01:32:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:17+00:00] Scheduled pc_reeledit-laptop_cooling_edit-20261224-081826-099031.mp4 as https://youtu.be/Jn94kV2A_ZE at 2026-12-24T01:32:00-08:00
+[2026-12-24T09:06:17+00:00] Removed pc_reeledit-laptop_cooling_edit-20261224-081826-099031.mp4 from queue to free repository space
+[2026-12-24T09:06:17+00:00] Uploading pc_reeledit-old_pc_edit-20261224-082118-940225.mp4 -> publish at 2026-12-24T02:11:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:24+00:00] Scheduled pc_reeledit-old_pc_edit-20261224-082118-940225.mp4 as https://youtu.be/L7VwV9inBso at 2026-12-24T02:11:00-08:00
+[2026-12-24T09:06:24+00:00] Removed pc_reeledit-old_pc_edit-20261224-082118-940225.mp4 from queue to free repository space
+[2026-12-24T09:06:24+00:00] Uploading pc_reeledit-gpu_terms_edit-20261224-082157-884183.mp4 -> publish at 2026-12-24T02:50:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:30+00:00] Scheduled pc_reeledit-gpu_terms_edit-20261224-082157-884183.mp4 as https://youtu.be/90z9X_Rk_fo at 2026-12-24T02:50:00-08:00
+[2026-12-24T09:06:30+00:00] Removed pc_reeledit-gpu_terms_edit-20261224-082157-884183.mp4 from queue to free repository space
+[2026-12-24T09:06:30+00:00] Uploading pc_reeledit-cpu_terms_edit-20261224-082448-900756.mp4 -> publish at 2026-12-24T03:43:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:37+00:00] Scheduled pc_reeledit-cpu_terms_edit-20261224-082448-900756.mp4 as https://youtu.be/84fU-B5z7O4 at 2026-12-24T03:43:00-08:00
+[2026-12-24T09:06:37+00:00] Removed pc_reeledit-cpu_terms_edit-20261224-082448-900756.mp4 from queue to free repository space
+[2026-12-24T09:06:37+00:00] Uploading pc_reeledit-pc_sound_edit-20261224-082745-287641.mp4 -> publish at 2026-12-24T04:35:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:44+00:00] Scheduled pc_reeledit-pc_sound_edit-20261224-082745-287641.mp4 as https://youtu.be/7vZK8m2gChM at 2026-12-24T04:35:00-08:00
+[2026-12-24T09:06:44+00:00] Removed pc_reeledit-pc_sound_edit-20261224-082745-287641.mp4 from queue to free repository space
+[2026-12-24T09:06:44+00:00] Uploading pc_reeledit-gpu_vram_edit-20261224-082830-021371.mp4 -> publish at 2026-12-24T05:14:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:06:54+00:00] Scheduled pc_reeledit-gpu_vram_edit-20261224-082830-021371.mp4 as https://youtu.be/wrnlJQIc65g at 2026-12-24T05:14:00-08:00
+[2026-12-24T09:06:54+00:00] Removed pc_reeledit-gpu_vram_edit-20261224-082830-021371.mp4 from queue to free repository space
+[2026-12-24T09:06:54+00:00] Uploading pc_reeledit-cpu_edit-20261224-083128-757589.mp4 -> publish at 2026-12-24T06:07:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:02+00:00] Scheduled pc_reeledit-cpu_edit-20261224-083128-757589.mp4 as https://youtu.be/F9wt5CeoQa0 at 2026-12-24T06:07:00-08:00
+[2026-12-24T09:07:02+00:00] Removed pc_reeledit-cpu_edit-20261224-083128-757589.mp4 from queue to free repository space
+[2026-12-24T09:07:02+00:00] Uploading pc_reeledit-parts_edit-20261224-083427-422441.mp4 -> publish at 2026-12-24T06:59:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:09+00:00] Scheduled pc_reeledit-parts_edit-20261224-083427-422441.mp4 as https://youtu.be/1bZkAilMLpE at 2026-12-24T06:59:00-08:00
+[2026-12-24T09:07:09+00:00] Removed pc_reeledit-parts_edit-20261224-083427-422441.mp4 from queue to free repository space
+[2026-12-24T09:07:09+00:00] Uploading pc_reeledit-gpu_gaming_edit-20261224-083507-492890.mp4 -> publish at 2026-12-24T07:38:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:14+00:00] Scheduled pc_reeledit-gpu_gaming_edit-20261224-083507-492890.mp4 as https://youtu.be/qy3D0WkmiwQ at 2026-12-24T07:38:00-08:00
+[2026-12-24T09:07:14+00:00] Removed pc_reeledit-gpu_gaming_edit-20261224-083507-492890.mp4 from queue to free repository space
+[2026-12-24T09:07:14+00:00] Uploading pc_rig-gpu_4K-20261224-083727-077180.mp4 -> publish at 2026-12-24T08:04:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:23+00:00] Scheduled pc_rig-gpu_4K-20261224-083727-077180.mp4 as https://youtu.be/PKG9K4a6Oag at 2026-12-24T08:04:00-08:00
+[2026-12-24T09:07:23+00:00] Removed pc_rig-gpu_4K-20261224-083727-077180.mp4 from queue to free repository space
+[2026-12-24T09:07:23+00:00] Uploading pc_reeledit-upgrade_order_edit-20261224-083802-666230.mp4 -> publish at 2026-12-24T08:31:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:31+00:00] Scheduled pc_reeledit-upgrade_order_edit-20261224-083802-666230.mp4 as https://youtu.be/5UGJE3vwMlY at 2026-12-24T08:31:00-08:00
+[2026-12-24T09:07:31+00:00] Removed pc_reeledit-upgrade_order_edit-20261224-083802-666230.mp4 from queue to free repository space
+[2026-12-24T09:07:31+00:00] Uploading pc_reeledit-pc_mistakes_edit-20261224-084103-336307.mp4 -> publish at 2026-12-24T09:23:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:36+00:00] Scheduled pc_reeledit-pc_mistakes_edit-20261224-084103-336307.mp4 as https://youtu.be/RaRb0EkQJC0 at 2026-12-24T09:23:00-08:00
+[2026-12-24T09:07:36+00:00] Removed pc_reeledit-pc_mistakes_edit-20261224-084103-336307.mp4 from queue to free repository space
+[2026-12-24T09:07:36+00:00] Uploading pc_reeledit-fps_settings_edit-20261224-084134-919378.mp4 -> publish at 2026-12-24T10:02:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:44+00:00] Scheduled pc_reeledit-fps_settings_edit-20261224-084134-919378.mp4 as https://youtu.be/6QGXkLAfWII at 2026-12-24T10:02:00-08:00
+[2026-12-24T09:07:44+00:00] Removed pc_reeledit-fps_settings_edit-20261224-084134-919378.mp4 from queue to free repository space
+[2026-12-24T09:07:44+00:00] Uploading pc_rig-nvidia_avg3-20261224-084351-738990.mp4 -> publish at 2026-12-24T10:28:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:52+00:00] Scheduled pc_rig-nvidia_avg3-20261224-084351-738990.mp4 as https://youtu.be/E6BE9JR1eQ0 at 2026-12-24T10:28:00-08:00
+[2026-12-24T09:07:52+00:00] Removed pc_rig-nvidia_avg3-20261224-084351-738990.mp4 from queue to free repository space
+[2026-12-24T09:07:52+00:00] Uploading pc_reeledit-used_pc_edit-20261224-084433-444028.mp4 -> publish at 2026-12-24T10:55:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:07:59+00:00] Scheduled pc_reeledit-used_pc_edit-20261224-084433-444028.mp4 as https://youtu.be/gPFPf3sV9XY at 2026-12-24T10:55:00-08:00
+[2026-12-24T09:07:59+00:00] Removed pc_reeledit-used_pc_edit-20261224-084433-444028.mp4 from queue to free repository space
+[2026-12-24T09:07:59+00:00] Uploading pc_rig-nvidia_avg1080_1440-20261224-084650-520382.mp4 -> publish at 2026-12-24T11:21:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:08+00:00] Scheduled pc_rig-nvidia_avg1080_1440-20261224-084650-520382.mp4 as https://youtu.be/IzJ3x-FBXig at 2026-12-24T11:21:00-08:00
+[2026-12-24T09:08:08+00:00] Removed pc_rig-nvidia_avg1080_1440-20261224-084650-520382.mp4 from queue to free repository space
+[2026-12-24T09:08:08+00:00] Uploading pc_reeledit-windows_speed_edit-20261224-084726-604522.mp4 -> publish at 2026-12-24T11:47:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:16+00:00] Scheduled pc_reeledit-windows_speed_edit-20261224-084726-604522.mp4 as https://youtu.be/6zpfg3qRV1U at 2026-12-24T11:47:00-08:00
+[2026-12-24T09:08:16+00:00] Removed pc_reeledit-windows_speed_edit-20261224-084726-604522.mp4 from queue to free repository space
+[2026-12-24T09:08:16+00:00] Uploading pc_reeledit-ram_edit-20261224-084800-424432.mp4 -> publish at 2026-12-24T12:26:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:23+00:00] Scheduled pc_reeledit-ram_edit-20261224-084800-424432.mp4 as https://youtu.be/3hudVmnOSlo at 2026-12-24T12:26:00-08:00
+[2026-12-24T09:08:23+00:00] Removed pc_reeledit-ram_edit-20261224-084800-424432.mp4 from queue to free repository space
+[2026-12-24T09:08:23+00:00] Uploading pc_rig-gpu_1080p-20261224-085016-117481.mp4 -> publish at 2026-12-24T12:52:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:29+00:00] Scheduled pc_rig-gpu_1080p-20261224-085016-117481.mp4 as https://youtu.be/MPC_r1172o8 at 2026-12-24T12:52:00-08:00
+[2026-12-24T09:08:29+00:00] Removed pc_rig-gpu_1080p-20261224-085016-117481.mp4 from queue to free repository space
+[2026-12-24T09:08:29+00:00] Uploading pc_reeledit-ssd_edit-20261224-085047-699832.mp4 -> publish at 2026-12-24T13:19:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:35+00:00] Scheduled pc_reeledit-ssd_edit-20261224-085047-699832.mp4 as https://youtu.be/JS47X5TCXHc at 2026-12-24T13:19:00-08:00
+[2026-12-24T09:08:35+00:00] Removed pc_reeledit-ssd_edit-20261224-085047-699832.mp4 from queue to free repository space
+[2026-12-24T09:08:35+00:00] Uploading pc_reeledit-psu_edit-20261224-085344-298050.mp4 -> publish at 2026-12-24T14:11:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:44+00:00] Scheduled pc_reeledit-psu_edit-20261224-085344-298050.mp4 as https://youtu.be/sn5t_kZtt1U at 2026-12-24T14:11:00-08:00
+[2026-12-24T09:08:44+00:00] Removed pc_reeledit-psu_edit-20261224-085344-298050.mp4 from queue to free repository space
+[2026-12-24T09:08:44+00:00] Uploading pc_reeledit-cooler_edit-20261224-085422-720469.mp4 -> publish at 2026-12-24T14:50:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:48+00:00] Scheduled pc_reeledit-cooler_edit-20261224-085422-720469.mp4 as https://youtu.be/WLbN8vUdo8k at 2026-12-24T14:50:00-08:00
+[2026-12-24T09:08:48+00:00] Removed pc_reeledit-cooler_edit-20261224-085422-720469.mp4 from queue to free repository space
+[2026-12-24T09:08:48+00:00] Uploading pc_rig-amd_4K-20261224-085638-609598.mp4 -> publish at 2026-12-24T15:16:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:08:57+00:00] Scheduled pc_rig-amd_4K-20261224-085638-609598.mp4 as https://youtu.be/BKDqFYxJt2U at 2026-12-24T15:16:00-08:00
+[2026-12-24T09:08:57+00:00] Removed pc_rig-amd_4K-20261224-085638-609598.mp4 from queue to free repository space
+[2026-12-24T09:08:57+00:00] Uploading pc_reeledit-case_edit-20261224-085721-903415.mp4 -> publish at 2026-12-24T15:43:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:05+00:00] Scheduled pc_reeledit-case_edit-20261224-085721-903415.mp4 as https://youtu.be/4zMkYuCimLo at 2026-12-24T15:43:00-08:00
+[2026-12-24T09:09:05+00:00] Removed pc_reeledit-case_edit-20261224-085721-903415.mp4 from queue to free repository space
+[2026-12-24T09:09:05+00:00] Uploading pc_rig-amd_avg3-20261224-085939-675663.mp4 -> publish at 2026-12-24T16:09:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:14+00:00] Scheduled pc_rig-amd_avg3-20261224-085939-675663.mp4 as https://youtu.be/VlGzVKi3PNI at 2026-12-24T16:09:00-08:00
+[2026-12-24T09:09:14+00:00] Removed pc_rig-amd_avg3-20261224-085939-675663.mp4 from queue to free repository space
+[2026-12-24T09:09:14+00:00] Uploading pc_reeledit-board_edit-20261224-090009-129269.mp4 -> publish at 2026-12-24T16:35:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:21+00:00] Scheduled pc_reeledit-board_edit-20261224-090009-129269.mp4 as https://youtu.be/T9o0eeg8Xjk at 2026-12-24T16:35:00-08:00
+[2026-12-24T09:09:21+00:00] Removed pc_reeledit-board_edit-20261224-090009-129269.mp4 from queue to free repository space
+[2026-12-24T09:09:21+00:00] Uploading pc_reeledit-monitor_edit-20261224-090049-083491.mp4 -> publish at 2026-12-24T17:14:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:33+00:00] Scheduled pc_reeledit-monitor_edit-20261224-090049-083491.mp4 as https://youtu.be/Z98NcM0MI2Y at 2026-12-24T17:14:00-08:00
+[2026-12-24T09:09:33+00:00] Removed pc_reeledit-monitor_edit-20261224-090049-083491.mp4 from queue to free repository space
+[2026-12-24T09:09:33+00:00] Uploading pc_rig-nvidia_avg1440_4k-20261224-090307-118248.mp4 -> publish at 2026-12-24T17:40:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:40+00:00] Scheduled pc_rig-nvidia_avg1440_4k-20261224-090307-118248.mp4 as https://youtu.be/GXr5AxPxEYo at 2026-12-24T17:40:00-08:00
+[2026-12-24T09:09:40+00:00] Removed pc_rig-nvidia_avg1440_4k-20261224-090307-118248.mp4 from queue to free repository space
+[2026-12-24T09:09:40+00:00] Uploading pc_reeledit-budget_edit-20261224-090339-707077.mp4 -> publish at 2026-12-24T18:07:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:48+00:00] Scheduled pc_reeledit-budget_edit-20261224-090339-707077.mp4 as https://youtu.be/Ls7fBw5_N3g at 2026-12-24T18:07:00-08:00
+[2026-12-24T09:09:48+00:00] Removed pc_reeledit-budget_edit-20261224-090339-707077.mp4 from queue to free repository space
+[2026-12-24T09:09:48+00:00] Uploading pc_rig-gpu_1440p-20261224-090557-514476.mp4 -> publish at 2026-12-24T18:33:00-08:00 (America/Los_Angeles)
+[2026-12-24T09:09:54+00:00] Scheduled pc_rig-gpu_1440p-20261224-090557-514476.mp4 as https://youtu.be/u8kqMXgH1oo at 2026-12-24T18:33:00-08:00
+[2026-12-24T09:09:54+00:00] Removed pc_rig-gpu_1440p-20261224-090557-514476.mp4 from queue to free repository space
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-Queue is empty. Nothing to upload.
 Daily batch: making 24 video(s):
   2026-12-24T11:08:00-08:00  soccer
   2026-12-24T11:34:00-08:00  soccer
@@ -28,52 +127,52 @@ Daily batch: making 24 video(s):
   2026-12-24T21:49:00-08:00  soccer
   2026-12-24T22:15:00-08:00  soccer
   2026-12-24T22:41:00-08:00  soccer
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:39+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:13+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
 Error: could not pick a topic for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
-[2026-12-24T07:08:40+00:00] Batch: 2 video(s) planned, making 3 at the same time.
+[2026-12-24T09:10:14+00:00] Batch topic pick failed for soccer: No unused soccer fixtures are left for this batch.
+[2026-12-24T09:10:14+00:00] Batch: 2 video(s) planned, making 3 at the same time.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T07:08:41+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T09:10:15+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Bologna and Palermo drew 1-1 in the Coppa Italia'. No soccer video was made.
 Error: generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T07:08:41+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
-[2026-12-24T07:08:41+00:00] Batch finished: started 2 of 2 planned video(s) in 0.3 min.
+[2026-12-24T09:10:15+00:00] Batch generation failed for soccer: FotMob could not verify a recent finished match for 'Napoli and Fiorentina drew 1-1 in the Coppa Italia'. No soccer video was made.
+[2026-12-24T09:10:15+00:00] Batch finished: started 2 of 2 planned video(s) in 4.3 min.
