@@ -640,21 +640,10 @@ def _topic_key(text):
 
 def soccer_fixture_key(text):
     """Key for the two clubs in a soccer story, in any order.
-    Same fixture with a new title, score or score order gets the same key."""
-    try:
-        clubs = studio_content._soccer_find_clubs(str(text or ""))
-    except Exception:
-        clubs = []
-    names = []
-    for item in clubs:
-        if len(item) < 3:
-            continue
-        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
-        if name and name not in names:
-            names.append(name)
-        if len(names) == 2:
-            break
-    return "|".join(sorted(names)) if len(names) == 2 else ""
+    Same fixture with a new title, score, score order or vs/va spelling gets
+    the same key. Uses the shared channel matcher, including the fallback for
+    club names that are not in the club list yet."""
+    return channel.soccer_fixture_key(text)
 
 
 def _is_pc_topic(text):
@@ -2516,6 +2505,7 @@ def cmd_batch(dry_run=False, hours=None):
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
     upload_blocked = False
+    budget_reached = False
     try:
         # Drop waiting videos made before the constant-motion upgrade.
         for pending_path in channel.scan_queue():
@@ -2686,13 +2676,14 @@ def cmd_batch(dry_run=False, hours=None):
                 next_job = [0]
 
                 def fill_workers():
-                    nonlocal stop_making
+                    nonlocal stop_making, budget_reached
                     if deadline and time.time() >= deadline:
                         msg = (f"Batch time budget reached ({budget_min:.0f} min). Stopping new "
                                f"videos cleanly so the next run can upload.")
                         print(msg)
                         channel.log(msg)
                         stop_making = True
+                        budget_reached = True
                         return
                     if not slow_queue and upload_blocked:
                         stop_making = True
@@ -2733,10 +2724,17 @@ def cmd_batch(dry_run=False, hours=None):
                             fill_workers()
                     if not stop_making and next_job[0] < len(jobs):
                         fill_workers()
+            if deadline and time.time() >= deadline:
+                budget_reached = True
             channel.log(
                 f"Batch finished: started {next_job[0]} of {len(jobs)} planned video(s) in "
                 f"{(time.time() - started_at) / 60:.1f} min."
             )
+            if budget_reached:
+                msg = (f"Batch stopped cleanly at the time budget ({budget_min:.0f} min). "
+                       "The next run continues.")
+                print(msg)
+                channel.log(msg)
     finally:
         try:
             import reel_maker
@@ -2748,6 +2746,8 @@ def cmd_batch(dry_run=False, hours=None):
         except Exception:
             pass
         release_lock()
+    if budget_reached:
+        return 0
     return 1 if failed else 0
 
 

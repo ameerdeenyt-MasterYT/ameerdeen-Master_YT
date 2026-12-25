@@ -15,6 +15,7 @@ import html
 import json
 import math
 import os
+import random
 import re
 import shutil
 import sys
@@ -1021,6 +1022,241 @@ EDITS = [
 # Add the extra PC edit topics (60 hand-written + 3,040 generated), so 30 fresh edits a day never repeat.
 EDITS += build_extra_edits()
 
+# Topic picker based on the latest daily analytics (2026-12-24 snapshot):
+# the best Reel Maker PC edits were broad, useful topics (mouse settings for
+# better aim, PC terms every gamer should know, cheap upgrades under $50,
+# Windows 11 speed settings, monitor settings, game settings for more FPS).
+# The 30 daily edits now come from a strong pool first, so random niche
+# audience lists (pet homes, renters, dorms, small rooms) do not fill the day.
+_GOAL_APPEAL = {
+    "gamers": 12,
+    "beginners": 12,
+    "faster_pcs": 12,
+    "old_pcs": 12,
+    "budget_builds": 11,
+    "small_budgets": 11,
+    "slow_internet": 11,
+    "competitive": 10,
+    "online_games": 10,
+    "wifi_homes": 10,
+    "quiet": 9,
+    "battery_life": 9,
+    "upgrades": 9,
+    "new_pcs": 9,
+    "long_life": 8,
+    "first_owners": 8,
+    "clean_setups": 8,
+    "work": 8,
+    "students": 8,
+    "content": 8,
+    "streaming": 8,
+    "video_editing": 8,
+    "casual_play": 8,
+}
+
+# Only these PC areas fit each broad goal. This drops odd generated pairs such
+# as "Backups for Gamers" or "Video Calls for Renters".
+_GOAL_AREAS = {
+    "gamers": {"gpu", "cpu", "ram", "ssd", "mon", "input", "game", "win", "boot", "net", "cool", "bios", "audio", "lap", "upg", "build", "case", "psu"},
+    "beginners": {"win", "web", "sec", "ssd", "ram", "gpu", "cpu", "mon", "input", "audio", "net", "boot", "lap", "build", "upg", "game", "cool"},
+    "faster_pcs": {"win", "web", "ssd", "ram", "gpu", "cpu", "mon", "input", "game", "boot", "net", "cool", "bios", "upg", "lap", "audio", "build"},
+    "old_pcs": {"win", "web", "ssd", "ram", "gpu", "cpu", "mon", "input", "game", "boot", "cool", "upg", "lap", "audio", "net", "build", "psu"},
+    "budget_builds": {"psu", "case", "cool", "mon", "input", "build", "upg", "lap"},
+    "small_budgets": {"win", "web", "psu", "case", "cool", "mon", "input", "audio", "lap", "boot", "upg"},
+    "slow_internet": {"net", "web", "lap", "win", "boot", "game"},
+    "wifi_homes": {"net", "web", "lap", "win", "boot", "game"},
+    "competitive": {"gpu", "cpu", "ram", "ssd", "mon", "input", "game", "win", "net", "bios", "audio", "lap"},
+    "online_games": {"net", "win", "game", "gpu", "cpu", "ram", "input", "mon", "audio", "lap", "boot"},
+    "quiet": {"cool", "case", "psu", "gpu", "cpu", "ssd", "win", "bios", "lap", "audio"},
+    "battery_life": {"lap", "pwr", "win", "mon", "input", "audio"},
+    "upgrades": {"ssd", "ram", "gpu", "cpu", "psu", "cool", "mon", "boot", "bios", "upg", "win", "case", "net", "input"},
+    "new_pcs": {"gpu", "cpu", "ram", "ssd", "mon", "input", "win", "boot", "bios", "cool", "case", "audio", "net", "upg", "game", "lap", "psu"},
+    "long_life": {"ssd", "cool", "ram", "psu", "case", "lap", "win", "boot", "upg"},
+    "first_owners": {"gpu", "cpu", "ram", "ssd", "win", "mon", "input", "boot", "cool", "bios", "audio", "net", "sec", "lap", "game"},
+    "clean_setups": {"win", "web", "ssd", "case", "cool", "input", "mon", "boot", "audio", "upg", "lap"},
+    "work": {"win", "web", "sec", "ssd", "ram", "mon", "input", "audio", "net", "boot", "lap", "build", "upg", "cool", "psu"},
+    "students": {"win", "web", "sec", "ssd", "ram", "mon", "input", "audio", "net", "boot", "lap", "build", "upg"},
+    "content": {"gpu", "cpu", "ram", "ssd", "mon", "audio", "input", "cool", "win", "rec", "bios", "psu"},
+    "streaming": {"rec", "gpu", "cpu", "ram", "net", "audio", "win", "cool", "ssd", "input"},
+    "video_editing": {"gpu", "cpu", "ram", "ssd", "mon", "cool", "win", "input", "audio", "bios", "psu"},
+    "casual_play": {"gpu", "cpu", "ram", "mon", "input", "game", "net", "win", "cool", "audio", "lap", "upg", "ssd"},
+}
+
+# Goals with a narrow audience or a use case that got few views are kept in the
+# topic file, but they are not selected until the strong pool has no fresh title.
+_NARROW_GOALS = {
+    "pet_homes", "renters", "dorms", "commutes", "night_use", "hot_rooms",
+    "dusty_homes", "small_rooms", "hand_me_down", "families", "travel",
+    "small_business", "online_class", "smart_homes", "lan_parties",
+    "console_switchers", "esports", "marathons", "three_d_work", "ai_work",
+    "home_labs", "video_calls", "small_form", "photo_editing", "remote_work",
+    "home_offices", "rgb_builds", "music", "coding", "multi_monitor",
+}
+
+_AREA_APPEAL = {
+    "input": 3,
+    "mon": 3,
+    "game": 3,
+    "gpu": 2,
+    "cpu": 2,
+    "ram": 2,
+    "ssd": 2,
+    "win": 2,
+    "boot": 2,
+    "net": 2,
+    "upg": 2,
+    "sec": 1,
+    "cool": 1,
+    "build": 1,
+    "bios": 1,
+    "lap": 1,
+    "pwr": 1,
+    "audio": 1,
+    "web": 1,
+    "case": 1,
+    "psu": 1,
+    "rec": 1,
+}
+
+_FORMAT_APPEAL = {"tips": 1, "must": 1, "ess": 0, "rules": 0}
+_STRONG_TOPIC_MIN = 9
+
+
+def _topic_strength(edit: dict) -> int:
+    """Score one edit topic from the daily analytics winners (0 to 100)."""
+    eid = str(edit.get("id") or "")
+    if not eid.startswith("gen_"):
+        return 100  # hand-written topics already include the proven winners
+    parts = eid.split("_", 3)
+    if len(parts) != 4:
+        return 0
+    _gen, area, fmt, goal = parts
+    if goal in _NARROW_GOALS or area not in _GOAL_AREAS.get(goal, set()):
+        return 0
+    return (
+        int(_GOAL_APPEAL.get(goal, 0))
+        + int(_AREA_APPEAL.get(area, 0))
+        + int(_FORMAT_APPEAL.get(fmt, 0))
+    )
+
+
+# Public Reel Maker PC edits and their views in the latest 100-video analytics
+# (2026-12-24 snapshot). These topics get extra weight each day, and evening
+# peak slots get them first, in view order.
+_PROVEN_VIEWS = {
+    "mouse_settings_edit": 138,
+    "pc_terms_edit": 128,
+    "cheap_upgrade_edit": 94,
+    "win11_settings_edit": 69,
+    "monitor_settings_edit": 58,
+    "psu_cables_edit": 41,
+    "game_settings_edit": 40,
+    "resolution_edit": 35,
+    "laptop_edit": 32,
+    "first_boot_edit": 30,
+    "keyboard_tips_edit": 29,
+    "quiet_edit": 29,
+    "windows_speed_edit": 28,
+    "laptop_battery_edit": 24,
+    "cable_tips_edit": 18,
+    "fan_setup_edit": 17,
+    "ssd_edit": 17,
+    "pc_freeze_edit": 14,
+    "ssd_health_edit": 14,
+    "dlss_fsr_edit": 13,
+    "free_upgrade_edit": 12,
+    "virus_edit": 11,
+    "blue_screen_edit": 11,
+}
+_PROVEN_TOPICS = set(_PROVEN_VIEWS)
+_PEAK_START_HOUR = 16
+_PEAK_END_HOUR = 22
+_DAILY_PICK_COUNT = 30
+
+
+def _is_peak_slot(slot=None) -> bool:
+    """True for the evening peak slots (16:00-21:59 local time)."""
+    return slot is not None and _PEAK_START_HOUR <= int(slot.hour) < _PEAK_END_HOUR
+
+
+def _topic_weight(edit: dict) -> float:
+    """Weight for the daily seeded pick. Proven analytics winners lead."""
+    eid = str(edit.get("id") or "")
+    if eid in _PROVEN_TOPICS:
+        return 150.0
+    if not eid.startswith("gen_"):
+        return 80.0
+    return max(1.0, float(_topic_strength(edit)) - 4)
+
+
+def _topic_group(edit: dict) -> tuple[str, str] | None:
+    """Area + goal key for a generated topic, used to avoid repeats in one day."""
+    eid = str(edit.get("id") or "")
+    if not eid.startswith("gen_"):
+        return None
+    parts = eid.split("_", 3)
+    if len(parts) != 4:
+        return None
+    return parts[1], parts[3]
+
+
+def _daily_edits(day_ord: int) -> list[dict]:
+    """Pick the day's edit order: high-appeal topics first, then the rest."""
+    rnd = random.Random(f"masteryt-pc-edits-{day_ord}")
+    strong: list[tuple[float, dict]] = []
+    weak: list[dict] = []
+    for edit in EDITS:
+        strength = _topic_strength(edit)
+        if strength < _STRONG_TOPIC_MIN:
+            weak.append(edit)
+            continue
+        weight = max(1.0, _topic_weight(edit))
+        key = rnd.random() ** (1.0 / weight)
+        strong.append((key, edit))
+    strong.sort(key=lambda item: item[0], reverse=True)
+    picked: list[dict] = []
+    repeated_group: list[dict] = []
+    seen_groups: set[tuple[str, str]] = set()
+    for _key, edit in strong:
+        group = _topic_group(edit)
+        if group is not None:
+            if group in seen_groups:
+                repeated_group.append(edit)
+                continue
+            seen_groups.add(group)
+        picked.append(edit)
+    # The first 30 items use one area+goal per generated topic. The rest is a
+    # fallback for duplicate-title days, then the full old topic pool at the end.
+    return picked + repeated_group + weak
+
+
+def _ordered_edits_for_slot(order: list[dict], slot=None) -> list[dict]:
+    """Put stronger topics in peak slots.
+
+    The day's proven winners (from the latest analytics) fill evening peak
+    slots first, in view order. Morning off-peak slots use the other strong
+    topics first, so proven winners stay unused for peak hours.
+    """
+    if slot is None or not order:
+        return order
+    top = order[:_DAILY_PICK_COUNT]
+    proven_today = [e for e in top if str(e.get("id") or "") in _PROVEN_TOPICS]
+    proven_today.sort(key=lambda e: -int(_PROVEN_VIEWS.get(str(e.get("id") or ""), 0)))
+    if _is_peak_slot(slot):
+        first_ids = {str(e.get("id") or "") for e in proven_today}
+        return proven_today + [e for e in order if str(e.get("id") or "") not in first_ids]
+    off_peak = [e for e in order if str(e.get("id") or "") not in _PROVEN_TOPICS]
+    proven_rest = [e for e in order if str(e.get("id") or "") in _PROVEN_TOPICS]
+    return off_peak + proven_rest
+
+
+def _ordered_title_variants(variants: list[str], slot=None) -> list[str]:
+    """Peak slots try the strongest title form first; off-peak slots try the
+    plainer forms first, so the best titles stay unused for peak slots."""
+    if slot is None or _is_peak_slot(slot):
+        return list(variants)
+    return list(reversed(variants))
+
 # Phonk sounds modeled on the phonk styles that are popular on Shorts now.
 # Each video gets a new track: new style, BPM, key, melody, drums and pattern.
 PHONK_STYLES = {
@@ -1413,16 +1649,117 @@ body::before {{
 </body></html>"""
 
 
-def _render_cards(edit: dict, work: Path) -> list[Path]:
-    """Render one 1080x1920 background card for the hook, 10 ranks and outro."""
+def _cover_html(edit: dict) -> str:
+    """Bright 1080x1920 cover thumbnail led by the hook text and #1 item."""
+    esc = html.escape
+    hook = list(edit.get("hook") or [])
+    h0 = str(hook[0]).strip() if len(hook) > 0 else str(edit.get("title") or "")
+    h1 = str(hook[1]).strip() if len(hook) > 1 else ""
+    word = str(edit.get("art_word") or "PC").upper()[:12]
+    teaser = ""
+    parts = list(edit.get("parts") or [])
+    if parts:
+        rank, name = str(parts[-1][0]).replace("#", ""), str(parts[-1][1])
+        teaser = f"{rank}. {name}"[:44]
+
+    def fit(text: str, base: int, floor: int) -> int:
+        n = len(text.strip())
+        if n <= 12:
+            return base
+        if n <= 20:
+            return max(floor, int(base * 0.82))
+        if n <= 30:
+            return max(floor, int(base * 0.66))
+        return floor
+
+    size0 = fit(h0, 118, 66)
+    size1 = fit(h1, 96, 54)
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+html, body {{ width: 1080px; height: 1920px; overflow: hidden; }}
+body {{
+  font-family: "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+  color: #f8fbff; position: relative;
+  background:
+    radial-gradient(760px 660px at 18% 8%, rgba(64,96,255,0.34), transparent 62%),
+    radial-gradient(820px 760px at 88% 90%, rgba(255,143,44,0.28), transparent 64%),
+    linear-gradient(160deg, #050714 0%, #0a1026 48%, #070812 100%);
+}}
+body::before {{
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(139,156,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,156,255,.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}}
+.top {{
+  position: absolute; left: 56px; right: 56px; top: 74px;
+  display: flex; justify-content: space-between; align-items: center;
+}}
+.pill {{
+  padding: 14px 28px; border-radius: 999px; font-size: 28px; font-weight: 900;
+  letter-spacing: 2px; color: #ffffff; background: linear-gradient(90deg, #5b6cff, #8b5cf6);
+  box-shadow: 0 0 36px rgba(99,102,241,.55);
+}}
+.year {{ font-size: 32px; font-weight: 900; color: #ffd84a; letter-spacing: 2px; }}
+.stage {{
+  position: absolute; left: 50px; right: 50px; top: 250px; bottom: 210px;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; gap: 34px;
+}}
+.art {{
+  padding: 12px 38px; border-radius: 26px; font-size: 76px; line-height: 1;
+  font-weight: 900; letter-spacing: 2px; color: #0b1024;
+  background: linear-gradient(180deg, #ffe27a, #ffb23e);
+  box-shadow: 0 0 70px rgba(255,190,70,.35);
+}}
+.hook0 {{
+  width: 980px; font-size: {size0}px; line-height: 1.02; font-weight: 900;
+  letter-spacing: -2px; text-transform: uppercase; color: #ffffff;
+  text-shadow: 0 8px 0 rgba(0,0,0,.32), 0 0 44px rgba(139,156,255,.45);
+  overflow-wrap: break-word; word-wrap: break-word;
+}}
+.bar {{ width: 220px; height: 14px; border-radius: 999px; background: #ffd84a; }}
+.hook1 {{
+  width: 980px; font-size: {size1}px; line-height: 1.04; font-weight: 900;
+  letter-spacing: -1px; text-transform: uppercase; color: #ffd84a;
+  text-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 40px rgba(255,190,70,.35);
+  overflow-wrap: break-word; word-wrap: break-word;
+}}
+.teaser {{
+  margin-top: 18px; padding: 18px 30px; max-width: 940px; border-radius: 22px;
+  border: 4px solid rgba(255,216,74,.65); background: rgba(10,14,30,.9);
+  font-size: 38px; line-height: 1.15; font-weight: 800; color: #f8fbff;
+}}
+.foot {{
+  position: absolute; left: 56px; right: 56px; bottom: 78px; text-align: center;
+  font-size: 30px; font-weight: 900; letter-spacing: 4px; color: #9aa8ff;
+}}
+</style></head><body>
+  <div class="top"><div class="pill">TOP 10 PC EDIT</div><div class="year">2026</div></div>
+  <div class="stage">
+    <div class="art">{esc(word)}</div>
+    <div class="hook0">{esc(h0)}</div>
+    <div class="bar"></div>
+    <div class="hook1">{esc(h1)}</div>
+    {f'<div class="teaser">{esc(teaser)}</div>' if teaser else ''}
+  </div>
+  <div class="foot">FOLLOW @Master_YT</div>
+</body></html>"""
+
+
+def _render_cards(edit: dict, work: Path) -> tuple[list[Path], Path]:
+    """Render hook/rank/outro cards plus one bright cover thumbnail."""
     from pc_parts_videos import render_slides
     slides: list[tuple[str, Path]] = []
     slides.append((_card_html("10", edit["art_word"]), work / "bg-00-hook.png"))
     for i, (rank, _cap, _cap2, word, _accent) in enumerate(edit["parts"], start=1):
         slides.append((_card_html(rank, word), work / f"bg-{i:02d}.png"))
     slides.append((_card_html("PC", edit["art_word"], kicker="FOLLOW @Master_YT"), work / "bg-99-outro.png"))
+    cover = work / "cover.png"
+    slides.append((_cover_html(edit), cover))
     render_slides(slides)
-    return [p for _doc, p in slides]
+    return [p for _doc, p in slides[:-1]], cover
 
 
 def _beat_counts(bpm: float) -> tuple[int, int]:
@@ -1505,7 +1842,7 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
     started = time.time()
     work = Path(tempfile.mkdtemp(prefix=f"reel-edit-{edit['id']}-"))
     try:
-        bg_paths = _render_cards(edit, work)
+        bg_paths, cover_path = _render_cards(edit, work)
         bg_names = [p.name for p in bg_paths]
         bpm, root, seed = phonk_settings(edit, phonk_seq)
         style = phonk_style_name(seed)
@@ -1662,7 +1999,7 @@ def build_edit(edit: dict, out_mp4: Path, thumbnail_out: Path | None = None,
         tmp.replace(out_mp4)
         if thumbnail_out is not None:
             thumbnail_out.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(bg_paths[0], thumbnail_out)
+            shutil.copyfile(cover_path, thumbnail_out)
         ext = str(meta.get("ext") or "mp4").lower()
         return {
             "id": edit["id"],
@@ -1714,32 +2051,97 @@ def _title_core(title: str) -> str:
     return " ".join(core.split())
 
 
+_ACRONYMS = {
+    "PC": "PC", "GPU": "GPU", "CPU": "CPU", "RAM": "RAM", "SSD": "SSD",
+    "HDD": "HDD", "FPS": "FPS", "PSU": "PSU", "BIOS": "BIOS",
+    "WIFI": "Wi-Fi", "WI-FI": "Wi-Fi", "USB": "USB", "AI": "AI",
+    "VRAM": "VRAM", "NVME": "NVMe", "DDR4": "DDR4", "DDR5": "DDR5",
+    "HDR": "HDR", "RGB": "RGB", "DLSS": "DLSS", "FSR": "FSR",
+    "HDMI": "HDMI", "DP": "DP", "OS": "OS", "XMP": "XMP",
+    "EXPO": "EXPO", "HZ": "Hz", "MHZ": "MHz", "GB": "GB", "TB": "TB",
+    "MB": "MB", "MS": "ms", "VPN": "VPN", "DNS": "DNS", "IP": "IP",
+    "LAN": "LAN", "4K": "4K", "1440P": "1440p", "1080P": "1080p",
+    "2FA": "2FA", "VSYNC": "VSync", "3D": "3D", "RTX": "RTX",
+    "GTX": "GTX", "RX": "RX", "X3D": "X3D", "DDR": "DDR",
+    "AM4": "AM4", "AM5": "AM5", "PCIE": "PCIe", "SATA": "SATA",
+    "M2": "M.2", "INTEL": "Intel", "AMD": "AMD", "NVIDIA": "NVIDIA",
+}
+
+
+def _title_case(text: str) -> str:
+    """Turn an all-caps hook line into a clean title phrase."""
+    words: list[str] = []
+    for raw in str(text or "").split():
+        key = re.sub(r"[^A-Za-z0-9-]", "", raw).upper()
+        if key in _ACRONYMS:
+            words.append(_ACRONYMS[key])
+        elif raw.isdigit():
+            words.append(raw)
+        elif "-" in raw:
+            words.append("-".join(p[:1].upper() + p[1:].lower() for p in raw.split("-")))
+        else:
+            words.append(raw[:1].upper() + raw[1:].lower())
+    return " ".join(words)
+
+
 def _title_variants(edit: dict) -> list[str]:
-    """Title forms for one edit, so a new video never repeats a used title."""
+    """Strong title forms for one edit, so a new video never repeats a title."""
     base = " ".join(str(edit.get("title") or "").split())
     core = _title_core(base)
-    out: list[str] = []
-    for cand in (
+    core_short = re.sub(r"\s+Edit\b", "", core).strip(" -|")
+    hook = list(edit.get("hook") or [])
+    h0 = _title_case(str(hook[0])) if len(hook) > 0 else ""
+    h1 = _title_case(str(hook[1])) if len(hook) > 1 else ""
+    hook_title = f"{h0}: {h1}" if h0 and h1 else h0
+    hook_candidates = []
+    if hook_title:
+        hook_candidates.extend([
+            f"{hook_title} #shorts",
+            f"{hook_title} (2026) #shorts",
+        ])
+    if core_short and h1:
+        hook_candidates.append(f"{core_short} | {h1} #shorts")
+    standard_candidates = [
         base,
         f"{core} (2026) #shorts",
-        f"{core} | 2026 PC Edit #shorts",
-        f"{core} | PC Tips #shorts",
-        f"2026 PC Edit: {core} #shorts",
+        f"{core_short} | PC Tips #shorts",
         f"{core} | Quick PC Guide #shorts",
-        f"{core} | PC Build Guide #shorts",
-        f"PC Edit 2026: {core} #shorts",
-        f"{core} | Gaming PC Tips #shorts",
+        f"{core_short} | PC Tips 2026 #shorts",
         f"{core} | Easy PC Guide #shorts",
-        f"{core} | Must-Know PC Tips #shorts",
-        f"{core} | PC Tips 2026 #shorts",
+        f"{core_short} | 2026 PC Guide #shorts",
         f"{core} | Setup Guide 2026 #shorts",
-        f"{core} | 2026 PC Guide #shorts",
-        f"{core} | Handy PC Tips #shorts",
+        f"{core_short} | Must-Know PC Tips #shorts",
+        f"{core} | PC Build Guide #shorts",
+        f"{core_short} | Tech Tips 2026 #shorts",
         f"{core} | PC Checklist #shorts",
-        f"{core} | Tech Tips 2026 #shorts",
-        f"{core} | PC Help 2026 #shorts",
-    ):
+        f"2026 PC Edit: {core_short} #shorts",
+        f"PC Edit 2026: {core_short} #shorts",
+        f"{core_short} | Handy PC Tips #shorts",
+    ]
+    # Generated topics use the benefit-led hook title first; proven hand-written
+    # edit titles keep their base title first.
+    if str(edit.get("id") or "").startswith("gen_"):
+        candidates = hook_candidates + standard_candidates
+    else:
+        candidates = [base] + hook_candidates + standard_candidates
+    out: list[str] = []
+    for cand in candidates:
         cand = " ".join(cand.split())
+        if cand and len(cand) <= 100 and cand not in out:
+            out.append(cand)
+    # Keep 18 forms even when a long hook title is over the 100-char limit.
+    extra = [
+        f"{core_short} | PC Tips #shorts",
+        f"{core_short} | Quick PC Guide #shorts",
+        f"{core_short} | Easy PC Guide #shorts",
+        f"{core_short} | PC Help #shorts",
+        f"{core_short} | PC Guide 2026 #shorts",
+        f"{core_short} | Gaming PC Tips #shorts",
+    ]
+    for cand in extra:
+        cand = " ".join(cand.split())
+        if len(out) >= 18:
+            break
         if cand and len(cand) <= 100 and cand not in out:
             out.append(cand)
     return out
@@ -1847,15 +2249,15 @@ def queue_for_slot(slot=None) -> Path:
     phonk_seq = int(state.get("phonk_seq") or 0) + 1
     state["phonk_seq"] = phonk_seq
     made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
-    # 31 is coprime with the topic count, so the 30-a-day window visits all topics.
-    start = (day_ord * 31) % len(EDITS)
-    order = EDITS[start:] + EDITS[:start]
+    # Analytics-led pick: high-appeal topics fill the 30 daily edits first.
+    # Peak evening slots get the day's proven winners and strongest titles.
+    order = _ordered_edits_for_slot(_daily_edits(day_ord), slot)
     for edit in order:
         variants = _title_variants(edit)
         if any(v.strip().lower() in made_today for v in variants):
             continue  # this edit already has a video today
         title = ""
-        for cand in variants:
+        for cand in _ordered_title_variants(variants, slot):
             if cand.strip().lower() not in used:
                 title = cand
                 break
@@ -1920,13 +2322,12 @@ def fill(limit: int = 2, out_dir: Path | None = None) -> int:
         if qday == day:
             in_use.add(qt)
     made = 0
-    # Change the edit set each day: the start point follows the date, so all
-    # topics get used and each day looks different.
+    # Change the edit set each day with the analytics-led priority picker.
     try:
-        start = (datetime.now(timezone.utc).date().toordinal() * 31) % len(EDITS)
+        day_ord = datetime.now(timezone.utc).date().toordinal()
     except (TypeError, ValueError):
-        start = 0
-    order = EDITS[start:] + EDITS[:start]
+        day_ord = 0
+    order = _daily_edits(day_ord)
     for edit in order:
         if made >= remaining:
             break
