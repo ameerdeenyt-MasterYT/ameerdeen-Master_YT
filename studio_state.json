@@ -404,7 +404,17 @@
       "Aris Thessaloniki and AEK Athens drew 0-0 in the Super League",
       "OFI Crete beat Kalamata 1-0 in the Super League",
       "Albacete and Mallorca drew 1-1 in LaLiga 2",
-      "Darmstadt beat Greuther Fürth 2-0 in the 2. Bundesliga"
+      "Darmstadt beat Greuther Fürth 2-0 in the 2. Bundesliga",
+      "Hannover 96 beat Kaiserslautern 3-1 in the 2. Bundesliga",
+      "Real Valladolid beat Almería 3-1 in LaLiga 2",
+      "Heidenheim beat Eintracht Braunschweig 3-2 in the 2. Bundesliga",
+      "Burgos CF beat Girona 3-1 in LaLiga 2",
+      "Vitesse beat Almere City FC 1-0 in the Eerste Divisie",
+      "Magdeburg beat Bochum 3-2 in the 2. Bundesliga",
+      "Real Sociedad and Córdoba drew 2-2 in LaLiga 2",
+      "PAOK Thessaloniki beat Asteras Tripolis 2-1 in the Super League",
+      "Empoli beat Sampdoria 2-0 in Serie B",
+      "NFC Volos and Levadiakos drew 2-2 in the Super League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4217,6 +4227,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T00:14:51+00:00"
+    },
+    {
+      "file": "soccer-20261225-001610-176706.mp4",
+      "style": "soccer",
+      "idea": "Hannover 96 beat Kaiserslautern 3-1 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:28:31+00:00"
+    },
+    {
+      "file": "soccer-20261225-001610-135037.mp4",
+      "style": "soccer",
+      "idea": "Real Valladolid beat Almería 3-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:32:02+00:00"
+    },
+    {
+      "file": "soccer-20261225-001610-072615.mp4",
+      "style": "soccer",
+      "idea": "Heidenheim beat Eintracht Braunschweig 3-2 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:32:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-003255-181605.mp4",
+      "style": "soccer",
+      "idea": "Burgos CF beat Girona 3-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:44:28+00:00"
+    },
+    {
+      "file": "soccer-20261225-003206-227812.mp4",
+      "style": "soccer",
+      "idea": "Vitesse beat Almere City FC 1-0 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:46:30+00:00"
+    },
+    {
+      "file": "soccer-20261225-002836-332524.mp4",
+      "style": "soccer",
+      "idea": "Magdeburg beat Bochum 3-2 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:50:22+00:00"
+    },
+    {
+      "file": "soccer-20261225-004432-573691.mp4",
+      "style": "soccer",
+      "idea": "Real Sociedad and Córdoba drew 2-2 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:00:10+00:00"
+    },
+    {
+      "file": "soccer-20261225-004637-697106.mp4",
+      "style": "soccer",
+      "idea": "PAOK Thessaloniki beat Asteras Tripolis 2-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:05:19+00:00"
+    },
+    {
+      "file": "soccer-20261225-005027-195833.mp4",
+      "style": "soccer",
+      "idea": "Empoli beat Sampdoria 2-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:05:20+00:00"
+    },
+    {
+      "file": "soccer-20261225-010016-727888.mp4",
+      "style": "soccer",
+      "idea": "NFC Volos and Levadiakos drew 2-2 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:10:23+00:00"
     }
   ],
   "used_custom": {
@@ -4245,6 +4335,16 @@
     "aek athens|aris thessaloniki": "2026-12-25",
     "kalamata|ofi crete": "2026-12-25",
     "albacete|mallorca": "2026-12-25",
-    "darmstadt|greuther f rth": "2026-12-25"
+    "darmstadt|greuther f rth": "2026-12-25",
+    "hannover 96|kaiserslautern": "2026-12-25",
+    "almer a|real valladolid": "2026-12-25",
+    "eintracht braunschweig|heidenheim": "2026-12-25",
+    "burgos cf|girona": "2026-12-25",
+    "almere city fc|vitesse": "2026-12-25",
+    "bochum|magdeburg": "2026-12-25",
+    "c rdoba|real sociedad": "2026-12-25",
+    "asteras tripolis|paok thessaloniki": "2026-12-25",
+    "empoli|sampdoria": "2026-12-25",
+    "levadiakos|nfc volos": "2026-12-25"
   }
 }
