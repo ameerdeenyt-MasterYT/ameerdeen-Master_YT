@@ -11517,3 +11517,17 @@ YouTube upload limit reached. Waiting videos stay in queue/.
 Upload limit reached (48/75 uploads in the last 24 hours). Slow queue build: up to 12 video(s) per run.
 [2026-12-25T23:14:37+00:00] Upload limit reached (48/75 uploads in the last 24 hours). Slow queue build: up to 12 video(s) per run.
 Nothing to make: every slot in the next 24h is already full.
+PC videos for today are already planned. Chrome not opened.
+[2026-12-25T23:42:30+00:00] Analytics quality boost: latest 100 avg views 0.7 (target 30, previous day 87.7). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-25T23:42:30+00:00] Rule: 75 videos (24 Reel Maker PC edits + 16 Rig Notes cards) and 35 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-25T23:42:30+00:00] Daily target check for 2026-12-25: posted today: PC edits 0/24, Rig Notes 0/16, soccer 0/35. Scheduled today: PC edits 12, Rig Notes 7, soccer 28. LARGE GAP: PC edits short by 24, Rig Notes short by 16, soccer short by 35.
+Daily target check for 2026-12-25: posted today: PC edits 0/24, Rig Notes 0/16, soccer 0/35. Scheduled today: PC edits 12, Rig Notes 7, soccer 28. LARGE GAP: PC edits short by 24, Rig Notes short by 16, soccer short by 35.
+[2026-12-25T23:42:30+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-25T23:42:30+00:00] Upload queue: holding 36 low-value video(s) for a later day.
+[2026-12-25T23:42:33+00:00] Duplicate check: 594 existing title(s) on the channel, 33 recent soccer fixture(s), 64 recent soccer club(s), 51 scheduled video(s).
+[2026-12-25T23:42:33+00:00] Uploading soccer-20261225-185559-238135.mp4 -> publish at 2026-12-25T21:40:00-08:00 (America/Los_Angeles)
+[2026-12-25T23:42:33+00:00] Upload limit reached. Stopped cleanly. soccer-20261225-185559-238135.mp4 stays in queue. 0 low-value video(s) held for 2026-12-26. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
+YouTube upload limit reached. Waiting videos stay in queue/.
+Upload limit reached (48/75 uploads in the last 24 hours). Slow queue build: up to 12 video(s) per run.
+[2026-12-25T23:42:34+00:00] Upload limit reached (48/75 uploads in the last 24 hours). Slow queue build: up to 12 video(s) per run.
+Nothing to make: every slot in the next 24h is already full.
