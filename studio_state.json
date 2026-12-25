@@ -486,7 +486,11 @@
       "Dijon beat Guingamp 1-0 in Ligue 2",
       "Almere City FC beat VVV-Venlo 6-2 in the Eerste Divisie",
       "Nantes and Annecy FC drew 2-2 in Ligue 2",
-      "Nancy and Clermont Foot drew 1-1 in Ligue 2"
+      "Nancy and Clermont Foot drew 1-1 in Ligue 2",
+      "Leganés and AD Ceuta FC drew 3-3 in LaLiga 2",
+      "De Graafschap beat FC Dordrecht 2-0 in the Eerste Divisie",
+      "Eibar beat AD Ceuta FC 2-0 in LaLiga 2",
+      "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4971,6 +4975,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T15:45:36+00:00"
+    },
+    {
+      "file": "soccer-20261225-171919-088706.mp4",
+      "style": "soccer",
+      "idea": "Leganés and AD Ceuta FC drew 3-3 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T17:30:31+00:00"
+    },
+    {
+      "file": "soccer-20261225-171919-518453.mp4",
+      "style": "soccer",
+      "idea": "De Graafschap beat FC Dordrecht 2-0 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T17:32:26+00:00"
+    },
+    {
+      "file": "soccer-20261225-171919-022564.mp4",
+      "style": "soccer",
+      "idea": "Eibar beat AD Ceuta FC 2-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T17:40:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-173033-509459.mp4",
+      "style": "soccer",
+      "idea": "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T17:41:04+00:00"
     }
   ],
   "used_custom": {
@@ -5083,6 +5119,10 @@
     "dijon|guingamp": "2026-12-25",
     "almere city fc|vvv venlo": "2026-12-25",
     "annecy fc|nantes": "2026-12-25",
-    "clermont foot|nancy": "2026-12-25"
+    "clermont foot|nancy": "2026-12-25",
+    "ad ceuta fc|leganes": "2026-12-25",
+    "de graafschap|fc dordrecht": "2026-12-25",
+    "ad ceuta fc|eibar": "2026-12-25",
+    "fc utrecht|rkc waalwijk": "2026-12-25"
   }
 }
