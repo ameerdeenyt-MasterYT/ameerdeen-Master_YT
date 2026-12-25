@@ -1007,7 +1007,7 @@ def write_analytics_monthly_summary(data=None):
     lines = [
         "# Monthly Analytics Summary",
         "",
-        "Daily views of the latest 100 videos.",
+        "Daily views of the latest 100 videos and videos posted today.",
         "",
         "Daily Change is the latest-100 views minus the day before.",
         "",
@@ -1018,10 +1018,12 @@ def write_analytics_monthly_summary(data=None):
         for month in sorted(by_month, reverse=True):
             lines.append(f"## {month}")
             lines.append("")
-            lines.append("| Date | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |")
-            lines.append("| --- | ---: | ---: | ---: | ---: | ---: |")
+            lines.append("| Date | Videos Posted | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |")
+            lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
             for date, snap in sorted(by_month[month], key=lambda item: item[0]):
                 views = int(snap.get("latest_100_views") or 0)
+                posted = snap.get("videos_posted_today")
+                posted_text = "—" if posted is None else str(int(posted or 0))
                 change = daily_change.get(date)
                 if change is None:
                     change_text = "—"
@@ -1036,7 +1038,7 @@ def write_analytics_monthly_summary(data=None):
                 public = int(snap.get("latest_100_public") or 0)
                 scheduled = int(snap.get("latest_100_scheduled") or 0)
                 lines.append(
-                    f"| {date} | {views} | {change_text} | {avg:.1f} | {public} | {scheduled} |"
+                    f"| {date} | {posted_text} | {views} | {change_text} | {avg:.1f} | {public} | {scheduled} |"
                 )
             lines.append("")
     text = "\n".join(lines).rstrip() + "\n"
@@ -1058,6 +1060,7 @@ def write_last100_report(snapshot, videos):
         "captured_at_pst": snapshot.get("captured_at_pst"),
         "total_views": snapshot.get("latest_100_views"),
         "avg_views": snapshot.get("latest_100_avg_views"),
+        "videos_posted_today": snapshot.get("videos_posted_today"),
         "videos": videos,
     }
     tmp = ANALYTICS_LAST100_PATH.with_name(ANALYTICS_LAST100_PATH.name + ".tmp")
@@ -1071,6 +1074,7 @@ def write_last100_report(snapshot, videos):
         "",
         "## Summary",
         "",
+        f"- Videos posted today: {snapshot.get('videos_posted_today', 0)}",
         f"- Total views: {snapshot.get('latest_100_views')}",
         f"- Average views per video: {snapshot.get('latest_100_avg_views')}",
         f"- Public videos: {snapshot.get('latest_100_public')}",
@@ -1293,8 +1297,13 @@ def fetch_youtube_analytics(token=None):
         bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
     now_utc = datetime.now(timezone.utc)
     local_now = now_utc.astimezone(tz)
+    today = local_now.strftime("%Y-%m-%d")
+    posted_today = sum(
+        1 for v in videos
+        if str(v.get("published_pt") or "").startswith(today)
+    )
     return {
-        "date": local_now.strftime("%Y-%m-%d"),
+        "date": today,
         "captured_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "captured_at_pst": local_now.isoformat(timespec="seconds"),
         "channel_views": int(stats.get("viewCount") or 0),
@@ -1304,6 +1313,7 @@ def fetch_youtube_analytics(token=None):
         "subscribers": int(stats.get("subscriberCount") or 0),
         "uploads_total": len(videos),
         "public_videos": sum(1 for v in videos if v["privacy"] == "public"),
+        "videos_posted_today": posted_today,
         "latest_100_views": latest_views,
         "latest_100_avg_views": round(latest_views / len(latest), 1) if latest else 0.0,
         "latest_100_public": sum(1 for v in latest if v["privacy"] == "public"),

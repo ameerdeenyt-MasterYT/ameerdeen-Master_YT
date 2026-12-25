@@ -35,7 +35,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
 - Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade and a sharpened picture.
-- Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
+- Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: the number of videos posted today, views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 

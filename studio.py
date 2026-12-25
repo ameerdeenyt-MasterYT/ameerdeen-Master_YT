@@ -1660,8 +1660,10 @@ def capture_daily_analytics(force=False):
         return None
     snapshot = channel.save_analytics_snapshot(channel.fetch_youtube_analytics())
     channel.log(
-        f"Daily analytics saved for {snapshot['date']}: latest 100 videos have "
-        f"{snapshot['latest_100_views']} views (average {snapshot['latest_100_avg_views']}), "
+        f"Daily analytics saved for {snapshot['date']}: "
+        f"{snapshot.get('videos_posted_today', 0)} video(s) posted today; "
+        f"latest 100 videos have {snapshot['latest_100_views']} views "
+        f"(average {snapshot['latest_100_avg_views']}), "
         f"{snapshot['latest_100_public']} public, {snapshot['latest_100_scheduled']} scheduled."
     )
     return snapshot
