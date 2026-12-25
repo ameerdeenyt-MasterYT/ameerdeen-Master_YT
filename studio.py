@@ -1991,11 +1991,9 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos, now=None):
         free = [s for s in free if s.strftime("%H:%M") in slots_for_styles]
     if not free:
         return []
-    # Prefer busy daytime and evening hours and spread uploads out, so each
-    # video has a better chance to get views.
-    tz = channel.get_tz(ch_cfg)
-    peak = [s for s in free if 11 <= s.astimezone(tz).hour < 23]
-    pool = peak if len(peak) >= max_videos else free
+    # Every configured slot is already in a best hour from the analytics, so
+    # use all free slots of the requested style and spread uploads out.
+    pool = free
     if len(pool) <= max_videos:
         return pool[:max_videos]
     if max_videos == 1:
