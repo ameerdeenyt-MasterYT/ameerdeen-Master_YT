@@ -4,7 +4,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## Video mix (per day)
 - 50 PC videos: 30 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
-- 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match.
+- 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match. Soccer skits rotate 8 formats (`studio_content.py`): crowded locker room, crowded press room, stadium tunnel, post-match pitch party, VAR room, commentary booth meltdown, fan group chat and post-match interview. All use the same FotMob facts and quality checks.
 - 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
 
 ## Off
