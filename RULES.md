@@ -45,7 +45,8 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window (5 days).
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
-- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles).
+- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 36 title forms (648 titles).
+- Rig Notes card order by slot: evening prime slots (16:00-21:59 local) use NVIDIA ranking cards first, then all-brand cards, then AMD cards. NVIDIA GPU lists got the most views in the daily analytics. Other slots use all-brand and AMD cards first, so NVIDIA cards stay for peak hours.
 - Reel Maker PC edits have 3,127 topics (27 base + 60 hand-written + 3,040 generated in `reel_maker_topics.py`). Each day 30 topics are used and the start point moves every day, so topics stay fresh. Each topic has 18 title forms (more than 56,000 titles). Generated topics combine 25 PC areas, 4 list formats and 53 goals; they share each area's 14-15 tip pool, so some tips repeat across topics.
 - Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
 - The upload step checks the saved schedule and all channel titles before upload. A duplicate video is removed from the queue.

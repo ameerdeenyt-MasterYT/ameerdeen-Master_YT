@@ -199,18 +199,36 @@ def _titles(scope: str, res: str) -> list[str]:
             f"NVIDIA GPUs Ranked: Best {res} Gaming FPS 2026 #shorts",
             f"Top NVIDIA GPUs for {res} Gaming | FPS List 2026 #shorts",
             f"Best NVIDIA Cards for {res} Gaming in 2026 #shorts",
-        f"{res} GPU Ranking 2026: Top 10 NVIDIA GPUs #shorts",
-        f"10 Best NVIDIA GPUs for {res} Gaming (2026 List) #shorts",
-        f"Which {res} NVIDIA GPU Wins? Top 10 Ranked #shorts",
-        f"2026 {res} NVIDIA GPU Tier List: Top 10 #shorts",
-        f"Best {res} NVIDIA Gaming GPUs 2026 | Ranked #shorts",
-                    f"{res} FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
+            f"{res} GPU Ranking 2026: Top 10 NVIDIA GPUs #shorts",
+            f"10 Best NVIDIA GPUs for {res} Gaming (2026 List) #shorts",
+            f"Which {res} NVIDIA GPU Wins? Top 10 Ranked #shorts",
+            f"2026 {res} NVIDIA GPU Tier List: Top 10 #shorts",
+            f"Best {res} NVIDIA Gaming GPUs 2026 | Ranked #shorts",
+            f"{res} FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
             f"NVIDIA {res} GPU Guide 2026 | Top 10 FPS #shorts",
             f"Top 10 NVIDIA Cards: {res} FPS Test 2026 #shorts",
             f"{res} Gaming: Top 10 NVIDIA GPUs Ranked 2026 #shorts",
             f"NVIDIA GPU List 2026 | Best {res} Gaming FPS #shorts",
             f"{res} NVIDIA FPS Ranking: Top 10 Cards #shorts",
             f"Which NVIDIA GPU Is Best for {res}? 2026 List #shorts",
+            f"{res} GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts",
+            f"Ranked by {res} FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
+            f"NVIDIA GPU Buying Guide 2026: Best {res} Cards #shorts",
+            f"{res} Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
+            f"Best NVIDIA GPU for {res} Gaming? 2026 Ranking #shorts",
+            f"2026 NVIDIA GPU Tier List: Best {res} Cards Ranked #shorts",
+            f"{res} FPS Test: Top 10 NVIDIA GPUs (2026) #shorts",
+            f"Top 10 NVIDIA GPUs for {res} Gaming in 2026 #shorts",
+            f"NVIDIA GPUs for {res}: 10 Best Cards Ranked (2026) #shorts",
+            f"Best {res} NVIDIA GPU? Top 10 Ranked by FPS #shorts",
+            f"{res} NVIDIA GPU Guide 2026: Top 10 Ranked #shorts",
+            f"GPU Ranking 2026: 10 Best NVIDIA Cards for {res} #shorts",
+            f"NVIDIA Top 10: Best {res} Gaming GPUs in 2026 #shorts",
+            f"Which NVIDIA Card Wins {res}? 2026 Top 10 List #shorts",
+            f"{res} FPS Ranking 2026: Best NVIDIA GPUs #shorts",
+            f"10 Best NVIDIA GPUs for {res} (2026 Benchmark) #shorts",
+            f"NVIDIA GPU Chart 2026: Top 10 for {res} Gaming #shorts",
+            f"Best {res} Gaming GPUs 2026: NVIDIA Ranked #shorts",
         ]
     if scope == "amd":
         return [
@@ -232,6 +250,24 @@ def _titles(scope: str, res: str) -> list[str]:
             f"AMD GPU List 2026 | Best {res} Gaming FPS #shorts",
             f"{res} AMD FPS Ranking: Top 10 Cards #shorts",
             f"Which AMD GPU Is Best for {res}? 2026 List #shorts",
+            f"{res} GPU Benchmark 2026: 10 Best AMD Cards #shorts",
+            f"Ranked by {res} FPS: Top 10 AMD GPUs in 2026 #shorts",
+            f"AMD GPU Buying Guide 2026: Best {res} Cards #shorts",
+            f"{res} Gaming: Top 10 AMD GPUs Ranked by FPS #shorts",
+            f"Best AMD GPU for {res} Gaming? 2026 Ranking #shorts",
+            f"2026 AMD GPU Tier List: Best {res} Cards Ranked #shorts",
+            f"{res} FPS Test: Top 10 AMD GPUs (2026) #shorts",
+            f"Top 10 AMD GPUs for {res} Gaming in 2026 #shorts",
+            f"AMD GPUs for {res}: 10 Best Cards Ranked (2026) #shorts",
+            f"Best {res} AMD GPU? Top 10 Ranked by FPS #shorts",
+            f"{res} AMD GPU Guide 2026: Top 10 Ranked #shorts",
+            f"GPU Ranking 2026: 10 Best AMD Cards for {res} #shorts",
+            f"AMD Top 10: Best {res} Gaming GPUs in 2026 #shorts",
+            f"Which AMD Card Wins {res}? 2026 Top 10 List #shorts",
+            f"{res} FPS Ranking 2026: Best AMD GPUs #shorts",
+            f"10 Best AMD GPUs for {res} (2026 Benchmark) #shorts",
+            f"AMD GPU Chart 2026: Top 10 for {res} Gaming #shorts",
+            f"Best {res} Gaming GPUs 2026: AMD Ranked #shorts",
         ]
     return [
         f"Best GPUs for Gaming 2026 | {res} FPS #shorts",
@@ -252,6 +288,24 @@ def _titles(scope: str, res: str) -> list[str]:
         f"Best GPUs for {res} Gaming | 2026 Ranking #shorts",
         f"{res} GPU FPS Ranking: Top 10 Cards 2026 #shorts",
         f"Which GPU Is Best for {res} Gaming? 2026 List #shorts",
+        f"{res} GPU Benchmark 2026: 10 Best Gaming Cards #shorts",
+        f"Ranked by {res} FPS: Top 10 Gaming GPUs in 2026 #shorts",
+        f"GPU Buying Guide 2026: Best {res} Gaming Cards #shorts",
+        f"{res} Gaming: Top 10 GPUs Ranked by FPS #shorts",
+        f"Best GPU for {res} Gaming? 2026 Ranking #shorts",
+        f"2026 GPU Tier List: Best {res} Gaming Cards Ranked #shorts",
+        f"{res} FPS Test: Top 10 Gaming GPUs (2026) #shorts",
+        f"Top 10 GPUs for {res} Gaming in 2026 #shorts",
+        f"Gaming GPUs for {res}: 10 Best Cards Ranked (2026) #shorts",
+        f"Best {res} Gaming GPU? Top 10 Ranked by FPS #shorts",
+        f"{res} GPU Guide 2026: Top 10 Gaming Cards Ranked #shorts",
+        f"GPU Ranking 2026: 10 Best Gaming Cards for {res} #shorts",
+        f"Top 10 GPU List: Best {res} Gaming Cards in 2026 #shorts",
+        f"Which Gaming GPU Wins {res}? 2026 Top 10 List #shorts",
+        f"{res} FPS Ranking 2026: Best Gaming GPUs #shorts",
+        f"10 Best Gaming GPUs for {res} (2026 Benchmark) #shorts",
+        f"Graphics Card Chart 2026: Top 10 for {res} Gaming #shorts",
+        f"Best {res} Gaming GPUs 2026: Top 10 Ranked #shorts",
     ]
 
 
@@ -1071,6 +1125,22 @@ def _used_titles() -> set[str]:
     return used
 
 
+def _ordered_cards_for_slot(order: list[dict], slot=None, base_idx: int = 0) -> list[dict]:
+    """Order cards for a slot. Evening peak slots use NVIDIA ranking cards
+    first because NVIDIA GPU lists get the most views. Off-peak slots use
+    all-brand and AMD cards first to save NVIDIA cards for peak hours."""
+    prime = slot is not None and 16 <= int(slot.hour) < 22
+    scopes = ("nvidia", "all", "amd") if prime else ("all", "amd", "nvidia")
+    out: list[dict] = []
+    for scope in scopes:
+        group = [c for c in order if c.get("scope") == scope]
+        if group:
+            shift = int(base_idx) % len(group)
+            group = group[shift:] + group[:shift]
+        out.extend(group)
+    return out
+
+
 def queue_for_slot(slot=None) -> Path:
     """Make one new Rig Notes card for a posting slot and put it in the queue.
     Never repeats a title that was already used. Runs one card at a time."""
@@ -1087,46 +1157,41 @@ def queue_for_slot(slot=None) -> Path:
         phonk_seq = int(state.get("phonk_seq") or 0) + 1
         state["phonk_seq"] = phonk_seq
         order = CARDS[day_ord % len(CARDS):] + CARDS[:day_ord % len(CARDS)]
-        # Try every (card, title) pair. The old loop tied card and title to the
-        # same index, so only 36 of 216 titles were ever reachable per day and
-        # the pool looked empty while 171 good titles were still unused.
-        combos = []
+        order = _ordered_cards_for_slot(order, slot, base_idx)
+        # Try every (card, title) pair. Evening peak slots try the best
+        # NVIDIA cards first; off-peak slots keep those titles for later.
         for c_pos, card in enumerate(order):
             n_titles = len(card["titles"])
             for t_off in range(n_titles):
                 t_idx = (day_ord + base_idx + t_off) % n_titles
-                combos.append((c_pos, card, t_idx))
-        start_at = len(combos) and (base_idx % len(combos))
-        combos = combos[start_at:] + combos[:start_at]
-        for c_pos, card, t_idx in combos:
-            idx = base_idx + c_pos
-            video = card_for_video(card, day_ord, idx)
-            video["title"] = card["titles"][t_idx]
-            title_key = video["title"].strip().lower()
-            if title_key in used:
-                continue
-            log(f"Making Rig Notes video: {video['title']}")
-            tmp = Path(tempfile.mkdtemp(prefix="rig-notes-out-"))
-            try:
-                mp4 = tmp / f"{card['id']}.mp4"
-                thumb = tmp / f"{card['id']}-cover.png"
-                info = build_video(card, idx, day_ord, mp4, thumb, phonk_seq=phonk_seq,
-                                   title=video["title"])
-                slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
-                queued = _queue_video(info, mp4, thumb, slot_text=slot_text)
-                rec["count"] = int(rec.get("count") or 0) + 1
-                rec.setdefault("titles", []).append(info["title"])
-                save_state(state)
-                log(
-                    f"Done: {info['title']} • {info['seconds']}s • "
-                    f"{round(info['size'] / 1_000_000, 1)} MB • {info['took_seconds']}s build • "
-                    f"{queued.name}"
-                )
-                return queued
-            except Exception:
-                raise
-            finally:
-                shutil.rmtree(tmp, ignore_errors=True)
+                idx = base_idx + c_pos
+                video = card_for_video(card, day_ord, idx)
+                video["title"] = card["titles"][t_idx]
+                title_key = video["title"].strip().lower()
+                if title_key in used:
+                    continue
+                log(f"Making Rig Notes video: {video['title']}")
+                tmp = Path(tempfile.mkdtemp(prefix="rig-notes-out-"))
+                try:
+                    mp4 = tmp / f"{card['id']}.mp4"
+                    thumb = tmp / f"{card['id']}-cover.png"
+                    info = build_video(card, idx, day_ord, mp4, thumb, phonk_seq=phonk_seq,
+                                       title=video["title"])
+                    slot_text = slot.isoformat(timespec="seconds") if slot is not None else ""
+                    queued = _queue_video(info, mp4, thumb, slot_text=slot_text)
+                    rec["count"] = int(rec.get("count") or 0) + 1
+                    rec.setdefault("titles", []).append(info["title"])
+                    save_state(state)
+                    log(
+                        f"Done: {info['title']} • {info['seconds']}s • "
+                        f"{round(info['size'] / 1_000_000, 1)} MB • {info['took_seconds']}s build • "
+                        f"{queued.name}"
+                    )
+                    return queued
+                except Exception:
+                    raise
+                finally:
+                    shutil.rmtree(tmp, ignore_errors=True)
     raise RuntimeError("No unused Rig Notes card is left; no duplicate PC video was made.")
 
 
