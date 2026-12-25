@@ -875,16 +875,20 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     state = load_state()
     tz = get_tz(cfg)
 
+    # Clean the saved schedule before the empty-queue return. Deleted videos
+    # must not keep holding slots or count toward the daily targets, even when
+    # there is nothing to upload in this run.
+    token = None
+    if not dry_run:
+        token = access_token()
+        prune_missing_scheduled(token, state)
+
     pending = [p for p in scan_queue() if p.name not in state["scheduled"]]
     if not pending:
         print("Queue is empty. Nothing to upload.")
         return
 
     after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
-    token = None
-    if not dry_run:
-        token = access_token()
-        prune_missing_scheduled(token, state)
     taken = set()
     planned_titles_by_minute = {}
     for entry in state["scheduled"].values():
