@@ -225,20 +225,25 @@ def plan_slots(cfg, state, count, now=None):
     now = now or datetime.now().astimezone()
     after = now + timedelta(minutes=int(cfg["min_lead_minutes"]))
     taken = set()
+    taken_minutes = set()
     for entry in state["scheduled"].values():
         try:
-            taken.add(datetime.fromisoformat(entry["publish_at"]))
+            slot = datetime.fromisoformat(entry["publish_at"])
         except Exception:
             continue
+        taken.add(slot)
+        taken_minutes.add(_slot_minute(slot))
     out = []
     cursor = after
     for _ in range(20):
         want = count - len(out) + len(taken) + 2
         candidates = next_slots(cfg, cursor, want)
         for slot in candidates:
-            if slot in taken:
+            if slot in taken or _slot_minute(slot) in taken_minutes:
                 continue
             out.append(slot)
+            taken.add(slot)
+            taken_minutes.add(_slot_minute(slot))
             if len(out) == count:
                 return out
         cursor = candidates[-1] + timedelta(seconds=1)
@@ -617,6 +622,23 @@ def topic_key(text):
     return " ".join(t.split())
 
 
+def soccer_club_keys(text):
+    """Normalized club names found in a soccer title."""
+    try:
+        import studio_content
+        clubs = studio_content._soccer_find_clubs(str(text or ""))
+    except Exception:
+        return set()
+    names = set()
+    for item in clubs:
+        if len(item) < 3:
+            continue
+        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
+        if name:
+            names.add(name)
+    return names
+
+
 def soccer_fixture_key(text):
     """Key for the two clubs in a soccer story, in any order.
     A new score, title template or word order for the same match keeps the same key."""
@@ -704,30 +726,38 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     return bool(fx and seen_fixtures and fx in seen_fixtures)
 
 
-def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Return (normalized titles, recent soccer fixture keys) for every real
-    video on the channel (public, private and scheduled). Fixture keys use the
-    channel upload date, so old matches outside the window can return."""
+def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys, scheduled) for
+    every real video on the channel (public, private and scheduled). Fixture
+    keys use the channel upload date, so old matches outside the window can
+    return. `scheduled` maps the whole publish minute to the titles of videos
+    the channel has scheduled, so a missing local state entry is still seen."""
     keys = set()
     fixtures = set()
+    scheduled = {}
+    video_titles = {}
     today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys, fixtures
+            return keys, fixtures, scheduled
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
         while True:
-            params = {"part": "snippet", "playlistId": uploads, "maxResults": 50}
+            params = {"part": "snippet,contentDetails", "playlistId": uploads, "maxResults": 50}
             if page_token:
                 params["pageToken"] = page_token
             page = api_get(token, "playlistItems", params)
             for item in page.get("items") or []:
                 snippet = item.get("snippet") or {}
                 title = snippet.get("title")
+                details = item.get("contentDetails") or {}
+                vid = str(details.get("videoId") or (snippet.get("resourceId") or {}).get("videoId") or "")
+                if vid and title:
+                    video_titles[vid] = title
                 k = title_key(title)
                 if k:
                     keys.add(k)
@@ -740,9 +770,34 @@ def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today
             pages += 1
             if not page_token or pages >= 60:
                 break
-        log(f"Duplicate check: {len(keys)} existing title(s) on the channel.")
+        ids = list(video_titles)
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            vdata = api_get(token, "videos", {"part": "status", "id": ",".join(chunk)})
+            for item in vdata.get("items") or []:
+                status = item.get("status") or {}
+                publish_at = str(status.get("publishAt") or "").strip()
+                if not publish_at or str(status.get("privacyStatus") or "") != "private":
+                    continue
+                try:
+                    when = datetime.fromisoformat(publish_at.replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                title = video_titles.get(str(item.get("id") or ""), "")
+                if title:
+                    scheduled.setdefault(_slot_minute(when), []).append(title)
+        log(f"Duplicate check: {len(keys)} existing title(s) on the channel, "
+            f"{sum(len(v) for v in scheduled.values())} scheduled video(s).")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
+    return keys, fixtures, scheduled
+
+
+def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys) for every real
+    video on the channel (public, private and scheduled). Fixture keys use the
+    channel upload date, so old matches outside the window can return."""
+    keys, fixtures, _ = channel_title_and_scheduled(token, days=days, today=today)
     return keys, fixtures
 
 
@@ -820,22 +875,30 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     state = load_state()
     tz = get_tz(cfg)
 
+    # Clean the saved schedule before the empty-queue return. Deleted videos
+    # must not keep holding slots or count toward the daily targets, even when
+    # there is nothing to upload in this run.
+    token = None
+    if not dry_run:
+        token = access_token()
+        prune_missing_scheduled(token, state)
+
     pending = [p for p in scan_queue() if p.name not in state["scheduled"]]
     if not pending:
         print("Queue is empty. Nothing to upload.")
         return
 
     after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
-    token = None
-    if not dry_run:
-        token = access_token()
-        prune_missing_scheduled(token, state)
     taken = set()
+    planned_titles_by_minute = {}
     for entry in state["scheduled"].values():
+        title_text = str(entry.get("title") or "")
         try:
-            taken.add(datetime.fromisoformat(entry["publish_at"]))
+            slot = datetime.fromisoformat(entry["publish_at"])
         except Exception:
             continue
+        taken.add(slot)
+        planned_titles_by_minute.setdefault(_slot_minute(slot), []).append(title_text)
     taken_minutes = {_slot_minute(slot) for slot in taken}
     items = [(p, load_video_meta(cfg, p)) for p in pending]
     # Upload in planned slot order so PC edits, Rig Notes and soccer videos
@@ -851,10 +914,18 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # repeats after a cancelled run lost its local state.
     remote_titles = set()
     remote_fixtures = set()
+    remote_scheduled = {}
     if not dry_run:
         if token is None:
             token = access_token()
-        remote_titles, remote_fixtures = channel_title_and_fixture_keys(token)
+        remote_titles, remote_fixtures, remote_scheduled = channel_title_and_scheduled(token)
+        # Read scheduled publish times from the channel too. If local state is
+        # missing a scheduled video, its minute and title still block a
+        # same-minute duplicate and keep other videos out of that minute.
+        for minute, titles in remote_scheduled.items():
+            taken.add(minute)
+            taken_minutes.add(minute)
+            planned_titles_by_minute.setdefault(minute, []).extend(titles)
     # Soccer fixture check uses only real videos: the saved schedule and real
     # channel uploads. studio_state.json soccer_fixtures is a made-video list
     # for the planner (it includes matches only made today in the queue), so
@@ -885,11 +956,21 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         seen_titles.add(title_key(t))
         _seen_story(t)
     unique_items = []
+    def _same_planned_title(a, b):
+        """Two titles are the same planned video when the title, story or a
+        soccer club matches. The planned slot minute is checked separately."""
+        if title_key(a) == title_key(b):
+            return True
+        if topic_key(a) and topic_key(a) == topic_key(b):
+            return True
+        return bool(soccer_club_keys(a) & soccer_club_keys(b))
+
     for path, meta in items:
         title = meta["snippet"]["title"]
         if is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures):
             log(f"Skipping duplicate upload {path.name}: same title, story or soccer fixture is already scheduled or on the channel.")
-            remove_from_queue(path)
+            if not dry_run:
+                remove_from_queue(path)
             continue
         seen_titles.add(title_key(title))
         if topic_key(title):
@@ -902,21 +983,32 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     plans = []
     for path, meta in items:
         slot = None
+        want = None
+        title = meta["snippet"]["title"]
         want_text = meta.get("slot") or ""
         if want_text:
             try:
                 want = datetime.fromisoformat(want_text)
                 if want.tzinfo is None:
                     want = want.replace(tzinfo=tz)
-                if (want >= after and want not in taken
-                        and _slot_minute(want) not in taken_minutes):
-                    slot = want
             except ValueError:
-                slot = None
+                want = None
+        if want is not None and want >= after:
+            minute = _slot_minute(want)
+            existing_titles = planned_titles_by_minute.get(minute, [])
+            if any(_same_planned_title(title, other) for other in existing_titles):
+                minute_text = minute.strftime("%Y-%m-%d %H:%M")
+                log(f"Skipping duplicate upload {path.name}: same title, story or soccer club is already planned in the {minute_text} slot.")
+                if not dry_run:
+                    remove_from_queue(path)
+                continue
+            if want not in taken and minute not in taken_minutes:
+                slot = want
         if slot is None:
             slot = _next_free_slot(cfg, taken, after)
         taken.add(slot)
         taken_minutes.add(_slot_minute(slot))
+        planned_titles_by_minute.setdefault(_slot_minute(slot), []).append(title)
         plans.append((path, slot, meta))
 
     if limit is not None:
