@@ -1428,14 +1428,11 @@ def _render_cards(edit: dict, work: Path) -> list[Path]:
 def _beat_counts(bpm: float) -> tuple[int, int]:
     """Beats for the hook/outro scene and for each part.
 
-    Each scene is a whole number of beats, so every cut lands on a beat.
-    Slow beats get 2 beats per scene, fast beats up to 5, so a part stays
-    near 1.5 to 2 seconds.
+    Uses the same counts as phonk_tracks.estimate_beat(), so the tempo picker
+    scores the exact cut times that go into the edit sheet.
     """
-    beat = 60.0 / float(bpm)
-    part_beats = max(2, int(1.5 / beat + 0.5))
-    edge_beats = max(2, int(2.0 / beat + 0.5))
-    return edge_beats, part_beats
+    import phonk_tracks
+    return phonk_tracks.scene_beats(bpm)
 
 
 def _build_spec(edit: dict, bg_names: list[str], music_name: str = "",
