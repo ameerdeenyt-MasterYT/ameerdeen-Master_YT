@@ -19,7 +19,7 @@ The daily video target is fixed:
 - 35 soccer videos
 - 75 posting slots each day
 
-The channel uploads at most 75 videos per day (`daily_upload_goal` in `settings.json`). The daily plan now fills all 75 upload slots.
+The channel uploads at most 75 videos in any rolling 24 hours (`daily_upload_goal` in `settings.json`). The daily plan fills 75 slots; if the rolling cap is full, extra videos stay in `queue/` until old uploads pass 24 hours.
 
 The channel is controlled by code in this repository.
 The cloud job is in `.github/workflows/studio.yml`.
@@ -148,14 +148,14 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
 ## 4. Upload limit rules and recent upload behavior
 
 YouTube accepts about 100 uploads per day per channel.
-The channel caps itself at 75 uploads per local day (`settings.json` `daily_upload_goal`). Extra videos stay in `queue/` for a later day.
-In practice the YouTube limit acts like a rolling 24-hour window and can hit before the 75 cap. For example, the channel reached the YouTube limit at 48 uploads on 2026-12-25.
+The channel caps itself at 75 uploads in any rolling 24-hour window (`settings.json` `daily_upload_goal`). The count uses `uploaded_at` times, not the local calendar day. Extra videos stay in `queue/` until old uploads pass 24 hours.
+In practice the YouTube limit also acts like a rolling 24-hour window and can hit before the 75 cap. For example, the channel reached the YouTube limit at 48 uploads on 2026-12-25.
 
 The upload cap works like this:
 - `channel.daily_upload_goal(cfg)` reads `daily_upload_goal` (default 75).
-- `channel.uploads_today(state, cfg, now=None)` counts saved entries whose `uploaded_at` local date is today.
-- `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots for today.
-- `studio.uploads_today()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
+- `channel.uploads_last_24h(state, cfg, now=None)` counts saved entries whose `uploaded_at` is in the last 24 hours. An upload at or before `now - 24 hours` does not count. A future time does not count.
+- `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots in the 24-hour window.
+- `studio.uploads_last_24h()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
 - The content mix stays 24 Reel Maker edits + 16 Rig Notes + 35 soccer so the daily plan and the upload cap both equal 75.
 
 Upload order in `channel._cmd_run_unlocked`:
@@ -475,10 +475,9 @@ Ranked ideas discussed with the user:
 2. Track 24-hour and 48-hour views per video instead of judging fresh videos from one early snapshot.
 3. Automatically update proven PC topics from analytics instead of the fixed `_PROVEN_VIEWS` list.
 4. Expand the soccer match/club pool for the strict 5-day club block.
-5. Plan uploads with a rolling 24-hour upload count because YouTube's limit can hit before the calendar-day goal.
-6. Rework Rig Notes titles/cards because Rig Notes averaged 0.2 views in the latest report.
-7. Add a simple title/hook A/B test and compare 48-hour views.
-8. Archive daily top-100 rows and clean old queue files.
+5. Rework Rig Notes titles/cards because Rig Notes averaged 0.2 views in the latest report.
+6. Add a simple title/hook A/B test and compare 48-hour views.
+7. Archive daily top-100 rows and clean old queue files.
 
 Do not implement these unless the user asks.
 

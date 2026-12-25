@@ -157,7 +157,7 @@ def save_state(state):
 
 
 def daily_upload_goal(cfg=None):
-    """Maximum uploads allowed per local channel day."""
+    """Maximum uploads allowed in any rolling 24-hour window."""
     value = None
     if isinstance(cfg, dict) and cfg.get("daily_upload_goal") is not None:
         value = cfg.get("daily_upload_goal")
@@ -174,8 +174,8 @@ def daily_upload_goal(cfg=None):
         return 75
 
 
-def uploads_today(state=None, cfg=None, now=None):
-    """Count videos uploaded today in the channel timezone."""
+def uploads_last_24h(state=None, cfg=None, now=None):
+    """Count videos uploaded in the last 24 hours."""
     if cfg is None:
         cfg = load_config()
     if state is None:
@@ -185,7 +185,8 @@ def uploads_today(state=None, cfg=None, now=None):
         now = datetime.now(tz)
     elif now.tzinfo is None:
         now = now.replace(tzinfo=tz)
-    today = now.astimezone(tz).date()
+    now = now.astimezone(tz)
+    cutoff = now - timedelta(hours=24)
     count = 0
     for entry in (state.get("scheduled") or {}).values():
         if not isinstance(entry, dict):
@@ -199,7 +200,8 @@ def uploads_today(state=None, cfg=None, now=None):
             continue
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
-        if when.astimezone(tz).date() == today:
+        when = when.astimezone(tz)
+        if cutoff < when <= now:
             count += 1
     return count
 
@@ -1283,10 +1285,11 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         return
 
     daily_goal = daily_upload_goal(cfg)
-    done_today = uploads_today(state, cfg)
-    remaining_today = max(0, daily_goal - done_today)
-    if remaining_today <= 0:
-        msg = f"Daily upload cap reached ({done_today}/{daily_goal}). Nothing uploaded today."
+    done_recent = uploads_last_24h(state, cfg)
+    remaining_recent = max(0, daily_goal - done_recent)
+    if remaining_recent <= 0:
+        msg = (f"24-hour upload cap reached ({done_recent}/{daily_goal} uploads in the last "
+               f"24 hours). Nothing uploaded.")
         log(msg)
         print(msg)
         return "goal"
@@ -1459,11 +1462,11 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
 
     if limit is not None:
         plans = plans[:max(1, int(limit))]
-    if len(plans) > remaining_today:
-        kept = len(plans) - remaining_today
-        log(f"Daily upload cap {daily_goal}: {done_today} uploaded today. "
-            f"Keeping {kept} video(s) in queue for a later day.")
-        plans = plans[:remaining_today]
+    if len(plans) > remaining_recent:
+        kept = len(plans) - remaining_recent
+        log(f"24-hour upload cap {daily_goal}: {done_recent} uploaded in the last 24 hours. "
+            f"Keeping {kept} video(s) in queue for later.")
+        plans = plans[:remaining_recent]
 
     if dry_run:
         print("Dry run. Nothing will be uploaded.\n")

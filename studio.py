@@ -1657,10 +1657,10 @@ def pending_count():
     return len([p for p in channel.scan_queue() if p.name not in state["scheduled"]])
 
 
-def uploads_today():
-    """Count videos uploaded today in the channel timezone."""
+def uploads_last_24h():
+    """Count videos uploaded in the last 24 hours."""
     try:
-        return channel.uploads_today()
+        return channel.uploads_last_24h()
     except channel.ChannelError:
         return 0
 
@@ -2686,20 +2686,20 @@ def cmd_batch(dry_run=False, hours=None):
                 upload_blocked = True
                 print("YouTube upload limit reached. Waiting videos stay in queue/.")
             elif result == "goal":
-                print(f"Daily upload cap reached ({daily_goal}/day). Waiting videos stay in queue/.")
+                print(f"24-hour upload cap reached ({daily_goal}/{daily_goal} in the last 24 hours). Waiting videos stay in queue/.")
         except channel.ChannelError as e:
             print(f"Warning: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
             upload_blocked = True
             failed = True
 
-        done_today = uploads_today()
-        slow_queue = upload_blocked or done_today >= daily_goal
+        done_recent = uploads_last_24h()
+        slow_queue = upload_blocked or done_recent >= daily_goal
         if slow_queue:
             max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
             workers = max(1, min(3, int(cfg.get("queue_build_workers", 1) or 1)))
-            reason = "Upload limit reached" if upload_blocked else "Daily upload cap met"
-            msg = (f"{reason} ({done_today}/{daily_goal}). "
+            reason = "Upload limit reached" if upload_blocked else "24-hour upload cap met"
+            msg = (f"{reason} ({done_recent}/{daily_goal} uploads in the last 24 hours). "
                    f"Slow queue build: up to {max_videos} video(s) per run.")
             print(msg)
             channel.log(msg)
