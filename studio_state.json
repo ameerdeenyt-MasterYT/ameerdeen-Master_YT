@@ -448,7 +448,15 @@
       "Yokohama F.Marinos beat V-Varen Nagasaki 1-0 in the J. League",
       "Heracles beat De Graafschap 3-0 in the Eerste Divisie",
       "Śląsk Wrocław and Górnik Zabrze drew 1-1 in the Ekstraklasa",
-      "Las Palmas and Celta Fortuna drew 1-1 in LaLiga 2"
+      "Las Palmas and Celta Fortuna drew 1-1 in LaLiga 2",
+      "Mantova and Benevento drew 1-1 in Serie B",
+      "Kalamata beat Panetolikos 2-1 in the Super League",
+      "Pisa and Ascoli drew 1-1 in Serie B",
+      "FC Dordrecht and FC Den Bosch drew 2-2 in the Eerste Divisie",
+      "FC Volendam and FC Emmen drew 1-1 in the Eerste Divisie",
+      "TOP Oss beat MVV Maastricht 6-1 in the Eerste Divisie",
+      "NAC Breda beat Roda JC Kerkrade 2-0 in the Eerste Divisie",
+      "1. FC Nürnberg and VfL Osnabrück drew 2-2 in the 2. Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4629,6 +4637,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T05:36:15+00:00"
+    },
+    {
+      "file": "soccer-20261225-053730-402620.mp4",
+      "style": "soccer",
+      "idea": "Mantova and Benevento drew 1-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:51:17+00:00"
+    },
+    {
+      "file": "soccer-20261225-053730-232278.mp4",
+      "style": "soccer",
+      "idea": "Kalamata beat Panetolikos 2-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:54:08+00:00"
+    },
+    {
+      "file": "soccer-20261225-053730-261125.mp4",
+      "style": "soccer",
+      "idea": "Pisa and Ascoli drew 1-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:55:38+00:00"
+    },
+    {
+      "file": "soccer-20261225-055129-823346.mp4",
+      "style": "soccer",
+      "idea": "FC Dordrecht and FC Den Bosch drew 2-2 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:03:02+00:00"
+    },
+    {
+      "file": "soccer-20261225-055419-718536.mp4",
+      "style": "soccer",
+      "idea": "FC Volendam and FC Emmen drew 1-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:07:48+00:00"
+    },
+    {
+      "file": "soccer-20261225-055549-292871.mp4",
+      "style": "soccer",
+      "idea": "TOP Oss beat MVV Maastricht 6-1 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:14:25+00:00"
+    },
+    {
+      "file": "soccer-20261225-060312-461787.mp4",
+      "style": "soccer",
+      "idea": "NAC Breda beat Roda JC Kerkrade 2-0 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:16:21+00:00"
+    },
+    {
+      "file": "soccer-20261225-060802-495489.mp4",
+      "style": "soccer",
+      "idea": "1. FC Nürnberg and VfL Osnabrück drew 2-2 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:21:02+00:00"
     }
   ],
   "used_custom": {
@@ -4703,6 +4775,14 @@
     "v varen nagasaki|yokohama f marinos": "2026-12-25",
     "de graafschap|heracles": "2026-12-25",
     "gornik zabrze|slask wroc aw": "2026-12-25",
-    "celta fortuna|las palmas": "2026-12-25"
+    "celta fortuna|las palmas": "2026-12-25",
+    "benevento|mantova": "2026-12-25",
+    "kalamata|panetolikos": "2026-12-25",
+    "ascoli|pisa": "2026-12-25",
+    "fc den bosch|fc dordrecht": "2026-12-25",
+    "fc emmen|fc volendam": "2026-12-25",
+    "mvv maastricht|top oss": "2026-12-25",
+    "nac breda|roda jc kerkrade": "2026-12-25",
+    "1 fc nurnberg|vfl osnabruck": "2026-12-25"
   }
 }
