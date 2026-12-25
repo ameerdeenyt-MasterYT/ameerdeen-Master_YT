@@ -1366,10 +1366,13 @@ def _story_variant(cfg, style_name, slot, idea):
     return sum(ord(c) for c in idea)
 
 
-def _soccer_star_title(research, variant=0):
-    """Title hook: checked teams and score first, then a real match star
-    (FotMob Player of the Match or a goalscorer). Returns '' when the facts are
-    not enough, so the caller keeps the normal title."""
+def _soccer_skit_title(research, variant=0):
+    """Skit-style title with the checked teams and score.
+
+    Leads with a funny football skit hook like a viral football comedy short,
+    then the checked teams and score. Returns '' when the facts are not
+    enough, so the caller keeps the normal title.
+    """
     if not isinstance(research, dict):
         return ""
     home = str(research.get("home_club") or "").strip()
@@ -1377,32 +1380,46 @@ def _soccer_star_title(research, variant=0):
     hs, as_ = research.get("home_score"), research.get("away_score")
     if not (home and away and isinstance(hs, int) and isinstance(as_, int)):
         return ""
-    star = str(research.get("player_of_match") or "").strip()
-    if not star:
-        for goal in research.get("goals") or []:
-            if isinstance(goal, dict) and goal.get("player") and not goal.get("own_goal"):
-                star = str(goal["player"]).strip()
-                break
-    if not star or len(star) > 26 or len(home) + len(away) > 40:
-        return ""
-    if as_ > hs:
-        first, second = away, home
+    comp = str(research.get("competition") or "").strip()
+    draw = hs == as_
+    if draw:
+        line = f"{home} {hs}-{as_} {away}"
+        variants = (
+            f"POV: {line} and both locker rooms lose it 😂⚽ #soccer #shorts",
+            f"{line} but the coaches cannot stop arguing 😂⚽ #soccer #shorts",
+            f"Wait for the pizza box! {line} 😂🍕⚽ #soccer #shorts",
+            f"Who deserved it? {line} 🤔⚽ #soccer #shorts",
+            f"Locker room chaos! {line} 😂⚽ #soccer #shorts",
+            f"Press room chaos! {line} 😂🎤⚽ #soccer #shorts",
+            f"VAR room chaos! {line} 😂📺⚽ #soccer #shorts",
+            f"The fan chat went CRAZY! {line} 😂⚽ #soccer #shorts",
+            f"Who takes it home? {line} 🏆🤔⚽ #soccer #shorts",
+        )
     else:
-        first, second = home, away
-    score_line = f"{first} {max(hs, as_)}-{min(hs, as_)} {second}"
-    endings = (
-        f"{star} Steals the Show! ⚽🔥 #soccer #shorts",
-        f"{star} Runs the Show! 😱⚽ #soccer #shorts",
-        f"{star} Was Unreal! 🤯⚽ #soccer #shorts",
-        f"{star} Puts on a Masterclass! 🔥⚽ #soccer #shorts",
-        f"{star} Takes Over! ⚡⚽ #soccer #shorts",
-        f"{star} in the Spotlight! 🌟⚽ #soccer #shorts",
-        f"{star} Did That! 🤯⚽ #soccer #shorts",
-        f"{star} Shines Bright! ✨⚽ #soccer #shorts",
-    )
-    title = f"{score_line}! {endings[abs(int(variant or 0)) % len(endings)]}"
+        if as_ > hs:
+            winner, loser = away, home
+        else:
+            winner, loser = home, away
+        score = f"{max(hs, as_)}-{min(hs, as_)}"
+        line = f"{winner} {score} {loser}"
+        variants = (
+            f"POV: {line} and the locker room goes CRAZY 😂⚽ #soccer #shorts",
+            f"{line} but the coach lost the tactics board 😂⚽ #soccer #shorts",
+            f"The {winner} coach after beating {loser} 😂⚽ #soccer #shorts",
+            f"Nobody expected {line}! 😱⚽ #soccer #shorts",
+            f"Locker room chaos! {line} 😂⚽ #soccer #shorts",
+            f"Press room chaos! {line} 😂🎤⚽ #soccer #shorts",
+            f"VAR room chaos! {line} 😂📺⚽ #soccer #shorts",
+            f"Wait for the pizza party! {line} 😂🍕⚽ #soccer #shorts",
+            f"Who takes it home? {line} 🏆🤔⚽ #soccer #shorts",
+        )
+    if comp:
+        variants = variants + (
+            f"{comp} chaos! {line} 😂⚽ #soccer #shorts",
+        )
+    title = variants[abs(int(variant or 0)) % len(variants)]
     if len(title) > 100:
-        title = f"{score_line}! ⚽🔥 #soccer #shorts"
+        title = f"Soccer skit chaos! {line} 😂⚽ #soccer #shorts"
     return title if len(title) <= 100 else ""
 
 
@@ -1480,7 +1497,7 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
     story_variant = _story_variant(cfg, name, slot, idea)
     prompt, title, description, tags = build_post(cfg, style, idea, variant=story_variant)
     if name == "soccer" and research:
-        star_title = _soccer_star_title(research, story_variant)
+        star_title = _soccer_skit_title(research, story_variant)
         if star_title:
             title = star_title
     if free_engine.contains_sexual_content(title) or free_engine.contains_sexual_content(description):
@@ -2041,7 +2058,7 @@ def cmd_preview():
             print(f"Check:      {ctx['summary']}")
     prompt, title, description, tags = build_post(cfg, style, idea)
     if name == "soccer" and isinstance(locals().get("research"), dict):
-        star_title = _soccer_star_title(research)
+        star_title = _soccer_skit_title(research)
         if star_title:
             title = star_title
     print(f"Status:     {'enabled' if cfg['enabled'] else 'paused (enabled=false)'}")
@@ -2290,6 +2307,80 @@ def _pc_day_targets(cfg):
     }
 
 
+_DAILY_TARGET_LABELS = (
+    ("pc_reelmaker_edit", "PC edits"),
+    ("pc_rig_notes", "Rig Notes"),
+    ("soccer", "soccer"),
+)
+
+
+def daily_target_check(cfg=None, now=None):
+    """Log today's posted PC edits, Rig Notes and soccer videos against the
+    daily targets (30/20/50). Flag a large gap when a type is short by at
+    least 20% of its target and by at least 5 videos."""
+    cfg = cfg or load_settings()
+    try:
+        ch_cfg = channel.load_config()
+        tz = channel.get_tz(ch_cfg)
+    except channel.ChannelError:
+        tz = datetime.now().astimezone().tzinfo
+    now = now.astimezone(tz) if now is not None else datetime.now(tz)
+    day = now.date()
+    targets = dict(_pc_day_targets(cfg))
+    rules = cfg.get("daily_rules") if isinstance(cfg.get("daily_rules"), dict) else {}
+    try:
+        targets["soccer"] = max(0, int(rules.get("soccer_per_day", 50)))
+    except (TypeError, ValueError):
+        targets["soccer"] = 50
+    counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
+    try:
+        state = channel.load_state()
+    except channel.ChannelError:
+        state = {"scheduled": {}}
+    for fname, entry in (state.get("scheduled") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        style = channel._analytics_style(fname, entry.get("title"))
+        if style not in counts:
+            continue
+        try:
+            when = datetime.fromisoformat(str(entry.get("publish_at") or ""))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=tz)
+        if when.astimezone(tz).date() == day:
+            counts[style] += 1
+    gaps = {style: max(0, targets[style] - counts[style]) for style in counts}
+    flagged = []
+    for style, label in _DAILY_TARGET_LABELS:
+        target = targets[style]
+        if target <= 0:
+            continue
+        min_gap = max(5, (target * 20 + 99) // 100)
+        if gaps[style] >= min_gap:
+            flagged.append((style, label))
+    parts = ", ".join(
+        f"{label} {counts[style]}/{targets[style]}"
+        for style, label in _DAILY_TARGET_LABELS
+    )
+    line = f"Daily target check for {day.isoformat()}: posted today: {parts}."
+    if flagged:
+        short = ", ".join(f"{label} short by {gaps[style]}" for style, label in flagged)
+        line += f" LARGE GAP: {short}."
+    else:
+        line += " No large gaps."
+    channel.log(line)
+    print(line)
+    return {
+        "day": day.isoformat(),
+        "counts": counts,
+        "targets": targets,
+        "gaps": gaps,
+        "flagged": [style for style, _label in flagged],
+    }
+
+
 def pc_cards_plan(cfg, ch_cfg, hours=None, limit=50, now=None):
     """Plan PC videos for the free PC slots so both Reel Maker edits and Rig
     Notes reach their daily targets. Styles are mixed in the plan, so a run
@@ -2501,6 +2592,10 @@ def cmd_batch(dry_run=False, hours=None):
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
     channel.log("Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    try:
+        daily_target_check(cfg)
+    except Exception as e:
+        channel.log(f"Daily target check skipped: {e}")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False

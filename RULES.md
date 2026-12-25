@@ -4,7 +4,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 
 ## Video mix (per day)
 - 50 PC videos: 30 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
-- 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match. Soccer skits and recaps rotate 14 formats (`studio_content.py`): 11 skits (crowded locker room, crowded press room, stadium tunnel, post-match pitch party, VAR room, commentary booth meltdown, fan group chat, post-match interview, team bus ride, next-day training ground and dugout chaos) and 3 match recaps (goal recap, tactics recap and fan verdict recap). All use the same FotMob facts and quality checks. Title hooks add 8 star endings and 11 title forms, and the duplicate checks still block the same title, story or fixture inside the 5-day window.
+- 50 soccer videos. Each soccer video is a football comedy skit from a real FotMob match. Soccer skits rotate 11 formats (`studio_content.py`): crowded locker room, crowded press room, stadium tunnel, post-match pitch party, VAR room, commentary booth meltdown, fan group chat, post-match interview, team bus ride, next-day training ground and dugout chaos. Match recap formats are not used. All use the same FotMob facts and quality checks. Skit titles lead with a funny skit hook and include the checked teams and score, with emojis and hashtags. The duplicate checks still block the same title, story or fixture inside the 5-day window.
 - 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer. All slots are in the best hours from the daily analytics: 06:00-06:59, 09:00-09:59 and 16:00-21:59 Pacific time. The low-view night (00:00-05:59), midday/afternoon (07:00-08:59, 10:00-15:59) and late night (22:00-23:59) hours are not used. Slots are about 5 minutes apart, so two videos never share a minute.
 - The PC card planner counts today's Reel Maker edits and Rig Notes (saved schedule + queue) and fills free PC slots until both daily targets (30 edits + 20 cards) are met. If only one style's slots are left free, a free PC slot can take the other style. The two styles are mixed in each run, so a run that reaches its time limit still makes both.
 
@@ -30,22 +30,24 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Quality
 - Use 5 video makers (workers) at the same time: `batch_workers` 5, `queue_build_workers` 5.
 - Motion, accuracy, thumbnail and hook checks are always on:
-  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`. This applies to soccer recaps, soccer skits and PC videos.
+  `quality_mode`, `motion_quality`, `thumbnail_quality`, `hook_caption`, `require_all_scenes_motion`. This applies to soccer skits and PC videos.
 - Soccer scores and facts must be checked on FotMob before a video is made. The league page and the match page must agree on the teams and the score.
-- Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
-- Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
+- Soccer skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
+- Soccer hook and thumbnail text use a short skit hook plus the checked result (teams, score and league), with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade and a sharpened picture.
 - Reel Maker PC edit thumbnails are a bright 1080x1920 cover card with the big hook text, the topic word, the #1 list item and FOLLOW @Master_YT. The cover is separate from the first video card, so hook captions never overlap the cover text.
 - Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: the number of videos posted today, views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
+- Each batch run logs a daily target check for today's posted videos: PC edits against 30, Rig Notes against 20 and soccer against 50. It prints `LARGE GAP` when a type is short by at least 20% of its target and by at least 5 videos (PC edits 6, Rig Notes 5, soccer 10).
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 - The ad-content check blocks ads, sponsors, promos, affiliate links and clickbait, but it does not match a bare "ad" word. This stops club names like AD Ceuta FC from causing false ad blocks in soccer videos. `test_ad_content.py` covers both cases.
 
 ## No duplicates
 - Never post the same title twice.
-- Soccer titles put the checked teams and score first, then a real hook from the match: the FotMob Player of the Match or a goalscorer (for example: "Real Madrid 2-1 Barcelona! Mbappe Steals the Show"). Then emojis and hashtags.
+- Soccer titles use a funny skit hook plus the checked teams and score (for example: "Locker room chaos! Real Madrid 2-1 Barcelona 😂⚽ #soccer #shorts"). Do not use match recap wording or score-only news titles.
 - Never post the same story twice.
 - Never post the same soccer fixture (same two clubs) twice in the recent window (5 days). The fixture key ignores title template, score, word order and vs/v/va/versus/- separators, and treats alias spellings (for example Basques, Athletic Bilbao and Athletic Club) as the same club. Unknown club names still get a key from the two sides of the match title.
+- The club alias list in `studio_content.py` maps common names, short names and nicknames to the right club (for example Los Blancos to Real Madrid, BVB to Borussia Dortmund, Internazionale to Inter Milan, Al-Nassr to Al Nassr, Atlético Madrid without the accent, FC Köln to FC Koln, and Stade Rennais to Rennes). Reserve and other clubs that share a word are kept apart (Celta Fortuna stays separate from Celta Vigo, and Eintracht Braunschweig stays separate from Eintracht Frankfurt).
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
 - Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 36 title forms (648 titles).
 - Rig Notes card order by slot: evening prime slots (16:00-21:59 local) use NVIDIA ranking cards first, then all-brand cards, then AMD cards. NVIDIA GPU lists got the most views in the daily analytics. Other slots use all-brand and AMD cards first, so NVIDIA cards stay for peak hours.
