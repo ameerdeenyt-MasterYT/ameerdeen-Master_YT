@@ -2333,9 +2333,12 @@ _DAILY_TARGET_LABELS = (
 
 
 def daily_target_check(cfg=None, now=None):
-    """Log today's posted PC edits, Rig Notes and soccer videos against the
-    daily targets (30/20/50). Flag a large gap when a type is short by at
-    least 20% of its target and by at least 5 videos."""
+    """Log today's posted and scheduled PC edits, Rig Notes and soccer videos
+    against the daily targets (30/20/50). Posted counts use only uploaded and
+    scheduled videos whose publish time has passed; scheduled counts show
+    uploaded videos still due later today. Queue videos never count. Flag a
+    large gap when a type is short by at least 20% of its target and by at
+    least 5 videos."""
     cfg = cfg or load_settings()
     try:
         ch_cfg = channel.load_config()
@@ -2351,6 +2354,7 @@ def daily_target_check(cfg=None, now=None):
     except (TypeError, ValueError):
         targets["soccer"] = 50
     counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
+    scheduled_counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
     try:
         state = channel.load_state()
     except channel.ChannelError:
@@ -2367,8 +2371,13 @@ def daily_target_check(cfg=None, now=None):
             continue
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
-        if when.astimezone(tz).date() == day:
+        when = when.astimezone(tz)
+        if when.date() != day:
+            continue
+        if when <= now:
             counts[style] += 1
+        else:
+            scheduled_counts[style] += 1
     gaps = {style: max(0, targets[style] - counts[style]) for style in counts}
     flagged = []
     for style, label in _DAILY_TARGET_LABELS:
@@ -2382,7 +2391,12 @@ def daily_target_check(cfg=None, now=None):
         f"{label} {counts[style]}/{targets[style]}"
         for style, label in _DAILY_TARGET_LABELS
     )
-    line = f"Daily target check for {day.isoformat()}: posted today: {parts}."
+    scheduled_parts = ", ".join(
+        f"{label} {scheduled_counts[style]}"
+        for style, label in _DAILY_TARGET_LABELS
+    )
+    line = (f"Daily target check for {day.isoformat()}: posted today: {parts}. "
+            f"Scheduled today: {scheduled_parts}.")
     if flagged:
         short = ", ".join(f"{label} short by {gaps[style]}" for style, label in flagged)
         line += f" LARGE GAP: {short}."
@@ -2393,6 +2407,9 @@ def daily_target_check(cfg=None, now=None):
     return {
         "day": day.isoformat(),
         "counts": counts,
+        "posted_today": dict(counts),
+        "scheduled_today": dict(scheduled_counts),
+        "scheduled_counts": dict(scheduled_counts),
         "targets": targets,
         "gaps": gaps,
         "flagged": [style for style, _label in flagged],
