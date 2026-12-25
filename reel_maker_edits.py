@@ -1151,7 +1151,7 @@ _PROVEN_VIEWS = {
 _PROVEN_TOPICS = set(_PROVEN_VIEWS)
 _PEAK_START_HOUR = 16
 _PEAK_END_HOUR = 22
-_DAILY_PICK_COUNT = 30
+_DAILY_PICK_COUNT = 24
 
 
 def _is_peak_slot(slot=None) -> bool:
@@ -1205,7 +1205,7 @@ def _daily_edits(day_ord: int) -> list[dict]:
                 continue
             seen_groups.add(group)
         picked.append(edit)
-    # The first 30 items use one area+goal per generated topic. The rest is a
+    # The first 24 items use one area+goal per generated topic. The rest is a
     # fallback for duplicate-title days, then the full old topic pool at the end.
     return picked + repeated_group + weak
 
@@ -2230,7 +2230,7 @@ def queue_for_slot(slot=None) -> Path:
     phonk_seq = int(state.get("phonk_seq") or 0) + 1
     state["phonk_seq"] = phonk_seq
     made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
-    # Analytics-led pick: high-appeal topics fill the 30 daily edits first.
+    # Analytics-led pick: high-appeal topics fill the 24 daily edits first.
     # Peak evening slots get the day's proven winners and strongest titles.
     order = _ordered_edits_for_slot(_daily_edits(day_ord), slot)
     for edit in order:

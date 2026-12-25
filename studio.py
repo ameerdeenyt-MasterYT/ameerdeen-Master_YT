@@ -207,8 +207,8 @@ STYLES["pc_reelmaker_edit"] = {
     "tags": ["PC", "PC gaming", "PC edit", "phonk", "shorts"],
 }
 
-# Channel rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards)
-# and 50 soccer videos per day. Trending topics and In this town are off.
+# Channel rule: 40 PC videos (24 Reel Maker PC edits + 16 Rig Notes cards)
+# and 35 soccer videos per day. Trending topics and In this town are off.
 ALLOWED_STYLES = ("pc_rig_notes", "pc_reelmaker_edit", "soccer")
 
 
@@ -1657,29 +1657,12 @@ def pending_count():
     return len([p for p in channel.scan_queue() if p.name not in state["scheduled"]])
 
 
-def uploads_today():
-    """Count videos uploaded today in the channel timezone."""
+def uploads_last_24h():
+    """Count videos uploaded in the last 24 hours."""
     try:
-        cfg = channel.load_config()
-        tz = channel.get_tz(cfg)
-        state = channel.load_state()
+        return channel.uploads_last_24h()
     except channel.ChannelError:
         return 0
-    today = datetime.now(tz).date()
-    count = 0
-    for entry in state.get("scheduled", {}).values():
-        raw = entry.get("uploaded_at")
-        if not raw:
-            continue
-        try:
-            when = datetime.fromisoformat(raw)
-            if when.tzinfo is None:
-                when = when.replace(tzinfo=tz)
-            if when.astimezone(tz).date() == today:
-                count += 1
-        except ValueError:
-            continue
-    return count
 
 
 def capture_daily_analytics(force=False):
@@ -2320,9 +2303,19 @@ def _pc_day_targets(cfg):
             return default
 
     return {
-        "pc_reelmaker_edit": _num("pc_reelmaker_edits_per_day", 30),
-        "pc_rig_notes": _num("pc_rig_notes_per_day", 20),
+        "pc_reelmaker_edit": _num("pc_reelmaker_edits_per_day", 24),
+        "pc_rig_notes": _num("pc_rig_notes_per_day", 16),
     }
+
+
+def _daily_targets(cfg):
+    targets = dict(_pc_day_targets(cfg))
+    rules = cfg.get("daily_rules") if isinstance(cfg.get("daily_rules"), dict) else {}
+    try:
+        targets["soccer"] = max(0, int(rules.get("soccer_per_day", 35)))
+    except (TypeError, ValueError):
+        targets["soccer"] = 35
+    return targets
 
 
 _DAILY_TARGET_LABELS = (
@@ -2334,7 +2327,7 @@ _DAILY_TARGET_LABELS = (
 
 def daily_target_check(cfg=None, now=None):
     """Log today's posted and scheduled PC edits, Rig Notes and soccer videos
-    against the daily targets (30/20/50). Posted counts use only uploaded and
+    against the daily targets (24/16/35). Posted counts use only uploaded and
     scheduled videos whose publish time has passed; scheduled counts show
     uploaded videos still due later today. Queue videos never count. Flag a
     large gap when a type is short by at least 20% of its target and by at
@@ -2347,12 +2340,7 @@ def daily_target_check(cfg=None, now=None):
         tz = datetime.now().astimezone().tzinfo
     now = now.astimezone(tz) if now is not None else datetime.now(tz)
     day = now.date()
-    targets = dict(_pc_day_targets(cfg))
-    rules = cfg.get("daily_rules") if isinstance(cfg.get("daily_rules"), dict) else {}
-    try:
-        targets["soccer"] = max(0, int(rules.get("soccer_per_day", 50)))
-    except (TypeError, ValueError):
-        targets["soccer"] = 50
+    targets = _daily_targets(cfg)
     counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
     scheduled_counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
     try:
@@ -2416,7 +2404,7 @@ def daily_target_check(cfg=None, now=None):
     }
 
 
-def pc_cards_plan(cfg, ch_cfg, hours=None, limit=50, now=None):
+def pc_cards_plan(cfg, ch_cfg, hours=None, limit=40, now=None):
     """Plan PC videos for the free PC slots so both Reel Maker edits and Rig
     Notes reach their daily targets. Styles are mixed in the plan, so a run
     that hits its time limit still makes both. Returns [(slot, style), ...]."""
@@ -2487,9 +2475,9 @@ def pc_cards_plan(cfg, ch_cfg, hours=None, limit=50, now=None):
     return ordered
 
 
-def cmd_pc_cards(hours=None, limit=50):
+def cmd_pc_cards(hours=None, limit=40):
     """Make all free PC videos for today in one batch with one shared Chrome:
-    30 Reel Maker PC edits and 20 Rig Notes cards. When today's PC slots are
+    24 Reel Maker PC edits and 16 Rig Notes cards. When today's PC slots are
     already planned, Chrome is not opened at all."""
     cfg = load_settings()
     if not cfg["enabled"]:
@@ -2582,7 +2570,7 @@ def cmd_batch(dry_run=False, hours=None):
         print("Automation is paused (enabled is false in settings.json).")
         return 0
     ch_cfg = channel.load_config()
-    # Keep the fixed rule mix (30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer)
+    # Keep the fixed rule mix (24 Reel Maker PC edits + 16 Rig Notes cards + 35 soccer)
     # but still boost quality when views are low.
     try:
         apply_low_views_quality_tuning(cfg)
@@ -2598,7 +2586,7 @@ def cmd_batch(dry_run=False, hours=None):
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
-    daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
+    daily_goal = channel.daily_upload_goal(cfg)
     started_at = time.time()
     try:
         budget_min = float(cfg.get("batch_time_budget_minutes", 45) or 45)
@@ -2626,7 +2614,8 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
-    channel.log("Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    rule_targets = _daily_targets(cfg)
+    channel.log(f"Rule: {sum(rule_targets.values())} videos ({rule_targets['pc_reelmaker_edit']} Reel Maker PC edits + {rule_targets['pc_rig_notes']} Rig Notes cards) and {rule_targets['soccer']} soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     try:
         daily_target_check(cfg)
     except Exception as e:
@@ -2696,18 +2685,21 @@ def cmd_batch(dry_run=False, hours=None):
             if result == "limit":
                 upload_blocked = True
                 print("YouTube upload limit reached. Waiting videos stay in queue/.")
+            elif result == "goal":
+                print(f"24-hour upload cap reached ({daily_goal}/{daily_goal} in the last 24 hours). Waiting videos stay in queue/.")
         except channel.ChannelError as e:
             print(f"Warning: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
             upload_blocked = True
             failed = True
 
-        done_today = uploads_today()
-        slow_queue = upload_blocked or done_today >= daily_goal
+        done_recent = uploads_last_24h()
+        slow_queue = upload_blocked or done_recent >= daily_goal
         if slow_queue:
             max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
             workers = max(1, min(3, int(cfg.get("queue_build_workers", 1) or 1)))
-            msg = (f"Upload limit reached or daily goal met ({done_today}/{daily_goal}). "
+            reason = "Upload limit reached" if upload_blocked else "24-hour upload cap met"
+            msg = (f"{reason} ({done_recent}/{daily_goal} uploads in the last 24 hours). "
                    f"Slow queue build: up to {max_videos} video(s) per run.")
             print(msg)
             channel.log(msg)
