@@ -1373,6 +1373,10 @@ def _analytics_style(fname, title):
         return "pc_rig_notes"
     if re.search(r"\b(beat|drew|draw|draws)\b.*\bin the\b", low) or "soccer" in low or "football" in low:
         return "soccer"
+    # Older soccer titles have no hashtag, for example
+    # "Barcelona vs Real Sociedad  Missed Chances and a Yellow Card".
+    if soccer_club_keys(title):
+        return "soccer"
     return "other"
 
 
@@ -1393,6 +1397,7 @@ def fetch_youtube_analytics(token=None):
         raise ChannelError("YouTube did not return the uploads playlist for analytics.")
 
     upload_ids = []
+    seen_upload_ids = set()
     page_token = ""
     while True:
         params = {
@@ -1405,7 +1410,10 @@ def fetch_youtube_analytics(token=None):
         page = api_get(token, "playlistItems", params)
         for item in page.get("items") or []:
             vid = ((item.get("contentDetails") or {}).get("videoId") or "").strip()
-            if vid:
+            # The uploads playlist can list the same video twice. Keep one row
+            # per video so type counts and averages use distinct videos.
+            if vid and vid not in seen_upload_ids:
+                seen_upload_ids.add(vid)
                 upload_ids.append(vid)
         page_token = str(page.get("nextPageToken") or "")
         if not page_token:
@@ -1464,6 +1472,16 @@ def fetch_youtube_analytics(token=None):
                 "style": style,
             })
 
+    # Defensive dedupe by video id before the latest-100 cut.
+    unique_videos = []
+    seen_video_ids = set()
+    for video in videos:
+        vid = str(video.get("id") or "")
+        if not vid or vid in seen_video_ids:
+            continue
+        seen_video_ids.add(vid)
+        unique_videos.append(video)
+    videos = unique_videos
     latest = videos[:100]
     latest_views = sum(v["views"] for v in latest)
     by_style = {}
