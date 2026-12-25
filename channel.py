@@ -318,6 +318,10 @@ def load_video_meta(cfg, path):
         "thumbnail": thumbnail,
         "slot": str(meta.get("slot") or ""),
         "style": str(meta.get("style") or ""),
+        "idea": str(meta.get("idea") or ""),
+        "edit_id": str(meta.get("edit_id") or ""),
+        "research": meta.get("research") if isinstance(meta.get("research"), dict) else None,
+        "hold_until": str(meta.get("hold_until") or ""),
     }
 
 
@@ -599,6 +603,186 @@ def remove_from_queue(path):
             cand.unlink()
         except OSError:
             pass
+
+
+def _queue_meta_path(path):
+    for cand in (path.with_name(path.name + ".json"), path.with_suffix(".json")):
+        if cand.exists():
+            return cand
+    return path.with_name(path.name + ".json")
+
+
+def _parse_day(value):
+    try:
+        return datetime.fromisoformat(str(value or "").strip()).date()
+    except ValueError:
+        return None
+
+
+def is_upload_held(meta, today=None):
+    """True when a queued video is held until a later day."""
+    today = today or datetime.now().astimezone().date()
+    hold_day = _parse_day((meta or {}).get("hold_until"))
+    return bool(hold_day and today < hold_day)
+
+
+def set_queue_hold(path, hold_day):
+    """Write hold_until (YYYY-MM-DD) into a queued video sidecar file."""
+    hold_text = str(hold_day or "").strip()
+    if not hold_text or not path.exists():
+        return False
+    meta_path = _queue_meta_path(path)
+    try:
+        data = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        return False
+    if not isinstance(data, dict):
+        return False
+    if str(data.get("hold_until") or "") == hold_text:
+        return True
+    data["hold_until"] = hold_text
+    tmp = meta_path.with_name(meta_path.name + ".tmp")
+    try:
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(tmp, meta_path)
+    except OSError:
+        return False
+    return True
+
+
+_PROVEN_PC_TITLE_CACHE = None
+
+
+def _proven_pc_title_map():
+    """Map proven Reel Maker title forms to their latest public views."""
+    global _PROVEN_PC_TITLE_CACHE
+    if _PROVEN_PC_TITLE_CACHE is not None:
+        return _PROVEN_PC_TITLE_CACHE
+    titles = {}
+    try:
+        import reel_maker_edits
+        proven = {str(k): int(v) for k, v in (reel_maker_edits._PROVEN_VIEWS or {}).items()}
+        for edit in getattr(reel_maker_edits, "EDITS", []) or []:
+            eid = str(edit.get("id") or "")
+            if eid not in proven:
+                continue
+            base = " ".join(str(edit.get("title") or "").split()).lower()
+            if base:
+                titles.setdefault(base, proven[eid])
+            try:
+                variants = reel_maker_edits._title_variants(edit)
+            except Exception:
+                variants = []
+            for variant in variants:
+                key = " ".join(str(variant or "").split()).lower()
+                if key:
+                    titles.setdefault(key, proven[eid])
+    except Exception:
+        titles = {}
+    _PROVEN_PC_TITLE_CACHE = titles
+    return titles
+
+
+def proven_pc_topic_views(path, meta):
+    """Return latest public views for a proven Reel Maker topic, else 0."""
+    meta = meta or {}
+    style = str(meta.get("style") or "")
+    if style and style != "pc_reelmaker_edit":
+        return 0
+    try:
+        import reel_maker_edits
+        proven = {str(k): int(v) for k, v in (reel_maker_edits._PROVEN_VIEWS or {}).items()}
+    except Exception:
+        return 0
+    if not proven:
+        return 0
+    eid = str(meta.get("edit_id") or "").strip()
+    if not eid and path is not None:
+        name = getattr(path, "name", str(path))
+        match = re.match(r"^pc_reeledit-(.+?)-\d{8}-\d{6}-\d+\.", name)
+        if match:
+            eid = match.group(1)
+    if eid in proven:
+        return int(proven[eid])
+    title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or meta.get("idea") or "")
+    title = " ".join(title.split()).lower()
+    if title:
+        return int(_proven_pc_title_map().get(title, 0))
+    return 0
+
+
+def soccer_big_club_level(path, meta):
+    """Return 2 for two big clubs, 1 for one big club, 0 for small or unknown."""
+    meta = meta or {}
+    research = meta.get("research") if isinstance(meta.get("research"), dict) else {}
+    match_type = str(research.get("match_type") or "").strip().lower()
+    if match_type == "big_big":
+        return 2
+    if match_type == "big_small":
+        return 1
+    if match_type == "small_small":
+        return 0
+    idea = str(meta.get("idea") or "")
+    title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or "")
+    try:
+        import studio_content
+        for text in (idea, title):
+            if not text:
+                continue
+            parsed = studio_content.parse_soccer_match(text) or {}
+            kind = str(parsed.get("match_type") or "")
+            if kind == "big_big":
+                return 2
+            if kind == "big_small":
+                return 1
+        clubs = studio_content._soccer_find_clubs(f"{idea} {title}")
+        info = studio_content.SOCCER_CLUB_INFO
+        big_names = set()
+        for item in clubs:
+            name = item[2]
+            if info.get(name, {}).get("big"):
+                big_names.add(name)
+        return 2 if len(big_names) >= 2 else (1 if big_names else 0)
+    except Exception:
+        return 0
+
+
+def upload_priority_key(path, meta):
+    """Upload order: proven PC topics and big-club soccer first.
+    Highest proven PC views lead, then big-big soccer, then big-small soccer.
+    Other PC videos come next, and small-club soccer waits last."""
+    meta = meta or {}
+    style = str(meta.get("style") or "")
+    title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or "")
+    slot = str(meta.get("slot") or "")
+    name = getattr(path, "name", str(path))
+    if style == "pc_reelmaker_edit" or (not style and name.startswith("pc_reeledit-")):
+        views = proven_pc_topic_views(path, meta)
+        if views > 0:
+            return (0, 0, -views, slot or "9999", name)
+    if style == "soccer" or _is_soccer_title(title):
+        level = soccer_big_club_level(path, meta)
+        if level >= 2:
+            return (0, 1, -2, slot or "9999", name)
+        if level == 1:
+            return (0, 1, -1, slot or "9999", name)
+        return (2, 0, 0, slot or "9999", name)
+    if style.startswith("pc_"):
+        return (1, 0, 0, slot or "9999", name)
+    return (2, 1, 0, slot or "9999", name)
+
+
+def hold_low_value_queue(items, hold_day):
+    """Mark queued videos that are not proven PC or big-club soccer to wait."""
+    held = 0
+    for path, meta in items:
+        if not path.exists():
+            continue
+        if upload_priority_key(path, meta)[0] == 0:
+            continue
+        if set_queue_hold(path, hold_day):
+            held += 1
+    return held
 
 
 def title_key(text):
@@ -1061,15 +1245,28 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         taken.add(slot)
         planned_titles_by_minute.setdefault(_slot_minute(slot), []).append(title_text)
     taken_minutes = {_slot_minute(slot) for slot in taken}
-    items = [(p, load_video_meta(cfg, p)) for p in pending]
-    # Upload in planned slot order so PC edits, Rig Notes and soccer videos
-    # share the daily upload limit fairly, instead of one type taking it all.
-    def queue_rank(pm):
-        style = str(pm[1].get("style") or "")
-        slot = str(pm[1].get("slot") or "")
-        return (0 if slot else 1, slot or "9999",
-                0 if style.startswith("pc_") else 1, pm[0].name)
-    items.sort(key=queue_rank)
+    today = datetime.now(tz).date()
+    state_hold = _parse_day(state.get("low_value_hold_until"))
+    loaded_items = [(p, load_video_meta(cfg, p)) for p in pending]
+    items = []
+    held_count = 0
+    for p, meta in loaded_items:
+        key = upload_priority_key(p, meta)
+        held_meta = is_upload_held(meta, today)
+        held_state = bool(state_hold and today < state_hold and key[0] > 0)
+        if held_meta or held_state:
+            held_count += 1
+            continue
+        items.append((p, meta))
+    if held_count:
+        log(f"Upload queue: holding {held_count} low-value video(s) for a later day.")
+    if not items:
+        print("Waiting videos are held for the next day. Nothing to upload.")
+        return "held"
+    # Upload proven PC topics and big-club soccer first. Other PC videos come
+    # next, and small-club soccer waits last. A limit stop leaves low-value
+    # videos held for the next day.
+    items.sort(key=lambda pm: upload_priority_key(pm[0], pm[1]))
     # Never upload the same title twice: check the saved state and every title
     # already on the channel (public, private and scheduled). This also catches
     # repeats after a cancelled run lost its local state.
@@ -1225,7 +1422,14 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         try:
             video_id = upload_video(token, path, meta["snippet"], status)
         except UploadLimitReached as e:
-            log(f"Upload limit reached. Stopped cleanly. {path.name} stays in queue. ({e})")
+            next_day = (today + timedelta(days=1)).isoformat()
+            prior_hold = _parse_day(state.get("low_value_hold_until"))
+            if not prior_hold or prior_hold < _parse_day(next_day):
+                state["low_value_hold_until"] = next_day
+                save_state(state)
+            held_now = hold_low_value_queue(items, next_day)
+            log(f"Upload limit reached. Stopped cleanly. {path.name} stays in queue. "
+                f"{held_now} low-value video(s) held for {next_day}. ({e})")
             return "limit"
 
         warnings = []
