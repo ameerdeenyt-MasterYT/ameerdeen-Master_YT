@@ -160,7 +160,7 @@
       ]
     },
     "2026-12-25": {
-      "count": 13,
+      "count": 30,
       "titles": [
         "Top 10 CPU Tips for Hot Rooms Edit #shorts",
         "Top 10 Video Calls & Office Must-Knows for Multi-Monitor Setups Edit #shorts",
@@ -174,7 +174,24 @@
         "Top 10 Wi-Fi & Network Must-Knows for Esports Practice Edit #shorts",
         "Top 10 Power & Energy Essentials for Home Labs Edit #shorts",
         "Top 10 PC Cooling Tips for Night Use Edit #shorts",
-        "Top 10 Streaming & Recording Rules for Music Edit #shorts"
+        "Top 10 Streaming & Recording Rules for Music Edit #shorts",
+        "Top 10 PC Upgrade Rules for Old PCs | Handy PC Tips #shorts",
+        "Top 10 BIOS Settings | More FPS | Handy PC Tips #shorts",
+        "Top 10 GPU Terms Explained | Handy PC Tips #shorts",
+        "Top 10 CPU Tips for First-Time Owners | Handy PC Tips #shorts",
+        "Top 10 PC Bottleneck Signs | Fix Slow PC | Handy PC Tips #shorts",
+        "Top 10 Startup & Boot Must-Knows for Upgrades | Handy PC Tips #shorts",
+        "PC Upgrade Order | Best FPS First | Handy PC Tips #shorts",
+        "Top 10 Power Supply Must-Knows for New PCs | Handy PC Tips #shorts",
+        "Top 10 Cheap PC Upgrades: Under $50 Each #shorts",
+        "Top 10 Windows 11 Settings: Make Your PC Faster #shorts",
+        "PSU Cables Explained: Which Cable Goes Where #shorts",
+        "Top 10 Gaming Laptop Tips: More FPS While Plugged In #shorts",
+        "Top 10 Laptop Battery Tips: Make It Last Longer #shorts",
+        "Top 10 SSD Health Tips: Make It Last Longer #shorts",
+        "DLSS Vs FSR Facts: Free FPS - What To Pick #shorts",
+        "Top 10 Blue Screen Fixes: Read The Code First #shorts",
+        "Top 10 Home Network Mistakes Edit | Slow Internet #shorts"
       ],
       "tracks": [
         "moonwalk_808_cognac",
@@ -189,9 +206,26 @@
         "palaguna_nrg",
         "palaguna_4e5",
         "palaguna_amc",
-        "palaguna_gns"
+        "palaguna_gns",
+        "palaguna_afg",
+        "palaguna_f0f",
+        "podnebo_raail",
+        "podnebo_wonderland",
+        "podnebo_opportunity",
+        "podnebo_rumbia",
+        "podnebo_hjugo",
+        "podnebo_strangers",
+        "podnebo_overlay",
+        "podnebo_spark",
+        "podnebo_lee",
+        "podnebo_swan_song",
+        "podnebo_naiveer",
+        "podnebo_fantasy",
+        "podnebo_end_game",
+        "skye_santa_fright_night",
+        "holizna_only_human"
       ]
     }
   },
-  "phonk_seq": 18
+  "phonk_seq": 35
 }

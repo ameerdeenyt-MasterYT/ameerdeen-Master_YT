@@ -7727,3 +7727,1370 @@ Batch time budget reached (45 min). Stopping new videos cleanly so the next run 
 [2026-12-25T08:05:09+00:00] Batch finished: started 8 of 12 planned video(s) in 46.7 min.
 Batch stopped cleanly at the time budget (45 min). The next run continues.
 [2026-12-25T08:05:09+00:00] Batch stopped cleanly at the time budget (45 min). The next run continues.
+PC videos: making 50 video(s) with one shared Chrome.
+[2026-12-25T08:16:09+00:00] PC videos: making 50 video(s) with one shared Chrome.
+[reel_edit 2026-12-25T08:16:09+00:00] Making Reel Maker PC edit: Top 10 PC Upgrade Rules for Old PCs | Handy PC Tips #shorts
+[2026-12-25T08:16:10+00:00] Shared Chrome: started headless Chrome (1 open) for all PC videos in this run.
+[reel_edit 2026-12-25T08:16:21+00:00] Legal phonk track: "afg" by palaguna (CC BY 3.0) • 122.1 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.041s
+[2026-12-25T08:16:21+00:00] Shared Chrome: reusing the same headless Chrome; no new Chrome window.
+[reel_edit 2026-12-25T08:16:23+00:00] Music credit: Music: "afg" by palaguna (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/257799
+[reel_edit 2026-12-25T08:16:23+00:00] Reel Maker edit: building Top 10 PC Upgrade Rules for Old PCs Edit #shorts (12 cuts, "afg" by palaguna (CC BY 3.0) • 122.1 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:16:24+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:16:25+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T08:16:26+00:00] Reel Maker edit: Exporting 11%
+[reel_edit 2026-12-25T08:16:27+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:16:28+00:00] Reel Maker edit: Exporting 20%
+[reel_edit 2026-12-25T08:16:30+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T08:16:31+00:00] Reel Maker edit: Exporting 28%
+[reel_edit 2026-12-25T08:16:32+00:00] Reel Maker edit: Exporting 32%
+[reel_edit 2026-12-25T08:16:33+00:00] Reel Maker edit: Exporting 35%
+[reel_edit 2026-12-25T08:16:34+00:00] Reel Maker edit: Exporting 40%
+[reel_edit 2026-12-25T08:16:35+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T08:16:36+00:00] Reel Maker edit: Exporting 48%
+[reel_edit 2026-12-25T08:16:37+00:00] Reel Maker edit: Exporting 52%
+[reel_edit 2026-12-25T08:16:39+00:00] Reel Maker edit: Exporting 56%
+[reel_edit 2026-12-25T08:16:40+00:00] Reel Maker edit: Exporting 61%
+[reel_edit 2026-12-25T08:16:41+00:00] Reel Maker edit: Exporting 65%
+[reel_edit 2026-12-25T08:16:42+00:00] Reel Maker edit: Exporting 69%
+[reel_edit 2026-12-25T08:16:43+00:00] Reel Maker edit: Exporting 72%
+[reel_edit 2026-12-25T08:16:44+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:16:45+00:00] Reel Maker edit: Exporting 79%
+[reel_edit 2026-12-25T08:16:46+00:00] Reel Maker edit: Exporting 83%
+[reel_edit 2026-12-25T08:16:47+00:00] Reel Maker edit: Exporting 88%
+[reel_edit 2026-12-25T08:16:48+00:00] Reel Maker edit: Exporting 92%
+[reel_edit 2026-12-25T08:16:49+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T08:16:50+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:16:51+00:00] Reel Maker edit: Done: 24 s video. Hook type: number first ("TOP 10 PC UPGRADE RULES") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large
+[reel_edit 2026-12-25T08:16:52+00:00] Done: Top 10 PC Upgrade Rules for Old PCs | Handy PC Tips #shorts • 23.587199999999996s • 22.5 MB • 42.7s build • pc_reeledit-gen_upg_rules_old_pcs-20261225-081652-144984.mp4
+  2026-12-25T06:00:00-08:00  pc_reelmaker_edit  pc_reeledit-gen_upg_rules_old_pcs-20261225-081652-144984.mp4
+[rig_notes 2026-12-25T08:16:52+00:00] Making Rig Notes video: 1080p Gaming GPU Ranking 2026 | Top 10 #shorts
+[rig_notes 2026-12-25T08:16:52+00:00] Rendering ranking card: 1080p Gaming GPU Ranking 2026 | Top 10 #shorts (10 rows)
+[rig_notes 2026-12-25T08:16:52+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:16:52+00:00] Phonk beat: 132.1 BPM, pulse every 0.45s.
+[rig_notes 2026-12-25T08:17:25+00:00] Rendered 90/390 frames for gpu_1080p.
+[rig_notes 2026-12-25T08:18:04+00:00] Rendered 180/390 frames for gpu_1080p.
+[rig_notes 2026-12-25T08:18:37+00:00] Rendered 270/390 frames for gpu_1080p.
+[rig_notes 2026-12-25T08:19:00+00:00] Rendered 360/390 frames for gpu_1080p.
+[rig_notes 2026-12-25T08:19:15+00:00] Done: 1080p Gaming GPU Ranking 2026 | Top 10 #shorts • 13.0s • 6.0 MB • 143.2s build • pc_rig-gpu_1080p-20261225-081915-414795.mp4
+  2026-12-25T06:19:00-08:00  pc_rig_notes  pc_rig-gpu_1080p-20261225-081915-414795.mp4
+[reel_edit 2026-12-25T08:19:15+00:00] Making Reel Maker PC edit: Top 10 BIOS Settings | More FPS | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:19:26+00:00] Legal phonk track: "f0f" by palaguna (CC BY 3.0) • 124.6 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.281s
+[reel_edit 2026-12-25T08:19:27+00:00] Music credit: Music: "f0f" by palaguna (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/282994
+[reel_edit 2026-12-25T08:19:27+00:00] Reel Maker edit: building Top 10 BIOS Settings Edit | More FPS #shorts (12 cuts, "f0f" by palaguna (CC BY 3.0) • 124.6 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:19:28+00:00] Reel Maker edit: Exporting 1%
+[reel_edit 2026-12-25T08:19:29+00:00] Reel Maker edit: Exporting 6%
+[reel_edit 2026-12-25T08:19:30+00:00] Reel Maker edit: Exporting 10%
+[reel_edit 2026-12-25T08:19:31+00:00] Reel Maker edit: Exporting 14%
+[reel_edit 2026-12-25T08:19:33+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:19:34+00:00] Reel Maker edit: Exporting 22%
+[reel_edit 2026-12-25T08:19:35+00:00] Reel Maker edit: Exporting 26%
+[reel_edit 2026-12-25T08:19:36+00:00] Reel Maker edit: Exporting 30%
+[reel_edit 2026-12-25T08:19:37+00:00] Reel Maker edit: Exporting 35%
+[reel_edit 2026-12-25T08:19:38+00:00] Reel Maker edit: Exporting 39%
+[reel_edit 2026-12-25T08:19:39+00:00] Reel Maker edit: Exporting 43%
+[reel_edit 2026-12-25T08:19:40+00:00] Reel Maker edit: Exporting 48%
+[reel_edit 2026-12-25T08:19:41+00:00] Reel Maker edit: Exporting 52%
+[reel_edit 2026-12-25T08:19:42+00:00] Reel Maker edit: Exporting 56%
+[reel_edit 2026-12-25T08:19:44+00:00] Reel Maker edit: Exporting 61%
+[reel_edit 2026-12-25T08:19:45+00:00] Reel Maker edit: Exporting 65%
+[reel_edit 2026-12-25T08:19:46+00:00] Reel Maker edit: Exporting 69%
+[reel_edit 2026-12-25T08:19:47+00:00] Reel Maker edit: Exporting 73%
+[reel_edit 2026-12-25T08:19:48+00:00] Reel Maker edit: Exporting 78%
+[reel_edit 2026-12-25T08:19:49+00:00] Reel Maker edit: Exporting 81%
+[reel_edit 2026-12-25T08:19:50+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T08:19:51+00:00] Reel Maker edit: Exporting 89%
+[reel_edit 2026-12-25T08:19:52+00:00] Reel Maker edit: Exporting 94%
+[reel_edit 2026-12-25T08:19:54+00:00] Reel Maker edit: Exporting 97%
+[reel_edit 2026-12-25T08:19:54+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:19:55+00:00] Reel Maker edit: Done: 23 s video. Hook type: number first ("TOP 10 BIOS SETTINGS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large en
+[reel_edit 2026-12-25T08:19:56+00:00] Done: Top 10 BIOS Settings | More FPS | Handy PC Tips #shorts • 23.114400000000003s • 22.5 MB • 40.9s build • pc_reeledit-bios_settings_edit-20261225-081956-334266.mp4
+  2026-12-25T06:10:00-08:00  pc_reelmaker_edit  pc_reeledit-bios_settings_edit-20261225-081956-334266.mp4
+[rig_notes 2026-12-25T08:19:56+00:00] Making Rig Notes video: Graphics Card Chart 2026: Top 10 for 4K Gaming #shorts
+[rig_notes 2026-12-25T08:19:56+00:00] Rendering ranking card: Graphics Card Chart 2026: Top 10 for 4K Gaming #shorts (10 rows)
+[rig_notes 2026-12-25T08:19:56+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:19:56+00:00] Phonk beat: 83.3 BPM, pulse every 0.72s.
+[rig_notes 2026-12-25T08:20:29+00:00] Rendered 90/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:21:08+00:00] Rendered 180/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:21:41+00:00] Rendered 270/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:22:04+00:00] Rendered 360/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:22:19+00:00] Done: Graphics Card Chart 2026: Top 10 for 4K Gaming #shorts • 13.0s • 5.4 MB • 142.9s build • pc_rig-gpu_4K-20261225-082219-288141.mp4
+  2026-12-25T06:39:00-08:00  pc_rig_notes  pc_rig-gpu_4K-20261225-082219-288141.mp4
+[reel_edit 2026-12-25T08:22:19+00:00] Making Reel Maker PC edit: Top 10 GPU Terms Explained | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:22:30+00:00] Legal phonk track: "Raail" by podnebo prod. (CC BY 3.0) • 70.5 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.431s
+[reel_edit 2026-12-25T08:22:31+00:00] Music credit: Music: "Raail" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/374259
+[reel_edit 2026-12-25T08:22:31+00:00] Reel Maker edit: building Top 10 GPU Terms Explained Edit #shorts (12 cuts, "Raail" by podnebo prod. (CC BY 3.0) • 70.5 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:22:32+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:22:34+00:00] Reel Maker edit: Exporting 8%
+[reel_edit 2026-12-25T08:22:35+00:00] Reel Maker edit: Exporting 11%
+[reel_edit 2026-12-25T08:22:36+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:22:37+00:00] Reel Maker edit: Exporting 21%
+[reel_edit 2026-12-25T08:22:38+00:00] Reel Maker edit: Exporting 26%
+[reel_edit 2026-12-25T08:22:39+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:22:40+00:00] Reel Maker edit: Exporting 34%
+[reel_edit 2026-12-25T08:22:41+00:00] Reel Maker edit: Exporting 39%
+[reel_edit 2026-12-25T08:22:42+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T08:22:43+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:22:44+00:00] Reel Maker edit: Exporting 54%
+[reel_edit 2026-12-25T08:22:46+00:00] Reel Maker edit: Exporting 59%
+[reel_edit 2026-12-25T08:22:47+00:00] Reel Maker edit: Exporting 64%
+[reel_edit 2026-12-25T08:22:48+00:00] Reel Maker edit: Exporting 69%
+[reel_edit 2026-12-25T08:22:49+00:00] Reel Maker edit: Exporting 73%
+[reel_edit 2026-12-25T08:22:50+00:00] Reel Maker edit: Exporting 78%
+[reel_edit 2026-12-25T08:22:51+00:00] Reel Maker edit: Exporting 83%
+[reel_edit 2026-12-25T08:22:52+00:00] Reel Maker edit: Exporting 88%
+[reel_edit 2026-12-25T08:22:53+00:00] Reel Maker edit: Exporting 93%
+[reel_edit 2026-12-25T08:22:54+00:00] Reel Maker edit: Exporting 98%
+[reel_edit 2026-12-25T08:22:55+00:00] Reel Maker edit: Exporting 100%
+[reel_edit 2026-12-25T08:22:56+00:00] Reel Maker edit: Done: 20 s video. Hook type: number first ("TOP 10 GPU TERMS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large enough
+[reel_edit 2026-12-25T08:22:57+00:00] Done: Top 10 GPU Terms Explained | Handy PC Tips #shorts • 20.425200000000004s • 20.5 MB • 37.8s build • pc_reeledit-gpu_terms_edit-20261225-082257-091926.mp4
+  2026-12-25T06:29:00-08:00  pc_reelmaker_edit  pc_reeledit-gpu_terms_edit-20261225-082257-091926.mp4
+[rig_notes 2026-12-25T08:22:57+00:00] Making Rig Notes video: GPU Tier List 2026: Best 1440p Gaming Cards #shorts
+[rig_notes 2026-12-25T08:22:57+00:00] Rendering ranking card: GPU Tier List 2026: Best 1440p Gaming Cards #shorts (10 rows)
+[rig_notes 2026-12-25T08:22:57+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:22:57+00:00] Phonk beat: 95.2 BPM, pulse every 0.63s.
+[rig_notes 2026-12-25T08:23:30+00:00] Rendered 90/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:24:09+00:00] Rendered 180/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:24:42+00:00] Rendered 270/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:25:05+00:00] Rendered 360/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:25:20+00:00] Done: GPU Tier List 2026: Best 1440p Gaming Cards #shorts • 13.0s • 5.5 MB • 143.5s build • pc_rig-gpu_1440p-20261225-082520-715396.mp4
+  2026-12-25T09:08:00-08:00  pc_rig_notes  pc_rig-gpu_1440p-20261225-082520-715396.mp4
+[reel_edit 2026-12-25T08:25:20+00:00] Making Reel Maker PC edit: Top 10 CPU Tips for First-Time Owners | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:25:31+00:00] Legal phonk track: "Wonderland" by podnebo prod. (CC BY 3.0) • 100.2 BPM • from Internet Archive (Jamendo catalog) • cut starts at 2.798s
+[reel_edit 2026-12-25T08:25:32+00:00] Music credit: Music: "Wonderland" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/379150
+[reel_edit 2026-12-25T08:25:32+00:00] Reel Maker edit: building Top 10 CPU Tips for First-Time Owners Edit #shorts (12 cuts, "Wonderland" by podnebo prod. (CC BY 3.0) • 100.2 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:25:34+00:00] Reel Maker edit: Exporting 2%
+[reel_edit 2026-12-25T08:25:35+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T08:25:36+00:00] Reel Maker edit: Exporting 12%
+[reel_edit 2026-12-25T08:25:37+00:00] Reel Maker edit: Exporting 17%
+[reel_edit 2026-12-25T08:25:38+00:00] Reel Maker edit: Exporting 23%
+[reel_edit 2026-12-25T08:25:39+00:00] Reel Maker edit: Exporting 28%
+[reel_edit 2026-12-25T08:25:40+00:00] Reel Maker edit: Exporting 33%
+[reel_edit 2026-12-25T08:25:41+00:00] Reel Maker edit: Exporting 38%
+[reel_edit 2026-12-25T08:25:43+00:00] Reel Maker edit: Exporting 43%
+[reel_edit 2026-12-25T08:25:44+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:25:45+00:00] Reel Maker edit: Exporting 54%
+[reel_edit 2026-12-25T08:25:46+00:00] Reel Maker edit: Exporting 59%
+[reel_edit 2026-12-25T08:25:47+00:00] Reel Maker edit: Exporting 64%
+[reel_edit 2026-12-25T08:25:48+00:00] Reel Maker edit: Exporting 70%
+[reel_edit 2026-12-25T08:25:49+00:00] Reel Maker edit: Exporting 75%
+[reel_edit 2026-12-25T08:25:51+00:00] Reel Maker edit: Exporting 80%
+[reel_edit 2026-12-25T08:25:52+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T08:25:53+00:00] Reel Maker edit: Exporting 90%
+[reel_edit 2026-12-25T08:25:54+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T08:25:55+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:25:56+00:00] Reel Maker edit: Done: 19 s video. Hook type: number first ("TOP 10 CPU TIPS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large enough 
+[reel_edit 2026-12-25T08:25:56+00:00] Done: Top 10 CPU Tips for First-Time Owners | Handy PC Tips #shorts • 19.161599999999996s • 19.0 MB • 35.8s build • pc_reeledit-gen_cpu_tips_first_owners-20261225-082556-520216.mp4
+  2026-12-25T06:48:00-08:00  pc_reelmaker_edit  pc_reeledit-gen_cpu_tips_first_owners-20261225-082556-520216.mp4
+[rig_notes 2026-12-25T08:25:56+00:00] Making Rig Notes video: Best GPU for 4K Gaming? 2026 Ranking #shorts
+[rig_notes 2026-12-25T08:25:56+00:00] Rendering ranking card: Best GPU for 4K Gaming? 2026 Ranking #shorts (10 rows)
+[rig_notes 2026-12-25T08:25:56+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:25:56+00:00] Phonk beat: 107.8 BPM, pulse every 0.56s.
+[rig_notes 2026-12-25T08:26:30+00:00] Rendered 90/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:27:08+00:00] Rendered 180/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:27:42+00:00] Rendered 270/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:28:04+00:00] Rendered 360/390 frames for gpu_4K.
+[rig_notes 2026-12-25T08:28:20+00:00] Done: Best GPU for 4K Gaming? 2026 Ranking #shorts • 13.0s • 5.7 MB • 143.6s build • pc_rig-gpu_4K-20261225-082820-191788.mp4
+  2026-12-25T09:27:00-08:00  pc_rig_notes  pc_rig-gpu_4K-20261225-082820-191788.mp4
+[reel_edit 2026-12-25T08:28:20+00:00] Making Reel Maker PC edit: Top 10 PC Bottleneck Signs | Fix Slow PC | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:28:30+00:00] Legal phonk track: "OPPORTUNITY" by podnebo prod. (CC BY 3.0) • 113.4 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.399s
+[reel_edit 2026-12-25T08:28:31+00:00] Music credit: Music: "OPPORTUNITY" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/380999
+[reel_edit 2026-12-25T08:28:31+00:00] Reel Maker edit: building Top 10 PC Bottleneck Signs Edit | Fix Slow PC #shorts (12 cuts, "OPPORTUNITY" by podnebo prod. (CC BY 3.0) • 113.4 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:28:33+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:28:34+00:00] Reel Maker edit: Exporting 9%
+[reel_edit 2026-12-25T08:28:35+00:00] Reel Maker edit: Exporting 14%
+[reel_edit 2026-12-25T08:28:36+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:28:37+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T08:28:38+00:00] Reel Maker edit: Exporting 30%
+[reel_edit 2026-12-25T08:28:39+00:00] Reel Maker edit: Exporting 33%
+[reel_edit 2026-12-25T08:28:40+00:00] Reel Maker edit: Exporting 38%
+[reel_edit 2026-12-25T08:28:41+00:00] Reel Maker edit: Exporting 42%
+[reel_edit 2026-12-25T08:28:42+00:00] Reel Maker edit: Exporting 47%
+[reel_edit 2026-12-25T08:28:43+00:00] Reel Maker edit: Exporting 51%
+[reel_edit 2026-12-25T08:28:45+00:00] Reel Maker edit: Exporting 56%
+[reel_edit 2026-12-25T08:28:46+00:00] Reel Maker edit: Exporting 61%
+[reel_edit 2026-12-25T08:28:47+00:00] Reel Maker edit: Exporting 66%
+[reel_edit 2026-12-25T08:28:48+00:00] Reel Maker edit: Exporting 70%
+[reel_edit 2026-12-25T08:28:49+00:00] Reel Maker edit: Exporting 75%
+[reel_edit 2026-12-25T08:28:50+00:00] Reel Maker edit: Exporting 80%
+[reel_edit 2026-12-25T08:28:51+00:00] Reel Maker edit: Exporting 86%
+[reel_edit 2026-12-25T08:28:52+00:00] Reel Maker edit: Exporting 91%
+[reel_edit 2026-12-25T08:28:53+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T08:28:54+00:00] Reel Maker edit: Exporting 100%
+[reel_edit 2026-12-25T08:28:55+00:00] Reel Maker edit: Done: 19 s video. Hook type: number first ("TOP 10 BOTTLENECK SIGNS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large
+[reel_edit 2026-12-25T08:28:55+00:00] Done: Top 10 PC Bottleneck Signs | Fix Slow PC | Handy PC Tips #shorts • 19.047599999999996s • 19.2 MB • 35.5s build • pc_reeledit-bottleneck_edit-20261225-082855-750285.mp4
+  2026-12-25T06:58:00-08:00  pc_reelmaker_edit  pc_reeledit-bottleneck_edit-20261225-082855-750285.mp4
+[rig_notes 2026-12-25T08:28:55+00:00] Making Rig Notes video: Best GPUs for 1440p Gaming | 2026 Ranking #shorts
+[rig_notes 2026-12-25T08:28:55+00:00] Rendering ranking card: Best GPUs for 1440p Gaming | 2026 Ranking #shorts (10 rows)
+[rig_notes 2026-12-25T08:28:55+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:28:55+00:00] Phonk beat: 121.3 BPM, pulse every 0.49s.
+[rig_notes 2026-12-25T08:29:29+00:00] Rendered 90/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:30:07+00:00] Rendered 180/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:30:40+00:00] Rendered 270/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:31:03+00:00] Rendered 360/390 frames for gpu_1440p.
+[rig_notes 2026-12-25T08:31:18+00:00] Done: Best GPUs for 1440p Gaming | 2026 Ranking #shorts • 13.0s • 5.9 MB • 143.0s build • pc_rig-gpu_1440p-20261225-083118-831413.mp4
+  2026-12-25T09:56:00-08:00  pc_rig_notes  pc_rig-gpu_1440p-20261225-083118-831413.mp4
+[reel_edit 2026-12-25T08:31:18+00:00] Making Reel Maker PC edit: Top 10 Startup & Boot Must-Knows for Upgrades | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:31:29+00:00] Legal phonk track: "RUMBIA" by podnebo prod. (CC BY 3.0) • 159.9 BPM • from Internet Archive (Jamendo catalog) • cut starts at 4.915s
+[reel_edit 2026-12-25T08:31:31+00:00] Music credit: Music: "RUMBIA" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/382383
+[reel_edit 2026-12-25T08:31:31+00:00] Reel Maker edit: building Top 10 Startup & Boot Must-Knows for Upgrades Edit #shorts (12 cuts, "RUMBIA" by podnebo prod. (CC BY 3.0) • 159.9 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:31:32+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:31:33+00:00] Reel Maker edit: Exporting 9%
+[reel_edit 2026-12-25T08:31:34+00:00] Reel Maker edit: Exporting 14%
+[reel_edit 2026-12-25T08:31:35+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:31:36+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T08:31:37+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:31:39+00:00] Reel Maker edit: Exporting 34%
+[reel_edit 2026-12-25T08:31:40+00:00] Reel Maker edit: Exporting 39%
+[reel_edit 2026-12-25T08:31:41+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T08:31:42+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:31:43+00:00] Reel Maker edit: Exporting 55%
+[reel_edit 2026-12-25T08:31:44+00:00] Reel Maker edit: Exporting 60%
+[reel_edit 2026-12-25T08:31:46+00:00] Reel Maker edit: Exporting 65%
+[reel_edit 2026-12-25T08:31:47+00:00] Reel Maker edit: Exporting 70%
+[reel_edit 2026-12-25T08:31:48+00:00] Reel Maker edit: Exporting 75%
+[reel_edit 2026-12-25T08:31:49+00:00] Reel Maker edit: Exporting 80%
+[reel_edit 2026-12-25T08:31:50+00:00] Reel Maker edit: Exporting 84%
+[reel_edit 2026-12-25T08:31:51+00:00] Reel Maker edit: Exporting 89%
+[reel_edit 2026-12-25T08:31:52+00:00] Reel Maker edit: Exporting 94%
+[reel_edit 2026-12-25T08:31:53+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:31:54+00:00] Reel Maker edit: Done: 20 s video. Hook type: number first ("TOP 10 STARTUP MUST-KNOWS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is lar
+[reel_edit 2026-12-25T08:31:55+00:00] Done: Top 10 Startup & Boot Must-Knows for Upgrades | Handy PC Tips #shorts • 19.511799999999997s • 20.3 MB • 36.4s build • pc_reeledit-gen_boot_must_upgrades-20261225-083155-217479.mp4
+  2026-12-25T09:17:00-08:00  pc_reelmaker_edit  pc_reeledit-gen_boot_must_upgrades-20261225-083155-217479.mp4
+[rig_notes 2026-12-25T08:31:55+00:00] Making Rig Notes video: NVIDIA GPU Chart 2026: Top 10 for 1440p Gaming #shorts
+[rig_notes 2026-12-25T08:31:55+00:00] Rendering ranking card: NVIDIA GPU Chart 2026: Top 10 for 1440p Gaming #shorts (10 rows)
+[rig_notes 2026-12-25T08:31:55+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:31:55+00:00] Phonk beat: 94.6 BPM, pulse every 0.63s.
+[rig_notes 2026-12-25T08:32:28+00:00] Rendered 90/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:33:06+00:00] Rendered 180/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:33:40+00:00] Rendered 270/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:34:03+00:00] Rendered 360/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:34:18+00:00] Done: NVIDIA GPU Chart 2026: Top 10 for 1440p Gaming #shorts • 13.0s • 5.5 MB • 142.7s build • pc_rig-nvidia_1440p-20261225-083418-005661.mp4
+  2026-12-25T16:15:00-08:00  pc_rig_notes  pc_rig-nvidia_1440p-20261225-083418-005661.mp4
+[reel_edit 2026-12-25T08:34:18+00:00] Making Reel Maker PC edit: PC Upgrade Order | Best FPS First | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:34:28+00:00] Legal phonk track: "HJUGO" by podnebo prod. (CC BY 3.0) • 62.5 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.99s
+[reel_edit 2026-12-25T08:34:29+00:00] Music credit: Music: "HJUGO" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/386480
+[reel_edit 2026-12-25T08:34:29+00:00] Reel Maker edit: building PC Upgrade Order Edit | Best FPS First #shorts (12 cuts, "HJUGO" by podnebo prod. (CC BY 3.0) • 62.5 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:34:31+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:34:32+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T08:34:33+00:00] Reel Maker edit: Exporting 12%
+[reel_edit 2026-12-25T08:34:34+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:34:35+00:00] Reel Maker edit: Exporting 20%
+[reel_edit 2026-12-25T08:34:36+00:00] Reel Maker edit: Exporting 25%
+[reel_edit 2026-12-25T08:34:37+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:34:38+00:00] Reel Maker edit: Exporting 33%
+[reel_edit 2026-12-25T08:34:40+00:00] Reel Maker edit: Exporting 38%
+[reel_edit 2026-12-25T08:34:41+00:00] Reel Maker edit: Exporting 42%
+[reel_edit 2026-12-25T08:34:42+00:00] Reel Maker edit: Exporting 46%
+[reel_edit 2026-12-25T08:34:43+00:00] Reel Maker edit: Exporting 51%
+[reel_edit 2026-12-25T08:34:44+00:00] Reel Maker edit: Exporting 53%
+[reel_edit 2026-12-25T08:34:45+00:00] Reel Maker edit: Exporting 58%
+[reel_edit 2026-12-25T08:34:46+00:00] Reel Maker edit: Exporting 62%
+[reel_edit 2026-12-25T08:34:47+00:00] Reel Maker edit: Exporting 66%
+[reel_edit 2026-12-25T08:34:49+00:00] Reel Maker edit: Exporting 71%
+[reel_edit 2026-12-25T08:34:50+00:00] Reel Maker edit: Exporting 75%
+[reel_edit 2026-12-25T08:34:51+00:00] Reel Maker edit: Exporting 79%
+[reel_edit 2026-12-25T08:34:52+00:00] Reel Maker edit: Exporting 84%
+[reel_edit 2026-12-25T08:34:53+00:00] Reel Maker edit: Exporting 87%
+[reel_edit 2026-12-25T08:34:54+00:00] Reel Maker edit: Exporting 91%
+[reel_edit 2026-12-25T08:34:55+00:00] Reel Maker edit: Exporting 95%
+[reel_edit 2026-12-25T08:34:56+00:00] Reel Maker edit: Exporting 100%
+[reel_edit 2026-12-25T08:34:57+00:00] Reel Maker edit: Done: 23 s video. Hook type: claim ("BEST PC UPGRADE ORDER") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large enough a
+[reel_edit 2026-12-25T08:34:57+00:00] Done: PC Upgrade Order | Best FPS First | Handy PC Tips #shorts • 23.040000000000006s • 22.1 MB • 39.9s build • pc_reeledit-upgrade_order_edit-20261225-083457-960246.mp4
+  2026-12-25T09:37:00-08:00  pc_reelmaker_edit  pc_reeledit-upgrade_order_edit-20261225-083457-960246.mp4
+[rig_notes 2026-12-25T08:34:57+00:00] Making Rig Notes video: 1440p NVIDIA GPU Guide 2026: Top 10 Ranked #shorts
+[rig_notes 2026-12-25T08:34:57+00:00] Rendering ranking card: 1440p NVIDIA GPU Guide 2026: Top 10 Ranked #shorts (10 rows)
+[rig_notes 2026-12-25T08:34:57+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:34:57+00:00] Phonk beat: 86.3 BPM, pulse every 0.70s.
+[rig_notes 2026-12-25T08:35:31+00:00] Rendered 90/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:36:09+00:00] Rendered 180/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:36:42+00:00] Rendered 270/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:37:06+00:00] Rendered 360/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:37:22+00:00] Done: 1440p NVIDIA GPU Guide 2026: Top 10 Ranked #shorts • 13.0s • 5.6 MB • 144.8s build • pc_rig-nvidia_1440p-20261225-083722-867685.mp4
+  2026-12-25T16:45:00-08:00  pc_rig_notes  pc_rig-nvidia_1440p-20261225-083722-867685.mp4
+[reel_edit 2026-12-25T08:37:22+00:00] Making Reel Maker PC edit: Top 10 Power Supply Must-Knows for New PCs | Handy PC Tips #shorts
+[reel_edit 2026-12-25T08:37:34+00:00] Legal phonk track: "strangers" by podnebo prod. (CC BY 3.0) • 140 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.186s
+[reel_edit 2026-12-25T08:37:35+00:00] Music credit: Music: "strangers" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/393511
+[reel_edit 2026-12-25T08:37:35+00:00] Reel Maker edit: building Top 10 Power Supply Must-Knows for New PCs Edit #shorts (12 cuts, "strangers" by podnebo prod. (CC BY 3.0) • 140 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:37:36+00:00] Reel Maker edit: Exporting 2%
+[reel_edit 2026-12-25T08:37:38+00:00] Reel Maker edit: Exporting 6%
+[reel_edit 2026-12-25T08:37:39+00:00] Reel Maker edit: Exporting 11%
+[reel_edit 2026-12-25T08:37:40+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:37:41+00:00] Reel Maker edit: Exporting 21%
+[reel_edit 2026-12-25T08:37:42+00:00] Reel Maker edit: Exporting 26%
+[reel_edit 2026-12-25T08:37:43+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:37:44+00:00] Reel Maker edit: Exporting 34%
+[reel_edit 2026-12-25T08:37:45+00:00] Reel Maker edit: Exporting 39%
+[reel_edit 2026-12-25T08:37:47+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T08:37:48+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:37:49+00:00] Reel Maker edit: Exporting 53%
+[reel_edit 2026-12-25T08:37:50+00:00] Reel Maker edit: Exporting 58%
+[reel_edit 2026-12-25T08:37:51+00:00] Reel Maker edit: Exporting 63%
+[reel_edit 2026-12-25T08:37:52+00:00] Reel Maker edit: Exporting 68%
+[reel_edit 2026-12-25T08:37:53+00:00] Reel Maker edit: Exporting 71%
+[reel_edit 2026-12-25T08:37:54+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:37:55+00:00] Reel Maker edit: Exporting 81%
+[reel_edit 2026-12-25T08:37:57+00:00] Reel Maker edit: Exporting 86%
+[reel_edit 2026-12-25T08:37:58+00:00] Reel Maker edit: Exporting 91%
+[reel_edit 2026-12-25T08:37:59+00:00] Reel Maker edit: Exporting 95%
+[reel_edit 2026-12-25T08:38:00+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:38:01+00:00] Reel Maker edit: Done: 21 s video. Hook type: number first ("TOP 10 POWER SUPPLY MUST-KNOWS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name i
+[reel_edit 2026-12-25T08:38:01+00:00] Done: Top 10 Power Supply Must-Knows for New PCs | Handy PC Tips #shorts • 20.571600000000004s • 20.7 MB • 38.9s build • pc_reeledit-gen_psu_must_new_pcs-20261225-083801-770269.mp4
+  2026-12-25T09:46:00-08:00  pc_reelmaker_edit  pc_reeledit-gen_psu_must_new_pcs-20261225-083801-770269.mp4
+[rig_notes 2026-12-25T08:38:01+00:00] Making Rig Notes video: NVIDIA 4K GPU Guide 2026 | Top 10 FPS #shorts
+[rig_notes 2026-12-25T08:38:01+00:00] Rendering ranking card: NVIDIA 4K GPU Guide 2026 | Top 10 FPS #shorts (10 rows)
+[rig_notes 2026-12-25T08:38:01+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:38:01+00:00] Phonk beat: 98.3 BPM, pulse every 0.61s.
+[rig_notes 2026-12-25T08:38:35+00:00] Rendered 90/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:39:13+00:00] Rendered 180/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:39:47+00:00] Rendered 270/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:40:10+00:00] Rendered 360/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:40:25+00:00] Done: NVIDIA 4K GPU Guide 2026 | Top 10 FPS #shorts • 13.0s • 5.6 MB • 143.2s build • pc_rig-nvidia_4K-20261225-084025-127476.mp4
+  2026-12-25T17:04:00-08:00  pc_rig_notes  pc_rig-nvidia_4K-20261225-084025-127476.mp4
+[reel_edit 2026-12-25T08:40:25+00:00] Making Reel Maker PC edit: Top 10 Cheap PC Upgrades: Under $50 Each #shorts
+[reel_edit 2026-12-25T08:40:36+00:00] Legal phonk track: "OVERLAY" by podnebo prod. (CC BY 3.0) • 142.5 BPM • from Internet Archive (Jamendo catalog) • cut starts at 1.729s
+[reel_edit 2026-12-25T08:40:37+00:00] Music credit: Music: "OVERLAY" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/352746
+[reel_edit 2026-12-25T08:40:37+00:00] Reel Maker edit: building Top 10 Cheap PC Upgrades Edit | Under $50 #shorts (12 cuts, "OVERLAY" by podnebo prod. (CC BY 3.0) • 142.5 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:40:38+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:40:39+00:00] Reel Maker edit: Exporting 8%
+[reel_edit 2026-12-25T08:40:40+00:00] Reel Maker edit: Exporting 13%
+[reel_edit 2026-12-25T08:40:41+00:00] Reel Maker edit: Exporting 18%
+[reel_edit 2026-12-25T08:40:43+00:00] Reel Maker edit: Exporting 23%
+[reel_edit 2026-12-25T08:40:44+00:00] Reel Maker edit: Exporting 28%
+[reel_edit 2026-12-25T08:40:45+00:00] Reel Maker edit: Exporting 33%
+[reel_edit 2026-12-25T08:40:46+00:00] Reel Maker edit: Exporting 38%
+[reel_edit 2026-12-25T08:40:47+00:00] Reel Maker edit: Exporting 43%
+[reel_edit 2026-12-25T08:40:48+00:00] Reel Maker edit: Exporting 46%
+[reel_edit 2026-12-25T08:40:49+00:00] Reel Maker edit: Exporting 51%
+[reel_edit 2026-12-25T08:40:50+00:00] Reel Maker edit: Exporting 56%
+[reel_edit 2026-12-25T08:40:52+00:00] Reel Maker edit: Exporting 61%
+[reel_edit 2026-12-25T08:40:53+00:00] Reel Maker edit: Exporting 66%
+[reel_edit 2026-12-25T08:40:54+00:00] Reel Maker edit: Exporting 71%
+[reel_edit 2026-12-25T08:40:55+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:40:56+00:00] Reel Maker edit: Exporting 81%
+[reel_edit 2026-12-25T08:40:57+00:00] Reel Maker edit: Exporting 86%
+[reel_edit 2026-12-25T08:40:58+00:00] Reel Maker edit: Exporting 91%
+[reel_edit 2026-12-25T08:40:59+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T08:41:00+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:41:01+00:00] Reel Maker edit: Done: 20 s video. Hook type: number first ("TOP 10 CHEAP PC UPGRADES") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is larg
+[reel_edit 2026-12-25T08:41:02+00:00] Done: Top 10 Cheap PC Upgrades: Under $50 Each #shorts • 20.210400000000003s • 20.7 MB • 36.9s build • pc_reeledit-cheap_upgrade_edit-20261225-084102-042607.mp4
+  2026-12-25T16:06:00-08:00  pc_reelmaker_edit  pc_reeledit-cheap_upgrade_edit-20261225-084102-042607.mp4
+[rig_notes 2026-12-25T08:41:02+00:00] Making Rig Notes video: Best NVIDIA Cards for 1440p Gaming in 2026 #shorts
+[rig_notes 2026-12-25T08:41:02+00:00] Rendering ranking card: Best NVIDIA Cards for 1440p Gaming in 2026 #shorts (10 rows)
+[rig_notes 2026-12-25T08:41:02+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:41:02+00:00] Phonk beat: 111.1 BPM, pulse every 0.54s.
+[rig_notes 2026-12-25T08:41:35+00:00] Rendered 90/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:42:13+00:00] Rendered 180/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:42:46+00:00] Rendered 270/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:43:09+00:00] Rendered 360/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:43:24+00:00] Done: Best NVIDIA Cards for 1440p Gaming in 2026 #shorts • 13.0s • 6.0 MB • 142.4s build • pc_rig-nvidia_1440p-20261225-084324-591681.mp4
+  2026-12-25T17:33:00-08:00  pc_rig_notes  pc_rig-nvidia_1440p-20261225-084324-591681.mp4
+[reel_edit 2026-12-25T08:43:24+00:00] Making Reel Maker PC edit: Top 10 Windows 11 Settings: Make Your PC Faster #shorts
+[reel_edit 2026-12-25T08:43:35+00:00] Legal phonk track: "spark" by podnebo prod. (CC BY 3.0) • 108 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.567s
+[reel_edit 2026-12-25T08:43:36+00:00] Music credit: Music: "spark" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/354470
+[reel_edit 2026-12-25T08:43:36+00:00] Reel Maker edit: building Top 10 Windows 11 Speed Settings Edit | Faster PC #shorts (12 cuts, "spark" by podnebo prod. (CC BY 3.0) • 108 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:43:37+00:00] Reel Maker edit: Exporting 4%
+[reel_edit 2026-12-25T08:43:38+00:00] Reel Maker edit: Exporting 9%
+[reel_edit 2026-12-25T08:43:39+00:00] Reel Maker edit: Exporting 15%
+[reel_edit 2026-12-25T08:43:40+00:00] Reel Maker edit: Exporting 21%
+[reel_edit 2026-12-25T08:43:41+00:00] Reel Maker edit: Exporting 26%
+[reel_edit 2026-12-25T08:43:43+00:00] Reel Maker edit: Exporting 32%
+[reel_edit 2026-12-25T08:43:44+00:00] Reel Maker edit: Exporting 37%
+[reel_edit 2026-12-25T08:43:45+00:00] Reel Maker edit: Exporting 43%
+[reel_edit 2026-12-25T08:43:46+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:43:47+00:00] Reel Maker edit: Exporting 54%
+[reel_edit 2026-12-25T08:43:48+00:00] Reel Maker edit: Exporting 60%
+[reel_edit 2026-12-25T08:43:50+00:00] Reel Maker edit: Exporting 66%
+[reel_edit 2026-12-25T08:43:51+00:00] Reel Maker edit: Exporting 71%
+[reel_edit 2026-12-25T08:43:52+00:00] Reel Maker edit: Exporting 77%
+[reel_edit 2026-12-25T08:43:53+00:00] Reel Maker edit: Exporting 82%
+[reel_edit 2026-12-25T08:43:54+00:00] Reel Maker edit: Exporting 88%
+[reel_edit 2026-12-25T08:43:55+00:00] Reel Maker edit: Exporting 94%
+[reel_edit 2026-12-25T08:43:56+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:43:57+00:00] Reel Maker edit: Done: 18 s video. Hook type: number first ("TOP 10 WINDOWS 11 SETTINGS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is la
+[reel_edit 2026-12-25T08:43:58+00:00] Done: Top 10 Windows 11 Settings: Make Your PC Faster #shorts • 17.777600000000003s • 18.0 MB • 33.4s build • pc_reeledit-win11_settings_edit-20261225-084358-019450.mp4
+  2026-12-25T16:25:00-08:00  pc_reelmaker_edit  pc_reeledit-win11_settings_edit-20261225-084358-019450.mp4
+[rig_notes 2026-12-25T08:43:58+00:00] Making Rig Notes video: 2026 NVIDIA GPU Tier List: Best 4K Cards Ranked #shorts
+[rig_notes 2026-12-25T08:43:58+00:00] Rendering ranking card: 2026 NVIDIA GPU Tier List: Best 4K Cards Ranked #shorts (10 rows)
+[rig_notes 2026-12-25T08:43:58+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:43:58+00:00] Phonk beat: 124.7 BPM, pulse every 0.48s.
+[rig_notes 2026-12-25T08:44:31+00:00] Rendered 90/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:45:09+00:00] Rendered 180/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:45:42+00:00] Rendered 270/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:46:05+00:00] Rendered 360/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:46:20+00:00] Done: 2026 NVIDIA GPU Tier List: Best 4K Cards Ranked #shorts • 13.0s • 6.0 MB • 142.3s build • pc_rig-nvidia_4K-20261225-084620-419948.mp4
+  2026-12-25T17:52:00-08:00  pc_rig_notes  pc_rig-nvidia_4K-20261225-084620-419948.mp4
+[reel_edit 2026-12-25T08:46:20+00:00] Making Reel Maker PC edit: PSU Cables Explained: Which Cable Goes Where #shorts
+[reel_edit 2026-12-25T08:46:58+00:00] Legal phonk track: "Lee" by podnebo prod. (CC BY 3.0) • 112 BPM • from Internet Archive (Jamendo catalog) • cut starts at 2.675s
+[reel_edit 2026-12-25T08:46:59+00:00] Music credit: Music: "Lee" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/390511
+[reel_edit 2026-12-25T08:46:59+00:00] Reel Maker edit: building Top 10 PSU Cables Explained Edit #shorts (12 cuts, "Lee" by podnebo prod. (CC BY 3.0) • 112 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:47:00+00:00] Reel Maker edit: Exporting 4%
+[reel_edit 2026-12-25T08:47:01+00:00] Reel Maker edit: Exporting 10%
+[reel_edit 2026-12-25T08:47:03+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:47:04+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:47:05+00:00] Reel Maker edit: Exporting 25%
+[reel_edit 2026-12-25T08:47:06+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:47:07+00:00] Reel Maker edit: Exporting 35%
+[reel_edit 2026-12-25T08:47:08+00:00] Reel Maker edit: Exporting 41%
+[reel_edit 2026-12-25T08:47:09+00:00] Reel Maker edit: Exporting 47%
+[reel_edit 2026-12-25T08:47:10+00:00] Reel Maker edit: Exporting 52%
+[reel_edit 2026-12-25T08:47:11+00:00] Reel Maker edit: Exporting 58%
+[reel_edit 2026-12-25T08:47:13+00:00] Reel Maker edit: Exporting 64%
+[reel_edit 2026-12-25T08:47:14+00:00] Reel Maker edit: Exporting 70%
+[reel_edit 2026-12-25T08:47:15+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:47:16+00:00] Reel Maker edit: Exporting 82%
+[reel_edit 2026-12-25T08:47:17+00:00] Reel Maker edit: Exporting 87%
+[reel_edit 2026-12-25T08:47:18+00:00] Reel Maker edit: Exporting 93%
+[reel_edit 2026-12-25T08:47:19+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:47:20+00:00] Reel Maker edit: Done: 17 s video. Hook type: claim ("PSU CABLES EXPLAINED") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large enough at
+[reel_edit 2026-12-25T08:47:21+00:00] Done: PSU Cables Explained: Which Cable Goes Where #shorts • 17.1426s • 17.6 MB • 60.7s build • pc_reeledit-psu_cables_edit-20261225-084721-154069.mp4
+  2026-12-25T16:35:00-08:00  pc_reelmaker_edit  pc_reeledit-psu_cables_edit-20261225-084721-154069.mp4
+[rig_notes 2026-12-25T08:47:21+00:00] Making Rig Notes video: 1440p NVIDIA FPS Ranking: Top 10 Cards #shorts
+[rig_notes 2026-12-25T08:47:21+00:00] Rendering ranking card: 1440p NVIDIA FPS Ranking: Top 10 Cards #shorts (10 rows)
+[rig_notes 2026-12-25T08:47:21+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:47:21+00:00] Phonk beat: 98.2 BPM, pulse every 0.61s.
+[rig_notes 2026-12-25T08:47:55+00:00] Rendered 90/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:48:32+00:00] Rendered 180/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:49:07+00:00] Rendered 270/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:49:29+00:00] Rendered 360/390 frames for nvidia_1440p.
+[rig_notes 2026-12-25T08:49:44+00:00] Done: 1440p NVIDIA FPS Ranking: Top 10 Cards #shorts • 13.0s • 5.7 MB • 143.3s build • pc_rig-nvidia_1440p-20261225-084944-555247.mp4
+  2026-12-25T18:21:00-08:00  pc_rig_notes  pc_rig-nvidia_1440p-20261225-084944-555247.mp4
+[reel_edit 2026-12-25T08:49:44+00:00] Making Reel Maker PC edit: Top 10 Gaming Laptop Tips: More FPS While Plugged In #shorts
+[reel_edit 2026-12-25T08:49:55+00:00] Legal phonk track: "a swan song" by podnebo prod. (CC BY 3.0) • 137.9 BPM • from Internet Archive (Jamendo catalog) • cut starts at 1.79s
+[reel_edit 2026-12-25T08:49:56+00:00] Music credit: Music: "a swan song" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/391232
+[reel_edit 2026-12-25T08:49:56+00:00] Reel Maker edit: building Top 10 Gaming Laptop Tips Edit | More FPS #shorts (12 cuts, "a swan song" by podnebo prod. (CC BY 3.0) • 137.9 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:49:57+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:49:58+00:00] Reel Maker edit: Exporting 8%
+[reel_edit 2026-12-25T08:50:00+00:00] Reel Maker edit: Exporting 13%
+[reel_edit 2026-12-25T08:50:01+00:00] Reel Maker edit: Exporting 18%
+[reel_edit 2026-12-25T08:50:02+00:00] Reel Maker edit: Exporting 22%
+[reel_edit 2026-12-25T08:50:03+00:00] Reel Maker edit: Exporting 27%
+[reel_edit 2026-12-25T08:50:04+00:00] Reel Maker edit: Exporting 32%
+[reel_edit 2026-12-25T08:50:05+00:00] Reel Maker edit: Exporting 35%
+[reel_edit 2026-12-25T08:50:06+00:00] Reel Maker edit: Exporting 40%
+[reel_edit 2026-12-25T08:50:07+00:00] Reel Maker edit: Exporting 45%
+[reel_edit 2026-12-25T08:50:09+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T08:50:10+00:00] Reel Maker edit: Exporting 54%
+[reel_edit 2026-12-25T08:50:11+00:00] Reel Maker edit: Exporting 59%
+[reel_edit 2026-12-25T08:50:12+00:00] Reel Maker edit: Exporting 64%
+[reel_edit 2026-12-25T08:50:13+00:00] Reel Maker edit: Exporting 69%
+[reel_edit 2026-12-25T08:50:14+00:00] Reel Maker edit: Exporting 73%
+[reel_edit 2026-12-25T08:50:15+00:00] Reel Maker edit: Exporting 78%
+[reel_edit 2026-12-25T08:50:16+00:00] Reel Maker edit: Exporting 83%
+[reel_edit 2026-12-25T08:50:17+00:00] Reel Maker edit: Exporting 88%
+[reel_edit 2026-12-25T08:50:18+00:00] Reel Maker edit: Exporting 93%
+[reel_edit 2026-12-25T08:50:20+00:00] Reel Maker edit: Exporting 97%
+[reel_edit 2026-12-25T08:50:20+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:50:21+00:00] Reel Maker edit: Done: 21 s video. Hook type: number first ("TOP 10 GAMING LAPTOP TIPS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is lar
+[reel_edit 2026-12-25T08:50:22+00:00] Done: Top 10 Gaming Laptop Tips: More FPS While Plugged In #shorts • 20.8848s • 20.6 MB • 37.6s build • pc_reeledit-laptop_edit-20261225-085022-228293.mp4
+  2026-12-25T16:54:00-08:00  pc_reelmaker_edit  pc_reeledit-laptop_edit-20261225-085022-228293.mp4
+[rig_notes 2026-12-25T08:50:22+00:00] Making Rig Notes video: Top 10 NVIDIA GPUs by Overall FPS | 2026 #shorts
+[rig_notes 2026-12-25T08:50:22+00:00] Rendering ranking card: Top 10 NVIDIA GPUs by Overall FPS | 2026 #shorts (10 rows)
+[rig_notes 2026-12-25T08:50:22+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:50:22+00:00] Phonk beat: 89.3 BPM, pulse every 0.67s.
+[rig_notes 2026-12-25T08:50:56+00:00] Rendered 90/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:51:34+00:00] Rendered 180/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:52:07+00:00] Rendered 270/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:52:30+00:00] Rendered 360/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:52:45+00:00] Done: Top 10 NVIDIA GPUs by Overall FPS | 2026 #shorts • 13.0s • 5.6 MB • 143.1s build • pc_rig-nvidia_avg3-20261225-085245-424992.mp4
+  2026-12-25T18:41:00-08:00  pc_rig_notes  pc_rig-nvidia_avg3-20261225-085245-424992.mp4
+[reel_edit 2026-12-25T08:52:45+00:00] Making Reel Maker PC edit: Top 10 Laptop Battery Tips: Make It Last Longer #shorts
+[reel_edit 2026-12-25T08:52:55+00:00] Legal phonk track: "NAIVEER" by podnebo prod. (CC BY 3.0) • 124.8 BPM • from Internet Archive (Jamendo catalog) • cut starts at 10.038s
+[reel_edit 2026-12-25T08:52:57+00:00] Music credit: Music: "NAIVEER" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/393726
+[reel_edit 2026-12-25T08:52:57+00:00] Reel Maker edit: building Top 10 Laptop Battery Tips Edit | Longer Life #shorts (12 cuts, "NAIVEER" by podnebo prod. (CC BY 3.0) • 124.8 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:52:58+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:52:59+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T08:53:00+00:00] Reel Maker edit: Exporting 12%
+[reel_edit 2026-12-25T08:53:01+00:00] Reel Maker edit: Exporting 16%
+[reel_edit 2026-12-25T08:53:02+00:00] Reel Maker edit: Exporting 20%
+[reel_edit 2026-12-25T08:53:04+00:00] Reel Maker edit: Exporting 25%
+[reel_edit 2026-12-25T08:53:05+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:53:06+00:00] Reel Maker edit: Exporting 33%
+[reel_edit 2026-12-25T08:53:07+00:00] Reel Maker edit: Exporting 38%
+[reel_edit 2026-12-25T08:53:08+00:00] Reel Maker edit: Exporting 42%
+[reel_edit 2026-12-25T08:53:09+00:00] Reel Maker edit: Exporting 46%
+[reel_edit 2026-12-25T08:53:10+00:00] Reel Maker edit: Exporting 51%
+[reel_edit 2026-12-25T08:53:11+00:00] Reel Maker edit: Exporting 55%
+[reel_edit 2026-12-25T08:53:12+00:00] Reel Maker edit: Exporting 59%
+[reel_edit 2026-12-25T08:53:14+00:00] Reel Maker edit: Exporting 63%
+[reel_edit 2026-12-25T08:53:15+00:00] Reel Maker edit: Exporting 68%
+[reel_edit 2026-12-25T08:53:16+00:00] Reel Maker edit: Exporting 72%
+[reel_edit 2026-12-25T08:53:17+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:53:18+00:00] Reel Maker edit: Exporting 81%
+[reel_edit 2026-12-25T08:53:19+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T08:53:20+00:00] Reel Maker edit: Exporting 89%
+[reel_edit 2026-12-25T08:53:21+00:00] Reel Maker edit: Exporting 94%
+[reel_edit 2026-12-25T08:53:23+00:00] Reel Maker edit: Exporting 98%
+[reel_edit 2026-12-25T08:53:23+00:00] Reel Maker edit: Exporting 100%
+[reel_edit 2026-12-25T08:53:24+00:00] Reel Maker edit: Done: 23 s video. Hook type: number first ("TOP 10 LAPTOP BATTERY TIPS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is la
+[reel_edit 2026-12-25T08:53:25+00:00] Done: Top 10 Laptop Battery Tips: Make It Last Longer #shorts • 23.077200000000005s • 22.1 MB • 39.8s build • pc_reeledit-laptop_battery_edit-20261225-085325-250715.mp4
+  2026-12-25T17:14:00-08:00  pc_reelmaker_edit  pc_reeledit-laptop_battery_edit-20261225-085325-250715.mp4
+[rig_notes 2026-12-25T08:53:25+00:00] Making Rig Notes video: NVIDIA Top 10: Best 4K Gaming GPUs in 2026 #shorts
+[rig_notes 2026-12-25T08:53:25+00:00] Rendering ranking card: NVIDIA Top 10: Best 4K Gaming GPUs in 2026 #shorts (10 rows)
+[rig_notes 2026-12-25T08:53:25+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:53:25+00:00] Phonk beat: 101.4 BPM, pulse every 0.59s.
+[rig_notes 2026-12-25T08:53:58+00:00] Rendered 90/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:54:36+00:00] Rendered 180/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:55:09+00:00] Rendered 270/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:55:32+00:00] Rendered 360/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T08:55:47+00:00] Done: NVIDIA Top 10: Best 4K Gaming GPUs in 2026 #shorts • 13.0s • 5.7 MB • 142.3s build • pc_rig-nvidia_4K-20261225-085547-640677.mp4
+  2026-12-25T19:10:00-08:00  pc_rig_notes  pc_rig-nvidia_4K-20261225-085547-640677.mp4
+[reel_edit 2026-12-25T08:55:47+00:00] Making Reel Maker PC edit: Top 10 SSD Health Tips: Make It Last Longer #shorts
+[reel_edit 2026-12-25T08:55:58+00:00] Legal phonk track: "fantasy" by podnebo prod. (CC BY 3.0) • 160.1 BPM • from Internet Archive (Jamendo catalog) • cut starts at 0.056s
+[reel_edit 2026-12-25T08:55:59+00:00] Music credit: Music: "fantasy" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/398460
+[reel_edit 2026-12-25T08:55:59+00:00] Reel Maker edit: building Top 10 SSD Health Tips Edit | Make It Last #shorts (12 cuts, "fantasy" by podnebo prod. (CC BY 3.0) • 160.1 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:56:01+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:56:02+00:00] Reel Maker edit: Exporting 9%
+[reel_edit 2026-12-25T08:56:03+00:00] Reel Maker edit: Exporting 14%
+[reel_edit 2026-12-25T08:56:04+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:56:05+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T08:56:06+00:00] Reel Maker edit: Exporting 29%
+[reel_edit 2026-12-25T08:56:07+00:00] Reel Maker edit: Exporting 34%
+[reel_edit 2026-12-25T08:56:08+00:00] Reel Maker edit: Exporting 39%
+[reel_edit 2026-12-25T08:56:10+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T08:56:11+00:00] Reel Maker edit: Exporting 50%
+[reel_edit 2026-12-25T08:56:12+00:00] Reel Maker edit: Exporting 55%
+[reel_edit 2026-12-25T08:56:13+00:00] Reel Maker edit: Exporting 60%
+[reel_edit 2026-12-25T08:56:14+00:00] Reel Maker edit: Exporting 65%
+[reel_edit 2026-12-25T08:56:15+00:00] Reel Maker edit: Exporting 70%
+[reel_edit 2026-12-25T08:56:16+00:00] Reel Maker edit: Exporting 75%
+[reel_edit 2026-12-25T08:56:17+00:00] Reel Maker edit: Exporting 80%
+[reel_edit 2026-12-25T08:56:19+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T08:56:20+00:00] Reel Maker edit: Exporting 91%
+[reel_edit 2026-12-25T08:56:21+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T08:56:22+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:56:22+00:00] Reel Maker edit: Done: 19 s video. Hook type: number first ("TOP 10 SSD HEALTH TIPS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large 
+[reel_edit 2026-12-25T08:56:23+00:00] Done: Top 10 SSD Health Tips: Make It Last Longer #shorts • 19.488200000000003s • 20.3 MB • 35.9s build • pc_reeledit-ssd_health_edit-20261225-085623-564751.mp4
+  2026-12-25T17:23:00-08:00  pc_reelmaker_edit  pc_reeledit-ssd_health_edit-20261225-085623-564751.mp4
+[rig_notes 2026-12-25T08:56:23+00:00] Making Rig Notes video: Top 10 NVIDIA Cards: Overall FPS Test 2026 #shorts
+[rig_notes 2026-12-25T08:56:23+00:00] Rendering ranking card: Top 10 NVIDIA Cards: Overall FPS Test 2026 #shorts (10 rows)
+[rig_notes 2026-12-25T08:56:23+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:56:23+00:00] Phonk beat: 114.4 BPM, pulse every 0.52s.
+[rig_notes 2026-12-25T08:56:56+00:00] Rendered 90/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:57:34+00:00] Rendered 180/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:58:07+00:00] Rendered 270/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:58:30+00:00] Rendered 360/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T08:58:46+00:00] Done: Top 10 NVIDIA Cards: Overall FPS Test 2026 #shorts • 13.0s • 5.8 MB • 142.4s build • pc_rig-nvidia_avg3-20261225-085846-101792.mp4
+  2026-12-25T19:29:00-08:00  pc_rig_notes  pc_rig-nvidia_avg3-20261225-085846-101792.mp4
+[reel_edit 2026-12-25T08:58:46+00:00] Making Reel Maker PC edit: DLSS Vs FSR Facts: Free FPS - What To Pick #shorts
+[reel_edit 2026-12-25T08:58:56+00:00] Legal phonk track: "End Game" by podnebo prod. (CC BY 3.0) • 60.1 BPM • from Internet Archive (Jamendo catalog) • cut starts at 8.055s
+[reel_edit 2026-12-25T08:58:58+00:00] Music credit: Music: "End Game" by podnebo prod. (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://www.jamendo.com/album/390753
+[reel_edit 2026-12-25T08:58:58+00:00] Reel Maker edit: building Top 10 DLSS and FSR Facts Edit | Free FPS #shorts (12 cuts, "End Game" by podnebo prod. (CC BY 3.0) • 60.1 BPM • Internet Archive (Jamendo catalog))
+[reel_edit 2026-12-25T08:58:59+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T08:59:00+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T08:59:01+00:00] Reel Maker edit: Exporting 11%
+[reel_edit 2026-12-25T08:59:02+00:00] Reel Maker edit: Exporting 15%
+[reel_edit 2026-12-25T08:59:03+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T08:59:04+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T08:59:06+00:00] Reel Maker edit: Exporting 28%
+[reel_edit 2026-12-25T08:59:07+00:00] Reel Maker edit: Exporting 32%
+[reel_edit 2026-12-25T08:59:08+00:00] Reel Maker edit: Exporting 36%
+[reel_edit 2026-12-25T08:59:09+00:00] Reel Maker edit: Exporting 40%
+[reel_edit 2026-12-25T08:59:10+00:00] Reel Maker edit: Exporting 45%
+[reel_edit 2026-12-25T08:59:11+00:00] Reel Maker edit: Exporting 47%
+[reel_edit 2026-12-25T08:59:13+00:00] Reel Maker edit: Exporting 51%
+[reel_edit 2026-12-25T08:59:14+00:00] Reel Maker edit: Exporting 56%
+[reel_edit 2026-12-25T08:59:15+00:00] Reel Maker edit: Exporting 60%
+[reel_edit 2026-12-25T08:59:16+00:00] Reel Maker edit: Exporting 64%
+[reel_edit 2026-12-25T08:59:17+00:00] Reel Maker edit: Exporting 68%
+[reel_edit 2026-12-25T08:59:18+00:00] Reel Maker edit: Exporting 72%
+[reel_edit 2026-12-25T08:59:19+00:00] Reel Maker edit: Exporting 76%
+[reel_edit 2026-12-25T08:59:20+00:00] Reel Maker edit: Exporting 81%
+[reel_edit 2026-12-25T08:59:22+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T08:59:23+00:00] Reel Maker edit: Exporting 89%
+[reel_edit 2026-12-25T08:59:24+00:00] Reel Maker edit: Exporting 93%
+[reel_edit 2026-12-25T08:59:25+00:00] Reel Maker edit: Exporting 97%
+[reel_edit 2026-12-25T08:59:26+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T08:59:26+00:00] Reel Maker edit: Done: 24 s video. Hook type: claim ("DLSS VS FSR FACTS") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is large enough at 12
+[reel_edit 2026-12-25T08:59:27+00:00] Done: DLSS Vs FSR Facts: Free FPS - What To Pick #shorts • 23.960400000000003s • 22.4 MB • 41.4s build • pc_reeledit-dlss_fsr_edit-20261225-085927-508652.mp4
+  2026-12-25T17:43:00-08:00  pc_reelmaker_edit  pc_reeledit-dlss_fsr_edit-20261225-085927-508652.mp4
+[rig_notes 2026-12-25T08:59:27+00:00] Making Rig Notes video: 10 Best NVIDIA GPUs for 4K Gaming (2026 List) #shorts
+[rig_notes 2026-12-25T08:59:27+00:00] Rendering ranking card: 10 Best NVIDIA GPUs for 4K Gaming (2026 List) #shorts (10 rows)
+[rig_notes 2026-12-25T08:59:27+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T08:59:27+00:00] Phonk beat: 88.9 BPM, pulse every 0.68s.
+[rig_notes 2026-12-25T09:00:00+00:00] Rendered 90/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:00:38+00:00] Rendered 180/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:01:11+00:00] Rendered 270/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:01:34+00:00] Rendered 360/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:01:49+00:00] Done: 10 Best NVIDIA GPUs for 4K Gaming (2026 List) #shorts • 13.0s • 5.5 MB • 141.6s build • pc_rig-nvidia_4K-20261225-090149-208067.mp4
+  2026-12-25T19:58:00-08:00  pc_rig_notes  pc_rig-nvidia_4K-20261225-090149-208067.mp4
+[reel_edit 2026-12-25T09:01:49+00:00] Making Reel Maker PC edit: Top 10 Blue Screen Fixes: Read The Code First #shorts
+[reel_edit 2026-12-25T09:01:59+00:00] Legal phonk track: "Santa's Fright Night" by SkyeJordan (CC BY 3.0) • 120.1 BPM • from ccMixter • cut starts at 10.046s
+[reel_edit 2026-12-25T09:02:01+00:00] Music credit: Music: "Santa's Fright Night" by SkyeJordan (CC BY 3.0) — https://creativecommons.org/licenses/by/3.0/ — https://ccmixter.org/files/SkyeJordan/65788
+[reel_edit 2026-12-25T09:02:01+00:00] Reel Maker edit: building Top 10 Blue Screen Fixes Edit | Simple Steps #shorts (12 cuts, "Santa's Fright Night" by SkyeJordan (CC BY 3.0) • 120.1 BPM • ccMixter)
+[reel_edit 2026-12-25T09:02:02+00:00] Reel Maker edit: Exporting 3%
+[reel_edit 2026-12-25T09:02:03+00:00] Reel Maker edit: Exporting 7%
+[reel_edit 2026-12-25T09:02:04+00:00] Reel Maker edit: Exporting 11%
+[reel_edit 2026-12-25T09:02:05+00:00] Reel Maker edit: Exporting 15%
+[reel_edit 2026-12-25T09:02:06+00:00] Reel Maker edit: Exporting 19%
+[reel_edit 2026-12-25T09:02:07+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T09:02:08+00:00] Reel Maker edit: Exporting 28%
+[reel_edit 2026-12-25T09:02:10+00:00] Reel Maker edit: Exporting 32%
+[reel_edit 2026-12-25T09:02:11+00:00] Reel Maker edit: Exporting 36%
+[reel_edit 2026-12-25T09:02:12+00:00] Reel Maker edit: Exporting 40%
+[reel_edit 2026-12-25T09:02:13+00:00] Reel Maker edit: Exporting 44%
+[reel_edit 2026-12-25T09:02:14+00:00] Reel Maker edit: Exporting 49%
+[reel_edit 2026-12-25T09:02:15+00:00] Reel Maker edit: Exporting 53%
+[reel_edit 2026-12-25T09:02:16+00:00] Reel Maker edit: Exporting 57%
+[reel_edit 2026-12-25T09:02:17+00:00] Reel Maker edit: Exporting 61%
+[reel_edit 2026-12-25T09:02:18+00:00] Reel Maker edit: Exporting 65%
+[reel_edit 2026-12-25T09:02:20+00:00] Reel Maker edit: Exporting 69%
+[reel_edit 2026-12-25T09:02:21+00:00] Reel Maker edit: Exporting 74%
+[reel_edit 2026-12-25T09:02:22+00:00] Reel Maker edit: Exporting 78%
+[reel_edit 2026-12-25T09:02:23+00:00] Reel Maker edit: Exporting 82%
+[reel_edit 2026-12-25T09:02:24+00:00] Reel Maker edit: Exporting 86%
+[reel_edit 2026-12-25T09:02:25+00:00] Reel Maker edit: Exporting 90%
+[reel_edit 2026-12-25T09:02:26+00:00] Reel Maker edit: Exporting 94%
+[reel_edit 2026-12-25T09:02:27+00:00] Reel Maker edit: Exporting 99%
+[reel_edit 2026-12-25T09:02:29+00:00] Reel Maker edit: Done: 24 s video. Hook type: number first ("TOP 10 BLUE SCREEN FIXES") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is larg
+[reel_edit 2026-12-25T09:02:30+00:00] Done: Top 10 Blue Screen Fixes: Read The Code First #shorts • 23.9796s • 23.1 MB • 40.9s build • pc_reeledit-blue_screen_edit-20261225-090230-157629.mp4
+  2026-12-25T18:02:00-08:00  pc_reelmaker_edit  pc_reeledit-blue_screen_edit-20261225-090230-157629.mp4
+[rig_notes 2026-12-25T09:02:30+00:00] Making Rig Notes video: Top 10 NVIDIA GPUs for Overall Gaming in 2026 #shorts
+[rig_notes 2026-12-25T09:02:30+00:00] Rendering ranking card: Top 10 NVIDIA GPUs for Overall Gaming in 2026 #shorts (10 rows)
+[rig_notes 2026-12-25T09:02:30+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T09:02:30+00:00] Phonk beat: 101.7 BPM, pulse every 0.59s.
+[rig_notes 2026-12-25T09:03:03+00:00] Rendered 90/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T09:03:41+00:00] Rendered 180/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T09:04:15+00:00] Rendered 270/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T09:04:39+00:00] Rendered 360/390 frames for nvidia_avg3.
+[rig_notes 2026-12-25T09:04:53+00:00] Done: Top 10 NVIDIA GPUs for Overall Gaming in 2026 #shorts • 13.0s • 5.8 MB • 143.7s build • pc_rig-nvidia_avg3-20261225-090453-937751.mp4
+  2026-12-25T20:17:00-08:00  pc_rig_notes  pc_rig-nvidia_avg3-20261225-090453-937751.mp4
+[reel_edit 2026-12-25T09:04:53+00:00] Making Reel Maker PC edit: Top 10 Home Network Mistakes Edit | Slow Internet #shorts
+[reel_edit 2026-12-25T09:05:03+00:00] Legal phonk track: "ONLY HUMAN" by HoliznaCC0 (CC0 1.0) • 106.3 BPM • from Free Music Archive • cut starts at 1.71s
+[reel_edit 2026-12-25T09:05:04+00:00] Music credit: Music: "ONLY HUMAN" by HoliznaCC0 (CC0 1.0) — https://creativecommons.org/publicdomain/zero/1.0/ — https://freemusicarchive.org/music/holiznacc0/phonk-aura-farming/only-human/
+[reel_edit 2026-12-25T09:05:04+00:00] Reel Maker edit: building Top 10 Home Network Mistakes Edit | Slow Internet #shorts (12 cuts, "ONLY HUMAN" by HoliznaCC0 (CC0 1.0) • 106.3 BPM • Free Music Archive)
+[reel_edit 2026-12-25T09:05:05+00:00] Reel Maker edit: Exporting 4%
+[reel_edit 2026-12-25T09:05:07+00:00] Reel Maker edit: Exporting 9%
+[reel_edit 2026-12-25T09:05:08+00:00] Reel Maker edit: Exporting 15%
+[reel_edit 2026-12-25T09:05:09+00:00] Reel Maker edit: Exporting 20%
+[reel_edit 2026-12-25T09:05:10+00:00] Reel Maker edit: Exporting 24%
+[reel_edit 2026-12-25T09:05:11+00:00] Reel Maker edit: Exporting 30%
+[reel_edit 2026-12-25T09:05:12+00:00] Reel Maker edit: Exporting 35%
+[reel_edit 2026-12-25T09:05:13+00:00] Reel Maker edit: Exporting 41%
+[reel_edit 2026-12-25T09:05:15+00:00] Reel Maker edit: Exporting 46%
+[reel_edit 2026-12-25T09:05:16+00:00] Reel Maker edit: Exporting 52%
+[reel_edit 2026-12-25T09:05:17+00:00] Reel Maker edit: Exporting 57%
+[reel_edit 2026-12-25T09:05:18+00:00] Reel Maker edit: Exporting 63%
+[reel_edit 2026-12-25T09:05:19+00:00] Reel Maker edit: Exporting 68%
+[reel_edit 2026-12-25T09:05:20+00:00] Reel Maker edit: Exporting 74%
+[reel_edit 2026-12-25T09:05:21+00:00] Reel Maker edit: Exporting 79%
+[reel_edit 2026-12-25T09:05:23+00:00] Reel Maker edit: Exporting 85%
+[reel_edit 2026-12-25T09:05:24+00:00] Reel Maker edit: Exporting 90%
+[reel_edit 2026-12-25T09:05:25+00:00] Reel Maker edit: Exporting 96%
+[reel_edit 2026-12-25T09:05:26+00:00] Reel Maker edit: Exporting 100%
+[reel_edit 2026-12-25T09:05:26+00:00] Reel Maker edit: Done: 18 s video. Hook type: number first ("TOP 10 HOME NETWORK MISTAKES") Overlap check: badge, cue and headline boxes clear of the captions. Cover-grade text: every part name is 
+[reel_edit 2026-12-25T09:05:27+00:00] Done: Top 10 Home Network Mistakes Edit | Slow Internet #shorts • 18.0622s • 17.8 MB • 33.5s build • pc_reeledit-home_network_edit-20261225-090527-410768.mp4
+  2026-12-25T18:12:00-08:00  pc_reelmaker_edit  pc_reeledit-home_network_edit-20261225-090527-410768.mp4
+[rig_notes 2026-12-25T09:05:27+00:00] Making Rig Notes video: 4K GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts
+[rig_notes 2026-12-25T09:05:27+00:00] Rendering ranking card: 4K GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts (10 rows)
+[rig_notes 2026-12-25T09:05:27+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[rig_notes 2026-12-25T09:05:27+00:00] Phonk beat: 92.3 BPM, pulse every 0.65s.
+[rig_notes 2026-12-25T09:06:01+00:00] Rendered 90/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:06:40+00:00] Rendered 180/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:07:13+00:00] Rendered 270/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:07:36+00:00] Rendered 360/390 frames for nvidia_4K.
+[rig_notes 2026-12-25T09:07:52+00:00] Done: 4K GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts • 13.0s • 5.6 MB • 144.5s build • pc_rig-nvidia_4K-20261225-090752-031783.mp4
+  2026-12-25T20:46:00-08:00  pc_rig_notes  pc_rig-nvidia_4K-20261225-090752-031783.mp4
+PC cards time budget reached (50 min): made 34 video(s). Stopping cleanly; the next run continues.
+[2026-12-25T09:07:52+00:00] PC cards time budget reached (50 min): made 34 video(s). Stopping cleanly; the next run continues.
+Headless Chrome opened 1 time(s) in this run.
+[2026-12-25T09:07:52+00:00] Headless Chrome opened 1 time(s) in this run.
+PC videos finished: 34 video(s).
+[2026-12-25T09:07:57+00:00] Daily analytics saved for 2026-12-25: 20 video(s) posted today; latest 100 videos have 1524 views (average 15.2), 69 public, 31 scheduled.
+[2026-12-25T09:07:57+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-25T09:07:57+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-25T09:08:03+00:00] Duplicate check: 617 existing title(s) on the channel, 35 scheduled video(s).
+[2026-12-25T09:08:03+00:00] Uploading pc_reeledit-gen_upg_rules_old_pcs-20261225-081652-144984.mp4 -> publish at 2026-12-25T06:00:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:09+00:00] Scheduled pc_reeledit-gen_upg_rules_old_pcs-20261225-081652-144984.mp4 as https://youtu.be/w2xWLA0ojCI at 2026-12-25T06:00:00-08:00
+[2026-12-25T09:08:09+00:00] Removed pc_reeledit-gen_upg_rules_old_pcs-20261225-081652-144984.mp4 from queue to free repository space
+[2026-12-25T09:08:09+00:00] Uploading pc_reeledit-bios_settings_edit-20261225-081956-334266.mp4 -> publish at 2026-12-25T06:10:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:15+00:00] Scheduled pc_reeledit-bios_settings_edit-20261225-081956-334266.mp4 as https://youtu.be/jEjGQM9caW4 at 2026-12-25T06:10:00-08:00
+[2026-12-25T09:08:15+00:00] Removed pc_reeledit-bios_settings_edit-20261225-081956-334266.mp4 from queue to free repository space
+[2026-12-25T09:08:15+00:00] Uploading pc_rig-gpu_1080p-20261225-081915-414795.mp4 -> publish at 2026-12-25T06:19:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:21+00:00] Scheduled pc_rig-gpu_1080p-20261225-081915-414795.mp4 as https://youtu.be/Zfa1o4viEOo at 2026-12-25T06:19:00-08:00
+[2026-12-25T09:08:21+00:00] Removed pc_rig-gpu_1080p-20261225-081915-414795.mp4 from queue to free repository space
+[2026-12-25T09:08:21+00:00] Uploading pc_reeledit-gpu_terms_edit-20261225-082257-091926.mp4 -> publish at 2026-12-25T06:29:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:29+00:00] Scheduled pc_reeledit-gpu_terms_edit-20261225-082257-091926.mp4 as https://youtu.be/reToFIp2DB4 at 2026-12-25T06:29:00-08:00
+[2026-12-25T09:08:29+00:00] Removed pc_reeledit-gpu_terms_edit-20261225-082257-091926.mp4 from queue to free repository space
+[2026-12-25T09:08:29+00:00] Uploading pc_rig-gpu_4K-20261225-082219-288141.mp4 -> publish at 2026-12-25T06:39:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:34+00:00] Scheduled pc_rig-gpu_4K-20261225-082219-288141.mp4 as https://youtu.be/B8jNGCIFWeQ at 2026-12-25T06:39:00-08:00
+[2026-12-25T09:08:34+00:00] Removed pc_rig-gpu_4K-20261225-082219-288141.mp4 from queue to free repository space
+[2026-12-25T09:08:34+00:00] Uploading pc_reeledit-gen_cpu_tips_first_owners-20261225-082556-520216.mp4 -> publish at 2026-12-25T06:48:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:40+00:00] Scheduled pc_reeledit-gen_cpu_tips_first_owners-20261225-082556-520216.mp4 as https://youtu.be/RuK3N3Jw0n4 at 2026-12-25T06:48:00-08:00
+[2026-12-25T09:08:40+00:00] Removed pc_reeledit-gen_cpu_tips_first_owners-20261225-082556-520216.mp4 from queue to free repository space
+[2026-12-25T09:08:40+00:00] Uploading pc_reeledit-bottleneck_edit-20261225-082855-750285.mp4 -> publish at 2026-12-25T06:58:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:45+00:00] Scheduled pc_reeledit-bottleneck_edit-20261225-082855-750285.mp4 as https://youtu.be/9PV4bz3Rx0o at 2026-12-25T06:58:00-08:00
+[2026-12-25T09:08:45+00:00] Removed pc_reeledit-bottleneck_edit-20261225-082855-750285.mp4 from queue to free repository space
+[2026-12-25T09:08:45+00:00] Uploading pc_rig-gpu_1440p-20261225-082520-715396.mp4 -> publish at 2026-12-25T09:08:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:50+00:00] Scheduled pc_rig-gpu_1440p-20261225-082520-715396.mp4 as https://youtu.be/qZ75O6FUgq8 at 2026-12-25T09:08:00-08:00
+[2026-12-25T09:08:50+00:00] Removed pc_rig-gpu_1440p-20261225-082520-715396.mp4 from queue to free repository space
+[2026-12-25T09:08:50+00:00] Uploading pc_reeledit-gen_boot_must_upgrades-20261225-083155-217479.mp4 -> publish at 2026-12-25T09:17:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:08:56+00:00] Scheduled pc_reeledit-gen_boot_must_upgrades-20261225-083155-217479.mp4 as https://youtu.be/k6lcb4DOsF8 at 2026-12-25T09:17:00-08:00
+[2026-12-25T09:08:56+00:00] Removed pc_reeledit-gen_boot_must_upgrades-20261225-083155-217479.mp4 from queue to free repository space
+[2026-12-25T09:08:56+00:00] Uploading pc_rig-gpu_4K-20261225-082820-191788.mp4 -> publish at 2026-12-25T09:27:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:01+00:00] Scheduled pc_rig-gpu_4K-20261225-082820-191788.mp4 as https://youtu.be/yVQ-nJ5OOA8 at 2026-12-25T09:27:00-08:00
+[2026-12-25T09:09:01+00:00] Removed pc_rig-gpu_4K-20261225-082820-191788.mp4 from queue to free repository space
+[2026-12-25T09:09:01+00:00] Uploading pc_reeledit-upgrade_order_edit-20261225-083457-960246.mp4 -> publish at 2026-12-25T09:37:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:09+00:00] Scheduled pc_reeledit-upgrade_order_edit-20261225-083457-960246.mp4 as https://youtu.be/AQolyGfzV70 at 2026-12-25T09:37:00-08:00
+[2026-12-25T09:09:09+00:00] Removed pc_reeledit-upgrade_order_edit-20261225-083457-960246.mp4 from queue to free repository space
+[2026-12-25T09:09:09+00:00] Uploading pc_reeledit-gen_psu_must_new_pcs-20261225-083801-770269.mp4 -> publish at 2026-12-25T09:46:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:16+00:00] Scheduled pc_reeledit-gen_psu_must_new_pcs-20261225-083801-770269.mp4 as https://youtu.be/QuGskKVOksw at 2026-12-25T09:46:00-08:00
+[2026-12-25T09:09:16+00:00] Removed pc_reeledit-gen_psu_must_new_pcs-20261225-083801-770269.mp4 from queue to free repository space
+[2026-12-25T09:09:16+00:00] Uploading pc_rig-gpu_1440p-20261225-083118-831413.mp4 -> publish at 2026-12-25T09:56:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:21+00:00] Scheduled pc_rig-gpu_1440p-20261225-083118-831413.mp4 as https://youtu.be/doDGqShS4oc at 2026-12-25T09:56:00-08:00
+[2026-12-25T09:09:21+00:00] Removed pc_rig-gpu_1440p-20261225-083118-831413.mp4 from queue to free repository space
+[2026-12-25T09:09:21+00:00] Uploading pc_reeledit-cheap_upgrade_edit-20261225-084102-042607.mp4 -> publish at 2026-12-25T16:06:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:27+00:00] Scheduled pc_reeledit-cheap_upgrade_edit-20261225-084102-042607.mp4 as https://youtu.be/S6q0EseXG_8 at 2026-12-25T16:06:00-08:00
+[2026-12-25T09:09:27+00:00] Removed pc_reeledit-cheap_upgrade_edit-20261225-084102-042607.mp4 from queue to free repository space
+[2026-12-25T09:09:27+00:00] Uploading pc_rig-nvidia_1440p-20261225-083418-005661.mp4 -> publish at 2026-12-25T16:15:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:33+00:00] Scheduled pc_rig-nvidia_1440p-20261225-083418-005661.mp4 as https://youtu.be/53yOAuy5pYs at 2026-12-25T16:15:00-08:00
+[2026-12-25T09:09:33+00:00] Removed pc_rig-nvidia_1440p-20261225-083418-005661.mp4 from queue to free repository space
+[2026-12-25T09:09:33+00:00] Uploading pc_reeledit-win11_settings_edit-20261225-084358-019450.mp4 -> publish at 2026-12-25T16:25:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:37+00:00] Scheduled pc_reeledit-win11_settings_edit-20261225-084358-019450.mp4 as https://youtu.be/bRbjIe5OXMQ at 2026-12-25T16:25:00-08:00
+[2026-12-25T09:09:37+00:00] Removed pc_reeledit-win11_settings_edit-20261225-084358-019450.mp4 from queue to free repository space
+[2026-12-25T09:09:37+00:00] Uploading pc_reeledit-psu_cables_edit-20261225-084721-154069.mp4 -> publish at 2026-12-25T16:35:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:43+00:00] Scheduled pc_reeledit-psu_cables_edit-20261225-084721-154069.mp4 as https://youtu.be/eSqrqtauwNo at 2026-12-25T16:35:00-08:00
+[2026-12-25T09:09:43+00:00] Removed pc_reeledit-psu_cables_edit-20261225-084721-154069.mp4 from queue to free repository space
+[2026-12-25T09:09:43+00:00] Uploading pc_rig-nvidia_1440p-20261225-083722-867685.mp4 -> publish at 2026-12-25T16:45:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:48+00:00] Scheduled pc_rig-nvidia_1440p-20261225-083722-867685.mp4 as https://youtu.be/9FbQxCYxNkU at 2026-12-25T16:45:00-08:00
+[2026-12-25T09:09:48+00:00] Removed pc_rig-nvidia_1440p-20261225-083722-867685.mp4 from queue to free repository space
+[2026-12-25T09:09:48+00:00] Uploading pc_reeledit-laptop_edit-20261225-085022-228293.mp4 -> publish at 2026-12-25T16:54:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:09:54+00:00] Scheduled pc_reeledit-laptop_edit-20261225-085022-228293.mp4 as https://youtu.be/BHx9t4Exi6o at 2026-12-25T16:54:00-08:00
+[2026-12-25T09:09:54+00:00] Removed pc_reeledit-laptop_edit-20261225-085022-228293.mp4 from queue to free repository space
+[2026-12-25T09:09:54+00:00] Uploading pc_rig-nvidia_4K-20261225-084025-127476.mp4 -> publish at 2026-12-25T17:04:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:00+00:00] Scheduled pc_rig-nvidia_4K-20261225-084025-127476.mp4 as https://youtu.be/6wSgPMNVoi4 at 2026-12-25T17:04:00-08:00
+[2026-12-25T09:10:00+00:00] Removed pc_rig-nvidia_4K-20261225-084025-127476.mp4 from queue to free repository space
+[2026-12-25T09:10:00+00:00] Uploading pc_reeledit-laptop_battery_edit-20261225-085325-250715.mp4 -> publish at 2026-12-25T17:14:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:06+00:00] Scheduled pc_reeledit-laptop_battery_edit-20261225-085325-250715.mp4 as https://youtu.be/uADQ_VkwD7s at 2026-12-25T17:14:00-08:00
+[2026-12-25T09:10:06+00:00] Removed pc_reeledit-laptop_battery_edit-20261225-085325-250715.mp4 from queue to free repository space
+[2026-12-25T09:10:06+00:00] Uploading pc_reeledit-ssd_health_edit-20261225-085623-564751.mp4 -> publish at 2026-12-25T17:23:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:11+00:00] Scheduled pc_reeledit-ssd_health_edit-20261225-085623-564751.mp4 as https://youtu.be/4s-Ku3ftcVk at 2026-12-25T17:23:00-08:00
+[2026-12-25T09:10:11+00:00] Removed pc_reeledit-ssd_health_edit-20261225-085623-564751.mp4 from queue to free repository space
+[2026-12-25T09:10:11+00:00] Uploading pc_rig-nvidia_1440p-20261225-084324-591681.mp4 -> publish at 2026-12-25T17:33:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:17+00:00] Scheduled pc_rig-nvidia_1440p-20261225-084324-591681.mp4 as https://youtu.be/bH8RR_u_ltI at 2026-12-25T17:33:00-08:00
+[2026-12-25T09:10:17+00:00] Removed pc_rig-nvidia_1440p-20261225-084324-591681.mp4 from queue to free repository space
+[2026-12-25T09:10:17+00:00] Uploading pc_reeledit-dlss_fsr_edit-20261225-085927-508652.mp4 -> publish at 2026-12-25T17:43:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:22+00:00] Scheduled pc_reeledit-dlss_fsr_edit-20261225-085927-508652.mp4 as https://youtu.be/SxpNblHr3A8 at 2026-12-25T17:43:00-08:00
+[2026-12-25T09:10:22+00:00] Removed pc_reeledit-dlss_fsr_edit-20261225-085927-508652.mp4 from queue to free repository space
+[2026-12-25T09:10:22+00:00] Uploading pc_rig-nvidia_4K-20261225-084620-419948.mp4 -> publish at 2026-12-25T17:52:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:30+00:00] Scheduled pc_rig-nvidia_4K-20261225-084620-419948.mp4 as https://youtu.be/vgOdpnvveRQ at 2026-12-25T17:52:00-08:00
+[2026-12-25T09:10:30+00:00] Removed pc_rig-nvidia_4K-20261225-084620-419948.mp4 from queue to free repository space
+[2026-12-25T09:10:30+00:00] Uploading pc_reeledit-blue_screen_edit-20261225-090230-157629.mp4 -> publish at 2026-12-25T18:02:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:36+00:00] Scheduled pc_reeledit-blue_screen_edit-20261225-090230-157629.mp4 as https://youtu.be/0A61jj7Zt0A at 2026-12-25T18:02:00-08:00
+[2026-12-25T09:10:36+00:00] Removed pc_reeledit-blue_screen_edit-20261225-090230-157629.mp4 from queue to free repository space
+[2026-12-25T09:10:36+00:00] Uploading pc_reeledit-home_network_edit-20261225-090527-410768.mp4 -> publish at 2026-12-25T18:12:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:42+00:00] Scheduled pc_reeledit-home_network_edit-20261225-090527-410768.mp4 as https://youtu.be/LebeQfKxBPc at 2026-12-25T18:12:00-08:00
+[2026-12-25T09:10:42+00:00] Removed pc_reeledit-home_network_edit-20261225-090527-410768.mp4 from queue to free repository space
+[2026-12-25T09:10:42+00:00] Uploading pc_rig-nvidia_1440p-20261225-084944-555247.mp4 -> publish at 2026-12-25T18:21:00-08:00 (America/Los_Angeles)
+[2026-12-25T09:10:42+00:00] Upload limit reached. Stopped cleanly. pc_rig-nvidia_1440p-20261225-084944-555247.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
+YouTube upload limit reached. Waiting videos stay in queue/.
+Upload limit reached or daily goal met (43/100). Slow queue build: up to 12 video(s) per run.
+[2026-12-25T09:10:42+00:00] Upload limit reached or daily goal met (43/100). Slow queue build: up to 12 video(s) per run.
+Daily batch: making 10 video(s):
+  2026-12-25T17:18:00-08:00  soccer
+  2026-12-25T18:26:00-08:00  soccer
+  2026-12-25T19:14:00-08:00  soccer
+  2026-12-25T20:03:00-08:00  soccer
+  2026-12-25T21:01:00-08:00  soccer
+  2026-12-25T21:20:00-08:00  soccer
+  2026-12-25T21:30:00-08:00  soccer
+  2026-12-25T21:40:00-08:00  soccer
+  2026-12-25T21:49:00-08:00  soccer
+  2026-12-25T21:59:00-08:00  soccer
+[2026-12-25T09:11:07+00:00] Batch: 10 video(s) planned, making 3 at the same time.
+[2026-12-25T09:11:09+00:00] FotMob verified Eibar beat AD Ceuta FC 2-0 in LaLiga 2 (match 5868597, 2026-12-19T15:15:00.000Z, source: https://www.fotmob.com/match/5868597)
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob lists the goals: 23' Eibar goal (Jon Magunazelaia), 65' Eibar goal (Javi Martón).
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob named Jon Magunazelaia of Eibar Player of the Match with an 8.2 rating.
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob stats show AD Ceuta FC had 52% possession and Eibar had 48%. Expected goals: 0.97 to 1.81.
+[2026-12-25T09:11:09+00:00] Match cross-check: score confirmed by 1 YouTube title(s)
+Error: generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T09:11:09+00:00] Batch generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T09:11:09+00:00] FotMob verified Leganés and AD Ceuta FC drew 3-3 in LaLiga 2 (match 5868586, 2026-12-12T13:00:00.000Z, source: https://www.fotmob.com/match/5868586)
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob lists the goals: 21' AD Ceuta FC goal (Anuar), 42' Leganés goal (Álex Sancris), 48' Leganés goal (Álex Sancris), 51' AD Ceuta FC goal (Kuki Zalazar), 67' Leganés goal (Ignasi Miquel), 90' AD Ceuta FC goal (Álex Camacho).
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob named Álex Sancris of Leganés Player of the Match with a 9.4 rating.
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob stats show Leganés had 58% possession and AD Ceuta FC had 42%. Expected goals: 1.34 to 0.92.
+[2026-12-25T09:11:09+00:00] Match cross-check: score confirmed by 1 YouTube title(s)
+Error: generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T09:11:09+00:00] Batch generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T09:11:09+00:00] FotMob verified Pau and Saint-Étienne drew 3-3 in Ligue 2 (match 5803341, 2026-12-12T13:00:00.000Z, source: https://www.fotmob.com/match/5803341)
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob lists the goals: 17' Saint-Étienne goal (Kévin Pedro), 43' Saint-Étienne penalty (Thierno Ballo), 45 + 4' Pau goal (Hacène Benali), 47' Pau goal (Jérémy Sebas), 61' Pau goal (Axel Bamba), 83' Saint-Étienne goal (Adam Baallal).
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob named Brice Maubleu of Pau Player of the Match with an 8.5 rating.
+[2026-12-25T09:11:09+00:00] FotMob research: FotMob stats show Pau had 47% possession and Saint-Étienne had 53%. Expected goals: 1.22 to 3.58.
+[2026-12-25T09:11:09+00:00] Match cross-check: score confirmed by 3 news headline(s) and 3 YouTube title(s)
+[2026-12-25T09:11:09+00:00] Making free soccer video: Pau and Saint-Étienne drew 3-3 in Ligue 2
+[2026-12-25T09:11:09+00:00] Story (7 lines, 7 scenes): Pau 3-3 Saint-Étienne! Who saw that coming? Not Kévin Pedro! Pau and Saint-Étienne drew 3-3 in Ligue 2. Brice Maubleu was Player of the Match for Pau with a 8.5 rating. Talking point one: the Pau coach wanted a win, but Saint-Étienne held on for the draw. Brice Maubleu said: Pau 3-3 Saint-Étienne. That is the line that matters. Kévin Pedro said: Pau 3-3 Saint-Étienne. I have already watched the highlights three times. Player spotlight: Brice Maubleu was Player of the Match for Pau with a 8.5 rating. Pau had 47% of the ball, and Saint-Étienne had 53%. Expected goals were 1.22 to 3.58. One thing is sure: Pau and Saint-Étienne drew 3-3 in Ligue 2. What did you think of the game? Tell us in the comments and follow @Master_YT!
+[2026-12-25T09:11:09+00:00] Narrator: en-GB-RyanNeural (+16%, +0Hz); music: epic
+[2026-12-25T09:11:11+00:00] FotMob verified Red Star beat Grenoble 1-0 in Ligue 2 (match 5803342, 2026-12-12T13:00:00.000Z, source: https://www.fotmob.com/match/5803342)
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob lists the goals: 90 + 5' Red Star goal (Jovany Ikanga A Ngele).
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob named Dylan Durivaux of Red Star Player of the Match with an 8.3 rating.
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob stats show Red Star had 63% possession and Grenoble had 37%. Expected goals: 1.62 to 1.00.
+[2026-12-25T09:11:11+00:00] Match cross-check: score confirmed by 3 news headline(s) and 1 YouTube title(s)
+[2026-12-25T09:11:11+00:00] Making free soccer video: Red Star beat Grenoble 1-0 in Ligue 2
+[2026-12-25T09:11:11+00:00] Story (6 lines, 6 scenes): Red Star beat Grenoble 1-0 in Ligue 2. Dylan Durivaux was Player of the Match for Red Star with a 8.3 rating. Dylan Durivaux said: Red Star 1-0 Grenoble! Check it again, VAR. Take your time. I am enjoying this. The Red Star coach said: Red Star beat Grenoble 1-0 in Ligue 2! I told VAR to check the scoreboard because I could not believe it. The Grenoble coach said: The score is Red Star 1-0 Grenoble. Even the VAR screen needs a moment. The VAR official checked the lines once more and said: The decision stands. Red Star beat Grenoble 1-0 in Ligue 2. Dylan Durivaux was Player of the Match for Red Star with a 8.3 rating. Did Red Star deserve it, or was Grenoble robbed? Tell us in the comments and follow @Master_YT for more football chaos!
+[2026-12-25T09:11:11+00:00] Narrator: en-GB-RyanNeural (+16%, +0Hz); music: epic
+[2026-12-25T09:11:11+00:00] FotMob verified Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga (match 5881755, 2026-12-12T12:00:00.000Z, source: https://www.fotmob.com/match/5881755)
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob lists the goals: 17' Eintracht Braunschweig goal (Yann Sturm), 34' Eintracht Braunschweig goal (Robin Heußer), 38' Eintracht Braunschweig goal (Yann Sturm), 40' Karlsruher SC goal (Shio Fukuda), 41' Eintracht Braunschweig goal (Florian Flick), 72' Karlsruher SC goal (Lilian Egloff).
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob named Yann Sturm of Eintracht Braunschweig Player of the Match with a 9.4 rating.
+[2026-12-25T09:11:11+00:00] FotMob research: FotMob stats show Eintracht Braunschweig had 39% possession and Karlsruher SC had 61%. Expected goals: 2.25 to 2.11.
+[2026-12-25T09:11:11+00:00] Match cross-check: score confirmed by 1 news headline(s) and 3 YouTube title(s)
+[2026-12-25T09:11:11+00:00] Making free soccer video: Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga
+[2026-12-25T09:11:11+00:00] Story (6 lines, 6 scenes): Eintracht Braunschweig 4-2 Karlsruher SC! Yann Sturm could not believe it. Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga. Yann Sturm was Player of the Match for Eintracht Braunschweig with a 9.4 rating. The Karlsruher SC coach said: We lost to Eintracht Braunschweig. Where is the pizza? I need a seat and a slice. Robin Heußer said: Best seat in the stadium. I jumped so high I dropped my water. The fourth official held up the board and said: Eintracht Braunschweig 4-2 Karlsruher SC! Please sit down, both of you! One thing is sure: Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga. What did you think of the game? Tell us in the comments and follow @Master_YT!
+[2026-12-25T09:11:11+00:00] Narrator: en-US-AndrewMultilingualNeural (+14%, +0Hz); music: epic
+[2026-12-25T09:11:37+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:11:37+00:00] Video length: 37.4 seconds, 7 scenes.
+[2026-12-25T09:11:37+00:00] Making the music bed...
+[2026-12-25T09:11:42+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:11:42+00:00] Drawing scene 1/7 from multiple websites...
+[2026-12-25T09:11:42+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:11:46+00:00]   scene1: pollinations done in 4.7s, quality 25.24
+[2026-12-25T09:11:46+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:11:50+00:00]   scene1: aihorde failed (AI Horde queue busy (about 3055s wait))
+[2026-12-25T09:11:50+00:00] Scene scene1: picked pollinations (quality 25.24)
+[2026-12-25T09:11:50+00:00] Drawing scene 2/7 from multiple websites...
+[2026-12-25T09:11:50+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:11:50+00:00] Waiting 38s for the free Pollinations image turn...
+[2026-12-25T09:12:16+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:12:16+00:00] Video length: 35.9 seconds, 6 scenes.
+[2026-12-25T09:12:16+00:00] Making the music bed...
+[2026-12-25T09:12:20+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:12:20+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-25T09:12:20+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:12:28+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:12:31+00:00]   scene2: pollinations done in 41.5s, quality 24.58
+[2026-12-25T09:12:31+00:00] Scene scene2: picked pollinations (quality 24.58)
+[2026-12-25T09:12:31+00:00] Drawing scene 3/7 from multiple websites...
+[2026-12-25T09:12:31+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:12:45+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:12:45+00:00] Video length: 37.3 seconds, 6 scenes.
+[2026-12-25T09:12:45+00:00] Making the music bed...
+[2026-12-25T09:12:49+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:12:49+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-25T09:12:49+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:13:14+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:14:00+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:14:03+00:00]   scene3: pollinations done in 92.2s, quality 23.96
+[2026-12-25T09:14:03+00:00] Scene scene3: picked pollinations (quality 23.96)
+[2026-12-25T09:14:03+00:00] Drawing scene 4/7 from multiple websites...
+[2026-12-25T09:14:03+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:14:46+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:14:51+00:00]   scene1: pollinations failed (picture looks like a collage)
+[2026-12-25T09:14:51+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:14:54+00:00]   scene1: aihorde failed (AI Horde queue busy (about 3008s wait))
+[2026-12-25T09:14:54+00:00] All picture websites failed for scene 1 (every picture website failed); trying backup picture service...
+[2026-12-25T09:14:54+00:00] Drawing image 1/6...
+[2026-12-25T09:15:32+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:15:35+00:00]   scene1: pollinations done in 195.1s, quality 23.3
+[2026-12-25T09:15:35+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:15:38+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2922s wait))
+[2026-12-25T09:15:38+00:00] Scene scene1: picked pollinations (quality 23.3)
+[2026-12-25T09:15:38+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-25T09:15:38+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:16:18+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:16:21+00:00]   scene4: pollinations done in 137.9s, quality 20.23
+[2026-12-25T09:16:21+00:00] Scene scene4: picked pollinations (quality 20.23)
+[2026-12-25T09:16:21+00:00] Drawing scene 5/7 from multiple websites...
+[2026-12-25T09:16:21+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:17:04+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:17:07+00:00] Free picture came out as a collage. Trying again...
+[2026-12-25T09:17:50+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:17:53+00:00] Drawing image 1/6 (try 2)...
+[2026-12-25T09:18:36+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:18:40+00:00]   scene5: pollinations done in 138.3s, quality 29.04
+[2026-12-25T09:18:40+00:00] Scene scene5: picked pollinations (quality 29.04)
+[2026-12-25T09:18:40+00:00] Drawing scene 6/7 from multiple websites...
+[2026-12-25T09:18:40+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:19:22+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:19:26+00:00] Free picture came out as a collage. Trying again...
+[2026-12-25T09:20:08+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:20:12+00:00] Drawing image 1/6 (try 3)...
+[2026-12-25T09:20:54+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:20:58+00:00]   scene6: pollinations done in 138.1s, quality 22.0
+[2026-12-25T09:20:58+00:00] Scene scene6: picked pollinations (quality 22.0)
+[2026-12-25T09:20:58+00:00] Drawing scene 7/7 from multiple websites...
+[2026-12-25T09:20:58+00:00]   scene7: asking Pollinations...
+[2026-12-25T09:21:40+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:21:45+00:00] Warning: free picture still looks like a collage; using it.
+[2026-12-25T09:21:45+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-25T09:21:45+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:22:26+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:22:29+00:00]   scene2: pollinations failed (picture looks like a collage)
+[2026-12-25T09:22:29+00:00] All picture websites failed for scene 2 (every picture website failed); trying backup picture service...
+[2026-12-25T09:22:29+00:00] Drawing image 2/6...
+[2026-12-25T09:23:12+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:23:16+00:00]   scene7: pollinations done in 138.2s, quality 23.2
+[2026-12-25T09:23:16+00:00] Scene scene7: picked pollinations (quality 23.2)
+[2026-12-25T09:23:16+00:00] Video websites for this video: agnes
+[2026-12-25T09:23:16+00:00] Animating scene 1/7 with Agnes AI video...
+[2026-12-25T09:23:16+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-25T09:23:16+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T09:23:16+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T09:23:16+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T09:23:16+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T09:23:16+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T09:23:16+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T09:23:16+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T09:23:30+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-25T09:23:30+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-25T09:23:30+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
+[2026-12-25T09:23:30+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 09:33 UTC).); using the local moving camera for this video.
+[2026-12-25T09:23:30+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-25T09:23:30+00:00] Adding 27 on-screen captions.
+[2026-12-25T09:23:30+00:00] Hook caption: 2 big line(s) for the first 3.0s.
+[2026-12-25T09:23:30+00:00] Rendering video with ffmpeg...
+[2026-12-25T09:23:58+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:24:01+00:00]   scene2: pollinations done in 136.3s, quality 24.75
+[2026-12-25T09:24:01+00:00] Scene scene2: picked pollinations (quality 24.75)
+[2026-12-25T09:24:01+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-25T09:24:01+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:24:10+00:00] Motion fallback: 4/7 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T09:24:10+00:00] Coded motion used for 3/7 scene(s) where no video site worked.
+[2026-12-25T09:24:12+00:00] Motion check: the video moves all the way through (min change 2.69, average 23.74).
+[2026-12-25T09:24:12+00:00] Made thumbnail soccer-20261225-091109-477355.mp4.jpg (quality boost)
+[2026-12-25T09:24:12+00:00] Rendered soccer-20261225-091109-477355.mp4 (7 scenes, 37.4s, 0 animated clip(s), 4 moving scene(s))
+[2026-12-25T09:24:12+00:00] Saved soccer-20261225-091109-477355.mp4 (Pau 3-3 Saint-Étienne! Brice Maubleu Shines Bright! ✨⚽ #soccer #shorts)
+[2026-12-25T09:24:14+00:00] FotMob verified Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga (match 5881758, 2026-12-12T12:00:00.000Z, source: https://www.fotmob.com/match/5881758)
+[2026-12-25T09:24:14+00:00] FotMob research: FotMob lists the goals: 15' Holstein Kiel goal (Jonas Torrissen Therkelsen), 32' Holstein Kiel goal (Phil Harres), 35' Holstein Kiel goal (Phil Harres), 45' Holstein Kiel goal (Phil Harres).
+[2026-12-25T09:24:14+00:00] FotMob research: FotMob named Phil Harres of Holstein Kiel Player of the Match with a 9.8 rating.
+[2026-12-25T09:24:14+00:00] FotMob research: FotMob stats show Holstein Kiel had 51% possession and Hannover 96 had 49%. Expected goals: 4.00 to 1.26.
+[2026-12-25T09:24:14+00:00] Match cross-check: score confirmed by 5 news headline(s) and 2 YouTube title(s)
+[2026-12-25T09:24:14+00:00] Making free soccer video: Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga
+[2026-12-25T09:24:14+00:00] Story (6 lines, 6 scenes): Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga. Phil Harres was Player of the Match for Holstein Kiel with a 9.8 rating. The Holstein Kiel coach set up Holstein Kiel and made changes during the match. Holstein Kiel 4-0 Hannover 96 was the final score. Phil Harres followed the plan for Holstein Kiel. Holstein Kiel found the goals that broke the game open. The Hannover 96 captain and Hannover 96 had their moments too. Holstein Kiel 4-0 Hannover 96 was the score on the night. A Holstein Kiel fan said: Now I understand the game. Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga, and the tactics board explains a lot. One thing is sure: Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga. What did you think of the game? Tell us in the comments and follow @Master_YT!
+[2026-12-25T09:24:14+00:00] Narrator: en-US-GuyNeural (+14%, -1Hz); music: epic
+[2026-12-25T09:24:44+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:24:48+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-25T09:24:48+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:24:49+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:24:49+00:00] Video length: 39.7 seconds, 6 scenes.
+[2026-12-25T09:24:49+00:00] Making the music bed...
+[2026-12-25T09:24:53+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:24:53+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-25T09:24:53+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:25:30+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:25:35+00:00]   scene3: pollinations done in 93.6s, quality 21.57
+[2026-12-25T09:25:35+00:00] Scene scene3: picked pollinations (quality 21.57)
+[2026-12-25T09:25:35+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-25T09:25:35+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:26:16+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:26:20+00:00]   scene3: pollinations done in 91.8s, quality 25.76
+[2026-12-25T09:26:20+00:00] Scene scene3: picked pollinations (quality 25.76)
+[2026-12-25T09:26:20+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-25T09:26:20+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:27:02+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:27:06+00:00]   scene1: pollinations failed (picture looks like a collage)
+[2026-12-25T09:27:06+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:27:09+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2362s wait))
+[2026-12-25T09:27:09+00:00] All picture websites failed for scene 1 (every picture website failed); trying backup picture service...
+[2026-12-25T09:27:09+00:00] Drawing image 1/6...
+[2026-12-25T09:27:48+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:27:52+00:00]   scene4: pollinations done in 136.9s, quality 21.58
+[2026-12-25T09:27:52+00:00] Scene scene4: picked pollinations (quality 21.58)
+[2026-12-25T09:27:52+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-25T09:27:52+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:28:34+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:28:37+00:00]   scene4: pollinations done in 137.1s, quality 18.06
+[2026-12-25T09:28:37+00:00] Scene scene4: picked pollinations (quality 18.06)
+[2026-12-25T09:28:37+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-25T09:28:37+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:29:20+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:29:24+00:00] Free picture came out as a collage. Trying again...
+[2026-12-25T09:30:06+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:30:10+00:00]   scene5: pollinations done in 138.0s, quality 16.44
+[2026-12-25T09:30:10+00:00] Scene scene5: picked pollinations (quality 16.44)
+[2026-12-25T09:30:10+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-25T09:30:10+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:30:10+00:00] Drawing image 1/6 (try 2)...
+[2026-12-25T09:30:52+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:30:56+00:00]   scene5: pollinations done in 138.7s, quality 30.62
+[2026-12-25T09:30:56+00:00] Scene scene5: picked pollinations (quality 30.62)
+[2026-12-25T09:30:56+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-25T09:30:56+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:31:38+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:31:41+00:00]   scene6: pollinations failed (picture looks like a collage)
+[2026-12-25T09:31:41+00:00] All picture websites failed for scene 6 (every picture website failed); trying backup picture service...
+[2026-12-25T09:31:41+00:00] Drawing image 6/6...
+[2026-12-25T09:32:24+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:32:27+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-25T09:32:27+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:33:10+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:33:13+00:00]   scene6: pollinations done in 137.6s, quality 22.79
+[2026-12-25T09:33:13+00:00] Scene scene6: picked pollinations (quality 22.79)
+[2026-12-25T09:33:13+00:00] Video websites for this video: agnes
+[2026-12-25T09:33:13+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-25T09:33:14+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-25T09:33:14+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T09:33:14+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T09:33:14+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T09:33:14+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T09:33:14+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T09:33:14+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T09:33:14+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T09:33:37+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-25T09:33:37+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-25T09:33:37+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-25T09:33:37+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 09:43 UTC).); using the local moving camera for this video.
+[2026-12-25T09:33:37+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-25T09:33:37+00:00] Adding 25 on-screen captions.
+[2026-12-25T09:33:37+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-25T09:33:37+00:00] Rendering video with ffmpeg...
+[2026-12-25T09:33:56+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:34:01+00:00] Video websites for this video: agnes
+[2026-12-25T09:34:01+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-25T09:34:01+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full (cooldown)).
+[2026-12-25T09:34:01+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T09:34:01+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T09:34:01+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T09:34:01+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T09:34:01+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T09:34:01+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T09:34:01+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T09:34:01+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 09:43 UTC).); using the local moving camera for this video.
+[2026-12-25T09:34:01+00:00] Hook scene 1 motion: coded motion.
+[2026-12-25T09:34:01+00:00] Adding 25 on-screen captions.
+[2026-12-25T09:34:01+00:00] Hook caption: 2 big line(s) for the first 3.0s.
+[2026-12-25T09:34:01+00:00] Rendering video with ffmpeg...
+[2026-12-25T09:34:42+00:00] Motion fallback: 4/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T09:34:42+00:00] Coded motion used for 2/6 scene(s) where no video site worked.
+[2026-12-25T09:34:46+00:00] Motion check: the video moves all the way through (min change 2.59, average 27.6).
+[2026-12-25T09:34:46+00:00] Made thumbnail soccer-20261225-091111-529857.mp4.jpg (quality boost)
+[2026-12-25T09:34:46+00:00] Rendered soccer-20261225-091111-529857.mp4 (6 scenes, 35.9s, 0 animated clip(s), 4 moving scene(s))
+[2026-12-25T09:34:46+00:00] Saved soccer-20261225-091111-529857.mp4 (Eintracht Braunschweig 4-2 Karlsruher SC! Yann Sturm Was Unreal! 🤯⚽ #soccer #shorts)
+[2026-12-25T09:34:47+00:00]   scene2: pollinations done in 139.5s, quality 18.52
+[2026-12-25T09:34:47+00:00] Scene scene2: picked pollinations (quality 18.52)
+[2026-12-25T09:34:47+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-25T09:34:47+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:34:47+00:00] Waiting 42s for the free Pollinations image turn...
+[2026-12-25T09:34:48+00:00] FotMob verified Machida Zelvia beat Cerezo Osaka 2-1 in the J. League (match 5803696, 2026-12-12T05:00:00.000Z, source: https://www.fotmob.com/match/5803696)
+[2026-12-25T09:34:48+00:00] FotMob research: FotMob lists the goals: 5' Cerezo Osaka goal (Reiya Sakata), 48' Machida Zelvia goal (Mitchell Duke), 63' Machida Zelvia goal (Mitchell Duke).
+[2026-12-25T09:34:48+00:00] FotMob research: FotMob named Mitchell Duke of Machida Zelvia Player of the Match with an 8.7 rating.
+[2026-12-25T09:34:48+00:00] FotMob research: FotMob stats show Cerezo Osaka had 38% possession and Machida Zelvia had 62%. Expected goals: 0.92 to 2.29.
+[2026-12-25T09:34:48+00:00] Match cross-check: score confirmed by 5 news headline(s) and 1 YouTube title(s)
+[2026-12-25T09:34:48+00:00] Making free soccer video: Machida Zelvia beat Cerezo Osaka 2-1 in the J. League
+[2026-12-25T09:34:48+00:00] Story (7 lines, 7 scenes): Stop everything! Machida Zelvia 2-1 Cerezo Osaka! The whole stadium lost its mind. Machida Zelvia beat Cerezo Osaka 2-1 in the J. League. Mitchell Duke was Player of the Match for Machida Zelvia with a 8.7 rating. Talking point one: Machida Zelvia took the win, and the result says Machida Zelvia 2-1 Cerezo Osaka. Reiya Sakata said: Machida Zelvia 2-1 Cerezo Osaka. I have already watched the highlights three times. Fan verdict: a Cerezo Osaka fan said: Machida Zelvia 2-1 Cerezo Osaka! Mitchell Duke was Player of the Match for Machida Zelvia with a 8.7 rating. What was your verdict on Cerezo Osaka versus Machida Zelvia? Tell us in the comments and follow for more football chaos! Did Machida Zelvia deserve it, or was Cerezo Osaka robbed? Tell us in the comments and follow @Master_YT for more football chaos!
+[2026-12-25T09:34:48+00:00] Narrator: en-US-EricNeural (+15%, +0Hz); music: epic
+[2026-12-25T09:34:54+00:00] Motion fallback: 0/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T09:34:54+00:00] Coded motion used for 6/6 scene(s) where no video site worked.
+[2026-12-25T09:34:55+00:00] Motion check: the video moves all the way through (min change 4.11, average 15.41).
+[2026-12-25T09:34:55+00:00] Made thumbnail soccer-20261225-091111-275339.mp4.jpg (quality boost)
+[2026-12-25T09:34:55+00:00] Rendered soccer-20261225-091111-275339.mp4 (6 scenes, 37.3s, 0 animated clip(s), 0 moving scene(s))
+[2026-12-25T09:34:55+00:00] Saved soccer-20261225-091111-275339.mp4 (Red Star 1-0 Grenoble! Dylan Durivaux Takes Over! ⚡⚽ #soccer #shorts)
+[2026-12-25T09:34:57+00:00] FotMob verified Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League (match 5803702, 2026-12-12T05:00:00.000Z, source: https://www.fotmob.com/match/5803702)
+[2026-12-25T09:34:57+00:00] FotMob research: FotMob lists the goals: 6' Vissel Kobe goal (Matheus Thuler), 25' Vissel Kobe goal (Yoshinori Muto), 48' Shimizu S-Pulse goal (Ryo Germain), 50' Shimizu S-Pulse goal (Tomoya Fujii), 74' Shimizu S-Pulse goal (Ryo Germain).
+[2026-12-25T09:34:57+00:00] FotMob research: FotMob named Ryo Germain of Shimizu S-Pulse Player of the Match with a 9.2 rating.
+[2026-12-25T09:34:57+00:00] FotMob research: FotMob stats show Shimizu S-Pulse had 48% possession and Vissel Kobe had 52%. Expected goals: 1.31 to 2.24.
+[2026-12-25T09:34:57+00:00] Match cross-check: score confirmed by 2 news headline(s) and 1 YouTube title(s)
+[2026-12-25T09:34:57+00:00] Making free soccer video: Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League
+[2026-12-25T09:34:57+00:00] Story (6 lines, 6 scenes): Shimizu S-Pulse 3-2 Vissel Kobe! Ryo Germain could not believe it. Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League. Ryo Germain was Player of the Match for Shimizu S-Pulse with a 9.2 rating. Matheus Thuler said: We lost to Shimizu S-Pulse, but at least we made them sweat! Tomoya Fujii grabbed the phone and shouted: Who is the real star of Shimizu S-Pulse versus Vissel Kobe? Bruno Fernandes said: Me, obviously! The Shimizu S-Pulse coach opened the pizza box and said: Forget the tactics. Who ordered the pepperoni? Ryo Germain was Player of the Match for Shimizu S-Pulse with a 9.2 rating. Vissel Kobe fans, are you backing your team next time? Tell us in the comments and follow @Master_YT!
+[2026-12-25T09:34:57+00:00] Narrator: en-GB-RyanNeural (+16%, +0Hz); music: epic
+[2026-12-25T09:35:17+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:35:17+00:00] Video length: 33.5 seconds, 6 scenes.
+[2026-12-25T09:35:17+00:00] Making the music bed...
+[2026-12-25T09:35:21+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:35:21+00:00] Video length: 42.1 seconds, 7 scenes.
+[2026-12-25T09:35:21+00:00] Making the music bed...
+[2026-12-25T09:35:21+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:35:21+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-25T09:35:21+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:35:25+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:35:25+00:00] Drawing scene 1/7 from multiple websites...
+[2026-12-25T09:35:25+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:35:28+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:35:32+00:00]   scene3: pollinations done in 44.9s, quality 23.57
+[2026-12-25T09:35:32+00:00] Scene scene3: picked pollinations (quality 23.57)
+[2026-12-25T09:35:32+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-25T09:35:32+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:36:14+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:36:19+00:00]   scene1: pollinations done in 58.0s, quality 25.94
+[2026-12-25T09:36:19+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:36:22+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2452s wait))
+[2026-12-25T09:36:22+00:00] Scene scene1: picked pollinations (quality 25.94)
+[2026-12-25T09:36:22+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-25T09:36:22+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:37:00+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:37:46+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:37:50+00:00]   scene4: pollinations done in 138.9s, quality 25.08
+[2026-12-25T09:37:50+00:00] Scene scene4: picked pollinations (quality 25.08)
+[2026-12-25T09:37:50+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-25T09:37:50+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:38:32+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:38:36+00:00]   scene2: pollinations done in 134.2s, quality 24.11
+[2026-12-25T09:38:36+00:00] Scene scene2: picked pollinations (quality 24.11)
+[2026-12-25T09:38:36+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-25T09:38:36+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:39:18+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:39:21+00:00]   scene1: pollinations done in 235.9s, quality 25.11
+[2026-12-25T09:39:21+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:39:24+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2475s wait))
+[2026-12-25T09:39:24+00:00] Scene scene1: picked pollinations (quality 25.11)
+[2026-12-25T09:39:24+00:00] Drawing scene 2/7 from multiple websites...
+[2026-12-25T09:39:24+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:40:04+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:40:08+00:00]   scene5: pollinations failed (picture looks like a collage)
+[2026-12-25T09:40:08+00:00] All picture websites failed for scene 5 (every picture website failed); trying backup picture service...
+[2026-12-25T09:40:08+00:00] Drawing image 5/6...
+[2026-12-25T09:40:50+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:40:54+00:00]   scene3: pollinations done in 138.0s, quality 29.36
+[2026-12-25T09:40:54+00:00] Scene scene3: picked pollinations (quality 29.36)
+[2026-12-25T09:40:54+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-25T09:40:54+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:41:36+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:41:40+00:00]   scene2: pollinations done in 136.2s, quality 26.47
+[2026-12-25T09:41:40+00:00] Scene scene2: picked pollinations (quality 26.47)
+[2026-12-25T09:41:40+00:00] Drawing scene 3/7 from multiple websites...
+[2026-12-25T09:41:40+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:42:22+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:42:26+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-25T09:42:26+00:00] All picture websites failed for scene 6 (every picture website failed); trying backup picture service...
+[2026-12-25T09:43:08+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:43:12+00:00] Drawing image 6/6...
+[2026-12-25T09:43:12+00:00]   scene4: pollinations done in 137.8s, quality 26.49
+[2026-12-25T09:43:12+00:00] Scene scene4: picked pollinations (quality 26.49)
+[2026-12-25T09:43:12+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-25T09:43:12+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:43:54+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:43:58+00:00]   scene3: pollinations done in 137.6s, quality 20.73
+[2026-12-25T09:43:58+00:00] Scene scene3: picked pollinations (quality 20.73)
+[2026-12-25T09:43:58+00:00] Drawing scene 4/7 from multiple websites...
+[2026-12-25T09:43:58+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:44:40+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:44:44+00:00] Video websites for this video: agnes
+[2026-12-25T09:44:44+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-25T09:44:44+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-25T09:44:44+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T09:44:44+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T09:44:44+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T09:44:44+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T09:44:44+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T09:44:44+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T09:44:44+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T09:44:59+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-25T09:44:59+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-25T09:44:59+00:00] Adding action poses to 2 scene(s) with one Agnes montage (2/2)...
+[2026-12-25T09:44:59+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 09:54 UTC).); using the local moving camera for this video.
+[2026-12-25T09:44:59+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-25T09:44:59+00:00] Adding 30 on-screen captions.
+[2026-12-25T09:44:59+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-25T09:44:59+00:00] Rendering video with ffmpeg...
+[2026-12-25T09:45:26+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:45:30+00:00]   scene5: pollinations done in 138.4s, quality 26.53
+[2026-12-25T09:45:30+00:00] Scene scene5: picked pollinations (quality 26.53)
+[2026-12-25T09:45:30+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-25T09:45:30+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:45:47+00:00] Motion fallback: 4/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T09:45:47+00:00] Coded motion used for 2/6 scene(s) where no video site worked.
+[2026-12-25T09:45:49+00:00] Motion check: the video moves all the way through (min change 5.89, average 36.61).
+[2026-12-25T09:45:49+00:00] Made thumbnail soccer-20261225-092414-490343.mp4.jpg (quality boost)
+[2026-12-25T09:45:49+00:00] Rendered soccer-20261225-092414-490343.mp4 (6 scenes, 39.7s, 0 animated clip(s), 4 moving scene(s))
+[2026-12-25T09:45:49+00:00] Saved soccer-20261225-092414-490343.mp4 (Holstein Kiel 4-0 Hannover 96! Phil Harres Takes Over! ⚡⚽ #soccer #shorts)
+[2026-12-25T09:45:56+00:00] FotMob verified Almería and Albacete drew 3-3 in LaLiga 2 (match 5868580, 2026-12-11T19:30:00.000Z, source: https://www.fotmob.com/match/5868580)
+[2026-12-25T09:45:56+00:00] FotMob research: FotMob lists the goals: 6' Albacete goal (Sergio Ortuño), 20' Almería goal (Gui Guedes), 45 + 3' Almería goal (Daijiro Chirino), 62' Albacete penalty (Agus Medina), 64' Almería goal (Jon Morcillo), 83' Albacete goal (Pepe Sánchez).
+[2026-12-25T09:45:56+00:00] FotMob research: FotMob named Sergio Ortuño of Albacete Player of the Match with an 8.2 rating.
+[2026-12-25T09:45:56+00:00] FotMob research: FotMob stats show Almería had 58% possession and Albacete had 42%. Expected goals: 1.73 to 2.03.
+[2026-12-25T09:45:56+00:00] Match cross-check: score confirmed by 5 news headline(s) and 3 YouTube title(s)
+[2026-12-25T09:45:56+00:00] Making free soccer video: Almería and Albacete drew 3-3 in LaLiga 2
+[2026-12-25T09:45:56+00:00] Story (7 lines, 7 scenes): Almería 3-3 Albacete! Who saw that coming? Not Sergio Ortuño! Almería and Albacete drew 3-3 in LaLiga 2. Sergio Ortuño was Player of the Match for Albacete with a 8.2 rating. Daijiro Chirino said: We are sharing the trophy. Agus Medina said: Only until the next match. Enzo Fernandez shouted: Say cheese for the fans! Sergio Ortuño said: Only if I stand in front. The official result: Almería and Albacete drew 3-3 in LaLiga 2. Gui Guedes said: Put that score on the wall! Sergio Ortuño said: Put it in the bin! Who was the real star of Almería versus Albacete? Tell us in the comments and follow for more European football chaos! Back to the start: Almería 3-3 Albacete. Who was right? Tell us in the comments and follow @Master_YT!
+[2026-12-25T09:45:56+00:00] Narrator: en-US-AndrewMultilingualNeural (+14%, +0Hz); music: epic
+[2026-12-25T09:46:12+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:46:16+00:00]   scene4: pollinations done in 138.0s, quality 27.27
+[2026-12-25T09:46:16+00:00] Scene scene4: picked pollinations (quality 27.27)
+[2026-12-25T09:46:16+00:00] Drawing scene 5/7 from multiple websites...
+[2026-12-25T09:46:16+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:46:44+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:46:44+00:00] Video length: 37.2 seconds, 7 scenes.
+[2026-12-25T09:46:44+00:00] Making the music bed...
+[2026-12-25T09:46:48+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:46:48+00:00] Drawing scene 1/7 from multiple websites...
+[2026-12-25T09:46:48+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:46:58+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:47:02+00:00]   scene6: pollinations done in 91.5s, quality 25.44
+[2026-12-25T09:47:02+00:00] Scene scene6: picked pollinations (quality 25.44)
+[2026-12-25T09:47:02+00:00] Video websites for this video: agnes
+[2026-12-25T09:47:02+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-25T09:47:02+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full (cooldown)).
+[2026-12-25T09:47:02+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T09:47:02+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T09:47:02+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T09:47:02+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T09:47:02+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T09:47:02+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T09:47:02+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T09:47:02+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 09:54 UTC).); using the local moving camera for this video.
+[2026-12-25T09:47:02+00:00] Hook scene 1 motion: coded motion.
+[2026-12-25T09:47:02+00:00] Adding 26 on-screen captions.
+[2026-12-25T09:47:02+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-25T09:47:02+00:00] Rendering video with ffmpeg...
+[2026-12-25T09:47:31+00:00] Motion fallback: 0/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T09:47:31+00:00] Coded motion used for 6/6 scene(s) where no video site worked.
+[2026-12-25T09:47:32+00:00] Motion check: the video moves all the way through (min change 2.75, average 15.42).
+[2026-12-25T09:47:32+00:00] Made thumbnail soccer-20261225-093457-611458.mp4.jpg (quality boost)
+[2026-12-25T09:47:32+00:00] Rendered soccer-20261225-093457-611458.mp4 (6 scenes, 33.5s, 0 animated clip(s), 0 moving scene(s))
+[2026-12-25T09:47:32+00:00] Saved soccer-20261225-093457-611458.mp4 (Shimizu S-Pulse 3-2 Vissel Kobe! Ryo Germain Did That! 🤯⚽ #soccer #shorts)
+[2026-12-25T09:47:34+00:00] FotMob verified Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa (match 5804070, 2026-12-11T19:30:00.000Z, source: https://www.fotmob.com/match/5804070)
+[2026-12-25T09:47:34+00:00] FotMob research: FotMob lists the goals: 21' Pogoń Szczecin goal (Darko Churlinov), 64' Legia Warszawa goal (Robert Deziel Jr.).
+[2026-12-25T09:47:34+00:00] FotMob research: FotMob named Robert Deziel Jr. of Legia Warszawa Player of the Match with an 8.2 rating.
+[2026-12-25T09:47:34+00:00] FotMob research: FotMob stats show Legia Warszawa had 49% possession and Pogoń Szczecin had 51%. Expected goals: 2.29 to 0.33.
+[2026-12-25T09:47:34+00:00] Match cross-check: score confirmed by 2 news headline(s) and 1 YouTube title(s)
+[2026-12-25T09:47:34+00:00] Making free soccer video: Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa
+[2026-12-25T09:47:34+00:00] Story (6 lines, 6 scenes): Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa. Robert Deziel Jr. Robert Deziel Jr. Said: A draw? I wanted a winner, not a handshake club. Darko Churlinov replied: I will take it! The Pogoń Szczecin number 10 said: Legia Warszawa 1-1 Pogoń Szczecin is going on my phone wallpaper! Cole Palmer said: Send it to me! The Legia Warszawa number 10 reenacted the whole match in the tunnel. Cole Palmer said: That is not how it happened! The Legia Warszawa number 10 said: In my version it is. Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa! Robert Deziel Jr. Started a dance circle outside the stadium and even the fans joined in. Darko Churlinov said: Nobody talk to me until the next win. Who are you backing? Comment below and follow @Master_YT!
+[2026-12-25T09:47:34+00:00] Narrator: en-US-BrianMultilingualNeural (+16%, +0Hz); music: epic
+[2026-12-25T09:47:44+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:47:48+00:00]   scene5: pollinations failed (picture looks like a collage)
+[2026-12-25T09:47:48+00:00] All picture websites failed for scene 5 (every picture website failed); trying backup picture service...
+[2026-12-25T09:47:48+00:00] Drawing image 5/7...
+[2026-12-25T09:48:02+00:00] Voice speed adjusted by +35% to keep the video near 30 seconds.
+[2026-12-25T09:48:02+00:00] Video length: 38.7 seconds, 6 scenes.
+[2026-12-25T09:48:02+00:00] Making the music bed...
+[2026-12-25T09:48:06+00:00] Image websites for this video: pollinations + aihorde
+[2026-12-25T09:48:06+00:00] Drawing scene 1/6 from multiple websites...
+[2026-12-25T09:48:06+00:00]   scene1: asking Pollinations...
+[2026-12-25T09:48:30+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:48:33+00:00]   scene1: pollinations done in 105.1s, quality 28.48
+[2026-12-25T09:48:33+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:48:37+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2117s wait))
+[2026-12-25T09:48:37+00:00] Scene scene1: picked pollinations (quality 28.48)
+[2026-12-25T09:48:37+00:00] Drawing scene 2/7 from multiple websites...
+[2026-12-25T09:48:37+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:49:16+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:49:20+00:00] Drawing scene 6/7 from multiple websites...
+[2026-12-25T09:49:20+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:50:02+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:50:06+00:00]   scene1: pollinations done in 119.5s, quality 16.98
+[2026-12-25T09:50:06+00:00]   scene1: asking AI Horde...
+[2026-12-25T09:50:09+00:00]   scene1: aihorde failed (AI Horde queue busy (about 2261s wait))
+[2026-12-25T09:50:09+00:00] Scene scene1: picked pollinations (quality 16.98)
+[2026-12-25T09:50:09+00:00] Drawing scene 2/6 from multiple websites...
+[2026-12-25T09:50:09+00:00]   scene2: asking Pollinations...
+[2026-12-25T09:50:48+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:50:52+00:00]   scene2: pollinations failed (picture looks like a collage)
+[2026-12-25T09:50:52+00:00] All picture websites failed for scene 2 (every picture website failed); trying backup picture service...
+[2026-12-25T09:50:52+00:00] Drawing image 2/7...
+[2026-12-25T09:51:34+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:51:38+00:00]   scene6: pollinations done in 138.7s, quality 21.82
+[2026-12-25T09:51:38+00:00] Scene scene6: picked pollinations (quality 21.82)
+[2026-12-25T09:51:38+00:00] Drawing scene 7/7 from multiple websites...
+[2026-12-25T09:51:38+00:00]   scene7: asking Pollinations...
+[2026-12-25T09:52:20+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:52:23+00:00]   scene2: pollinations done in 134.5s, quality 24.21
+[2026-12-25T09:52:23+00:00] Scene scene2: picked pollinations (quality 24.21)
+[2026-12-25T09:52:23+00:00] Drawing scene 3/6 from multiple websites...
+[2026-12-25T09:52:23+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:53:06+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:53:52+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:53:56+00:00]   scene7: pollinations failed (picture looks like a collage)
+[2026-12-25T09:53:56+00:00] All picture websites failed for scene 7 (every picture website failed); trying backup picture service...
+[2026-12-25T09:53:56+00:00] Drawing image 7/7...
+[2026-12-25T09:54:38+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:54:41+00:00]   scene3: pollinations done in 138.1s, quality 23.65
+[2026-12-25T09:54:41+00:00] Scene scene3: picked pollinations (quality 23.65)
+[2026-12-25T09:54:41+00:00] Drawing scene 4/6 from multiple websites...
+[2026-12-25T09:54:41+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:55:24+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:55:27+00:00] Drawing scene 3/7 from multiple websites...
+[2026-12-25T09:55:27+00:00]   scene3: asking Pollinations...
+[2026-12-25T09:56:10+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:56:15+00:00] Free picture came out as a collage. Trying again...
+[2026-12-25T09:56:56+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:56:59+00:00]   scene4: pollinations done in 138.1s, quality 21.74
+[2026-12-25T09:56:59+00:00] Scene scene4: picked pollinations (quality 21.74)
+[2026-12-25T09:56:59+00:00] Drawing scene 5/6 from multiple websites...
+[2026-12-25T09:56:59+00:00]   scene5: asking Pollinations...
+[2026-12-25T09:57:01+00:00] Drawing image 7/7 (try 2)...
+[2026-12-25T09:57:42+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:57:45+00:00]   scene3: pollinations done in 138.0s, quality 23.94
+[2026-12-25T09:57:45+00:00] Scene scene3: picked pollinations (quality 23.94)
+[2026-12-25T09:57:45+00:00] Drawing scene 4/7 from multiple websites...
+[2026-12-25T09:57:45+00:00]   scene4: asking Pollinations...
+[2026-12-25T09:58:28+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:58:31+00:00]   scene5: pollinations done in 92.1s, quality 25.51
+[2026-12-25T09:58:31+00:00] Scene scene5: picked pollinations (quality 25.51)
+[2026-12-25T09:58:31+00:00] Drawing scene 6/6 from multiple websites...
+[2026-12-25T09:58:31+00:00]   scene6: asking Pollinations...
+[2026-12-25T09:59:14+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T09:59:18+00:00] Free picture came out as a collage. Trying again...
+[2026-12-25T10:00:00+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T10:00:03+00:00]   scene4: pollinations done in 137.9s, quality 27.71
+[2026-12-25T10:00:03+00:00] Scene scene4: picked pollinations (quality 27.71)
+[2026-12-25T10:00:03+00:00] Drawing scene 5/7 from multiple websites...
+[2026-12-25T10:00:03+00:00]   scene5: asking Pollinations...
+[2026-12-25T10:00:04+00:00] Drawing image 7/7 (try 3)...
+[2026-12-25T10:00:46+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T10:01:32+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T10:01:36+00:00]   scene5: pollinations done in 92.7s, quality 24.85
+[2026-12-25T10:01:36+00:00] Scene scene5: picked pollinations (quality 24.85)
+[2026-12-25T10:01:36+00:00] Drawing scene 6/7 from multiple websites...
+[2026-12-25T10:01:36+00:00]   scene6: asking Pollinations...
+[2026-12-25T10:02:18+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T10:02:21+00:00] Video websites for this video: agnes
+[2026-12-25T10:02:21+00:00] Animating scene 1/7 with Agnes AI video...
+[2026-12-25T10:02:22+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full).
+[2026-12-25T10:02:22+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T10:02:22+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T10:02:22+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T10:02:22+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T10:02:22+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T10:02:22+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T10:02:22+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T10:02:37+00:00] Action montage 1 added new action poses for 4/4 scene(s).
+[2026-12-25T10:02:37+00:00] Waiting up to 180s for the next Agnes motion slot to give more scenes real action poses.
+[2026-12-25T10:02:37+00:00] Adding action poses to 3 scene(s) with one Agnes montage (2/2)...
+[2026-12-25T10:02:37+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 10:12 UTC).); using the local moving camera for this video.
+[2026-12-25T10:02:37+00:00] Hook scene 1 motion: moving pose cycle.
+[2026-12-25T10:02:37+00:00] Adding 29 on-screen captions.
+[2026-12-25T10:02:37+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-25T10:02:37+00:00] Rendering video with ffmpeg...
+[2026-12-25T10:03:04+00:00] Waiting 46s for the free Pollinations image turn...
+[2026-12-25T10:03:08+00:00]   scene6: pollinations done in 276.3s, quality 22.28
+[2026-12-25T10:03:08+00:00] Scene scene6: picked pollinations (quality 22.28)
+[2026-12-25T10:03:08+00:00] Video websites for this video: agnes
+[2026-12-25T10:03:08+00:00] Animating scene 1/6 with Agnes AI video...
+[2026-12-25T10:03:08+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full (cooldown)).
+[2026-12-25T10:03:08+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T10:03:08+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T10:03:08+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T10:03:08+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T10:03:08+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T10:03:08+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T10:03:08+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T10:03:08+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 10:12 UTC).); using the local moving camera for this video.
+[2026-12-25T10:03:08+00:00] Hook scene 1 motion: coded motion.
+[2026-12-25T10:03:08+00:00] Adding 29 on-screen captions.
+[2026-12-25T10:03:08+00:00] Hook caption: 3 big line(s) for the first 3.0s.
+[2026-12-25T10:03:08+00:00] Rendering video with ffmpeg...
+[2026-12-25T10:03:38+00:00] Motion fallback: 4/7 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T10:03:38+00:00] Coded motion used for 3/7 scene(s) where no video site worked.
+[2026-12-25T10:03:44+00:00] Motion check: the video moves all the way through (min change 2.06, average 19.63).
+[2026-12-25T10:03:44+00:00] Made thumbnail soccer-20261225-093448-827072.mp4.jpg (quality boost)
+[2026-12-25T10:03:44+00:00] Rendered soccer-20261225-093448-827072.mp4 (7 scenes, 42.1s, 0 animated clip(s), 4 moving scene(s))
+[2026-12-25T10:03:44+00:00] Saved soccer-20261225-093448-827072.mp4 (Machida Zelvia 2-1 Cerezo Osaka! Mitchell Duke in the Spotlight! 🌟⚽ #soccer #shorts)
+[2026-12-25T10:03:59+00:00] Motion fallback: 0/6 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T10:03:59+00:00] Coded motion used for 6/6 scene(s) where no video site worked.
+[2026-12-25T10:04:00+00:00] Motion check: the video moves all the way through (min change 2.66, average 16.14).
+[2026-12-25T10:04:00+00:00] Made thumbnail soccer-20261225-094734-827960.mp4.jpg (quality boost)
+[2026-12-25T10:04:00+00:00] Rendered soccer-20261225-094734-827960.mp4 (6 scenes, 38.7s, 0 animated clip(s), 0 moving scene(s))
+[2026-12-25T10:04:00+00:00] Saved soccer-20261225-094734-827960.mp4 (Legia Warszawa 1-1 Pogoń Szczecin! Robert Deziel Jr. Steals the Show! ⚽🔥 #soccer #shorts)
+[2026-12-25T10:04:02+00:00] Waiting 34s for the free Pollinations image turn...
+[2026-12-25T10:04:39+00:00]   scene6: pollinations done in 183.5s, quality 25.64
+[2026-12-25T10:04:39+00:00] Scene scene6: picked pollinations (quality 25.64)
+[2026-12-25T10:04:39+00:00] Scene 7/7 loops back to scene 1 picture.
+[2026-12-25T10:04:39+00:00] Video websites for this video: agnes
+[2026-12-25T10:04:39+00:00] Animating scene 1/7 with Agnes AI video...
+[2026-12-25T10:04:39+00:00] Agnes AI video failed for scene 1 (Agnes video task failed: HTTP 503 video_queue_full (cooldown)).
+[2026-12-25T10:04:39+00:00] Agnes video queue is full; skipping it for the rest of this video.
+[2026-12-25T10:04:39+00:00] Scene 1 video failed; using the moving pose animation for it.
+[2026-12-25T10:04:39+00:00] Scene 2 video failed; using the moving pose animation for it.
+[2026-12-25T10:04:39+00:00] Scene 3 video failed; using the moving pose animation for it.
+[2026-12-25T10:04:39+00:00] Scene 4 video failed; using the moving pose animation for it.
+[2026-12-25T10:04:39+00:00] Free video services are busy; using moving poses for the rest of this video.
+[2026-12-25T10:04:39+00:00] Adding action poses to 4 scene(s) with one Agnes montage (1/2)...
+[2026-12-25T10:04:39+00:00] Agnes motion slot is busy (Agnes motion slot is busy (next free at 10:12 UTC).); using the local moving camera for this video.
+[2026-12-25T10:04:39+00:00] Hook scene 1 motion: coded motion.
+[2026-12-25T10:04:39+00:00] Adding 29 on-screen captions.
+[2026-12-25T10:04:39+00:00] Hook caption: 2 big line(s) for the first 3.0s.
+[2026-12-25T10:04:39+00:00] Rendering video with ffmpeg...
+[2026-12-25T10:05:18+00:00] Motion fallback: 0/7 scenes have character motion; local animated camera motion is used for the other scenes.
+[2026-12-25T10:05:18+00:00] Coded motion used for 7/7 scene(s) where no video site worked.
+[2026-12-25T10:05:20+00:00] Motion check: the video moves all the way through (min change 7.27, average 30.27).
+[2026-12-25T10:05:20+00:00] Made thumbnail soccer-20261225-094556-169568.mp4.jpg (quality boost)
+[2026-12-25T10:05:20+00:00] Rendered soccer-20261225-094556-169568.mp4 (7 scenes, 37.2s, 0 animated clip(s), 0 moving scene(s))
+[2026-12-25T10:05:20+00:00] Saved soccer-20261225-094556-169568.mp4 (Almería 3-3 Albacete! Sergio Ortuño Shines Bright! ✨⚽ #soccer #shorts)
+[2026-12-25T10:05:20+00:00] Batch finished: started 10 of 10 planned video(s) in 57.5 min.
+Batch stopped cleanly at the time budget (45 min). The next run continues.
+[2026-12-25T10:05:20+00:00] Batch stopped cleanly at the time budget (45 min). The next run continues.

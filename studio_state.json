@@ -472,7 +472,15 @@
       "Cádiz and Sabadell drew 2-2 in LaLiga 2",
       "Widzew Łódź beat Motor Lublin 3-1 in the Ekstraklasa",
       "Levadiakos and Asteras Tripolis drew 1-1 in the Super League",
-      "Wieczysta Kraków beat Radomiak Radom 2-1 in the Ekstraklasa"
+      "Wieczysta Kraków beat Radomiak Radom 2-1 in the Ekstraklasa",
+      "Pau and Saint-Étienne drew 3-3 in Ligue 2",
+      "Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga",
+      "Red Star beat Grenoble 1-0 in Ligue 2",
+      "Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga",
+      "Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League",
+      "Machida Zelvia beat Cerezo Osaka 2-1 in the J. League",
+      "Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa",
+      "Almería and Albacete drew 3-3 in LaLiga 2"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4845,6 +4853,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T08:05:09+00:00"
+    },
+    {
+      "file": "soccer-20261225-091109-477355.mp4",
+      "style": "soccer",
+      "idea": "Pau and Saint-Étienne drew 3-3 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T09:24:12+00:00"
+    },
+    {
+      "file": "soccer-20261225-091111-529857.mp4",
+      "style": "soccer",
+      "idea": "Eintracht Braunschweig beat Karlsruher SC 4-2 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T09:34:46+00:00"
+    },
+    {
+      "file": "soccer-20261225-091111-275339.mp4",
+      "style": "soccer",
+      "idea": "Red Star beat Grenoble 1-0 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T09:34:55+00:00"
+    },
+    {
+      "file": "soccer-20261225-092414-490343.mp4",
+      "style": "soccer",
+      "idea": "Holstein Kiel beat Hannover 96 4-0 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T09:45:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-093457-611458.mp4",
+      "style": "soccer",
+      "idea": "Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T09:47:32+00:00"
+    },
+    {
+      "file": "soccer-20261225-093448-827072.mp4",
+      "style": "soccer",
+      "idea": "Machida Zelvia beat Cerezo Osaka 2-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T10:03:44+00:00"
+    },
+    {
+      "file": "soccer-20261225-094734-827960.mp4",
+      "style": "soccer",
+      "idea": "Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T10:04:00+00:00"
+    },
+    {
+      "file": "soccer-20261225-094556-169568.mp4",
+      "style": "soccer",
+      "idea": "Almería and Albacete drew 3-3 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T10:05:20+00:00"
     }
   ],
   "used_custom": {
@@ -4943,6 +5015,14 @@
     "cadiz|sabadell": "2026-12-25",
     "motor lublin|widzew odz": "2026-12-25",
     "asteras tripolis|levadiakos": "2026-12-25",
-    "radomiak radom|wieczysta krakow": "2026-12-25"
+    "radomiak radom|wieczysta krakow": "2026-12-25",
+    "pau|saint etienne": "2026-12-25",
+    "eintracht braunschweig|karlsruher sc": "2026-12-25",
+    "grenoble|red star": "2026-12-25",
+    "hannover 96|holstein kiel": "2026-12-25",
+    "shimizu s pulse|vissel kobe": "2026-12-25",
+    "cerezo osaka|machida zelvia": "2026-12-25",
+    "legia warszawa|pogon szczecin": "2026-12-25",
+    "albacete|almeria": "2026-12-25"
   }
 }

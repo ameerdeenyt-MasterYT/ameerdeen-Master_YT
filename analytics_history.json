@@ -627,6 +627,105 @@
         }
       },
       "videos_posted_today": 18
+    },
+    {
+      "date": "2026-12-25",
+      "captured_at_utc": "2026-12-25T09:07:57Z",
+      "captured_at_pst": "2026-12-25T01:07:57-08:00",
+      "channel_views": 479030,
+      "video_views_sum": 478990,
+      "likes": 6083,
+      "comments": 158,
+      "subscribers": 355,
+      "uploads_total": 651,
+      "public_videos": 616,
+      "videos_posted_today": 20,
+      "latest_100_views": 1524,
+      "latest_100_avg_views": 15.2,
+      "latest_100_public": 69,
+      "latest_100_scheduled": 31,
+      "latest_100_by_style": {
+        "soccer": {
+          "count": 39,
+          "views": 0,
+          "avg_views": 0.0,
+          "zero_views": 39,
+          "public": 8
+        },
+        "pc_rig_notes": {
+          "count": 23,
+          "views": 498,
+          "avg_views": 21.7,
+          "zero_views": 19,
+          "public": 23
+        },
+        "pc_reelmaker_edit": {
+          "count": 34,
+          "views": 118,
+          "avg_views": 3.5,
+          "zero_views": 21,
+          "public": 34
+        },
+        "other": {
+          "count": 4,
+          "views": 908,
+          "avg_views": 227.0,
+          "zero_views": 0,
+          "public": 4
+        }
+      },
+      "latest_100_by_hour_pt": {
+        "00": {
+          "count": 2,
+          "views": 0,
+          "avg_views": 0.0
+        },
+        "23": {
+          "count": 2,
+          "views": 0,
+          "avg_views": 0.0
+        },
+        "22": {
+          "count": 7,
+          "views": 12,
+          "avg_views": 1.7
+        },
+        "21": {
+          "count": 25,
+          "views": 919,
+          "avg_views": 36.8
+        },
+        "20": {
+          "count": 11,
+          "views": 517,
+          "avg_views": 47.0
+        },
+        "19": {
+          "count": 13,
+          "views": 53,
+          "avg_views": 4.1
+        },
+        "18": {
+          "count": 3,
+          "views": 1,
+          "avg_views": 0.3
+        },
+        "17": {
+          "count": 2,
+          "views": 2,
+          "avg_views": 1.0
+        },
+        "16": {
+          "count": 2,
+          "views": 3,
+          "avg_views": 1.5
+        },
+        "15": {
+          "count": 2,
+          "views": 17,
+          "avg_views": 8.5
+        }
+      }
     }
   ]
 }
