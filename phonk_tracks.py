@@ -35,6 +35,13 @@ MAX_BYTES = 16 * 1024 * 1024
 TIMEOUT = 45
 SEGMENT_SECONDS = 40
 UA = "MasterYT-phonk-fetch/1.0 (https://github.com/ameerdeenyt-MasterYT/ameerdeen-Master_YT)"
+SR = 11025
+WIN = 512
+HOP = 128
+FPS = SR / HOP
+# The first frame that sees a hit starts WIN samples before the hit, so an
+# onset time maps to a real audio time about (WIN - HOP / 2) / SR later.
+ONSET_LATENCY = (WIN - HOP / 2.0) / SR
 
 CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/"
 CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
@@ -460,24 +467,27 @@ def _decode_ok(path: Path, ffmpeg: str) -> bool:
         return False
 
 
-def _onset_envelope(path: Path, ffmpeg: str, seconds: float = 32.0):
-    """Return the positive onset strength per frame and the frames per second."""
+def _onset_envelope(path: Path, ffmpeg: str, seconds: float = 32.0, low: bool = False):
+    """Return the positive onset strength per frame and the frames per second.
+
+    low=True keeps only the bass and kick frequencies (two 150 Hz low-pass
+    filters), so hats and bright plucks do not pull the tempo to double time.
+    """
+    cmd = [ffmpeg, "-v", "error", "-t", f"{seconds:.0f}", "-i", str(path)]
+    if low:
+        cmd += ["-af", "lowpass=f=150:p=2,lowpass=f=150:p=2"]
+    cmd += ["-ac", "1", "-ar", str(SR), "-f", "s16le", "-"]
     try:
-        proc = subprocess.run(
-            [ffmpeg, "-v", "error", "-t", f"{seconds:.0f}", "-i", str(path),
-             "-ac", "1", "-ar", "11025", "-f", "s16le", "-"],
-            capture_output=True, timeout=60,
-        )
+        proc = subprocess.run(cmd, capture_output=True, timeout=60)
     except Exception:
         return [], 0.0
-    if proc.returncode != 0 or len(proc.stdout) < 22050 * 4:
+    if proc.returncode != 0 or len(proc.stdout) < SR * 4:
         return [], 0.0
     samples = array.array("h")
     samples.frombytes(proc.stdout[: len(proc.stdout) // 2 * 2])
-    sr, win, hop = 11025, 512, 128
     env = []
-    for start in range(0, len(samples) - win, hop):
-        chunk = samples[start:start + win]
+    for start in range(0, len(samples) - WIN, HOP):
+        chunk = samples[start:start + WIN]
         env.append(float(sum(x * x for x in chunk)))
     lg = [math.log(e + 1.0) for e in env]
     on = [0.0] * len(lg)
@@ -485,10 +495,47 @@ def _onset_envelope(path: Path, ffmpeg: str, seconds: float = 32.0):
         d = lg[i] - lg[i - 1]
         if d > 0.0:
             on[i] = d
-    return on, sr / hop
+    return on, float(FPS)
 
 
-def _acf(on: list[float], lag: float) -> float:
+def scene_beats(bpm: float) -> tuple[int, int]:
+    """Beats for the hook/outro scene and for each part.
+
+    Each scene uses an even number of beats so every cut lands on the same
+    accent in 4/4 music (an odd count hits a weak beat every other cut).
+    Parts stay near 1.5 to 2 seconds. Very slow beats use 1 beat per part
+    to keep the video at 17 to 30 seconds; fast beats get a longer hook.
+    """
+    beat = 60.0 / float(bpm)
+
+    def even_beats(seconds: float) -> int:
+        n = seconds / beat
+        # nearest even count; exact .5 ties round down (shorter scene)
+        return 2 * max(1, int(n / 2.0 + 0.5 - 1e-9))
+
+    part_beats = even_beats(1.5)
+    edge_beats = even_beats(2.0)
+    while (2 * edge_beats + 10 * part_beats) * beat > 30.0 and part_beats > 1:
+        part_beats = 1 if part_beats <= 2 else part_beats - 2
+    while (2 * edge_beats + 10 * part_beats) * beat < 17.0 and edge_beats < 16:
+        edge_beats += 2
+    return edge_beats, part_beats
+
+
+def _ref_level(on: list[float], q: float = 0.95) -> float:
+    return max(sorted(on)[min(len(on) - 1, int(q * len(on)))], 1e-6)
+
+
+def _clean_onsets(on: list[float], fps: float) -> list[float]:
+    """Drop the startup transient and cap huge peaks so one hit cannot win."""
+    if not on:
+        return []
+    lim = 3.0 * _ref_level(on, 0.92)
+    skip = int(0.30 * fps)
+    return [0.0 if i < skip else (v if v < lim else lim) for i, v in enumerate(on)]
+
+
+def _onset_acf(on: list[float], lag: float) -> float:
     """Normalized autocorrelation of the onset envelope at a fractional lag."""
     li = int(lag)
     if li < 1 or li + 2 >= len(on):
@@ -505,102 +552,233 @@ def _acf(on: list[float], lag: float) -> float:
     return num / math.sqrt(max(1e-12, da * db))
 
 
-def _beat_pulse(on: list[float], fps: float, bpm: float) -> float:
-    """How well the onset envelope repeats at this tempo (1, 2 and 3 beats)."""
+def _pulse_score(on: list[float], fps: float, bpm: float) -> float:
     p = fps * 60.0 / bpm
-    return _acf(on, p) + 0.5 * _acf(on, 2.0 * p) + 0.25 * _acf(on, 3.0 * p)
+    return _onset_acf(on, p) + 0.5 * _onset_acf(on, 2 * p) + 0.25 * _onset_acf(on, 3 * p)
 
 
-def _grid_fit(on: list[float], fps: float, bpm: float, nph: int = 48):
-    """Best mean onset strength on a beat grid of this tempo, and its phase."""
-    period = fps * 60.0 / bpm
-    n = len(on)
-    best_v, best_ph = -1.0, 0.0
-    for k in range(nph):
-        x = k * period / nph
-        s = 0.0
-        c = 0
-        while x < n - 1:
-            i = int(x)
-            f = x - i
-            s += on[i] * (1.0 - f) + on[i + 1] * f
-            c += 1
-            x += period
-        if c >= 6:
-            v = s / c
-            if v > best_v:
-                best_v, best_ph = v, k * period / nph
-    return best_v, best_ph / fps
-
-
-def _phase_score(on: list[float], fps: float, bpm: float, phase: float) -> float:
+def _grid_points(on: list[float], fps: float, bpm: float, phase: float, rad: int = 1):
+    """Onset strength near each beat of a grid (local max within rad frames)."""
     period = fps * 60.0 / bpm
     n = len(on)
     x = phase * fps
-    s = 0.0
-    c = 0
+    vals = []
     while x < n - 1:
         i = int(x)
-        f = x - i
-        s += on[i] * (1.0 - f) + on[i + 1] * f
-        c += 1
+        v = 0.0
+        for j in range(i - rad, i + rad + 1):
+            if 1 <= j < n - 1 and on[j] > v:
+                v = on[j]
+        vals.append(v)
         x += period
-    return s / max(1, c)
+    return vals
 
 
-def estimate_beat(path: Path, ffmpeg: str, seconds: float = 32.0) -> tuple[float, float]:
-    """Find the beat tempo in BPM and the time of the first beat in seconds.
+def _grid_score(on: list[float], fps: float, bpm: float, phase: float, ref: float):
+    """(mean onset, weak fraction, score) for beats at this tempo and phase."""
+    vals = _grid_points(on, fps, bpm, phase)
+    if len(vals) < 4:
+        return None
+    m = len(vals)
+    mean = sum(vals) / m
+    weak = sum(1 for v in vals if v < 0.25 * ref) / m
+    return mean, weak, mean * (1.0 - weak)
 
-    The tempo must both repeat in the onset autocorrelation and put real
-    onsets on the grid points. A doubled tempo shares the same grid, so the
-    score compares them and keeps the pulse with the strongest hits. This
-    stops a slow beat from being reported as 119-120 BPM.
+
+def _best_grid(on: list[float], fps: float, bpm: float, ref: float, nph: int = 48):
+    period = 60.0 / bpm
+    best = None
+    for k in range(nph):
+        ph = k * period / nph
+        r = _grid_score(on, fps, bpm, ph, ref)
+        if r and (best is None or r[2] > best[2]):
+            best = (r[0], r[1], r[2], ph)
+    return best
+
+
+def _cut_alignment(on: list[float], fps: float, bpm: float, phase: float, ref: float) -> float:
+    """Score the real cut times of an edit (hook, 10 parts, outro) on beats.
+
+    Returns 0..1: mean capped onset strength at the cuts, times
+    (1 - weak fraction) squared, so a few huge hits cannot hide silent cuts.
+    """
+    period = 60.0 / bpm
+    edge, part = scene_beats(bpm)
+    offsets = [edge]
+    for _ in range(10):
+        offsets.append(offsets[-1] + part)
+    offsets.append(offsets[-1] + edge)
+    n = len(on)
+    if phase + offsets[-1] * period > (n - 3) / fps:
+        return 0.0
+    vals = []
+    for off in offsets:
+        k = int(round((phase + off * period) * fps))
+        v = 0.0
+        for j in range(k - 3, k + 4):
+            if 1 <= j < n - 1 and on[j] > v:
+                v = on[j]
+        vals.append(v)
+    m = len(vals)
+    norm = sum(min(v / ref, 1.0) for v in vals) / m
+    weak = sum(1 for v in vals if v < 0.25 * ref) / m
+    return norm * (1.0 - weak) ** 2
+
+
+def _best_cut_window(on: list[float], fps: float, bpm: float, phase: float, ref: float):
+    """Best edit start among beat-aligned shifts by one scene.
+
+    Returns (cut score, shift count). Shifting by a whole hook keeps the beat
+    phase and the cuts on the same accent, but can skip a quiet intro.
+    """
+    period = 60.0 / bpm
+    edge, part = scene_beats(bpm)
+    n = len(on)
+    best = (0.0, 0)
+    for m in range(6):
+        p2 = phase + m * part * period
+        if p2 + (2 * edge + 10 * part) * period > (n - 3) / fps:
+            break
+        c = _cut_alignment(on, fps, bpm, p2, ref)
+        if c > best[0]:
+            best = (c, m)
+    return best
+
+
+def estimate_beat(path: Path, ffmpeg: str, seconds: float = 40.0) -> tuple[float, float]:
+    """Find the beat tempo in BPM and the time of a real beat in seconds.
+
+    Candidates come from both the full band and the bass/kick band, so hats
+    do not hide the beat. Each candidate is scored by how well every beat
+    hits an onset, plus a periodicity (autocorrelation) term, and half-time
+    tempos are rejected when a normal dance tempo (100-160 BPM) is close.
+    The beat phase and the edit start are then chosen so the 12 real scene
+    cuts of an edit (hook, 10 parts, outro) hit strong onsets, and a fine
+    tempo pass keeps all 12 cuts tight over the whole edit. The returned
+    beat time is the audio time, corrected for the onset delay.
     """
     try:
-        on, fps = _onset_envelope(path, ffmpeg, seconds)
-        if len(on) < 400 or fps <= 0.0:
+        on_full, fps = _onset_envelope(path, ffmpeg, seconds, low=False)
+        on_low, fps_low = _onset_envelope(path, ffmpeg, seconds, low=True)
+        if len(on_full) < 400 or fps <= 0.0:
             return 0.0, 0.0
-        mean = sum(on) / len(on)
-        centred = [v - mean for v in on]
+        on = _clean_onsets(on_full, fps)
+        if len(on_low) < 400 or fps_low <= 0.0:
+            onl = on
+        else:
+            onl = _clean_onsets(on_low, fps)
+        ref_full = _ref_level(on, 0.95)
+        ref_low = _ref_level(onl, 0.95)
+        cut_ref = _ref_level(on, 0.97)
+
+        # 1. coarse scan: grid score of the full band and the bass/kick band
+        rows = []
+        bpm = 45.0
+        while bpm <= 205.0:
+            g = _best_grid(on, fps, bpm, ref_full, nph=24)
+            gl = _best_grid(onl, fps, bpm, ref_low, nph=24)
+            if g and gl:
+                rows.append((g[2] + 0.6 * gl[2], bpm))
+            bpm += 0.5
+        rows.sort(reverse=True)
         cands = []
-        for k in range(1, 312):  # 45.5 to 200.0 BPM, step 0.5
-            bpm = 45.0 + 0.5 * k
-            cands.append((_beat_pulse(centred, fps, bpm), bpm))
-        cands.sort(reverse=True)
-        picked = []
-        for a, bpm in cands:
-            if all(abs(bpm - q[1]) > 6.0 for q in picked):
-                picked.append((a, bpm))
-            if len(picked) >= 6:
+        for _sc, b in rows:
+            if all(abs(b - q) > 3.0 for q in cands):
+                cands.append(b)
+            if len(cands) >= 12:
                 break
-        best_score, best_bpm, best_phase = 0.0, 0.0, 0.0
-        for a0, b0 in picked:
-            a, b = a0, b0
-            for k in range(-15, 16):
-                bb = b0 + 0.1 * k
-                aa = _beat_pulse(centred, fps, bb)
-                if aa > a:
-                    a, b = aa, bb
-            g, phase = _grid_fit(on, fps, b)
-            gb = b
-            for k in range(-12, 13):
-                bb = b + 0.05 * k
-                v, p = _grid_fit(on, fps, bb, nph=64)
-                if v > g:
-                    g, gb, phase = v, bb, p
-            score = a * g
-            if score > best_score:
-                best_score, best_bpm, best_phase = score, gb, phase
-        if best_score <= 0.0:
+
+        # 2. refine each candidate, then add the periodicity (ACF) term
+        refined = []
+        for b0 in cands:
+            best = None
+            for k in range(-10, 11):
+                b = b0 + 0.05 * k
+                if not 45.0 <= b <= 205.0:
+                    continue
+                g = _best_grid(on, fps, b, ref_full, nph=24)
+                gl = _best_grid(onl, fps, b, ref_low, nph=24)
+                if not (g and gl):
+                    continue
+                sc = g[2] + 0.6 * gl[2]
+                if best is None or sc > best[0]:
+                    best = (sc, b)
+            if not best:
+                continue
+            s0, b = best
+            for k in range(-5, 6):
+                bb = b + 0.01 * k
+                if not 45.0 <= bb <= 205.0:
+                    continue
+                g = _best_grid(on, fps, bb, ref_full, nph=48)
+                gl = _best_grid(onl, fps, bb, ref_low, nph=48)
+                if not (g and gl):
+                    continue
+                sc = g[2] + 0.6 * gl[2]
+                if sc > s0:
+                    s0, b = sc, bb
+            g = _best_grid(on, fps, b, ref_full, nph=48)
+            gl = _best_grid(onl, fps, b, ref_low, nph=48)
+            if not (g and gl):
+                continue
+            P = max(0.0, _pulse_score(on, fps, b))
+            Pl = max(0.0, _pulse_score(onl, fps, b))
+            refined.append((g[2] + 0.6 * gl[2] + 0.25 * P + 0.20 * Pl, b))
+        if not refined:
             return 0.0, 0.0
-        period = 60.0 / best_bpm
-        bs = _phase_score(on, fps, best_bpm, best_phase)
-        for k in range(-12, 13):
-            p2 = (best_phase + 0.008 * k) % period
-            v = _phase_score(on, fps, best_bpm, p2)
-            if v > bs:
-                bs, best_phase = v, p2
-        return float(best_bpm), float(best_phase)
+        refined.sort(reverse=True)
+        best_total = refined[0][0]
+        # Half/double-time tempos tie on beats. Prefer the normal dance range
+        # when one of its candidates is close to the top score.
+        near = [r for r in refined
+                if r[0] >= 0.70 * best_total and 100.0 <= r[1] <= 160.0]
+        bpm = (max(near) if near else refined[0])[1]
+
+        # 3. phase and start: cut alignment picks the beat, grid breaks ties
+        period = 60.0 / bpm
+        best = None
+        for k in range(96):
+            ph = k * period / 96.0
+            rg = _grid_score(on, fps, bpm, ph, ref_full)
+            rgl = _grid_score(onl, fps, bpm, ph, ref_low)
+            if not (rg and rgl):
+                continue
+            gs = rg[2] + 0.6 * rgl[2]
+            cn, m = _best_cut_window(on, fps, bpm, ph, cut_ref)
+            sc = 0.3 * gs + cn
+            if best is None or sc > best[0]:
+                best = (sc, ph, m, gs, cn)
+        if best is None:
+            return 0.0, 0.0
+        sc, ph, m, gs, cn = best
+
+        # 4. fine tempo pass: keep the 12 cuts tight over the whole edit
+        def eval_at(b: float, p0: float):
+            rg = _grid_score(on, fps, b, p0, ref_full)
+            rgl = _grid_score(onl, fps, b, p0, ref_low)
+            if not (rg and rgl):
+                return None
+            gval = rg[2] + 0.6 * rgl[2]
+            cnv, mv = _best_cut_window(on, fps, b, p0, cut_ref)
+            return 0.3 * gval + cnv, mv, gval, cnv
+
+        for step, span in ((0.02, 6), (0.005, 2)):
+            base = (bpm, ph, m)
+            for k in range(-span, span + 1):
+                if step == 0.02 and k == 0:
+                    continue
+                b = base[0] + step * k
+                if not 45.0 <= b <= 205.0:
+                    continue
+                t = 60.0 / b
+                for j in (0, -1, 1):
+                    p0 = (base[1] + j * 0.011) % t
+                    r = eval_at(b, p0)
+                    if r and r[0] > sc:
+                        sc, bpm, ph, m, gs, cn = r[0], b, p0, r[1], r[2], r[3]
+        part_beats = scene_beats(bpm)[1]
+        first_beat = ph + m * part_beats * 60.0 / bpm + ONSET_LATENCY
+        return float(bpm), float(first_beat)
     except Exception:
         return 0.0, 0.0
 
@@ -666,16 +844,13 @@ def fetch_track(work: Path, seq: int, log=print, avoid=None) -> dict | None:
         start = base
         if ffmpeg and _trim_segment(raw, out, ffmpeg, base):
             bpm, phase = estimate_beat(out, ffmpeg)
-            if bpm > 0.0:
-                # Start the cut on a real beat so every scene cut is on beat.
-                period = 60.0 / bpm
-                if 0.02 < phase < period - 0.02:
-                    shifted = round(base + phase, 3)
-                    if _trim_segment(raw, out, ffmpeg, shifted):
-                        start = shifted
-                        b2, p2 = estimate_beat(out, ffmpeg)
-                        if b2 > 0.0:
-                            bpm, phase = b2, p2
+            if bpm > 0.0 and phase > 0.02:
+                # Start the cut on a real, strong beat so every scene cut is
+                # on beat. Keep the same tempo: a second estimate can flip
+                # to half/double time and slide the cuts off the beat.
+                shifted = round(base + phase, 3)
+                if _trim_segment(raw, out, ffmpeg, shifted):
+                    start = shifted
         else:
             shutil.copyfile(raw, out)
             if ffmpeg:
