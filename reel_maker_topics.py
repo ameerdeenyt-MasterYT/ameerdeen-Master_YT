@@ -1139,6 +1139,64 @@ _GOALS = (
     ("small_form", "Small Form Factor", "SMALL FORM FACTOR", ("hw",)),
 )
 
+# Second hook line for generated topics. The daily analytics show that broad,
+# benefit-led edits get more views than edits that only name a narrow audience.
+_GOAL_BENEFITS = {
+    "gamers": "PLAY SMOOTHER - LESS LAG",
+    "beginners": "SIMPLE PC BASICS",
+    "work": "SIMPLE WORK TIPS",
+    "students": "SIMPLE STUDY TIPS",
+    "long_life": "LAST FOR YEARS",
+    "quiet": "LESS NOISE - COOLER PC",
+    "hot_rooms": "STAY COOL IN SUMMER",
+    "dusty_homes": "KEEP DUST OUT",
+    "small_rooms": "BIG SETUP - SMALL SPACE",
+    "clean_setups": "CLEANER, FASTER PC",
+    "faster_pcs": "LESS LAG - MORE SPEED",
+    "families": "EASY FOR EVERYONE",
+    "night_use": "LESS GLARE AT NIGHT",
+    "pet_homes": "KEEP PET HAIR OUT",
+    "renters": "MOVE IT SAFELY",
+    "old_pcs": "FEELS NEW AGAIN",
+    "new_pcs": "DO IT RIGHT FIRST",
+    "upgrades": "BIG GAINS FOR LESS",
+    "budget_builds": "SMART SAVINGS",
+    "first_owners": "START OFF RIGHT",
+    "hand_me_down": "MAKE IT USABLE AGAIN",
+    "small_budgets": "BIG VALUE - LOW COST",
+    "content": "CREATE FASTER",
+    "home_offices": "CLEAN WORK SETUP",
+    "online_games": "LESS LAG - CLEAR WINS",
+    "casual_play": "EASY FUN - NO STUTTER",
+    "competitive": "LOWER DELAY - BETTER AIM",
+    "streaming": "SMOOTH STREAM - NO LAG",
+    "video_editing": "SMOOTHER EDITING",
+    "photo_editing": "SMOOTH EDITING",
+    "coding": "DISTRACTION-FREE WORK",
+    "online_class": "CLEAR CALLS - FOCUS",
+    "remote_work": "PRODUCTIVE HOME DESK",
+    "small_business": "RELIABLE WORK PC",
+    "music": "CLEAN AUDIO - LOW LATENCY",
+    "wifi_homes": "STEADY WI-FI EVERYWHERE",
+    "slow_internet": "FASTER PAGES - LOWER PING",
+    "lan_parties": "READY FOR GAME NIGHT",
+    "multi_monitor": "CLEAN MULTI-SCREEN DESK",
+    "rgb_builds": "BRIGHT - CLEAN - COOL",
+    "travel": "SAFE ON THE GO",
+    "dorms": "SMALL DESK, BIG SETUP",
+    "commutes": "LONGER BATTERY LIFE",
+    "battery_life": "MORE HOURS UNPLUGGED",
+    "three_d_work": "FASTER 3D WORK",
+    "ai_work": "SAFER LOCAL AI",
+    "home_labs": "STABLE HOME SERVER",
+    "smart_homes": "STRONGER SMART HOME",
+    "console_switchers": "PC GAMING MADE EASY",
+    "esports": "LOWER DELAY - MORE WINS",
+    "marathons": "STAY COOL - PLAY LONGER",
+    "video_calls": "CLEAR VOICE - NO LAG",
+    "small_form": "SMALL CASE - SMART BUILD",
+}
+
 _OUTROS = (
     "WHICH ONE WILL YOU TRY?",
     "WHICH TIP HELPED YOU?",
@@ -1587,7 +1645,8 @@ def _generated_specs():
                 note = _NOTES[pick.randrange(len(_NOTES))]
                 eid = f"gen_{akey}_{fkey}_{gkey}"
                 title = f"Top 10 {aname} {flabel} for {glabel} Edit #shorts"
-                hook = (f"TOP 10 {ahook} {fhook}", f"FOR {ghook}")
+                benefit = _GOAL_BENEFITS.get(gkey, f"FOR {ghook}")
+                hook = (f"TOP 10 {ahook} {fhook}", benefit)
                 lead = f"10 {aname.lower()} {flead} for {glabel.lower()}"
                 tags = [aname.lower(), glabel.lower(), flabel.lower(), "PC tips"]
                 specs.append((eid, title, art, hook, outro, lead, note, items, tags))
