@@ -637,7 +637,10 @@ def soccer_fixture_key(text):
     return "|".join(sorted(names)) if len(names) == 2 else ""
 
 
-SOCCER_FIXTURE_WINDOW_DAYS = 14
+# FotMob lists about 350 recent finished matches for the 26 leagues. At 50
+# soccer videos a day, a 5-day no-repeat window uses about 250 matches and
+# leaves enough fresh matches for every full 24-video batch.
+SOCCER_FIXTURE_WINDOW_DAYS = 5
 
 
 def _fixture_date_in_window(value, today, days):
@@ -655,7 +658,7 @@ def _fixture_date_in_window(value, today, days):
 
 def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
                                days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Soccer fixtures used inside the recent window (default 14 days).
+    """Soccer fixtures used inside the recent window (default 5 days).
     The same two clubs do not get two videos inside this window. After the
     window, the fixture can return when the teams play again."""
     today = today or datetime.now().astimezone().date()

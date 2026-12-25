@@ -1091,7 +1091,8 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
                 "No soccer video was made until the result can be checked."
             )
         # Never make two videos for the same two teams in the recent window
-        # (14 days). An older fixture can return when the teams play again.
+        # (channel.SOCCER_FIXTURE_WINDOW_DAYS, 5 days). An older fixture can
+        # return when the teams play again.
         try:
             scheduled = channel.load_state().get("scheduled") or {}
         except Exception:
