@@ -109,7 +109,6 @@
       "Roma and Sporting CP drew 0-0 in the Champions League",
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
-      "Crystal Palace beat Manchester United 2-1 in the Premier League",
       "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
       "Aston Villa beat Coventry 6-0 in the Premier League",
       "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
@@ -491,7 +490,8 @@
       "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
       "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
       "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
-      "Udinese beat Genoa 2-0 in Serie A"
+      "Udinese beat Genoa 2-0 in Serie A",
+      "Crystal Palace beat Manchester United 2-1 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5088,6 +5088,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T19:43:33+00:00"
+    },
+    {
+      "file": "soccer-20261225-194715-643559.mp4",
+      "style": "soccer",
+      "idea": "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:54:55+00:00"
     }
   ],
   "used_custom": {
@@ -5214,7 +5222,8 @@
     "borussia monchengladbach|schalke 04": "2026-12-25",
     "santa clara|vitoria de guimaraes": "2026-12-25",
     "estrela da amadora|maritimo": "2026-12-25",
-    "genoa|udinese": "2026-12-25"
+    "genoa|udinese": "2026-12-25",
+    "crystal palace|manchester united": "2026-12-25"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5236,6 +5245,8 @@
     "estrela da amadora": "2026-12-25",
     "maritimo": "2026-12-25",
     "udinese": "2026-12-25",
-    "genoa": "2026-12-25"
+    "genoa": "2026-12-25",
+    "manchester united": "2026-12-25",
+    "crystal palace": "2026-12-25"
   }
 }
