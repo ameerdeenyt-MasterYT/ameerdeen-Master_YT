@@ -256,7 +256,6 @@
       "Cardiff beat Bristol City 4-1 in the Championship",
       "West Ham beat Birmingham 2-0 in the Championship",
       "Millwall and Charlton Athletic drew 1-1 in the Championship",
-      "Vancouver Whitecaps beat New England Revolution 1-0 in the Major League Soccer Playoff",
       "West Brom beat Sheffield United 2-0 in the Championship",
       "Telstar beat Willem II 2-0 in the Eredivisie",
       "Amed Sportif beat Göztepe 3-0 in the Süper Lig",
@@ -432,7 +431,16 @@
       "Mito Hollyhock and FC Tokyo drew 0-0 in the J. League",
       "Sanfrecce Hiroshima beat Nagoya Grampus 4-0 in the J. League",
       "JEF United Chiba beat Cerezo Osaka 1-0 in the J. League",
-      "Helmond Sport beat AZ Alkmaar 1-0 in the Eerste Divisie"
+      "Helmond Sport beat AZ Alkmaar 1-0 in the Eerste Divisie",
+      "Kyoto Sanga FC beat Fagiano Okayama FC 5-1 in the J. League",
+      "Hellas Verona and Cremonese drew 2-2 in Serie B",
+      "Vancouver Whitecaps beat New England Revolution 1-0 in the Major League Soccer Playoff",
+      "Mallorca beat Burgos CF 1-0 in LaLiga 2",
+      "Piast Gliwice beat Zagłębie Lubin 3-1 in the Ekstraklasa",
+      "Sochaux and Montpellier drew 0-0 in Ligue 2",
+      "GKS Katowice beat Wisła Kraków 5-3 in the Ekstraklasa",
+      "Granada and Girona drew 0-0 in LaLiga 2",
+      "Avellino beat Empoli 4-3 in Serie B"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4469,6 +4477,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T03:40:08+00:00"
+    },
+    {
+      "file": "soccer-20261225-034058-664477.mp4",
+      "style": "soccer",
+      "idea": "Kyoto Sanga FC beat Fagiano Okayama FC 5-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:52:43+00:00"
+    },
+    {
+      "file": "soccer-20261225-034100-762870.mp4",
+      "style": "soccer",
+      "idea": "Hellas Verona and Cremonese drew 2-2 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:54:31+00:00"
+    },
+    {
+      "file": "soccer-20261225-034059-351680.mp4",
+      "style": "soccer",
+      "idea": "Vancouver Whitecaps beat New England Revolution 1-0 in the Major League Soccer Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:04:58+00:00"
+    },
+    {
+      "file": "soccer-20261225-040509-401477.mp4",
+      "style": "soccer",
+      "idea": "Mallorca beat Burgos CF 1-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:20:13+00:00"
+    },
+    {
+      "file": "soccer-20261225-035441-963842.mp4",
+      "style": "soccer",
+      "idea": "Piast Gliwice beat Zagłębie Lubin 3-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:20:20+00:00"
+    },
+    {
+      "file": "soccer-20261225-035252-783925.mp4",
+      "style": "soccer",
+      "idea": "Sochaux and Montpellier drew 0-0 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:21:29+00:00"
+    },
+    {
+      "file": "soccer-20261225-042026-908562.mp4",
+      "style": "soccer",
+      "idea": "GKS Katowice beat Wisła Kraków 5-3 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:33:26+00:00"
+    },
+    {
+      "file": "soccer-20261225-042139-635808.mp4",
+      "style": "soccer",
+      "idea": "Granada and Girona drew 0-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:38:15+00:00"
+    },
+    {
+      "file": "soccer-20261225-042033-018348.mp4",
+      "style": "soccer",
+      "idea": "Avellino beat Empoli 4-3 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:39:01+00:00"
     }
   ],
   "used_custom": {
@@ -4525,6 +4605,15 @@
     "fc tokyo|mito hollyhock": "2026-12-25",
     "nagoya grampus|sanfrecce hiroshima": "2026-12-25",
     "cerezo osaka|jef united chiba": "2026-12-25",
-    "az alkmaar|helmond sport": "2026-12-25"
+    "az alkmaar|helmond sport": "2026-12-25",
+    "fagiano okayama fc|kyoto sanga fc": "2026-12-25",
+    "cremonese|hellas verona": "2026-12-25",
+    "new england revolution|vancouver whitecaps": "2026-12-25",
+    "burgos cf|mallorca": "2026-12-25",
+    "piast gliwice|zag bie lubin": "2026-12-25",
+    "montpellier|sochaux": "2026-12-25",
+    "gks katowice|wis a krak w": "2026-12-25",
+    "girona|granada": "2026-12-25",
+    "avellino|empoli": "2026-12-25"
   }
 }
