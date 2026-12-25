@@ -25,7 +25,7 @@ import wave
 from datetime import datetime, timezone
 from pathlib import Path
 
-from reel_maker_topics import build_extra_edits
+from reel_maker_topics import build_extra_edits, _AREA_GOALS
 
 ROOT = Path(__file__).resolve().parent
 QUEUE_DIR = ROOT / "queue"
@@ -1019,7 +1019,7 @@ EDITS = [
     },
 ]
 
-# Add the extra PC edit topics (60 hand-written + 3,040 generated), so 30 fresh edits a day never repeat.
+# Add the extra PC edit topics (60 hand-written + generated area-fit topics), so 30 fresh edits a day never repeat.
 EDITS += build_extra_edits()
 
 # Topic picker based on the latest daily analytics (2026-12-24 snapshot):
@@ -1054,33 +1054,13 @@ _GOAL_APPEAL = {
     "casual_play": 8,
 }
 
-# Only these PC areas fit each broad goal. This drops odd generated pairs such
-# as "Backups for Gamers" or "Video Calls for Renters".
-_GOAL_AREAS = {
-    "gamers": {"gpu", "cpu", "ram", "ssd", "mon", "input", "game", "win", "boot", "net", "cool", "bios", "audio", "lap", "upg", "build", "case", "psu"},
-    "beginners": {"win", "web", "sec", "ssd", "ram", "gpu", "cpu", "mon", "input", "audio", "net", "boot", "lap", "build", "upg", "game", "cool"},
-    "faster_pcs": {"win", "web", "ssd", "ram", "gpu", "cpu", "mon", "input", "game", "boot", "net", "cool", "bios", "upg", "lap", "audio", "build"},
-    "old_pcs": {"win", "web", "ssd", "ram", "gpu", "cpu", "mon", "input", "game", "boot", "cool", "upg", "lap", "audio", "net", "build", "psu"},
-    "budget_builds": {"psu", "case", "cool", "mon", "input", "build", "upg", "lap"},
-    "small_budgets": {"win", "web", "psu", "case", "cool", "mon", "input", "audio", "lap", "boot", "upg"},
-    "slow_internet": {"net", "web", "lap", "win", "boot", "game"},
-    "wifi_homes": {"net", "web", "lap", "win", "boot", "game"},
-    "competitive": {"gpu", "cpu", "ram", "ssd", "mon", "input", "game", "win", "net", "bios", "audio", "lap"},
-    "online_games": {"net", "win", "game", "gpu", "cpu", "ram", "input", "mon", "audio", "lap", "boot"},
-    "quiet": {"cool", "case", "psu", "gpu", "cpu", "ssd", "win", "bios", "lap", "audio"},
-    "battery_life": {"lap", "pwr", "win", "mon", "input", "audio"},
-    "upgrades": {"ssd", "ram", "gpu", "cpu", "psu", "cool", "mon", "boot", "bios", "upg", "win", "case", "net", "input"},
-    "new_pcs": {"gpu", "cpu", "ram", "ssd", "mon", "input", "win", "boot", "bios", "cool", "case", "audio", "net", "upg", "game", "lap", "psu"},
-    "long_life": {"ssd", "cool", "ram", "psu", "case", "lap", "win", "boot", "upg"},
-    "first_owners": {"gpu", "cpu", "ram", "ssd", "win", "mon", "input", "boot", "cool", "bios", "audio", "net", "sec", "lap", "game"},
-    "clean_setups": {"win", "web", "ssd", "case", "cool", "input", "mon", "boot", "audio", "upg", "lap"},
-    "work": {"win", "web", "sec", "ssd", "ram", "mon", "input", "audio", "net", "boot", "lap", "build", "upg", "cool", "psu"},
-    "students": {"win", "web", "sec", "ssd", "ram", "mon", "input", "audio", "net", "boot", "lap", "build", "upg"},
-    "content": {"gpu", "cpu", "ram", "ssd", "mon", "audio", "input", "cool", "win", "rec", "bios", "psu"},
-    "streaming": {"rec", "gpu", "cpu", "ram", "net", "audio", "win", "cool", "ssd", "input"},
-    "video_editing": {"gpu", "cpu", "ram", "ssd", "mon", "cool", "win", "input", "audio", "bios", "psu"},
-    "casual_play": {"gpu", "cpu", "ram", "mon", "input", "game", "net", "win", "cool", "audio", "lap", "upg", "ssd"},
-}
+# Only these PC areas fit each goal (one shared fit table with the topic file).
+# This drops odd generated pairs such as "Power Supply for Night Use" or
+# "Backups for Gamers" from the strong pool too.
+_GOAL_AREAS: dict[str, set[str]] = {}
+for _area, _goals in _AREA_GOALS.items():
+    for _goal in _goals:
+        _GOAL_AREAS.setdefault(_goal, set()).add(_area)
 
 # Goals with a narrow audience or a use case that got few views are kept in the
 # topic file, but they are not selected until the strong pool has no fresh title.

@@ -1197,6 +1197,67 @@ _GOAL_BENEFITS = {
     "small_form": "SMALL CASE - SMART BUILD",
 }
 
+# Second hook line for generated topics, keyed by PC area. Each benefit fits
+# the area it talks about, so a Power Supply edit does not say "LESS GLARE".
+_AREA_BENEFITS = {
+    "win": "CLEANER WINDOWS - MORE SPEED",
+    "web": "FASTER PAGES - LESS CLUTTER",
+    "sec": "SAFER PC - LESS RISK",
+    "ssd": "MORE SPACE - FASTER LOADS",
+    "ram": "SMOOTHER PC - LESS STUTTER",
+    "gpu": "MORE FPS - FASTER RENDERS",
+    "cpu": "FASTER PC - LESS STUTTER",
+    "bios": "STABLE BOOT - FULL SPEED",
+    "psu": "SAFE POWER - NO SHUTDOWNS",
+    "case": "BETTER AIRFLOW - COOLER PC",
+    "cool": "COOLER PC - LESS NOISE",
+    "mon": "CLEAR SCREEN - SMOOTH MOTION",
+    "input": "FASTER INPUT - BETTER CONTROL",
+    "audio": "CLEAR SOUND - LESS NOISE",
+    "net": "LOWER PING - FEWER DROPS",
+    "lap": "MORE BATTERY - COOLER LAPTOP",
+    "build": "SAFE BUILD - CLEAN CABLES",
+    "upg": "BIG GAINS - LESS COST",
+    "boot": "FASTER BOOT - LESS WAIT",
+    "back": "SAFE DATA - EASY RESTORE",
+    "game": "MORE FPS - SMOOTHER PLAY",
+    "rec": "CLEAR STREAM - SMOOTH RECORD",
+    "call": "CLEAR CALLS - LESS NOISE",
+    "clean": "LESS DUST - COOLER PC",
+    "pwr": "LOWER POWER - LESS HEAT",
+}
+
+# Goals that fit each PC area. Generated topics only keep these area+goal
+# pairs, so the list and the hook make sense together (no Power Supply list
+# for Night Use, no Video Calls list for Renters).
+_AREA_GOALS = {
+    "win": {"gamers", "beginners", "faster_pcs", "old_pcs", "small_budgets", "slow_internet", "wifi_homes", "competitive", "online_games", "quiet", "battery_life", "upgrades", "new_pcs", "long_life", "first_owners", "clean_setups", "work", "students", "content", "streaming", "video_editing", "casual_play", "pet_homes", "renters", "dorms", "commutes", "night_use", "hot_rooms", "dusty_homes", "small_rooms", "hand_me_down", "families", "travel", "small_business", "online_class", "smart_homes", "lan_parties", "console_switchers", "esports", "marathons", "three_d_work", "ai_work", "home_labs", "video_calls", "photo_editing", "remote_work", "home_offices", "rgb_builds", "music", "coding", "multi_monitor"},
+    "web": {"beginners", "faster_pcs", "old_pcs", "small_budgets", "slow_internet", "wifi_homes", "clean_setups", "work", "students", "families", "small_business", "online_class", "smart_homes", "video_calls", "remote_work", "home_offices", "coding"},
+    "sec": {"beginners", "first_owners", "work", "students", "small_business", "online_class", "smart_homes", "ai_work", "home_labs", "video_calls", "remote_work", "home_offices"},
+    "ssd": {"gamers", "beginners", "faster_pcs", "old_pcs", "competitive", "quiet", "upgrades", "new_pcs", "long_life", "first_owners", "clean_setups", "work", "students", "content", "streaming", "video_editing", "casual_play", "dusty_homes", "hand_me_down", "three_d_work", "ai_work", "home_labs", "small_form", "photo_editing", "coding"},
+    "ram": {"gamers", "beginners", "faster_pcs", "old_pcs", "competitive", "online_games", "upgrades", "new_pcs", "long_life", "first_owners", "work", "students", "content", "streaming", "video_editing", "casual_play", "hand_me_down", "lan_parties", "console_switchers", "esports", "three_d_work", "ai_work", "home_labs", "small_form", "photo_editing", "music", "coding"},
+    "gpu": {"gamers", "beginners", "faster_pcs", "old_pcs", "competitive", "online_games", "quiet", "upgrades", "new_pcs", "first_owners", "content", "streaming", "video_editing", "casual_play", "hot_rooms", "dusty_homes", "lan_parties", "console_switchers", "esports", "marathons", "three_d_work", "ai_work", "small_form", "photo_editing", "rgb_builds", "multi_monitor"},
+    "cpu": {"gamers", "beginners", "faster_pcs", "old_pcs", "competitive", "online_games", "quiet", "upgrades", "new_pcs", "first_owners", "content", "streaming", "video_editing", "casual_play", "hot_rooms", "lan_parties", "console_switchers", "esports", "marathons", "three_d_work", "ai_work", "home_labs", "small_form", "photo_editing", "music", "coding"},
+    "bios": {"gamers", "faster_pcs", "competitive", "quiet", "upgrades", "new_pcs", "long_life", "first_owners", "content", "video_editing", "esports", "ai_work", "small_form", "photo_editing"},
+    "psu": {"gamers", "budget_builds", "small_budgets", "quiet", "upgrades", "new_pcs", "long_life", "work", "content", "video_editing", "marathons", "three_d_work", "ai_work", "home_labs", "small_form"},
+    "case": {"gamers", "budget_builds", "small_budgets", "quiet", "upgrades", "new_pcs", "long_life", "clean_setups", "pet_homes", "renters", "hot_rooms", "dusty_homes", "small_rooms", "marathons", "home_labs", "small_form", "rgb_builds", "multi_monitor"},
+    "cool": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "small_budgets", "quiet", "upgrades", "new_pcs", "long_life", "first_owners", "clean_setups", "work", "content", "streaming", "video_editing", "casual_play", "pet_homes", "renters", "hot_rooms", "dusty_homes", "small_rooms", "hand_me_down", "lan_parties", "esports", "marathons", "three_d_work", "ai_work", "home_labs", "small_form", "photo_editing", "music", "multi_monitor"},
+    "mon": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "small_budgets", "competitive", "online_games", "battery_life", "upgrades", "new_pcs", "first_owners", "clean_setups", "work", "students", "content", "video_editing", "casual_play", "renters", "dorms", "night_use", "small_rooms", "families", "online_class", "lan_parties", "console_switchers", "esports", "marathons", "three_d_work", "ai_work", "video_calls", "photo_editing", "remote_work", "home_offices", "rgb_builds", "coding", "multi_monitor"},
+    "input": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "small_budgets", "competitive", "online_games", "battery_life", "upgrades", "new_pcs", "first_owners", "clean_setups", "work", "students", "content", "streaming", "video_editing", "casual_play", "dorms", "commutes", "night_use", "small_rooms", "families", "travel", "online_class", "lan_parties", "console_switchers", "esports", "marathons", "video_calls", "small_form", "photo_editing", "remote_work", "home_offices", "rgb_builds", "music", "coding", "multi_monitor"},
+    "audio": {"gamers", "beginners", "faster_pcs", "old_pcs", "small_budgets", "competitive", "online_games", "quiet", "battery_life", "clean_setups", "work", "students", "content", "streaming", "video_editing", "casual_play", "dorms", "commutes", "night_use", "small_rooms", "hand_me_down", "families", "travel", "small_business", "online_class", "lan_parties", "console_switchers", "esports", "marathons", "video_calls", "remote_work", "home_offices", "rgb_builds", "music", "coding"},
+    "net": {"gamers", "beginners", "faster_pcs", "old_pcs", "slow_internet", "wifi_homes", "competitive", "online_games", "upgrades", "new_pcs", "first_owners", "clean_setups", "work", "students", "streaming", "casual_play", "dorms", "families", "travel", "small_business", "online_class", "smart_homes", "lan_parties", "console_switchers", "esports", "home_labs", "video_calls", "remote_work", "home_offices", "coding"},
+    "lap": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "small_budgets", "slow_internet", "wifi_homes", "competitive", "online_games", "quiet", "battery_life", "upgrades", "new_pcs", "long_life", "first_owners", "clean_setups", "work", "students", "casual_play", "renters", "dorms", "commutes", "night_use", "hot_rooms", "small_rooms", "hand_me_down", "families", "travel", "small_business", "online_class", "smart_homes", "lan_parties", "esports", "marathons", "video_calls", "remote_work", "home_offices", "music", "coding", "multi_monitor"},
+    "build": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "work", "students", "small_business", "home_labs", "small_form", "home_offices", "rgb_builds", "multi_monitor"},
+    "upg": {"gamers", "beginners", "faster_pcs", "old_pcs", "budget_builds", "small_budgets", "upgrades", "new_pcs", "long_life", "clean_setups", "work", "students", "casual_play", "hand_me_down"},
+    "boot": {"gamers", "beginners", "faster_pcs", "old_pcs", "small_budgets", "slow_internet", "wifi_homes", "online_games", "upgrades", "new_pcs", "long_life", "first_owners", "clean_setups", "work", "students", "casual_play", "renters", "dorms", "commutes", "families", "travel", "small_business", "online_class", "smart_homes", "lan_parties", "console_switchers", "video_calls", "remote_work", "home_offices", "coding"},
+    "back": {"small_business", "home_labs", "photo_editing", "remote_work", "home_offices", "coding"},
+    "game": {"gamers", "beginners", "faster_pcs", "old_pcs", "slow_internet", "wifi_homes", "competitive", "online_games", "new_pcs", "first_owners", "casual_play", "lan_parties", "console_switchers", "esports", "marathons"},
+    "rec": {"content", "streaming"},
+    "call": {"online_class", "video_calls", "remote_work"},
+    "clean": {"pet_homes", "hot_rooms", "dusty_homes", "small_rooms", "families", "home_offices"},
+    "pwr": {"battery_life", "hot_rooms", "renters", "dorms", "commutes", "small_rooms", "marathons", "three_d_work", "ai_work", "home_labs", "small_form", "photo_editing", "remote_work", "home_offices", "rgb_builds", "music", "multi_monitor"},
+}
+
 _OUTROS = (
     "WHICH ONE WILL YOU TRY?",
     "WHICH TIP HELPED YOU?",
@@ -1636,7 +1697,7 @@ def _generated_specs():
     for akey, aname, ahook, art, akinds, pool in _AREAS:
         for fkey, flabel, fhook, flead in _FORMATS:
             for gkey, glabel, ghook, gkinds in _GOALS:
-                if "all" not in gkinds and not set(akinds) & set(gkinds):
+                if gkey not in _AREA_GOALS.get(akey, set()):
                     continue
                 seed = f"{akey}|{fkey}|{gkey}"
                 items = random.Random(seed).sample(pool, 10)
@@ -1645,7 +1706,7 @@ def _generated_specs():
                 note = _NOTES[pick.randrange(len(_NOTES))]
                 eid = f"gen_{akey}_{fkey}_{gkey}"
                 title = f"Top 10 {aname} {flabel} for {glabel} Edit #shorts"
-                benefit = _GOAL_BENEFITS.get(gkey, f"FOR {ghook}")
+                benefit = _AREA_BENEFITS.get(akey) or _GOAL_BENEFITS.get(gkey, f"FOR {ghook}")
                 hook = (f"TOP 10 {ahook} {fhook}", benefit)
                 lead = f"10 {aname.lower()} {flead} for {glabel.lower()}"
                 tags = [aname.lower(), glabel.lower(), flabel.lower(), "PC tips"]
