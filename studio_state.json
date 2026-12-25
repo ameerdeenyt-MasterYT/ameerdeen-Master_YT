@@ -465,7 +465,14 @@
       "Arezzo beat Virtus Entella 1-0 in Serie B",
       "Cremonese and Carrarese drew 2-2 in Serie B",
       "Lech Poznań beat Cracovia 4-1 in the Ekstraklasa",
-      "Bochum beat Heidenheim 4-2 in the 2. Bundesliga"
+      "Bochum beat Heidenheim 4-2 in the 2. Bundesliga",
+      "VfL Osnabrück and St. Pauli drew 0-0 in the 2. Bundesliga",
+      "Reims beat Metz 2-1 in Ligue 2",
+      "Real Oviedo beat Real Sociedad 2-1 in LaLiga 2",
+      "Cádiz and Sabadell drew 2-2 in LaLiga 2",
+      "Widzew Łódź beat Motor Lublin 3-1 in the Ekstraklasa",
+      "Levadiakos and Asteras Tripolis drew 1-1 in the Super League",
+      "Wieczysta Kraków beat Radomiak Radom 2-1 in the Ekstraklasa"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4782,6 +4789,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T07:17:44+00:00"
+    },
+    {
+      "file": "soccer-20261225-071859-307300.mp4",
+      "style": "soccer",
+      "idea": "VfL Osnabrück and St. Pauli drew 0-0 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:43:42+00:00"
+    },
+    {
+      "file": "soccer-20261225-071859-201807.mp4",
+      "style": "soccer",
+      "idea": "Reims beat Metz 2-1 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:43:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-071901-215059.mp4",
+      "style": "soccer",
+      "idea": "Real Oviedo beat Real Sociedad 2-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:44:32+00:00"
+    },
+    {
+      "file": "soccer-20261225-074433-908217.mp4",
+      "style": "soccer",
+      "idea": "Cádiz and Sabadell drew 2-2 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:53:46+00:00"
+    },
+    {
+      "file": "soccer-20261225-074351-722666.mp4",
+      "style": "soccer",
+      "idea": "Widzew Łódź beat Motor Lublin 3-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T08:04:01+00:00"
+    },
+    {
+      "file": "soccer-20261225-074344-069168.mp4",
+      "style": "soccer",
+      "idea": "Levadiakos and Asteras Tripolis drew 1-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T08:04:48+00:00"
+    },
+    {
+      "file": "soccer-20261225-075353-223426.mp4",
+      "style": "soccer",
+      "idea": "Wieczysta Kraków beat Radomiak Radom 2-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T08:05:09+00:00"
     }
   ],
   "used_custom": {
@@ -4873,6 +4936,13 @@
     "arezzo|virtus entella": "2026-12-25",
     "carrarese|cremonese": "2026-12-25",
     "cracovia|lech poznan": "2026-12-25",
-    "bochum|heidenheim": "2026-12-25"
+    "bochum|heidenheim": "2026-12-25",
+    "st pauli|vfl osnabruck": "2026-12-25",
+    "metz|reims": "2026-12-25",
+    "real oviedo|real sociedad": "2026-12-25",
+    "cadiz|sabadell": "2026-12-25",
+    "motor lublin|widzew odz": "2026-12-25",
+    "asteras tripolis|levadiakos": "2026-12-25",
+    "radomiak radom|wieczysta krakow": "2026-12-25"
   }
 }
