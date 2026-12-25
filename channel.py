@@ -726,30 +726,38 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     return bool(fx and seen_fixtures and fx in seen_fixtures)
 
 
-def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Return (normalized titles, recent soccer fixture keys) for every real
-    video on the channel (public, private and scheduled). Fixture keys use the
-    channel upload date, so old matches outside the window can return."""
+def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys, scheduled) for
+    every real video on the channel (public, private and scheduled). Fixture
+    keys use the channel upload date, so old matches outside the window can
+    return. `scheduled` maps the whole publish minute to the titles of videos
+    the channel has scheduled, so a missing local state entry is still seen."""
     keys = set()
     fixtures = set()
+    scheduled = {}
+    video_titles = {}
     today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys, fixtures
+            return keys, fixtures, scheduled
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
         while True:
-            params = {"part": "snippet", "playlistId": uploads, "maxResults": 50}
+            params = {"part": "snippet,contentDetails", "playlistId": uploads, "maxResults": 50}
             if page_token:
                 params["pageToken"] = page_token
             page = api_get(token, "playlistItems", params)
             for item in page.get("items") or []:
                 snippet = item.get("snippet") or {}
                 title = snippet.get("title")
+                details = item.get("contentDetails") or {}
+                vid = str(details.get("videoId") or (snippet.get("resourceId") or {}).get("videoId") or "")
+                if vid and title:
+                    video_titles[vid] = title
                 k = title_key(title)
                 if k:
                     keys.add(k)
@@ -762,9 +770,34 @@ def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today
             pages += 1
             if not page_token or pages >= 60:
                 break
-        log(f"Duplicate check: {len(keys)} existing title(s) on the channel.")
+        ids = list(video_titles)
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            vdata = api_get(token, "videos", {"part": "status", "id": ",".join(chunk)})
+            for item in vdata.get("items") or []:
+                status = item.get("status") or {}
+                publish_at = str(status.get("publishAt") or "").strip()
+                if not publish_at or str(status.get("privacyStatus") or "") != "private":
+                    continue
+                try:
+                    when = datetime.fromisoformat(publish_at.replace("Z", "+00:00"))
+                except ValueError:
+                    continue
+                title = video_titles.get(str(item.get("id") or ""), "")
+                if title:
+                    scheduled.setdefault(_slot_minute(when), []).append(title)
+        log(f"Duplicate check: {len(keys)} existing title(s) on the channel, "
+            f"{sum(len(v) for v in scheduled.values())} scheduled video(s).")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
+    return keys, fixtures, scheduled
+
+
+def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys) for every real
+    video on the channel (public, private and scheduled). Fixture keys use the
+    channel upload date, so old matches outside the window can return."""
+    keys, fixtures, _ = channel_title_and_scheduled(token, days=days, today=today)
     return keys, fixtures
 
 
@@ -877,10 +910,18 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # repeats after a cancelled run lost its local state.
     remote_titles = set()
     remote_fixtures = set()
+    remote_scheduled = {}
     if not dry_run:
         if token is None:
             token = access_token()
-        remote_titles, remote_fixtures = channel_title_and_fixture_keys(token)
+        remote_titles, remote_fixtures, remote_scheduled = channel_title_and_scheduled(token)
+        # Read scheduled publish times from the channel too. If local state is
+        # missing a scheduled video, its minute and title still block a
+        # same-minute duplicate and keep other videos out of that minute.
+        for minute, titles in remote_scheduled.items():
+            taken.add(minute)
+            taken_minutes.add(minute)
+            planned_titles_by_minute.setdefault(minute, []).extend(titles)
     # Soccer fixture check uses only real videos: the saved schedule and real
     # channel uploads. studio_state.json soccer_fixtures is a made-video list
     # for the planner (it includes matches only made today in the queue), so
