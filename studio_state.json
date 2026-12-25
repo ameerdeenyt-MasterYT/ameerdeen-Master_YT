@@ -424,7 +424,15 @@
       "Hertha BSC beat St. Pauli 4-1 in the 2. Bundesliga",
       "Wolfsburg and Arminia Bielefeld drew 1-1 in the 2. Bundesliga",
       "Gamba Osaka beat Machida Zelvia 1-0 in the J. League",
-      "Kawasaki Frontale beat Kashiwa Reysol 4-0 in the J. League"
+      "Kawasaki Frontale beat Kashiwa Reysol 4-0 in the J. League",
+      "Avispa Fukuoka and Shimizu S-Pulse drew 1-1 in the J. League",
+      "Kashima Antlers beat Tokyo Verdy 2-1 in the J. League",
+      "Vissel Kobe beat Yokohama F.Marinos 2-1 in the J. League",
+      "V-Varen Nagasaki and Urawa Red Diamonds drew 1-1 in the J. League",
+      "Mito Hollyhock and FC Tokyo drew 0-0 in the J. League",
+      "Sanfrecce Hiroshima beat Nagoya Grampus 4-0 in the J. League",
+      "JEF United Chiba beat Cerezo Osaka 1-0 in the J. League",
+      "Helmond Sport beat AZ Alkmaar 1-0 in the Eerste Divisie"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4397,6 +4405,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T02:06:07+00:00"
+    },
+    {
+      "file": "soccer-20261225-025012-650087.mp4",
+      "style": "soccer",
+      "idea": "Avispa Fukuoka and Shimizu S-Pulse drew 1-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:06:54+00:00"
+    },
+    {
+      "file": "soccer-20261225-025010-685548.mp4",
+      "style": "soccer",
+      "idea": "Kashima Antlers beat Tokyo Verdy 2-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:07:56+00:00"
+    },
+    {
+      "file": "soccer-20261225-025010-805477.mp4",
+      "style": "soccer",
+      "idea": "Vissel Kobe beat Yokohama F.Marinos 2-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:08:06+00:00"
+    },
+    {
+      "file": "soccer-20261225-030705-841218.mp4",
+      "style": "soccer",
+      "idea": "V-Varen Nagasaki and Urawa Red Diamonds drew 1-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:19:09+00:00"
+    },
+    {
+      "file": "soccer-20261225-030806-009861.mp4",
+      "style": "soccer",
+      "idea": "Mito Hollyhock and FC Tokyo drew 0-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:25:41+00:00"
+    },
+    {
+      "file": "soccer-20261225-030817-102946.mp4",
+      "style": "soccer",
+      "idea": "Sanfrecce Hiroshima beat Nagoya Grampus 4-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:35:48+00:00"
+    },
+    {
+      "file": "soccer-20261225-031918-528168.mp4",
+      "style": "soccer",
+      "idea": "JEF United Chiba beat Cerezo Osaka 1-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:35:55+00:00"
+    },
+    {
+      "file": "soccer-20261225-032554-607042.mp4",
+      "style": "soccer",
+      "idea": "Helmond Sport beat AZ Alkmaar 1-0 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T03:40:08+00:00"
     }
   ],
   "used_custom": {
@@ -4445,6 +4517,14 @@
     "hertha bsc|st pauli": "2026-12-25",
     "arminia bielefeld|wolfsburg": "2026-12-25",
     "gamba osaka|machida zelvia": "2026-12-25",
-    "kashiwa reysol|kawasaki frontale": "2026-12-25"
+    "kashiwa reysol|kawasaki frontale": "2026-12-25",
+    "avispa fukuoka|shimizu s pulse": "2026-12-25",
+    "kashima antlers|tokyo verdy": "2026-12-25",
+    "vissel kobe|yokohama f marinos": "2026-12-25",
+    "urawa red diamonds|v varen nagasaki": "2026-12-25",
+    "fc tokyo|mito hollyhock": "2026-12-25",
+    "nagoya grampus|sanfrecce hiroshima": "2026-12-25",
+    "cerezo osaka|jef united chiba": "2026-12-25",
+    "az alkmaar|helmond sport": "2026-12-25"
   }
 }
