@@ -10,16 +10,16 @@ When the user asks for a giant handoff file for Claude Code, update this file an
 This project runs an automated YouTube Shorts channel named **Master_YT**.
 
 The channel posts two main video groups:
-- **PC videos**: 30 Reel Maker PC edits (`pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`pc_rig_notes`) each day.
-- **Soccer videos**: 50 comedy skit Shorts (`soccer`) each day from real finished FotMob matches.
+- **PC videos**: 24 Reel Maker PC edits (`pc_reelmaker_edit`) and 16 Rig Notes GPU ranking cards (`pc_rig_notes`) each day.
+- **Soccer videos**: 35 comedy skit Shorts (`soccer`) each day from real finished FotMob matches.
 
 The daily video target is fixed:
-- 30 Reel Maker PC edits
-- 20 Rig Notes cards
-- 50 soccer videos
-- 100 posting slots each day
+- 24 Reel Maker PC edits
+- 16 Rig Notes cards
+- 35 soccer videos
+- 75 posting slots each day
 
-The channel uploads at most 75 videos per day (`daily_upload_goal` in `settings.json`). Extra videos stay in `queue/` for a later day.
+The channel uploads at most 75 videos per day (`daily_upload_goal` in `settings.json`). The daily plan now fills all 75 upload slots.
 
 The channel is controlled by code in this repository.
 The cloud job is in `.github/workflows/studio.yml`.
@@ -42,11 +42,11 @@ The local computer also has the same files and can run scripts.
 These rules come from `RULES.md` and the user's requests. Follow all of them.
 
 ### Video mix
-- Make 30 Reel Maker PC edits and 20 Rig Notes cards each day.
-- Make 50 soccer videos each day.
-- Keep 100 posting slots each day in `config.json`.
-- Slots currently use Pacific time hours 06:00-06:59, 09:00-09:59, and 16:00-21:59.
-- Slots are about 5 minutes apart. Two videos never share a minute.
+- Make 24 Reel Maker PC edits and 16 Rig Notes cards each day.
+- Make 35 soccer videos each day.
+- Keep 75 posting slots each day in `config.json`.
+- Slots use Pacific time hours 16:00-21:59 (16:01 through 21:59).
+- Slots mix PC and soccer with short runs. Slots are about 5 minutes apart. Two videos never share a minute.
 - The PC planner counts the saved schedule plus the queue to fill free PC slots.
 - Do not switch daily counts unless the user asks.
 
@@ -156,7 +156,7 @@ The upload cap works like this:
 - `channel.uploads_today(state, cfg, now=None)` counts saved entries whose `uploaded_at` local date is today.
 - `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots for today.
 - `studio.uploads_today()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
-- The content mix stays 30 Reel Maker edits + 20 Rig Notes + 50 soccer. Extra videos wait in the queue.
+- The content mix stays 24 Reel Maker edits + 16 Rig Notes + 35 soccer so the daily plan and the upload cap both equal 75.
 
 Upload order in `channel._cmd_run_unlocked`:
 1. Proven Reel Maker PC topics first, highest proven public views first.
@@ -203,18 +203,18 @@ What it counts:
 - **Queue videos never count** in posted today or scheduled today.
 
 Targets:
-- PC edits 30
-- Rig Notes 20
-- Soccer 50
+- PC edits 24
+- Rig Notes 16
+- Soccer 35
 
 Large gap rule:
 - Flag `LARGE GAP` when a type is short by at least 20% of its target and by at least 5 videos.
-- PC edits threshold: 6
+- PC edits threshold: 5
 - Rig Notes threshold: 5
-- Soccer threshold: 10
+- Soccer threshold: 7
 
 Log format:
-- `Daily target check for YYYY-MM-DD: posted today: PC edits X/30, Rig Notes Y/20, soccer Z/50. Scheduled today: PC edits A, Rig Notes B, soccer C. LARGE GAP: ...` or `No large gaps.`
+- `Daily target check for YYYY-MM-DD: posted today: PC edits X/24, Rig Notes Y/16, soccer Z/35. Scheduled today: PC edits A, Rig Notes B, soccer C. LARGE GAP: ...` or `No large gaps.`
 
 Return dict includes:
 - `day`
@@ -288,7 +288,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `phonk_tracks.py`: allowed CC phonk tracks, download/check/cut/normalize logic.
 - `reel_maker.py`: Reel Maker browser automation. Do not open Chrome locally.
 - `pc_parts_videos.py`, `intown_live.py`, `pc_pipeline.py`: older/off-style code. Do not enable off styles.
-- `config.json`: timezone, post days, 100 post times, channel config.
+- `config.json`: timezone, post days, 75 post times, channel config.
 - `settings.json`: model/engine settings, fixed daily rules, slot styles, worker counts, quality settings, repo limits, `daily_upload_goal` (75 uploads per day).
 - `state.json`: saved uploaded/scheduled entries (`scheduled`), optional `low_value_hold_until`. Each scheduled entry has `video_id`, `title`, `publish_at`, `uploaded_at`, and optional `soccer_clubs` list.
 - `studio_state.json`: planner state: `used`, `generated`, `used_custom`, `soccer_fixtures`, `soccer_clubs`.
