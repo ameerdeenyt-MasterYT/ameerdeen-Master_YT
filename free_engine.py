@@ -1833,15 +1833,21 @@ def _clip_hook_text(text):
     return cut.rstrip(" .,!?:;-") + "..."
 
 
-def _soccer_hook_text(idea):
-    """Short, accurate soccer hook from the verified title.
+def _soccer_hook_text(idea, variant=0):
+    """Short soccer skit hook plus the verified result.
 
     Drop hashtags, emojis and filler, and keep the teams, score and league.
     """
+    try:
+        import studio_content
+        hooks = studio_content.SOCCER_SKIT_HOOKS
+        prefix = hooks[abs(int(variant or 0)) % len(hooks)]
+    except Exception:
+        prefix = ""
     no_tags = re.sub(r"#[A-Za-z0-9_]+", " ", str(idea or ""))
     clean = " ".join(_ascii_clean(no_tags).split()).strip(" .,!?:;-")
     if not clean:
-        return ""
+        return prefix
     first = re.split(r"(?<=[.!?])\s+", clean)[0].strip()
     first = re.sub(r"\s+in one clip\b", "", first, flags=re.I)
     first = re.split(
@@ -1850,8 +1856,10 @@ def _soccer_hook_text(idea):
     )[0]
     first = first.strip(" .,!?:;-")
     if re.search(r"\d", first) and len(first.split()) >= 4:
-        return _clip_hook_text(first)
-    return _clip_hook_text(clean)
+        result = _clip_hook_text(first)
+    else:
+        result = _clip_hook_text(clean)
+    return _clip_hook_text(f"{prefix} {result}".strip()) if prefix else result
 
 
 def hook_text_for(idea, lines, style_name="", variant=0):
@@ -1862,7 +1870,7 @@ def hook_text_for(idea, lines, style_name="", variant=0):
     """
     if style_name in ("soccer", "trending"):
         if style_name == "soccer":
-            short = _soccer_hook_text(idea)
+            short = _soccer_hook_text(idea, variant)
             if short:
                 return short
         direct = _clip_hook_text(idea)

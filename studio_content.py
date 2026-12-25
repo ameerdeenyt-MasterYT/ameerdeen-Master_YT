@@ -2384,6 +2384,22 @@ def _soccer_short_hook(c):
     return line
 
 
+# Short opening hook words for the 11 soccer skit formats, in builder order.
+SOCCER_SKIT_HOOKS = (
+    "LOCKER ROOM CHAOS!",
+    "PRESS ROOM CHAOS!",
+    "TUNNEL CHAOS!",
+    "PITCH PARTY!",
+    "VAR ROOM CHAOS!",
+    "COMMENTARY MELTDOWN!",
+    "FAN CHAT CHAOS!",
+    "INTERVIEW CHAOS!",
+    "TEAM BUS CHAOS!",
+    "TRAINING GROUND CHAOS!",
+    "DUGOUT CHAOS!",
+)
+
+
 def build_soccer_story(style, idea, variant=0):
     """Build a funny 6-scene skit from a FotMob-verified match result, with a voice for each player."""
     match = parse_soccer_match(idea)
@@ -2423,6 +2439,7 @@ def build_soccer_story(style, idea, variant=0):
         match["research"] = research
     c = _soccer_ctx(match)
     v = abs(int(variant or 0))
+    # Every soccer video is a skit. Match recap formats are not rotated.
     builders = (
         _soccer_chaos_locker,
         _soccer_chaos_press,
@@ -2435,9 +2452,6 @@ def build_soccer_story(style, idea, variant=0):
         _soccer_bus_ride,
         _soccer_training_next_day,
         _soccer_dugout,
-        _soccer_recap_goals,
-        _soccer_recap_tactics,
-        _soccer_recap_verdict,
     )
     full = builders[v % len(builders)](c, v)
     fs, ds, fc = c['fav_star'], c['dog_star'], c['fav_coach']
@@ -3418,7 +3432,7 @@ STYLE_PATCH = {
         "tags": ["roblox", "in this town", "roblox story", "roblox horror", "roblox shorts", "shorts"],
     },
     "soccer": {
-        "label": "Real match football comedy (real humans, character voices)",
+        "label": "Real match football comedy skit (real humans, character voices)",
         "story_builder": build_soccer_story,
         "stories": [SOCCER_CHAOS_1, SOCCER_CHAOS_2, SOCCER_CHAOS_3, SOCCER_CHAOS_4, SOCCER_CHAOS_5],
         "captions": {"size": 50, "chars": 42},
@@ -3441,17 +3455,14 @@ STYLE_PATCH = {
         "title_variants": [
             "{Idea} 😱⚽ #soccer #football #shorts",
             "{Idea}! ⚽🔥 #soccer #shorts",
-            "{Idea} — what a game! ⚽🔥 #soccer #shorts",
-            "{Idea} 👀⚽ Who called it? #soccer #shorts",
-            "{Idea} 🤯⚽ #soccer #football #shorts",
-            "{Idea} in one clip! 🎬⚽ #soccer #shorts",
-            "{Idea} — match recap! ⚽📋 #soccer #shorts",
-            "{Idea} — full-time recap! ⚽📋 #soccer #shorts",
+            "POV: {Idea} 😂⚽ #soccer #shorts",
             "{Idea} — skit time! 😂⚽ #soccer #shorts",
-            "{Idea} — the full story! ⚽📖 #soccer #shorts",
-            "{Idea} — what happened! ⚽👀 #soccer #shorts",
+            "{Idea} but the locker room went CRAZY 😂⚽ #soccer #shorts",
+            "Wait for the end! {Idea} 😂⚽ #soccer #shorts",
+            "{Idea} — what happened next? 👀⚽ #soccer #shorts",
+            "Nobody expected {Idea}! 😱⚽ #soccer #shorts",
         ],
-        "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\nFollow @Master_YT for more football videos!\n#soccer #football #footballcomedy #shorts #ai",
+        "description": "{idea}\n\nFootball comedy skit with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\nFollow @Master_YT for more football videos!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],
     },
     "trending": {

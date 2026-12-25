@@ -1,6 +1,6 @@
 # Master_YT
 
-Free automated Shorts channel: PC Rig Notes GPU ranking cards and soccer skits/match recaps.
+Free automated Shorts channel: PC Rig Notes GPU ranking cards and soccer comedy skits.
 
 - YouTube channel: [![YouTube](https://img.shields.io/badge/YouTube-Master__YT-red?logo=youtube)](https://www.youtube.com/channel/UCpH5jc_HT-7ODWatSV9VhgQ)
 - Privacy Policy: [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
