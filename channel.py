@@ -634,7 +634,7 @@ def soccer_club_keys(text):
     for item in clubs:
         if len(item) < 3:
             continue
-        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
+        name = _team_key(item[2])
         if name:
             names.add(name)
     return names
@@ -729,6 +729,33 @@ def soccer_fixture_key(text):
     return ""
 
 
+def _is_soccer_title(text):
+    """True when a title looks like a soccer video."""
+    low = str(text or "").lower()
+    if any(word in low for word in ("#soccer", "#football", "soccer", "football")):
+        return True
+    title = str(text or "").strip()
+    if soccer_club_keys(title):
+        return True
+    return bool(_SCORE_SPLIT_RE.match(title) or _RESULT_SPLIT_RE.match(title))
+
+
+def soccer_title_club_keys(text):
+    """Club keys for a soccer title. Known clubs and fallback fixture sides
+    count, so a one-club title like 'Barcelona Down to 10' still blocks Barcelona."""
+    title = str(text or "")
+    keys = set(soccer_club_keys(title))
+    if len(keys) >= 2:
+        return keys
+    fx = soccer_fixture_key(title)
+    if fx:
+        for part in fx.split("|"):
+            part = part.strip()
+            if part:
+                keys.add(part)
+    return keys
+
+
 # FotMob lists about 350 recent finished matches for the 26 leagues. At 50
 # soccer videos a day, a 5-day no-repeat window uses about 250 matches and
 # leaves enough fresh matches for every full 24-video batch.
@@ -784,8 +811,55 @@ def real_soccer_fixture_keys(scheduled=None, channel_fixtures=None,
     return keys
 
 
-def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
-    """True when the exact title, the same story or the same soccer fixture is already used."""
+def recent_soccer_club_keys(scheduled=None, studio_state=None,
+                            days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Soccer clubs used inside the recent window (default 5 days).
+    A club can appear in only one soccer video inside this window, even with
+    a different opponent or a one-club title like 'Barcelona Down to 10'."""
+    today = today or datetime.now().astimezone().date()
+    keys = set()
+    for entry in (scheduled or {}).values():
+        if not isinstance(entry, dict):
+            continue
+        if not _fixture_date_in_window(entry.get("publish_at"), today, days):
+            continue
+        title = entry.get("title") or ""
+        keys.update(soccer_title_club_keys(title))
+        for club in entry.get("soccer_clubs") or ():
+            if club:
+                keys.add(str(club))
+    clubs = (studio_state or {}).get("soccer_clubs")
+    if isinstance(clubs, dict):
+        for club, when in clubs.items():
+            if club and _fixture_date_in_window(when, today, days):
+                keys.add(str(club))
+    fixtures = (studio_state or {}).get("soccer_fixtures")
+    if isinstance(fixtures, dict):
+        for fx, when in fixtures.items():
+            if not fx or not _fixture_date_in_window(when, today, days):
+                continue
+            for part in str(fx).split("|"):
+                part = part.strip()
+                if part:
+                    keys.add(part)
+    return keys
+
+
+def real_soccer_club_keys(scheduled=None, channel_clubs=None,
+                          days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Soccer clubs from real videos only: the saved schedule and real
+    channel uploads (public, private and scheduled)."""
+    keys = recent_soccer_club_keys(scheduled or {}, None, days=days, today=today)
+    for club in channel_clubs or ():
+        if club:
+            keys.add(str(club))
+    return keys
+
+
+def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None,
+                       seen_clubs=None):
+    """True when the exact title, the same story, the same soccer fixture or
+    the same soccer club is already used."""
     k = title_key(title)
     tk = topic_key(title)
     if k and k in seen_titles:
@@ -793,17 +867,25 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     if tk and tk in seen_topics:
         return True
     fx = soccer_fixture_key(title)
-    return bool(fx and seen_fixtures and fx in seen_fixtures)
+    if fx and seen_fixtures and fx in seen_fixtures:
+        return True
+    if seen_clubs and _is_soccer_title(title):
+        clubs = soccer_title_club_keys(title)
+        if clubs & set(seen_clubs):
+            return True
+    return False
 
 
 def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Return (normalized titles, recent soccer fixture keys, scheduled) for
-    every real video on the channel (public, private and scheduled). Fixture
-    keys use the channel upload date, so old matches outside the window can
-    return. `scheduled` maps the whole publish minute to the titles of videos
-    the channel has scheduled, so a missing local state entry is still seen."""
+    """Return (normalized titles, recent soccer fixture keys, recent soccer
+    club keys, scheduled) for every real video on the channel (public, private
+    and scheduled). Fixture and club keys use the channel upload date, so old
+    matches outside the window can return. `scheduled` maps the whole publish
+    minute to the titles of videos the channel has scheduled, so a missing
+    local state entry is still seen."""
     keys = set()
     fixtures = set()
+    clubs = set()
     scheduled = {}
     video_titles = {}
     today = today or datetime.now().astimezone().date()
@@ -812,7 +894,7 @@ def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=No
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys, fixtures, scheduled
+            return keys, fixtures, clubs, scheduled
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
@@ -832,10 +914,18 @@ def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=No
                 if k:
                     keys.add(k)
                 fx = soccer_fixture_key(title)
+                title_clubs = set(soccer_club_keys(title))
                 if fx:
+                    for part in fx.split("|"):
+                        part = part.strip()
+                        if part:
+                            title_clubs.add(part)
+                if fx or title_clubs:
                     published = str(snippet.get("publishedAt") or "").strip()
                     if not published or _fixture_date_in_window(published, today, days):
-                        fixtures.add(fx)
+                        if fx:
+                            fixtures.add(fx)
+                        clubs.update(title_clubs)
             page_token = page.get("nextPageToken") or ""
             pages += 1
             if not page_token or pages >= 60:
@@ -857,17 +947,18 @@ def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=No
                 if title:
                     scheduled.setdefault(_slot_minute(when), []).append(title)
         log(f"Duplicate check: {len(keys)} existing title(s) on the channel, "
+            f"{len(fixtures)} recent soccer fixture(s), {len(clubs)} recent soccer club(s), "
             f"{sum(len(v) for v in scheduled.values())} scheduled video(s).")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
-    return keys, fixtures, scheduled
+    return keys, fixtures, clubs, scheduled
 
 
 def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
     """Return (normalized titles, recent soccer fixture keys) for every real
     video on the channel (public, private and scheduled). Fixture keys use the
     channel upload date, so old matches outside the window can return."""
-    keys, fixtures, _ = channel_title_and_scheduled(token, days=days, today=today)
+    keys, fixtures, _clubs, _ = channel_title_and_scheduled(token, days=days, today=today)
     return keys, fixtures
 
 
@@ -984,11 +1075,12 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # repeats after a cancelled run lost its local state.
     remote_titles = set()
     remote_fixtures = set()
+    remote_clubs = set()
     remote_scheduled = {}
     if not dry_run:
         if token is None:
             token = access_token()
-        remote_titles, remote_fixtures, remote_scheduled = channel_title_and_scheduled(token)
+        remote_titles, remote_fixtures, remote_clubs, remote_scheduled = channel_title_and_scheduled(token)
         # Read scheduled publish times from the channel too. If local state is
         # missing a scheduled video, its minute and title still block a
         # same-minute duplicate and keep other videos out of that minute.
@@ -996,13 +1088,16 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
             taken.add(minute)
             taken_minutes.add(minute)
             planned_titles_by_minute.setdefault(minute, []).extend(titles)
-    # Soccer fixture check uses only real videos: the saved schedule and real
-    # channel uploads. studio_state.json soccer_fixtures is a made-video list
-    # for the planner (it includes matches only made today in the queue), so
-    # the upload check never reads it. Otherwise a new soccer video is skipped
-    # as a duplicate of its own match.
+    # Soccer fixture and club checks use only real videos: the saved schedule
+    # and real channel uploads. studio_state.json soccer_fixtures and
+    # soccer_clubs are made-video lists for the planner (they include matches
+    # only made today in the queue), so the upload check never reads them.
+    # Otherwise a new soccer video is skipped as a duplicate of itself.
     seen_fixtures = real_soccer_fixture_keys(
         state.get("scheduled") or {}, remote_fixtures
+    )
+    seen_clubs = real_soccer_club_keys(
+        state.get("scheduled") or {}, remote_clubs
     )
     seen_titles = set()
     seen_topics = set()
@@ -1011,11 +1106,14 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         tk = topic_key(text)
         if not tk:
             return
-        fx = soccer_fixture_key(text)
-        # An old soccer match outside the recent window can be used again.
-        # The exact title check still blocks an identical title.
-        if fx and fx not in seen_fixtures:
-            return
+        if _is_soccer_title(text):
+            fx = soccer_fixture_key(text)
+            clubs = soccer_title_club_keys(text)
+            # An old soccer match outside the recent window can be used again.
+            # The exact title check still blocks an identical title.
+            if fx or clubs:
+                if not (fx and fx in seen_fixtures) and not (clubs & seen_clubs):
+                    return
         seen_topics.add(tk)
 
     for entry in state["scheduled"].values():
@@ -1033,12 +1131,33 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
             return True
         if topic_key(a) and topic_key(a) == topic_key(b):
             return True
-        return bool(soccer_club_keys(a) & soccer_club_keys(b))
+        if _is_soccer_title(a) and _is_soccer_title(b):
+            return bool(soccer_title_club_keys(a) & soccer_title_club_keys(b))
+        return False
+
+    def _item_soccer_club_keys(text, meta):
+        """Club keys for a queued soccer video, including its verified research."""
+        keys = soccer_title_club_keys(text)
+        research = meta.get("research") if isinstance(meta, dict) else None
+        if isinstance(research, dict):
+            for field in ("home_club", "away_club"):
+                name = research.get(field)
+                if name:
+                    side = _fixture_side_key(str(name))
+                    if side:
+                        keys.add(side)
+        return keys
 
     for path, meta in items:
         title = meta["snippet"]["title"]
-        if is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures):
-            log(f"Skipping duplicate upload {path.name}: same title, story or soccer fixture is already scheduled or on the channel.")
+        is_soccer = str(meta.get("style") or "") == "soccer"
+        item_clubs = _item_soccer_club_keys(title, meta) if is_soccer else set()
+        duplicate = is_duplicate_title(title, seen_titles, seen_topics,
+                                       seen_fixtures, seen_clubs)
+        if item_clubs & seen_clubs:
+            duplicate = True
+        if duplicate:
+            log(f"Skipping duplicate upload {path.name}: same title, story, soccer fixture or soccer club is already scheduled or on the channel.")
             if not dry_run:
                 remove_from_queue(path)
             continue
@@ -1048,6 +1167,8 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         fx = soccer_fixture_key(title)
         if fx:
             seen_fixtures.add(fx)
+        if item_clubs:
+            seen_clubs.update(item_clubs)
         unique_items.append((path, meta))
     items = unique_items
     plans = []
@@ -1119,12 +1240,16 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
             except ChannelError as e:
                 warnings.append(f"thumbnail: {e}")
 
-        state["scheduled"][path.name] = {
+        entry = {
             "video_id": video_id,
             "title": meta["snippet"]["title"],
             "publish_at": publish_at,
             "uploaded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         }
+        saved_clubs = _item_soccer_club_keys(meta["snippet"]["title"], meta)
+        if saved_clubs:
+            entry["soccer_clubs"] = sorted(saved_clubs)
+        state["scheduled"][path.name] = entry
         save_state(state)
         log(f"Scheduled {path.name} as https://youtu.be/{video_id} at {publish_at}")
         remove_from_queue(path)

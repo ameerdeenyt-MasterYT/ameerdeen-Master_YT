@@ -1079,22 +1079,27 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
                 "FotMob has no recent finished soccer matches right now. "
                 "No soccer video was made until the result can be checked."
             )
-        # Never make two videos for the same two teams in the recent window
-        # (channel.SOCCER_FIXTURE_WINDOW_DAYS, 5 days). An older fixture can
-        # return when the teams play again.
+        # Never make two videos for the same two teams or the same club in the
+        # recent window (channel.SOCCER_FIXTURE_WINDOW_DAYS, 5 days). An older
+        # fixture or club can return after the window.
         try:
             scheduled = channel.load_state().get("scheduled") or {}
         except Exception:
             scheduled = {}
         used_fixtures = channel.recent_soccer_fixture_keys(scheduled, st)
+        used_clubs = channel.recent_soccer_club_keys(scheduled, st)
+
+        def club_ok(idea):
+            clubs = channel.soccer_title_club_keys(idea)
+            return not (clubs & used_clubs) and not (clubs & excluded)
 
         def fixture_ok(idea):
             fx = soccer_fixture_key(idea)
-            return not fx or (fx not in used_fixtures and fx not in excluded)
+            return (not fx or fx not in used_fixtures) and club_ok(idea)
 
         def batch_ok(idea):
             fx = soccer_fixture_key(idea)
-            return not fx or fx not in excluded
+            return (not fx or fx not in excluded) and club_ok(idea)
 
         fresh = [idea for idea, _club, _result in topics
                  if idea not in used_set and cross_ok(idea) and fixture_ok(idea)]
@@ -1102,6 +1107,7 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
                  if cross_ok(idea) and fixture_ok(idea)]
         # When every recent fixture already has a video inside the window, cycle
         # through the least recently used matches so soccer videos keep posting.
+        # A club inside the 5-day window is still blocked.
         cycle = [idea for idea, _club, _result in topics
                  if cross_ok(idea) and batch_ok(idea)]
         if not cands:
@@ -1124,7 +1130,7 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
         if fresh:
             return fresh[0], False, "soccer_news"
         if not cands:
-            raise channel.ChannelError("No unused soccer fixtures are left for this batch.")
+            raise channel.ChannelError("No unused soccer fixtures or clubs are left for this batch.")
         pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "soccer_news"
 
@@ -1606,14 +1612,14 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
             used.append(idea)
             del used[:-500]
             if name == "soccer":
+                now_day = datetime.now().astimezone().date()
+                old_day = now_day - timedelta(days=60)
                 fx = soccer_fixture_key(idea)
                 if fx:
                     fixtures = st.get("soccer_fixtures")
                     if not isinstance(fixtures, dict):
                         fixtures = {}
-                    now_day = datetime.now().astimezone().date()
                     fixtures[fx] = now_day.isoformat()
-                    old_day = now_day - timedelta(days=60)
                     for key in list(fixtures):
                         try:
                             if datetime.fromisoformat(str(fixtures[key])).date() < old_day:
@@ -1621,6 +1627,18 @@ def generate_one(cfg, style_name=None, dry_run=False, images_dir=None, slot=None
                         except ValueError:
                             del fixtures[key]
                     st["soccer_fixtures"] = fixtures
+                clubs_used = st.get("soccer_clubs")
+                if not isinstance(clubs_used, dict):
+                    clubs_used = {}
+                for club_key in channel.soccer_title_club_keys(idea):
+                    clubs_used[club_key] = now_day.isoformat()
+                for key in list(clubs_used):
+                    try:
+                        if datetime.fromisoformat(str(clubs_used[key])).date() < old_day:
+                            del clubs_used[key]
+                    except ValueError:
+                        del clubs_used[key]
+                st["soccer_clubs"] = clubs_used
         st["generated"].append({
             "file": fname,
             "style": name,
@@ -2734,9 +2752,13 @@ def cmd_batch(dry_run=False, hours=None):
             key = _topic_key(idea)
             if key:
                 reserved.add(key)
-            fx = soccer_fixture_key(idea)
-            if fx:
-                reserved.add(fx)
+            if style_name == "soccer":
+                fx = soccer_fixture_key(idea)
+                if fx:
+                    reserved.add(fx)
+                for club_key in channel.soccer_title_club_keys(idea):
+                    if club_key:
+                        reserved.add(club_key)
             jobs.append((s, style_name, idea, source))
         jobs.sort(key=lambda job: job[0])
         channel.log(f"Batch: {len(jobs)} video(s) planned, making {workers} at the same time.")
