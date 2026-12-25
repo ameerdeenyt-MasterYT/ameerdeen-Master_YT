@@ -726,15 +726,15 @@ def _soccer_club(name, aliases, big=True, kit="", stars=(), coach=None):
 
 
 SOCCER_CLUBS = [
-    _soccer_club("Barcelona", ("barcelona", "barca", "barça"), True, "blue and red Barcelona jersey", (
+    _soccer_club("Barcelona", ("barcelona", "barca", "barça", "fc barcelona", "blaugrana", "blaugranes"), True, "blue and red Barcelona jersey", (
         ("Lamine Yamal", "Lamine Yamal, a real human football star with short dark curly hair wearing a blue and red Barcelona jersey number 10", "yamal"),
         ("Raphinha", "Raphinha, a real human football star with short dark hair wearing a blue and red Barcelona jersey number 11", "raphinha"),
     ), ("the Barcelona coach", "a real human football coach in a black jacket standing in the Barcelona locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Real Madrid", ("real madrid",), True, "white Real Madrid jersey", (
+    _soccer_club("Real Madrid", ("real madrid", "real madrid cf", "los blancos", "merengues"), True, "white Real Madrid jersey", (
         ("Kylian Mbappe", "Kylian Mbappe, a real human football star with short dark hair wearing a white Real Madrid jersey number 9", "mbappe"),
         ("Jude Bellingham", "Jude Bellingham, a real human football star with short dark hair wearing a white Real Madrid jersey number 5", "bellingham"),
     ), ("the Real Madrid coach", "a real human football coach in a dark suit standing in the Real Madrid locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Manchester City", ("manchester city", "man city"), True, "sky blue Manchester City jersey", (
+    _soccer_club("Manchester City", ("manchester city", "man city", "mcfc"), True, "sky blue Manchester City jersey", (
         ("Erling Haaland", "Erling Haaland, a real human football star with long blond hair wearing a sky blue Manchester City jersey number 9", "haaland"),
         ("Phil Foden", "Phil Foden, a real human football star with short hair wearing a sky blue Manchester City jersey number 47", "foden"),
     ), ("the Manchester City coach", "a real human football coach in a dark suit and sky blue tie standing in the Manchester City locker room, photorealistic live-action photo", "coach_es")),
@@ -746,7 +746,7 @@ SOCCER_CLUBS = [
         ("Bukayo Saka", "Bukayo Saka, a real human football star with short dark hair wearing a red and white Arsenal jersey number 7", "saka"),
         ("Declan Rice", "Declan Rice, a real human football star with short brown hair wearing a red and white Arsenal jersey number 41", "rice"),
     ), ("the Arsenal coach", "a real human football coach in a dark suit standing in the Arsenal locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Manchester United", ("manchester united", "man utd", "man united"), True, "red Manchester United jersey", (
+    _soccer_club("Manchester United", ("manchester united", "man utd", "man united", "mufc"), True, "red Manchester United jersey", (
         ("Bruno Fernandes", "Bruno Fernandes, a real human football star with short dark hair wearing a red Manchester United jersey number 8", "bruno"),
         ("Kobbie Mainoo", "Kobbie Mainoo, a real human football star with short dark hair wearing a red Manchester United jersey number 37", "mainoo"),
     ), ("the Manchester United coach", "a real human football coach in a dark suit standing in the Manchester United locker room, photorealistic live-action photo", "coach_uk")),
@@ -754,11 +754,11 @@ SOCCER_CLUBS = [
         ("Cole Palmer", "Cole Palmer, a real human football star with short brown hair wearing a blue Chelsea jersey number 20", "palmer"),
         ("Enzo Fernandez", "Enzo Fernandez, a real human football star with short dark hair wearing a blue Chelsea jersey number 8", "enzo"),
     ), ("the Chelsea coach", "a real human football coach in a dark suit standing in the Chelsea locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Tottenham Hotspur", ("tottenham", "spurs"), True, "white Tottenham jersey", (
+    _soccer_club("Tottenham Hotspur", ("tottenham", "spurs", "tottenham hotspur"), True, "white Tottenham jersey", (
         ("James Maddison", "James Maddison, a real human football star with short brown hair wearing a white Tottenham jersey number 10", "maddison"),
         ("Cristian Romero", "Cristian Romero, a real human football star with short dark hair wearing a white Tottenham jersey number 17", "romero"),
     ), ("the Tottenham coach", "a real human football coach in a dark suit standing in the Tottenham locker room, photorealistic live-action photo", "coach_au")),
-    _soccer_club("Bayern Munich", ("bayern munich", "bayern"), True, "red Bayern Munich jersey", (
+    _soccer_club("Bayern Munich", ("bayern munich", "bayern", "fc bayern", "bayern munchen", "bayern münchen", "fc bayern munchen", "fc bayern münchen"), True, "red Bayern Munich jersey", (
         ("Harry Kane", "Harry Kane, a real human football star with short blond hair wearing a red Bayern Munich jersey number 9", "kane"),
         ("Jamal Musiala", "Jamal Musiala, a real human football star with short dark hair wearing a red Bayern Munich jersey number 42", "musiala"),
     ), ("the Bayern Munich coach", "a real human football coach in a dark suit standing in the Bayern Munich locker room, photorealistic live-action photo", "coach_de")),
@@ -766,27 +766,27 @@ SOCCER_CLUBS = [
         ("Ousmane Dembele", "Ousmane Dembele, a real human football star with short dark hair wearing a navy blue PSG jersey number 10", "dembele"),
         ("Achraf Hakimi", "Achraf Hakimi, a real human football star with short dark hair wearing a navy blue PSG jersey number 2", "hakimi"),
     ), ("the PSG coach", "a real human football coach in a dark suit standing in the PSG locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Inter Milan", ("inter milan", "inter"), True, "blue and black Inter jersey", (
+    _soccer_club("Inter Milan", ("inter milan", "inter", "internazionale", "inter milano", "nerazzurri", "fc internazionale", "fc internazionale milano"), True, "blue and black Inter jersey", (
         ("Lautaro Martinez", "Lautaro Martinez, a real human football star with short dark hair wearing a blue and black Inter jersey number 10", "lautaro"),
         ("Nicolo Barella", "Nicolo Barella, a real human football star with short brown hair wearing a blue and black Inter jersey number 23", "barella"),
     ), ("the Inter coach", "a real human football coach in a dark suit standing in the Inter locker room, photorealistic live-action photo", "coach_it")),
-    _soccer_club("AC Milan", ("ac milan", "milan"), True, "red and black AC Milan jersey", (
+    _soccer_club("AC Milan", ("ac milan", "milan", "rossoneri"), True, "red and black AC Milan jersey", (
         ("Rafael Leao", "Rafael Leao, a real human football star with short dark hair wearing a red and black AC Milan jersey number 10", "leao"),
         ("Christian Pulisic", "Christian Pulisic, a real human football star with short brown hair wearing a red and black AC Milan jersey number 11", "pulisic"),
     ), ("the AC Milan coach", "a real human football coach in a dark suit standing in the AC Milan locker room, photorealistic live-action photo", "coach_it")),
-    _soccer_club("Juventus", ("juventus", "juve"), True, "black and white Juventus jersey", (
+    _soccer_club("Juventus", ("juventus", "juve", "juventus fc", "juventus turin"), True, "black and white Juventus jersey", (
         ("Dusan Vlahovic", "Dusan Vlahovic, a real human football star with short dark hair wearing a black and white Juventus jersey number 9", "vlahovic"),
         ("Kenan Yildiz", "Kenan Yildiz, a real human football star with short dark hair wearing a black and white Juventus jersey number 10", "yildiz"),
     ), ("the Juventus coach", "a real human football coach in a dark suit standing in the Juventus locker room, photorealistic live-action photo", "coach_it")),
-    _soccer_club("Napoli", ("napoli",), True, "sky blue Napoli jersey", (
+    _soccer_club("Napoli", ("napoli", "ssc napoli"), True, "sky blue Napoli jersey", (
         ("Romelu Lukaku", "Romelu Lukaku, a real human football star with short dark hair wearing a sky blue Napoli jersey", "lukaku"),
         ("Kevin De Bruyne", "Kevin De Bruyne, a real human football star with short reddish-blond hair wearing a sky blue Napoli jersey", "debruyne"),
     ), ("the Napoli coach", "a real human football coach in a dark suit standing in the Napoli locker room, photorealistic live-action photo", "coach_it")),
-    _soccer_club("Atletico Madrid", ("atletico madrid", "atletico", "atleti"), True, "red and white Atletico Madrid jersey", (
+    _soccer_club("Atletico Madrid", ("atletico madrid", "atletico", "atleti", "atlético madrid", "atlético", "atletico de madrid", "atlético de madrid", "colchoneros", "los colchoneros"), True, "red and white Atletico Madrid jersey", (
         ("Antoine Griezmann", "Antoine Griezmann, a real human football star with short hair wearing a red and white Atletico Madrid jersey number 7", "griezmann"),
         ("Julian Alvarez", "Julian Alvarez, a real human football star with short brown hair wearing a red and white Atletico Madrid jersey number 19", "alvarez"),
     ), ("the Atletico Madrid coach", "a real human football coach in a dark suit standing in the Atletico Madrid locker room, photorealistic live-action photo", "coach_es")),
-    _soccer_club("Borussia Dortmund", ("borussia dortmund", "dortmund"), True, "yellow and black Dortmund jersey", (
+    _soccer_club("Borussia Dortmund", ("borussia dortmund", "dortmund", "bvb", "bvb 09"), True, "yellow and black Dortmund jersey", (
         ("Serhou Guirassy", "Serhou Guirassy, a real human football star with short dark hair wearing a yellow and black Dortmund jersey number 9", "guirassy"),
         ("Karim Adeyemi", "Karim Adeyemi, a real human football star with short dark hair wearing a yellow and black Dortmund jersey number 27", "adeyemi"),
     ), ("the Dortmund coach", "a real human football coach in a dark suit standing in the Dortmund locker room, photorealistic live-action photo", "coach_de")),
@@ -796,23 +796,23 @@ SOCCER_CLUBS = [
     _soccer_club("Roma", ("roma",), True),
     _soccer_club("Lazio", ("lazio",), True),
     _soccer_club("Sevilla", ("sevilla",), True),
-    _soccer_club("Newcastle United", ("newcastle united", "newcastle"), True),
-    _soccer_club("Aston Villa", ("aston villa",), True),
-    _soccer_club("Brighton", ("brighton",), False),
-    _soccer_club("West Ham", ("west ham",), False),
-    _soccer_club("Everton", ("everton",), False),
-    _soccer_club("Fiorentina", ("fiorentina",), False),
-    _soccer_club("Lyon", ("lyon",), True),
-    _soccer_club("Monaco", ("monaco",), True),
-    _soccer_club("Bayer Leverkusen", ("bayer leverkusen", "leverkusen"), True),
-    _soccer_club("RB Leipzig", ("rb leipzig", "leipzig"), True),
+    _soccer_club("Newcastle United", ("newcastle united", "newcastle", "magpies", "nufc"), True),
+    _soccer_club("Aston Villa", ("aston villa", "villa"), True),
+    _soccer_club("Brighton", ("brighton", "brighton and hove albion", "brighton & hove albion", "seagulls"), False),
+    _soccer_club("West Ham", ("west ham", "west ham united", "hammers"), False),
+    _soccer_club("Everton", ("everton", "toffees"), False),
+    _soccer_club("Fiorentina", ("fiorentina", "acf fiorentina"), False),
+    _soccer_club("Lyon", ("lyon", "olympique lyon", "olympique lyonnais"), True),
+    _soccer_club("Monaco", ("monaco", "as monaco"), True),
+    _soccer_club("Bayer Leverkusen", ("bayer leverkusen", "leverkusen", "bayer 04", "bayer 04 leverkusen"), True),
+    _soccer_club("RB Leipzig", ("rb leipzig", "leipzig", "rasenballsport leipzig", "rbl"), True),
     _soccer_club("Galatasaray", ("galatasaray",), True),
-    _soccer_club("Fenerbahce", ("fenerbahce", "fenerbahçe"), True),
-    _soccer_club("Celtic", ("celtic",), True),
-    _soccer_club("Rangers", ("rangers",), True),
-    _soccer_club("Al Nassr", ("al nassr",), True),
-    _soccer_club("Inter Miami", ("inter miami",), True),
-    _soccer_club("Sporting CP", ("sporting cp", "sporting lisbon"), True),
+    _soccer_club("Fenerbahce", ("fenerbahce", "fenerbahçe", "fener"), True),
+    _soccer_club("Celtic", ("celtic", "glasgow celtic", "bhoys"), True),
+    _soccer_club("Rangers", ("rangers", "glasgow rangers"), True),
+    _soccer_club("Al Nassr", ("al nassr", "al-nassr", "alnassr"), True),
+    _soccer_club("Inter Miami", ("inter miami", "inter miami cf"), True),
+    _soccer_club("Sporting CP", ("sporting cp", "sporting lisbon", "sporting portugal", "sporting club de portugal"), True),
 ]
 
 for _small_name in (
@@ -830,7 +830,12 @@ for _small_name in (
     "FC Koln", "Stuttgart", "Freiburg", "Eintracht Frankfurt",
 ):
     _aliases = {
-        "Athletic Club": ("athletic club", "athletic bilbao", "bilbao", "basques"),
+        "Athletic Club": ("athletic club", "athletic bilbao", "bilbao", "basques", "athletic club bilbao", "athletic club de bilbao"),
+        "Alaves": ("alaves", "alavés", "deportivo alaves", "deportivo alavés"),
+        "Real Betis": ("real betis", "betis", "real betis balompie", "real betis balompié", "verdiblancos"),
+        "Celta Vigo": ("celta vigo", "celta de vigo"),
+        "Rayo Vallecano": ("rayo vallecano", "rayo"),
+        "Real Sociedad": ("real sociedad", "la real"),
         "Crystal Palace": ("crystal palace", "palace"),
         "Hull": ("hull", "hull city"),
         "Wolves": ("wolves", "wolverhampton", "wolverhampton wanderers"),
@@ -853,18 +858,64 @@ for _small_name in (
         "Coventry": ("coventry", "coventry city"),
         "Ipswich": ("ipswich", "ipswich town"),
         "Leicester": ("leicester", "leicester city"),
+        "Sheffield United": ("sheffield united", "sheffield utd", "blades"),
+        "West Brom": ("west brom", "west bromwich albion", "wba", "baggies"),
+        "Middlesbrough": ("middlesbrough", "boro"),
+        "Portsmouth": ("portsmouth", "pompey"),
+        "Oxford": ("oxford", "oxford united", "oxford utd"),
+        "Bradford": ("bradford", "bradford city"),
+        "Rennes": ("rennes", "stade rennais", "stade rennes"),
+        "Lille": ("lille", "losc", "losc lille"),
+        "Brest": ("brest", "stade brestois", "stade brest"),
+        "Nice": ("nice", "ogc nice"),
+        "Strasbourg": ("strasbourg", "rc strasbourg"),
+        "Nantes": ("nantes", "fc nantes"),
+        "Reims": ("reims", "stade de reims", "stade reims"),
+        "Angers": ("angers", "sco angers"),
+        "Auxerre": ("auxerre", "aj auxerre"),
+        "Le Havre": ("le havre", "ac le havre"),
+        "Metz": ("metz", "fc metz"),
+        "Lorient": ("lorient", "fc lorient"),
+        "Toulouse": ("toulouse", "toulouse fc"),
+        "Lens": ("lens", "rc lens"),
+        "Torino": ("torino", "torino fc"),
+        "Hellas Verona": ("hellas verona", "verona", "hellas"),
+        "Bologna": ("bologna", "bologna fc"),
+        "Atalanta": ("atalanta", "atalanta bc"),
+        "Como": ("como", "como 1907"),
+        "Parma": ("parma", "parma calcio"),
+        "Lecce": ("lecce", "us lecce"),
+        "Udinese": ("udinese", "udinese calcio"),
+        "Genoa": ("genoa", "genoa cfc"),
+        "Cagliari": ("cagliari", "cagliari calcio"),
+        "Pisa": ("pisa", "pisa sc"),
+        "Sassuolo": ("sassuolo", "us sassuolo"),
+        "Cremonese": ("cremonese", "us cremonese"),
+        "Augsburg": ("augsburg", "fc augsburg"),
+        "Mainz 05": ("mainz 05", "mainz", "1. fsv mainz 05"),
+        "Werder Bremen": ("werder bremen", "werder"),
+        "Union Berlin": ("union berlin", "1. fc union berlin"),
+        "St. Pauli": ("st. pauli", "st pauli", "fc st. pauli", "fc st pauli", "sankt pauli"),
+        "Heidenheim": ("heidenheim", "1. fc heidenheim"),
+        "Hoffenheim": ("hoffenheim", "tsg hoffenheim"),
+        "Wolfsburg": ("wolfsburg", "vfl wolfsburg"),
+        "Borussia Monchengladbach": ("borussia monchengladbach", "borussia mönchengladbach", "monchengladbach", "mönchengladbach", "gladbach"),
+        "FC Koln": ("fc koln", "koln", "köln", "1. fc koln", "1. fc köln"),
+        "Stuttgart": ("stuttgart", "vfb stuttgart"),
+        "Freiburg": ("freiburg", "sc freiburg"),
+        "Eintracht Frankfurt": ("eintracht frankfurt", "frankfurt"),
     }.get(_small_name, (_small_name,))
     SOCCER_CLUBS.append(_soccer_club(_small_name, _aliases, False))
 
 for _big_name, _big_aliases in (
     ("PSV Eindhoven", ("psv eindhoven", "psv")),
-    ("Feyenoord", ("feyenoord",)),
-    ("Braga", ("braga", "sc braga")),
-    ("Beşiktaş", ("beşiktaş", "besiktas")),
-    ("Trabzonspor", ("trabzonspor",)),
-    ("Al Hilal", ("al hilal",)),
-    ("Al Ittihad", ("al ittihad",)),
-    ("Al Ahli", ("al ahli",)),
+    ("Feyenoord", ("feyenoord", "feyenoord rotterdam")),
+    ("Braga", ("braga", "sc braga", "sporting braga")),
+    ("Beşiktaş", ("beşiktaş", "besiktas", "bjk")),
+    ("Trabzonspor", ("trabzonspor", "trabzon")),
+    ("Al Hilal", ("al hilal", "al-hilal", "alhilal")),
+    ("Al Ittihad", ("al ittihad", "al-ittihad", "alittihad")),
+    ("Al Ahli", ("al ahli", "al-ahli", "alahli")),
 ):
     SOCCER_CLUBS.append(_soccer_club(_big_name, _big_aliases, True))
 
