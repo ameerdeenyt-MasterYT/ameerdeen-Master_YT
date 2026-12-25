@@ -1018,7 +1018,7 @@ EDITS = [
     },
 ]
 
-# Add the extra PC edit topics (48 more), so 30 fresh edits a day never repeat.
+# Add the extra PC edit topics (60 hand-written + 3,040 generated), so 30 fresh edits a day never repeat.
 EDITS += build_extra_edits()
 
 # Phonk sounds modeled on the phonk styles that are popular on Shorts now.
@@ -1847,7 +1847,7 @@ def queue_for_slot(slot=None) -> Path:
     phonk_seq = int(state.get("phonk_seq") or 0) + 1
     state["phonk_seq"] = phonk_seq
     made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
-    # 31 is coprime with 75 topics, so the 30-a-day window visits all topics.
+    # 31 is coprime with the topic count, so the 30-a-day window visits all topics.
     start = (day_ord * 31) % len(EDITS)
     order = EDITS[start:] + EDITS[:start]
     for edit in order:

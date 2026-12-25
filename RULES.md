@@ -5,7 +5,8 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Video mix (per day)
 - 50 PC videos: 30 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match. Soccer skits rotate 8 formats (`studio_content.py`): crowded locker room, crowded press room, stadium tunnel, post-match pitch party, VAR room, commentary booth meltdown, fan group chat and post-match interview. All use the same FotMob facts and quality checks.
-- 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
+- 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer. All slots are in the best hours from the daily analytics: 06:00-06:59, 09:00-09:59 and 16:00-21:59 Pacific time. The low-view night (00:00-05:59), midday/afternoon (07:00-08:59, 10:00-15:59) and late night (22:00-23:59) hours are not used. Slots are about 5 minutes apart, so two videos never share a minute.
+- The PC card planner counts today's Reel Maker edits and Rig Notes (saved schedule + queue) and fills free PC slots until both daily targets (30 edits + 20 cards) are met. If only one style's slots are left free, a free PC slot can take the other style. The two styles are mixed in each run, so a run that reaches its time limit still makes both.
 
 ## Off
 - No trending topics.
@@ -34,7 +35,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Soccer recaps and skits: every scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest. `animation_max_scenes` 3, `montage_pose_scenes` 4, and the motion check must pass.
 - Soccer hook and thumbnail text come from the checked result: teams, score and league first, with no hashtags, emojis or filler. The hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade and a sharpened picture.
-- Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
+- Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: the number of videos posted today, views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
 
@@ -42,15 +43,18 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Never post the same title twice.
 - Soccer titles put the checked teams and score first, then a real hook from the match: the FotMob Player of the Match or a goalscorer (for example: "Real Madrid 2-1 Barcelona! Mbappe Steals the Show"). Then emojis and hashtags.
 - Never post the same story twice.
-- Never post the same soccer fixture (same two clubs) twice in the recent window.
+- Never post the same soccer fixture (same two clubs) twice in the recent window (5 days).
 - Soccer planner: big-club matches (at least one big club) go to the evening soccer slots first (17:00 to 24:00 local time). Small-league matches fill the other slots.
-- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles).
-- Reel Maker PC edits have 87 topics (27 base + 60 extra in `reel_maker_topics.py`). Each day 30 topics are used and the start point moves every day, so topics stay fresh. Each topic has 13 title forms (975 titles).
+- Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 36 title forms (648 titles).
+- Rig Notes card order by slot: evening prime slots (16:00-21:59 local) use NVIDIA ranking cards first, then all-brand cards, then AMD cards. NVIDIA GPU lists got the most views in the daily analytics. Other slots use all-brand and AMD cards first, so NVIDIA cards stay for peak hours.
+- Reel Maker PC edits have 3,127 topics (27 base + 60 hand-written + 3,040 generated in `reel_maker_topics.py`). Each day 30 topics are used and the start point moves every day, so topics stay fresh. Each topic has 18 title forms (more than 56,000 titles). Generated topics combine 25 PC areas, 4 list formats and 53 goals; they share each area's 14-15 tip pool, so some tips repeat across topics.
 - Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
-- The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
+- The upload step checks the saved schedule and all channel titles before upload. A duplicate video is removed from the queue.
+- The upload step never puts two videos in the same minute.
+- The upload step checks soccer fixtures against real videos only: the saved schedule and real channel uploads (public, private and scheduled). It never reads the `soccer_fixtures` list in `studio_state.json`, because that list also holds matches only made today in the queue. A future scheduled match counts as used.
 
 ## Limits
 - Each cloud run is short so uploads never wait long: the job limit is 150 min. Uploads run first, before PC cards. PC cards stop after 50 min (`pc_cards_time_budget_minutes`), and the soccer batch stops after 45 min (`batch_time_budget_minutes`). A run ends cleanly and the next run continues.
 - The wait for the shared Agnes motion slot is capped: 180 s per montage and 300 s per video (`agnes_montage_wait_seconds`, `montage_total_wait_seconds`).
 - YouTube accepts about 100 uploads per day per channel. Extra videos wait in `queue/` and post when the limit resets.
-- Soccer matches come from FotMob: 26 leagues (top 5 leagues, Champions League, Europa League, Conference League, Championship, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Superligaen, Eliteserien, MLS, Saudi Pro League, Coppa Italia, 2. Bundesliga, LaLiga 2, Serie B, Ligue 2, Super League 1, Ekstraklasa, Eerste Divisie, J. League), last 14 days. Small-club matches also count, and new FotMob clubs are added automatically. A fixture does not repeat inside the 14-day window. After that it can return, and the picker cycles through the matches used longest ago first. Matches decided on penalties are skipped because the match page cannot verify them.
+- Soccer matches come from FotMob: 26 leagues (top 5 leagues, Champions League, Europa League, Conference League, Championship, Eredivisie, Liga Portugal, Süper Lig, Scottish Premiership, Superligaen, Eliteserien, MLS, Saudi Pro League, Coppa Italia, 2. Bundesliga, LaLiga 2, Serie B, Ligue 2, Super League 1, Ekstraklasa, Eerste Divisie, J. League), last 14 days. Small-club matches also count, and new FotMob clubs are added automatically. A fixture does not repeat inside the 5-day window. The topic pool has about 350 matches, so 50 videos a day for 5 days (250 matches) leaves enough fresh matches for every full 24-video batch each day. After the window a fixture can return, and the picker cycles through the matches used longest ago first. Matches decided on penalties are skipped because the match page cannot verify them.

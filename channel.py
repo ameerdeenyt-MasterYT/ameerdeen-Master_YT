@@ -637,7 +637,10 @@ def soccer_fixture_key(text):
     return "|".join(sorted(names)) if len(names) == 2 else ""
 
 
-SOCCER_FIXTURE_WINDOW_DAYS = 14
+# FotMob lists about 350 recent finished matches for the 26 leagues. At 50
+# soccer videos a day, a 5-day no-repeat window uses about 250 matches and
+# leaves enough fresh matches for every full 24-video batch.
+SOCCER_FIXTURE_WINDOW_DAYS = 5
 
 
 def _fixture_date_in_window(value, today, days):
@@ -648,14 +651,14 @@ def _fixture_date_in_window(value, today, days):
         day = datetime.fromisoformat(text.replace("Z", "+00:00")).date()
     except ValueError:
         return False
-    # Recent days plus a small look-ahead for scheduled videos.
+    # Recent days plus any future scheduled videos.
     delta = (today - day).days
-    return -2 <= delta < int(days)
+    return delta < int(days)
 
 
 def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
                                days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Soccer fixtures used inside the recent window (default 14 days).
+    """Soccer fixtures used inside the recent window (default 5 days).
     The same two clubs do not get two videos inside this window. After the
     window, the fixture can return when the teams play again."""
     today = today or datetime.now().astimezone().date()
@@ -676,6 +679,19 @@ def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
     return keys
 
 
+def real_soccer_fixture_keys(scheduled=None, channel_fixtures=None,
+                             days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Soccer fixtures from real videos only: the saved schedule and real
+    channel uploads (public, private and scheduled). It never reads the
+    studio_state soccer_fixtures list, which also holds matches only made
+    today in the queue."""
+    keys = recent_soccer_fixture_keys(scheduled or {}, None, days=days, today=today)
+    for fx in channel_fixtures or ():
+        if fx:
+            keys.add(str(fx))
+    return keys
+
+
 def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     """True when the exact title, the same story or the same soccer fixture is already used."""
     k = title_key(title)
@@ -688,16 +704,19 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     return bool(fx and seen_fixtures and fx in seen_fixtures)
 
 
-def channel_title_keys(token):
-    """Return normalized titles of every video already on the channel
-    (public, private and scheduled), read from the uploads playlist."""
+def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys) for every real
+    video on the channel (public, private and scheduled). Fixture keys use the
+    channel upload date, so old matches outside the window can return."""
     keys = set()
+    fixtures = set()
+    today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys
+            return keys, fixtures
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
@@ -708,9 +727,15 @@ def channel_title_keys(token):
             page = api_get(token, "playlistItems", params)
             for item in page.get("items") or []:
                 snippet = item.get("snippet") or {}
-                k = title_key(snippet.get("title"))
+                title = snippet.get("title")
+                k = title_key(title)
                 if k:
                     keys.add(k)
+                fx = soccer_fixture_key(title)
+                if fx:
+                    published = str(snippet.get("publishedAt") or "").strip()
+                    if not published or _fixture_date_in_window(published, today, days):
+                        fixtures.add(fx)
             page_token = page.get("nextPageToken") or ""
             pages += 1
             if not page_token or pages >= 60:
@@ -718,7 +743,13 @@ def channel_title_keys(token):
         log(f"Duplicate check: {len(keys)} existing title(s) on the channel.")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
-    return keys
+    return keys, fixtures
+
+
+def channel_title_keys(token):
+    """Return normalized titles of every video already on the channel
+    (public, private and scheduled), read from the uploads playlist."""
+    return channel_title_and_fixture_keys(token)[0]
 
 
 def prune_missing_scheduled(token, state):
@@ -756,14 +787,22 @@ def prune_missing_scheduled(token, state):
     return removed
 
 
+def _slot_minute(slot):
+    """Slot time cut to the minute, so two uploads never share one minute."""
+    return slot.replace(second=0, microsecond=0)
+
+
 def _next_free_slot(cfg, taken, after):
-    """First slot at or after `after` that is not in `taken`.
-    Prefer daytime and evening hours (11:00-23:00 local) for better views."""
+    """First slot at or after `after` that is not in `taken` and not in a
+    minute already used. Prefer daytime and evening hours (11:00-23:00 local)
+    for better views."""
     tz = get_tz(cfg)
+    taken_minutes = {_slot_minute(slot) for slot in taken}
     cursor = after
     for _ in range(50):
         candidates = next_slots(cfg, cursor, 30)
-        free = [slot for slot in candidates if slot not in taken]
+        free = [slot for slot in candidates
+                if slot not in taken and _slot_minute(slot) not in taken_minutes]
         if free:
             peak = [s for s in free if 11 <= s.astimezone(tz).hour < 23]
             return (peak or free)[0]
@@ -797,6 +836,7 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
             taken.add(datetime.fromisoformat(entry["publish_at"]))
         except Exception:
             continue
+    taken_minutes = {_slot_minute(slot) for slot in taken}
     items = [(p, load_video_meta(cfg, p)) for p in pending]
     # Upload in planned slot order so PC edits, Rig Notes and soccer videos
     # share the daily upload limit fairly, instead of one type taking it all.
@@ -810,18 +850,19 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # already on the channel (public, private and scheduled). This also catches
     # repeats after a cancelled run lost its local state.
     remote_titles = set()
+    remote_fixtures = set()
     if not dry_run:
         if token is None:
             token = access_token()
-        remote_titles = channel_title_keys(token)
-    # Recent soccer fixtures come from the saved schedule and the dated fixture
-    # history, so the same two teams never get two videos in the recent window.
-    studio_state = {}
-    try:
-        studio_state = json.loads((ROOT / "studio_state.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError, AttributeError):
-        studio_state = {}
-    seen_fixtures = recent_soccer_fixture_keys(state.get("scheduled") or {}, studio_state)
+        remote_titles, remote_fixtures = channel_title_and_fixture_keys(token)
+    # Soccer fixture check uses only real videos: the saved schedule and real
+    # channel uploads. studio_state.json soccer_fixtures is a made-video list
+    # for the planner (it includes matches only made today in the queue), so
+    # the upload check never reads it. Otherwise a new soccer video is skipped
+    # as a duplicate of its own match.
+    seen_fixtures = real_soccer_fixture_keys(
+        state.get("scheduled") or {}, remote_fixtures
+    )
     seen_titles = set()
     seen_topics = set()
 
@@ -867,13 +908,15 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
                 want = datetime.fromisoformat(want_text)
                 if want.tzinfo is None:
                     want = want.replace(tzinfo=tz)
-                if want >= after and want not in taken:
+                if (want >= after and want not in taken
+                        and _slot_minute(want) not in taken_minutes):
                     slot = want
             except ValueError:
                 slot = None
         if slot is None:
             slot = _next_free_slot(cfg, taken, after)
         taken.add(slot)
+        taken_minutes.add(_slot_minute(slot))
         plans.append((path, slot, meta))
 
     if limit is not None:
@@ -995,7 +1038,7 @@ def write_analytics_monthly_summary(data=None):
     lines = [
         "# Monthly Analytics Summary",
         "",
-        "Daily views of the latest 100 videos.",
+        "Daily views of the latest 100 videos and videos posted today.",
         "",
         "Daily Change is the latest-100 views minus the day before.",
         "",
@@ -1006,10 +1049,12 @@ def write_analytics_monthly_summary(data=None):
         for month in sorted(by_month, reverse=True):
             lines.append(f"## {month}")
             lines.append("")
-            lines.append("| Date | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |")
-            lines.append("| --- | ---: | ---: | ---: | ---: | ---: |")
+            lines.append("| Date | Videos Posted | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |")
+            lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
             for date, snap in sorted(by_month[month], key=lambda item: item[0]):
                 views = int(snap.get("latest_100_views") or 0)
+                posted = snap.get("videos_posted_today")
+                posted_text = "—" if posted is None else str(int(posted or 0))
                 change = daily_change.get(date)
                 if change is None:
                     change_text = "—"
@@ -1024,7 +1069,7 @@ def write_analytics_monthly_summary(data=None):
                 public = int(snap.get("latest_100_public") or 0)
                 scheduled = int(snap.get("latest_100_scheduled") or 0)
                 lines.append(
-                    f"| {date} | {views} | {change_text} | {avg:.1f} | {public} | {scheduled} |"
+                    f"| {date} | {posted_text} | {views} | {change_text} | {avg:.1f} | {public} | {scheduled} |"
                 )
             lines.append("")
     text = "\n".join(lines).rstrip() + "\n"
@@ -1046,6 +1091,7 @@ def write_last100_report(snapshot, videos):
         "captured_at_pst": snapshot.get("captured_at_pst"),
         "total_views": snapshot.get("latest_100_views"),
         "avg_views": snapshot.get("latest_100_avg_views"),
+        "videos_posted_today": snapshot.get("videos_posted_today"),
         "videos": videos,
     }
     tmp = ANALYTICS_LAST100_PATH.with_name(ANALYTICS_LAST100_PATH.name + ".tmp")
@@ -1059,6 +1105,7 @@ def write_last100_report(snapshot, videos):
         "",
         "## Summary",
         "",
+        f"- Videos posted today: {snapshot.get('videos_posted_today', 0)}",
         f"- Total views: {snapshot.get('latest_100_views')}",
         f"- Average views per video: {snapshot.get('latest_100_avg_views')}",
         f"- Public videos: {snapshot.get('latest_100_public')}",
@@ -1281,8 +1328,13 @@ def fetch_youtube_analytics(token=None):
         bucket["avg_views"] = round(bucket["views"] / bucket["count"], 1) if bucket["count"] else 0.0
     now_utc = datetime.now(timezone.utc)
     local_now = now_utc.astimezone(tz)
+    today = local_now.strftime("%Y-%m-%d")
+    posted_today = sum(
+        1 for v in videos
+        if str(v.get("published_pt") or "").startswith(today)
+    )
     return {
-        "date": local_now.strftime("%Y-%m-%d"),
+        "date": today,
         "captured_at_utc": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "captured_at_pst": local_now.isoformat(timespec="seconds"),
         "channel_views": int(stats.get("viewCount") or 0),
@@ -1292,6 +1344,7 @@ def fetch_youtube_analytics(token=None):
         "subscribers": int(stats.get("subscriberCount") or 0),
         "uploads_total": len(videos),
         "public_videos": sum(1 for v in videos if v["privacy"] == "public"),
+        "videos_posted_today": posted_today,
         "latest_100_views": latest_views,
         "latest_100_avg_views": round(latest_views / len(latest), 1) if latest else 0.0,
         "latest_100_public": sum(1 for v in latest if v["privacy"] == "public"),
