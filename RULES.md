@@ -51,7 +51,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
 - The upload step checks the saved schedule and all channel titles before upload. A duplicate video is removed from the queue.
 - The upload step never puts two videos in the same minute.
-- The upload step checks soccer fixtures against scheduled videos only. The dated fixture list in `studio_state.json` is for the planner, so a new soccer video is not skipped by its own match entry.
+- The upload step checks soccer fixtures against real videos only: the saved schedule and real channel uploads (public, private and scheduled). It never reads the `soccer_fixtures` list in `studio_state.json`, because that list also holds matches only made today in the queue. A future scheduled match counts as used.
 
 ## Limits
 - Each cloud run is short so uploads never wait long: the job limit is 150 min. Uploads run first, before PC cards. PC cards stop after 50 min (`pc_cards_time_budget_minutes`), and the soccer batch stops after 45 min (`batch_time_budget_minutes`). A run ends cleanly and the next run continues.

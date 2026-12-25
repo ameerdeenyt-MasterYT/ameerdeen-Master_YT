@@ -651,9 +651,9 @@ def _fixture_date_in_window(value, today, days):
         day = datetime.fromisoformat(text.replace("Z", "+00:00")).date()
     except ValueError:
         return False
-    # Recent days plus a small look-ahead for scheduled videos.
+    # Recent days plus any future scheduled videos.
     delta = (today - day).days
-    return -2 <= delta < int(days)
+    return delta < int(days)
 
 
 def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
@@ -679,6 +679,19 @@ def recent_soccer_fixture_keys(scheduled=None, studio_state=None,
     return keys
 
 
+def real_soccer_fixture_keys(scheduled=None, channel_fixtures=None,
+                             days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Soccer fixtures from real videos only: the saved schedule and real
+    channel uploads (public, private and scheduled). It never reads the
+    studio_state soccer_fixtures list, which also holds matches only made
+    today in the queue."""
+    keys = recent_soccer_fixture_keys(scheduled or {}, None, days=days, today=today)
+    for fx in channel_fixtures or ():
+        if fx:
+            keys.add(str(fx))
+    return keys
+
+
 def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     """True when the exact title, the same story or the same soccer fixture is already used."""
     k = title_key(title)
@@ -691,16 +704,19 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None):
     return bool(fx and seen_fixtures and fx in seen_fixtures)
 
 
-def channel_title_keys(token):
-    """Return normalized titles of every video already on the channel
-    (public, private and scheduled), read from the uploads playlist."""
+def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys) for every real
+    video on the channel (public, private and scheduled). Fixture keys use the
+    channel upload date, so old matches outside the window can return."""
     keys = set()
+    fixtures = set()
+    today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys
+            return keys, fixtures
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
@@ -711,9 +727,15 @@ def channel_title_keys(token):
             page = api_get(token, "playlistItems", params)
             for item in page.get("items") or []:
                 snippet = item.get("snippet") or {}
-                k = title_key(snippet.get("title"))
+                title = snippet.get("title")
+                k = title_key(title)
                 if k:
                     keys.add(k)
+                fx = soccer_fixture_key(title)
+                if fx:
+                    published = str(snippet.get("publishedAt") or "").strip()
+                    if not published or _fixture_date_in_window(published, today, days):
+                        fixtures.add(fx)
             page_token = page.get("nextPageToken") or ""
             pages += 1
             if not page_token or pages >= 60:
@@ -721,7 +743,13 @@ def channel_title_keys(token):
         log(f"Duplicate check: {len(keys)} existing title(s) on the channel.")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
-    return keys
+    return keys, fixtures
+
+
+def channel_title_keys(token):
+    """Return normalized titles of every video already on the channel
+    (public, private and scheduled), read from the uploads playlist."""
+    return channel_title_and_fixture_keys(token)[0]
 
 
 def prune_missing_scheduled(token, state):
@@ -822,16 +850,19 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     # already on the channel (public, private and scheduled). This also catches
     # repeats after a cancelled run lost its local state.
     remote_titles = set()
+    remote_fixtures = set()
     if not dry_run:
         if token is None:
             token = access_token()
-        remote_titles = channel_title_keys(token)
-    # Recent soccer fixtures come from the saved schedule only, so the same two
-    # teams never get two uploaded videos in the recent window. The dated
-    # fixture list in studio_state.json also holds every match already made
-    # today, including the queued video itself; using it here skipped every
-    # new soccer upload as a duplicate.
-    seen_fixtures = recent_soccer_fixture_keys(state.get("scheduled") or {})
+        remote_titles, remote_fixtures = channel_title_and_fixture_keys(token)
+    # Soccer fixture check uses only real videos: the saved schedule and real
+    # channel uploads. studio_state.json soccer_fixtures is a made-video list
+    # for the planner (it includes matches only made today in the queue), so
+    # the upload check never reads it. Otherwise a new soccer video is skipped
+    # as a duplicate of its own match.
+    seen_fixtures = real_soccer_fixture_keys(
+        state.get("scheduled") or {}, remote_fixtures
+    )
     seen_titles = set()
     seen_topics = set()
 
