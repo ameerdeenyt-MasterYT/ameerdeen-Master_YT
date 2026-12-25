@@ -414,7 +414,17 @@
       "Real Sociedad and Córdoba drew 2-2 in LaLiga 2",
       "PAOK Thessaloniki beat Asteras Tripolis 2-1 in the Super League",
       "Empoli beat Sampdoria 2-0 in Serie B",
-      "NFC Volos and Levadiakos drew 2-2 in the Super League"
+      "NFC Volos and Levadiakos drew 2-2 in the Super League",
+      "Benevento beat Pisa 4-1 in Serie B",
+      "Padova beat Cesena 2-0 in Serie B",
+      "Carrarese and Avellino drew 1-1 in Serie B",
+      "Südtirol beat Vicenza 1-0 in Serie B",
+      "Dynamo Dresden beat Karlsruher SC 4-3 in the 2. Bundesliga",
+      "Sabadell beat Las Palmas 2-1 in LaLiga 2",
+      "Hertha BSC beat St. Pauli 4-1 in the 2. Bundesliga",
+      "Wolfsburg and Arminia Bielefeld drew 1-1 in the 2. Bundesliga",
+      "Gamba Osaka beat Machida Zelvia 1-0 in the J. League",
+      "Kawasaki Frontale beat Kashiwa Reysol 4-0 in the J. League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4307,6 +4317,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T01:10:23+00:00"
+    },
+    {
+      "file": "soccer-20261225-011107-713825.mp4",
+      "style": "soccer",
+      "idea": "Benevento beat Pisa 4-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:28:35+00:00"
+    },
+    {
+      "file": "soccer-20261225-011107-655201.mp4",
+      "style": "soccer",
+      "idea": "Padova beat Cesena 2-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:29:03+00:00"
+    },
+    {
+      "file": "soccer-20261225-011106-643671.mp4",
+      "style": "soccer",
+      "idea": "Carrarese and Avellino drew 1-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:29:35+00:00"
+    },
+    {
+      "file": "soccer-20261225-012841-281335.mp4",
+      "style": "soccer",
+      "idea": "Südtirol beat Vicenza 1-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:38:06+00:00"
+    },
+    {
+      "file": "soccer-20261225-012941-323289.mp4",
+      "style": "soccer",
+      "idea": "Dynamo Dresden beat Karlsruher SC 4-3 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:40:52+00:00"
+    },
+    {
+      "file": "soccer-20261225-012908-902732.mp4",
+      "style": "soccer",
+      "idea": "Sabadell beat Las Palmas 2-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:44:40+00:00"
+    },
+    {
+      "file": "soccer-20261225-013811-558436.mp4",
+      "style": "soccer",
+      "idea": "Hertha BSC beat St. Pauli 4-1 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:54:26+00:00"
+    },
+    {
+      "file": "soccer-20261225-014058-020641.mp4",
+      "style": "soccer",
+      "idea": "Wolfsburg and Arminia Bielefeld drew 1-1 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T01:56:17+00:00"
+    },
+    {
+      "file": "soccer-20261225-014449-775190.mp4",
+      "style": "soccer",
+      "idea": "Gamba Osaka beat Machida Zelvia 1-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T02:00:17+00:00"
+    },
+    {
+      "file": "soccer-20261225-015431-699067.mp4",
+      "style": "soccer",
+      "idea": "Kawasaki Frontale beat Kashiwa Reysol 4-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T02:06:07+00:00"
     }
   ],
   "used_custom": {
@@ -4345,6 +4435,16 @@
     "c rdoba|real sociedad": "2026-12-25",
     "asteras tripolis|paok thessaloniki": "2026-12-25",
     "empoli|sampdoria": "2026-12-25",
-    "levadiakos|nfc volos": "2026-12-25"
+    "levadiakos|nfc volos": "2026-12-25",
+    "benevento|pisa": "2026-12-25",
+    "cesena|padova": "2026-12-25",
+    "avellino|carrarese": "2026-12-25",
+    "s dtirol|vicenza": "2026-12-25",
+    "dynamo dresden|karlsruher sc": "2026-12-25",
+    "las palmas|sabadell": "2026-12-25",
+    "hertha bsc|st pauli": "2026-12-25",
+    "arminia bielefeld|wolfsburg": "2026-12-25",
+    "gamba osaka|machida zelvia": "2026-12-25",
+    "kashiwa reysol|kawasaki frontale": "2026-12-25"
   }
 }
