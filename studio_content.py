@@ -830,6 +830,7 @@ for _small_name in (
     "FC Koln", "Stuttgart", "Freiburg", "Eintracht Frankfurt",
 ):
     _aliases = {
+        "Athletic Club": ("athletic club", "athletic bilbao", "bilbao", "basques"),
         "Crystal Palace": ("crystal palace", "palace"),
         "Hull": ("hull", "hull city"),
         "Wolves": ("wolves", "wolverhampton", "wolverhampton wanderers"),

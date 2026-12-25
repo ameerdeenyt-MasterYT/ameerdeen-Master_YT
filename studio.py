@@ -640,21 +640,10 @@ def _topic_key(text):
 
 def soccer_fixture_key(text):
     """Key for the two clubs in a soccer story, in any order.
-    Same fixture with a new title, score or score order gets the same key."""
-    try:
-        clubs = studio_content._soccer_find_clubs(str(text or ""))
-    except Exception:
-        clubs = []
-    names = []
-    for item in clubs:
-        if len(item) < 3:
-            continue
-        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
-        if name and name not in names:
-            names.append(name)
-        if len(names) == 2:
-            break
-    return "|".join(sorted(names)) if len(names) == 2 else ""
+    Same fixture with a new title, score, score order or vs/va spelling gets
+    the same key. Uses the shared channel matcher, including the fallback for
+    club names that are not in the club list yet."""
+    return channel.soccer_fixture_key(text)
 
 
 def _is_pc_topic(text):

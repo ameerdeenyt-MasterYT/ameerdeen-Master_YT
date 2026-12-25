@@ -28,6 +28,7 @@ import subprocess
 import sys
 import threading
 import time
+import unicodedata
 from contextlib import contextmanager
 import urllib.error
 import urllib.parse
@@ -639,24 +640,93 @@ def soccer_club_keys(text):
     return names
 
 
-def soccer_fixture_key(text):
-    """Key for the two clubs in a soccer story, in any order.
-    A new score, title template or word order for the same match keeps the same key."""
+_MATCH_SPLIT_RE = re.compile(r"^(?P<a>.+?)\s+(?:vs\.?|v\.?|va|versus|against)\s+(?P<b>.+)$", re.I)
+_SCORE_SPLIT_RE = re.compile(r"^(?P<a>.+?)\s+\d{1,2}\s*[-–—:]\s*\d{1,2}\s+(?P<b>.+)$", re.I)
+_RESULT_SPLIT_RE = re.compile(
+    r"^(?P<a>.+?)\s+(?:beat|beats|defeated|defeat|draw with|drew with|held|hold|"
+    r"stuns?|edges?|downs?|thrash(?:es)?|routs?|sinks?|sees off|knocks out)\s+(?P<b>.+)$",
+    re.I,
+)
+_TEAM_STOP_RE = re.compile(
+    r"(?:as|after|before|with|five|four|three|two|one|six|seven|eight|nine|ten|"
+    r"team|match|preview|report|confirmed|lineup|line-up|changes|chase|chases|"
+    r"ahead|live|watch|highlights|odds|prediction|news|in|at|for|to|from|and|but|on|the|can|could|will|make|makes)",
+    re.I,
+)
+
+
+def _team_key(text):
+    """Normalize one team name for fixture keys (ASCII lower-case words)."""
+    raw = unicodedata.normalize("NFKD", str(text or ""))
+    raw = "".join(ch for ch in raw if not unicodedata.combining(ch)).lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", raw).split())
+
+
+def _fallback_team_side(side):
+    """Read one team name from a title side when the club list has no match."""
+    text = " ".join(str(side or "").split())
+    # Drop a subtitle after two spaces or sentence punctuation.
+    text = re.split(r"\s{2,}", text)[0]
+    text = re.split(r"(?<=[.!?])\s+|\s*[|;:]\s*", text)[0]
+    text = text.split(" #", 1)[0].strip(" \t\n-–—:|,.;!?\"'()[]")
+    words = []
+    for raw in text.split():
+        word = raw.strip(" \t\n-–—:|,.;!?\"'()[]")
+        if not word:
+            continue
+        if _TEAM_STOP_RE.fullmatch(word) or re.search(r"\d", word):
+            break
+        words.append(word)
+        if len(words) >= 4:
+            break
+    return _team_key(" ".join(words))
+
+
+def _fixture_side_key(side):
+    """Use the known club name for one side, else the unknown team words."""
     try:
         import studio_content
-        clubs = studio_content._soccer_find_clubs(str(text or ""))
+        clubs = studio_content._soccer_find_clubs(str(side or ""))
     except Exception:
-        return ""
+        clubs = []
+    if clubs:
+        return _team_key(clubs[0][2])
+    return _fallback_team_side(side)
+
+
+def soccer_fixture_key(text):
+    """Key for the two clubs in a soccer story, in any order.
+    A new score, title template, spelling (vs/va) or word order for the same
+    match keeps the same key. Unknown club names still get a key from the
+    two sides around the match separator."""
+    title = str(text or "")
+    try:
+        import studio_content
+        clubs = studio_content._soccer_find_clubs(title)
+    except Exception:
+        clubs = []
     names = []
     for item in clubs:
         if len(item) < 3:
             continue
-        name = re.sub(r"[^a-z0-9]+", " ", str(item[2]).lower()).strip()
+        name = _team_key(item[2])
         if name and name not in names:
             names.append(name)
         if len(names) == 2:
             break
-    return "|".join(sorted(names)) if len(names) == 2 else ""
+    if len(names) == 2:
+        return "|".join(sorted(names))
+    # Fallback for a title with one unknown club or two unregistered clubs,
+    # for example "Barcelona vs Basques" and "Barcelona va Basques".
+    for pattern in (_MATCH_SPLIT_RE, _SCORE_SPLIT_RE, _RESULT_SPLIT_RE):
+        match = pattern.match(title.strip())
+        if not match:
+            continue
+        left = _fixture_side_key(match.group("a"))
+        right = _fixture_side_key(match.group("b"))
+        if left and right and left != right:
+            return "|".join(sorted((left, right)))
+    return ""
 
 
 # FotMob lists about 350 recent finished matches for the 26 leagues. At 50
