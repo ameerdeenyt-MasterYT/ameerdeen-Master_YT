@@ -104,13 +104,11 @@
       "Barcelona beat Manchester City 2-1 in the Champions League",
       "Barcelona beat Real Sociedad 3-0 in La Liga",
       "Juventus beat Roma 3-0 in Serie A",
-      "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
       "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
       "Manchester United and RB Leipzig drew 1-1 in the Champions League",
       "Roma and Sporting CP drew 0-0 in the Champions League",
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
-      "Real Madrid beat Osasuna 5-0 in La Liga",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
       "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
       "Aston Villa beat Coventry 6-0 in the Premier League",
@@ -138,16 +136,11 @@
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Manchester City beat Hull 2-1 in the Premier League",
       "Porto beat Liverpool 2-1 in the Champions League",
-      "Athletic Club beat Real Betis 2-1 in La Liga",
       "Aston Villa beat Chelsea 2-0 in the Premier League",
-      "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
       "Benfica beat Braga 3-2 in the Liga Portugal",
       "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
       "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
       "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
-      "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
-      "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
-      "Udinese beat Genoa 2-0 in Serie A",
       "Getafe beat Levante 1-0 in La Liga",
       "Alaves beat Elche 2-0 in La Liga",
       "Nacional and Moreirense drew 1-1 in the Liga Portugal",
@@ -491,7 +484,14 @@
       "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie",
       "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
       "AC Milan and Como drew 1-1 in Serie A",
-      "Castellón beat Córdoba 4-1 in LaLiga 2"
+      "Castellón beat Córdoba 4-1 in LaLiga 2",
+      "Real Madrid beat Osasuna 5-0 in La Liga",
+      "Athletic Club beat Real Betis 2-1 in La Liga",
+      "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
+      "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
+      "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
+      "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
+      "Udinese beat Genoa 2-0 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5032,6 +5032,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T18:29:46+00:00"
+    },
+    {
+      "file": "soccer-20261225-185559-121136.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Osasuna 5-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:07:29+00:00"
+    },
+    {
+      "file": "soccer-20261225-185559-096611.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club beat Real Betis 2-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:10:05+00:00"
+    },
+    {
+      "file": "soccer-20261225-185559-238135.mp4",
+      "style": "soccer",
+      "idea": "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:11:38+00:00"
+    },
+    {
+      "file": "soccer-20261225-191008-023182.mp4",
+      "style": "soccer",
+      "idea": "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:29:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-190732-473448.mp4",
+      "style": "soccer",
+      "idea": "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:34:22+00:00"
+    },
+    {
+      "file": "soccer-20261225-191140-640442.mp4",
+      "style": "soccer",
+      "idea": "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:34:46+00:00"
+    },
+    {
+      "file": "soccer-20261225-192954-678577.mp4",
+      "style": "soccer",
+      "idea": "Udinese beat Genoa 2-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T19:43:33+00:00"
     }
   ],
   "used_custom": {
@@ -5151,7 +5207,14 @@
     "fc utrecht|rkc waalwijk": "2026-12-25",
     "bayer leverkusen|eintracht frankfurt": "2026-12-25",
     "ac milan|como": "2026-12-25",
-    "castellon|cordoba": "2026-12-25"
+    "castellon|cordoba": "2026-12-25",
+    "osasuna|real madrid": "2026-12-25",
+    "athletic club|real betis": "2026-12-25",
+    "liverpool|tottenham hotspur": "2026-12-25",
+    "borussia monchengladbach|schalke 04": "2026-12-25",
+    "santa clara|vitoria de guimaraes": "2026-12-25",
+    "estrela da amadora|maritimo": "2026-12-25",
+    "genoa|udinese": "2026-12-25"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5159,6 +5222,20 @@
     "ac milan": "2026-12-25",
     "como": "2026-12-25",
     "castellon": "2026-12-25",
-    "cordoba": "2026-12-25"
+    "cordoba": "2026-12-25",
+    "real madrid": "2026-12-25",
+    "osasuna": "2026-12-25",
+    "athletic club": "2026-12-25",
+    "real betis": "2026-12-25",
+    "liverpool": "2026-12-25",
+    "tottenham hotspur": "2026-12-25",
+    "schalke 04": "2026-12-25",
+    "borussia monchengladbach": "2026-12-25",
+    "vitoria de guimaraes": "2026-12-25",
+    "santa clara": "2026-12-25",
+    "estrela da amadora": "2026-12-25",
+    "maritimo": "2026-12-25",
+    "udinese": "2026-12-25",
+    "genoa": "2026-12-25"
   }
 }
