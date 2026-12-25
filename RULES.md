@@ -39,6 +39,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Daily analytics save the last 100 videos to `analytics_last100.md` and `analytics_last100.json`: the number of videos posted today, views by video type, views by post hour (Pacific), the top 10 and all 100 videos. `analytics_history.json` keeps the daily totals for `analytics_monthly.md`. Low views still switch on the quality boost.
 - PC numbers must come from Tom's Hardware GPU Benchmarks Hierarchy 2026 only.
 - No nudity, no sexual content, no ads, no weird stories.
+- The ad-content check blocks ads, sponsors, promos, affiliate links and clickbait, but it does not match a bare "ad" word. This stops club names like AD Ceuta FC from causing false ad blocks in soccer videos. `test_ad_content.py` covers both cases.
 
 ## No duplicates
 - Never post the same title twice.

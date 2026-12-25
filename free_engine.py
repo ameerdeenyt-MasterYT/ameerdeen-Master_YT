@@ -64,9 +64,12 @@ VIOLENT_CRIME_RE = re.compile(
     r"wars?|attack(?:ed|s|ing)?)\b",
     re.I,
 )
+# Bare "ad" is not matched: it is a common club prefix (for example
+# "AD Ceuta FC"). "Ads" and ad phrases still match, so real ad topics block.
 AD_CONTENT_RE = re.compile(
-    r"\b(?:ads?|advert(?:s|ising|isement|isements)?|sponsor(?:s|ed|ing|ship|ships)?|"
+    r"\b(?:ads|advert(?:s|ising|isement|isements)?|sponsor(?:s|ed|ing|ship|ships)?|"
     r"promo|promos|promotional|affiliate(?:s)?|coupons?|ad reads?|ad breaks?|"
+    r"ad blockers?|ad campaigns?|ad revenue|ad spots?|ad slots?|"
     r"brand deals?|paid partnership|paid promotion|product placement|"
     r"buy now|shop now|order now|limited time offers?|flash sales?|giveaways?|"
     r"infomercials?|clickbait|spam(?:my)?)\b",
