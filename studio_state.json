@@ -480,7 +480,10 @@
       "Shimizu S-Pulse beat Vissel Kobe 3-2 in the J. League",
       "Machida Zelvia beat Cerezo Osaka 2-1 in the J. League",
       "Legia Warszawa and Pogoń Szczecin drew 1-1 in the Ekstraklasa",
-      "Almería and Albacete drew 3-3 in LaLiga 2"
+      "Almería and Albacete drew 3-3 in LaLiga 2",
+      "Boulogne beat Rodez 3-2 in Ligue 2",
+      "Dunkerque beat Laval 4-2 in Ligue 2",
+      "Dijon beat Guingamp 1-0 in Ligue 2"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4917,6 +4920,30 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T10:05:20+00:00"
+    },
+    {
+      "file": "soccer-20261225-142728-163199.mp4",
+      "style": "soccer",
+      "idea": "Boulogne beat Rodez 3-2 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T14:54:17+00:00"
+    },
+    {
+      "file": "soccer-20261225-142730-851250.mp4",
+      "style": "soccer",
+      "idea": "Dunkerque beat Laval 4-2 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T14:58:29+00:00"
+    },
+    {
+      "file": "soccer-20261225-142730-759543.mp4",
+      "style": "soccer",
+      "idea": "Dijon beat Guingamp 1-0 in Ligue 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T14:59:19+00:00"
     }
   ],
   "used_custom": {
@@ -5023,6 +5050,9 @@
     "shimizu s pulse|vissel kobe": "2026-12-25",
     "cerezo osaka|machida zelvia": "2026-12-25",
     "legia warszawa|pogon szczecin": "2026-12-25",
-    "albacete|almeria": "2026-12-25"
+    "albacete|almeria": "2026-12-25",
+    "boulogne|rodez": "2026-12-25",
+    "dunkerque|laval": "2026-12-25",
+    "dijon|guingamp": "2026-12-25"
   }
 }
