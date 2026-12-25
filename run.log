@@ -9734,3 +9734,32 @@ Error: generation failed for soccer: Blocked ad topic: advertisements and sponso
 Error: generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
 [2026-12-25T11:44:46+00:00] Batch generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
 [2026-12-25T11:44:46+00:00] Batch finished: started 2 of 2 planned video(s) in 0.2 min.
+PC videos for today are already planned. Chrome not opened.
+[2026-12-25T12:20:16+00:00] Analytics quality boost: latest 100 avg views 15.2 (target 30, previous day 87.7). Next videos require real motion, a stronger thumbnail and a longer hook.
+[2026-12-25T12:20:16+00:00] Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.
+[2026-12-25T12:20:16+00:00] Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.
+[2026-12-25T12:20:21+00:00] Duplicate check: 656 existing title(s) on the channel, 72 scheduled video(s).
+[2026-12-25T12:20:21+00:00] Uploading pc_rig-nvidia_4K-20261225-085547-640677.mp4 -> publish at 2026-12-25T19:10:00-08:00 (America/Los_Angeles)
+[2026-12-25T12:20:21+00:00] Upload limit reached. Stopped cleanly. pc_rig-nvidia_4K-20261225-085547-640677.mp4 stays in queue. (YouTube API error (HTTP 400): The user has exceeded the number of videos they may upload.)
+YouTube upload limit reached. Waiting videos stay in queue/.
+Upload limit reached or daily goal met (48/100). Slow queue build: up to 12 video(s) per run.
+[2026-12-25T12:20:21+00:00] Upload limit reached or daily goal met (48/100). Slow queue build: up to 12 video(s) per run.
+Daily batch: making 2 video(s):
+  2026-12-25T17:18:00-08:00  soccer
+  2026-12-25T18:26:00-08:00  soccer
+[2026-12-25T12:20:24+00:00] Batch: 2 video(s) planned, making 3 at the same time.
+[2026-12-25T12:20:25+00:00] FotMob verified Leganés and AD Ceuta FC drew 3-3 in LaLiga 2 (match 5868586, 2026-12-12T13:00:00.000Z, source: https://www.fotmob.com/match/5868586)
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob lists the goals: 21' AD Ceuta FC goal (Anuar), 42' Leganés goal (Álex Sancris), 48' Leganés goal (Álex Sancris), 51' AD Ceuta FC goal (Kuki Zalazar), 67' Leganés goal (Ignasi Miquel), 90' AD Ceuta FC goal (Álex Camacho).
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob named Álex Sancris of Leganés Player of the Match with a 9.4 rating.
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob stats show Leganés had 58% possession and AD Ceuta FC had 42%. Expected goals: 1.34 to 0.92.
+[2026-12-25T12:20:25+00:00] Match cross-check: score confirmed by 1 YouTube title(s)
+Error: generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T12:20:25+00:00] Batch generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T12:20:25+00:00] FotMob verified Eibar beat AD Ceuta FC 2-0 in LaLiga 2 (match 5868597, 2026-12-19T15:15:00.000Z, source: https://www.fotmob.com/match/5868597)
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob lists the goals: 23' Eibar goal (Jon Magunazelaia), 65' Eibar goal (Javi Martón).
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob named Jon Magunazelaia of Eibar Player of the Match with an 8.2 rating.
+[2026-12-25T12:20:25+00:00] FotMob research: FotMob stats show AD Ceuta FC had 52% possession and Eibar had 48%. Expected goals: 0.97 to 1.81.
+[2026-12-25T12:20:25+00:00] Match cross-check: score confirmed by 1 YouTube title(s)
+Error: generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T12:20:25+00:00] Batch generation failed for soccer: Blocked ad topic: advertisements and sponsored content are not allowed.
+[2026-12-25T12:20:25+00:00] Batch finished: started 2 of 2 planned video(s) in 0.2 min.
