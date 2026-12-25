@@ -456,7 +456,16 @@
       "FC Volendam and FC Emmen drew 1-1 in the Eerste Divisie",
       "TOP Oss beat MVV Maastricht 6-1 in the Eerste Divisie",
       "NAC Breda beat Roda JC Kerkrade 2-0 in the Eerste Divisie",
-      "1. FC Nürnberg and VfL Osnabrück drew 2-2 in the 2. Bundesliga"
+      "1. FC Nürnberg and VfL Osnabrück drew 2-2 in the 2. Bundesliga",
+      "Wisła Płock and Lech Poznań drew 1-1 in the Ekstraklasa",
+      "Sampdoria beat Vicenza 2-1 in Serie B",
+      "Jagiellonia Białystok beat Pogoń Szczecin 1-0 in the Ekstraklasa",
+      "Energie Cottbus beat Holstein Kiel 1-0 in the 2. Bundesliga",
+      "AEK Athens beat Atromitos 3-0 in the Super League",
+      "Arezzo beat Virtus Entella 1-0 in Serie B",
+      "Cremonese and Carrarese drew 2-2 in Serie B",
+      "Lech Poznań beat Cracovia 4-1 in the Ekstraklasa",
+      "Bochum beat Heidenheim 4-2 in the 2. Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4701,6 +4710,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T06:21:02+00:00"
+    },
+    {
+      "file": "soccer-20261225-062220-800155.mp4",
+      "style": "soccer",
+      "idea": "Wisła Płock and Lech Poznań drew 1-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:34:17+00:00"
+    },
+    {
+      "file": "soccer-20261225-062218-239262.mp4",
+      "style": "soccer",
+      "idea": "Sampdoria beat Vicenza 2-1 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:45:04+00:00"
+    },
+    {
+      "file": "soccer-20261225-063419-216621.mp4",
+      "style": "soccer",
+      "idea": "Jagiellonia Białystok beat Pogoń Szczecin 1-0 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:47:49+00:00"
+    },
+    {
+      "file": "soccer-20261225-062218-419502.mp4",
+      "style": "soccer",
+      "idea": "Energie Cottbus beat Holstein Kiel 1-0 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:48:29+00:00"
+    },
+    {
+      "file": "soccer-20261225-064506-112162.mp4",
+      "style": "soccer",
+      "idea": "AEK Athens beat Atromitos 3-0 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T06:58:09+00:00"
+    },
+    {
+      "file": "soccer-20261225-064833-380945.mp4",
+      "style": "soccer",
+      "idea": "Arezzo beat Virtus Entella 1-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:04:35+00:00"
+    },
+    {
+      "file": "soccer-20261225-064752-355900.mp4",
+      "style": "soccer",
+      "idea": "Cremonese and Carrarese drew 2-2 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:11:11+00:00"
+    },
+    {
+      "file": "soccer-20261225-065815-426743.mp4",
+      "style": "soccer",
+      "idea": "Lech Poznań beat Cracovia 4-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:14:39+00:00"
+    },
+    {
+      "file": "soccer-20261225-070437-522129.mp4",
+      "style": "soccer",
+      "idea": "Bochum beat Heidenheim 4-2 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T07:17:44+00:00"
     }
   ],
   "used_custom": {
@@ -4783,6 +4864,15 @@
     "fc emmen|fc volendam": "2026-12-25",
     "mvv maastricht|top oss": "2026-12-25",
     "nac breda|roda jc kerkrade": "2026-12-25",
-    "1 fc nurnberg|vfl osnabruck": "2026-12-25"
+    "1 fc nurnberg|vfl osnabruck": "2026-12-25",
+    "lech poznan|wis a p ock": "2026-12-25",
+    "sampdoria|vicenza": "2026-12-25",
+    "jagiellonia bia ystok|pogon szczecin": "2026-12-25",
+    "energie cottbus|holstein kiel": "2026-12-25",
+    "aek athens|atromitos": "2026-12-25",
+    "arezzo|virtus entella": "2026-12-25",
+    "carrarese|cremonese": "2026-12-25",
+    "cracovia|lech poznan": "2026-12-25",
+    "bochum|heidenheim": "2026-12-25"
   }
 }
