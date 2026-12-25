@@ -160,7 +160,7 @@
       ]
     },
     "2026-12-25": {
-      "count": 30,
+      "count": 43,
       "titles": [
         "Top 10 CPU Tips for Hot Rooms Edit #shorts",
         "Top 10 Video Calls & Office Must-Knows for Multi-Monitor Setups Edit #shorts",
@@ -191,7 +191,20 @@
         "Top 10 SSD Health Tips: Make It Last Longer #shorts",
         "DLSS Vs FSR Facts: Free FPS - What To Pick #shorts",
         "Top 10 Blue Screen Fixes: Read The Code First #shorts",
-        "Top 10 Home Network Mistakes Edit | Slow Internet #shorts"
+        "Top 10 Home Network Mistakes Edit | Slow Internet #shorts",
+        "Top 10 Windows 11 Rules: Simple PC Basics #shorts",
+        "Top 10 PC Airflow Tips: Cooler And Quieter PC #shorts",
+        "Top 10 Ways To Save: On PC Parts - 2026 #shorts",
+        "Top 10 PC Security Tips: Start Off Right #shorts",
+        "Top 10 Startup Apps to Turn Off Edit | Faster Boot #shorts",
+        "Top 10 PC Noises Explained Edit | What They Mean #shorts",
+        "Top 10 Free PC Games for Weak PCs Edit #shorts",
+        "Top 10 Windows 11 Must-Knows: Feels New Again #shorts",
+        "Top 10 BIOS & Board Essentials: Play Smoother - Less Lag #shorts",
+        "Top 10 Startup Must-Knows: Less Lag - More Speed #shorts",
+        "Top 10 Power Supply Rules: Smart Savings #shorts",
+        "Top 10 Windows 11 Tips: Do It Right First #shorts",
+        "Top 10 Monitor Must-Knows: Less Lag - Clear Wins #shorts"
       ],
       "tracks": [
         "moonwalk_808_cognac",
@@ -223,9 +236,22 @@
         "podnebo_fantasy",
         "podnebo_end_game",
         "skye_santa_fright_night",
-        "holizna_only_human"
+        "holizna_only_human",
+        "holizna_re_adusjtment",
+        "holizna_pantheon",
+        "holizna_phonk_remix",
+        "holizna_phonk_ish",
+        "alex_phonk_execution",
+        "alex_metaphonk",
+        "alex_brazilian_phonk",
+        "alex_fury",
+        "alex_slay",
+        "alex_badly",
+        "moonwalk_low_slow",
+        "skye_binding_curse",
+        "moonwalk_tokio_drift"
       ]
     }
   },
-  "phonk_seq": 35
+  "phonk_seq": 48
 }
