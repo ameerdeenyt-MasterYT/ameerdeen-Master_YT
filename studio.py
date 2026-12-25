@@ -1961,10 +1961,10 @@ def _balanced_slot_pick(cfg, pool, max_videos):
     return sorted(chosen)[:max_videos]
 
 
-def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
+def planned_free_slots(cfg, ch_cfg, horizon, max_videos, now=None):
     """Free posting slots within `horizon` hours that are not taken and not
     already claimed by videos waiting in the queue."""
-    now = datetime.now().astimezone()
+    now = now or datetime.now().astimezone()
     state = channel.load_state()
     merged = {"scheduled": dict(state["scheduled"])}
     try:
@@ -1984,7 +1984,7 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos):
         pass
     slots_per_day = max(1, len(ch_cfg.get("post_times") or []))
     lookahead = int(slots_per_day * (horizon / 24.0) * 1.5) + max_videos * 2
-    free = channel.plan_slots(ch_cfg, merged, max(60, lookahead))
+    free = channel.plan_slots(ch_cfg, merged, max(60, lookahead), now=now)
     free = [s for s in free if (s - now).total_seconds() / 3600.0 <= horizon]
     slots_for_styles = cfg.get("slot_styles") or {}
     if slots_for_styles:
@@ -2219,6 +2219,154 @@ def next_video_size_estimate():
     return 12 * 1024 * 1024
 
 
+_PC_DAY_STYLES = ("pc_reelmaker_edit", "pc_rig_notes")
+
+
+def _pc_style_from_name(fname):
+    name = str(fname or "").lower()
+    if name.startswith("pc_reel"):
+        return "pc_reelmaker_edit"
+    if name.startswith("pc_rig"):
+        return "pc_rig_notes"
+    return ""
+
+
+def _pc_day_counts(ch_cfg, day):
+    """Count PC videos already planned for `day` (local date): saved schedule
+    plus videos waiting in the queue."""
+    tz = channel.get_tz(ch_cfg)
+    counts = {s: 0 for s in _PC_DAY_STYLES}
+    try:
+        state = channel.load_state()
+    except channel.ChannelError:
+        state = {"scheduled": {}}
+    scheduled = state.get("scheduled") or {}
+    for name, entry in scheduled.items():
+        if not isinstance(entry, dict):
+            continue
+        style = _pc_style_from_name(name)
+        if not style:
+            continue
+        try:
+            when = datetime.fromisoformat(str(entry.get("publish_at") or ""))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=tz)
+        if when.astimezone(tz).date() == day:
+            counts[style] += 1
+    try:
+        pending = channel.scan_queue()
+    except channel.ChannelError:
+        pending = []
+    for p in pending:
+        if p.name in scheduled:
+            continue
+        meta_path = p.with_name(p.name + ".json")
+        try:
+            meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        style = str(meta.get("style") or "") or _pc_style_from_name(p.name)
+        if style not in counts:
+            continue
+        try:
+            when = datetime.fromisoformat(str(meta.get("slot") or ""))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=tz)
+        if when.astimezone(tz).date() == day:
+            counts[style] += 1
+    return counts
+
+
+def _pc_day_targets(cfg):
+    rules = cfg.get("daily_rules") if isinstance(cfg.get("daily_rules"), dict) else {}
+
+    def _num(key, default):
+        try:
+            return max(0, int(rules.get(key, default)))
+        except (TypeError, ValueError):
+            return default
+
+    return {
+        "pc_reelmaker_edit": _num("pc_reelmaker_edits_per_day", 30),
+        "pc_rig_notes": _num("pc_rig_notes_per_day", 20),
+    }
+
+
+def pc_cards_plan(cfg, ch_cfg, hours=None, limit=50, now=None):
+    """Plan PC videos for the free PC slots so both Reel Maker edits and Rig
+    Notes reach their daily targets. Styles are mixed in the plan, so a run
+    that hits its time limit still makes both. Returns [(slot, style), ...]."""
+    tz = channel.get_tz(ch_cfg)
+    now = now.astimezone(tz) if now is not None else datetime.now(tz)
+    slot_styles = cfg.get("slot_styles") or {}
+    pc_slots = {t: s for t, s in slot_styles.items() if s in _PC_DAY_STYLES}
+    if not pc_slots:
+        return []
+    if hours is None:
+        end = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(seconds=1)
+        hours = max(0.01, (end - now).total_seconds() / 3600.0)
+    pc_cfg = dict(cfg)
+    pc_cfg["slot_styles"] = pc_slots
+    # Ask for every free PC slot, so styles can be balanced before the limit.
+    free = planned_free_slots(pc_cfg, ch_cfg, float(hours),
+                              max(len(pc_slots), int(limit)), now=now)
+    targets = _pc_day_targets(cfg)
+    day_start = {}
+    need_by_day = {}
+    assigned = []
+    for slot in sorted(free):
+        day = slot.astimezone(tz).date()
+        if day not in need_by_day:
+            counts = _pc_day_counts(ch_cfg, day)
+            start = {s: max(0, targets[s] - counts.get(s, 0)) for s in _PC_DAY_STYLES}
+            day_start[day] = start
+            need_by_day[day] = dict(start)
+        need = need_by_day[day]
+        preferred = slot_styles.get(slot.strftime("%H:%M"))
+        if preferred in _PC_DAY_STYLES and need.get(preferred, 0) > 0:
+            pick = preferred
+        else:
+            options = [s for s in _PC_DAY_STYLES if need.get(s, 0) > 0]
+            if not options:
+                continue
+            pick = max(options, key=lambda s: (need[s], s == preferred))
+        need[pick] -= 1
+        assigned.append([slot, pick])
+    # If every free slot went to one style but the other style still needs
+    # videos today (for example only Rig Notes slots were left), move one
+    # slot to the other style so both styles get made.
+    for day, start in day_start.items():
+        if sum(1 for s in _PC_DAY_STYLES if start[s] > 0) < 2:
+            continue
+        idxs = [i for i, a in enumerate(assigned) if a[0].astimezone(tz).date() == day]
+        if len(idxs) < 2:
+            continue
+        got = {assigned[i][1] for i in idxs}
+        missing = [s for s in _PC_DAY_STYLES if start[s] > 0 and s not in got]
+        if not missing:
+            continue
+        counts_plan = {}
+        for i in idxs:
+            counts_plan[assigned[i][1]] = counts_plan.get(assigned[i][1], 0) + 1
+        donor = max(counts_plan, key=lambda s: counts_plan[s])
+        donor_idx = max(i for i in idxs if assigned[i][1] == donor)
+        assigned[donor_idx][1] = missing[0]
+    # Mix the styles so an early stop still makes both.
+    queues = {s: [a for a in assigned if a[1] == s] for s in _PC_DAY_STYLES}
+    ordered = []
+    while any(queues.values()):
+        for s in _PC_DAY_STYLES:
+            if queues[s]:
+                ordered.append(tuple(queues[s].pop(0)))
+    if limit is not None:
+        ordered = ordered[:max(1, int(limit))]
+    return ordered
+
+
 def cmd_pc_cards(hours=None, limit=50):
     """Make all free PC videos for today in one batch with one shared Chrome:
     30 Reel Maker PC edits and 20 Rig Notes cards. When today's PC slots are
@@ -2247,12 +2395,7 @@ def cmd_pc_cards(hours=None, limit=50):
             channel.remove_from_queue(pending_path)
     tz = channel.get_tz(ch_cfg)
     now = datetime.now(tz)
-    if hours is None:
-        end = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(seconds=1)
-        hours = max(0.01, (end - now).total_seconds() / 3600.0)
-    pc_cfg = dict(cfg)
-    pc_cfg["slot_styles"] = pc_slots
-    todo = planned_free_slots(pc_cfg, ch_cfg, float(hours), int(limit))
+    todo = pc_cards_plan(cfg, ch_cfg, hours=hours, limit=int(limit), now=now)
     if not todo:
         print("PC videos for today are already planned. Chrome not opened.")
         return 0
@@ -2269,7 +2412,7 @@ def cmd_pc_cards(hours=None, limit=50):
         pc_budget_min = 50.0
     pc_deadline = time.time() + pc_budget_min * 60 if pc_budget_min > 0 else 0.0
     try:
-        for s in todo:
+        for s, slot_style in todo:
             if pc_deadline and time.time() >= pc_deadline:
                 msg = (f"PC cards time budget reached ({pc_budget_min:.0f} min): made "
                        f"{made} video(s). Stopping cleanly; the next run continues.")
@@ -2283,7 +2426,6 @@ def cmd_pc_cards(hours=None, limit=50):
                 channel.log(msg)
                 break
             try:
-                slot_style = slot_styles.get(s.strftime("%H:%M")) or "pc_rig_notes"
                 if slot_style == "pc_reelmaker_edit":
                     import reel_maker_edits
                     path = reel_maker_edits.queue_for_slot(slot=s)
