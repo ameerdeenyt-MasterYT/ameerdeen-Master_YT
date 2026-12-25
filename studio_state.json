@@ -394,7 +394,17 @@
       "FC Eindhoven beat PSV Eindhoven 2-1 in the Eerste Divisie",
       "FC Emmen beat PSV Eindhoven 4-1 in the Eerste Divisie",
       "Ajax beat MVV Maastricht 4-1 in the Eerste Divisie",
-      "Olympiacos and AEK Athens drew 1-1 in the Super League"
+      "Olympiacos and AEK Athens drew 1-1 in the Super League",
+      "Kifisia FC beat Atromitos 2-1 in the Super League",
+      "Modena beat Ascoli 2-0 in Serie B",
+      "Eldense beat Celta Fortuna 3-1 in LaLiga 2",
+      "Castellón beat Granada 1-0 in LaLiga 2",
+      "Sporting Gijón beat Leganés 3-0 in LaLiga 2",
+      "FC Andorra beat Cádiz 1-0 in LaLiga 2",
+      "Aris Thessaloniki and AEK Athens drew 0-0 in the Super League",
+      "OFI Crete beat Kalamata 1-0 in the Super League",
+      "Albacete and Mallorca drew 1-1 in LaLiga 2",
+      "Darmstadt beat Greuther Fürth 2-0 in the 2. Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4127,6 +4137,86 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-24T23:22:53+00:00"
+    },
+    {
+      "file": "soccer-20261224-232359-475353.mp4",
+      "style": "soccer",
+      "idea": "Kifisia FC beat Atromitos 2-1 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:36:08+00:00"
+    },
+    {
+      "file": "soccer-20261224-232359-515761.mp4",
+      "style": "soccer",
+      "idea": "Modena beat Ascoli 2-0 in Serie B",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:41:11+00:00"
+    },
+    {
+      "file": "soccer-20261224-232359-675044.mp4",
+      "style": "soccer",
+      "idea": "Eldense beat Celta Fortuna 3-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:42:39+00:00"
+    },
+    {
+      "file": "soccer-20261224-233614-063189.mp4",
+      "style": "soccer",
+      "idea": "Castellón beat Granada 1-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:49:52+00:00"
+    },
+    {
+      "file": "soccer-20261224-234244-183761.mp4",
+      "style": "soccer",
+      "idea": "Sporting Gijón beat Leganés 3-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-24T23:56:28+00:00"
+    },
+    {
+      "file": "soccer-20261224-234116-971247.mp4",
+      "style": "soccer",
+      "idea": "FC Andorra beat Cádiz 1-0 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:00:02+00:00"
+    },
+    {
+      "file": "soccer-20261224-234958-013297.mp4",
+      "style": "soccer",
+      "idea": "Aris Thessaloniki and AEK Athens drew 0-0 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:06:25+00:00"
+    },
+    {
+      "file": "soccer-20261224-235638-442118.mp4",
+      "style": "soccer",
+      "idea": "OFI Crete beat Kalamata 1-0 in the Super League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:10:03+00:00"
+    },
+    {
+      "file": "soccer-20261225-000007-594233.mp4",
+      "style": "soccer",
+      "idea": "Albacete and Mallorca drew 1-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:14:04+00:00"
+    },
+    {
+      "file": "soccer-20261225-000631-022401.mp4",
+      "style": "soccer",
+      "idea": "Darmstadt beat Greuther Fürth 2-0 in the 2. Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T00:14:51+00:00"
     }
   ],
   "used_custom": {
@@ -4145,6 +4235,16 @@
     "fc eindhoven|psv eindhoven": "2026-12-24",
     "fc emmen|psv eindhoven": "2026-12-24",
     "ajax|mvv maastricht": "2026-12-24",
-    "aek athens|olympiacos": "2026-12-24"
+    "aek athens|olympiacos": "2026-12-24",
+    "atromitos|kifisia fc": "2026-12-24",
+    "ascoli|modena": "2026-12-24",
+    "celta fortuna|eldense": "2026-12-24",
+    "castell n|granada": "2026-12-24",
+    "legan s|sporting gij n": "2026-12-24",
+    "c diz|fc andorra": "2026-12-25",
+    "aek athens|aris thessaloniki": "2026-12-25",
+    "kalamata|ofi crete": "2026-12-25",
+    "albacete|mallorca": "2026-12-25",
+    "darmstadt|greuther f rth": "2026-12-25"
   }
 }
