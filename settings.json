@@ -109,7 +109,7 @@
   "batch_horizon_hours": 24,
   "batch_max_videos": 24,
   "batch_workers": 5,
-  "daily_upload_goal": 100,
+  "daily_upload_goal": 75,
   "queue_build_videos_per_run": 12,
   "queue_build_workers": 5,
   "trending_refresh_hours": 4,

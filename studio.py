@@ -1660,26 +1660,9 @@ def pending_count():
 def uploads_today():
     """Count videos uploaded today in the channel timezone."""
     try:
-        cfg = channel.load_config()
-        tz = channel.get_tz(cfg)
-        state = channel.load_state()
+        return channel.uploads_today()
     except channel.ChannelError:
         return 0
-    today = datetime.now(tz).date()
-    count = 0
-    for entry in state.get("scheduled", {}).values():
-        raw = entry.get("uploaded_at")
-        if not raw:
-            continue
-        try:
-            when = datetime.fromisoformat(raw)
-            if when.tzinfo is None:
-                when = when.replace(tzinfo=tz)
-            if when.astimezone(tz).date() == today:
-                count += 1
-        except ValueError:
-            continue
-    return count
 
 
 def capture_daily_analytics(force=False):
@@ -2598,7 +2581,7 @@ def cmd_batch(dry_run=False, hours=None):
     horizon = float(hours or cfg.get("batch_horizon_hours", 82))
     max_videos = max(1, int(cfg.get("batch_max_videos", 9)))
     repo_limit = int(cfg.get("repo_size_limit_mb", 1000)) * 1000 * 1000
-    daily_goal = max(1, int(cfg.get("daily_upload_goal", 100) or 100))
+    daily_goal = channel.daily_upload_goal(cfg)
     started_at = time.time()
     try:
         budget_min = float(cfg.get("batch_time_budget_minutes", 45) or 45)
@@ -2696,6 +2679,8 @@ def cmd_batch(dry_run=False, hours=None):
             if result == "limit":
                 upload_blocked = True
                 print("YouTube upload limit reached. Waiting videos stay in queue/.")
+            elif result == "goal":
+                print(f"Daily upload cap reached ({daily_goal}/day). Waiting videos stay in queue/.")
         except channel.ChannelError as e:
             print(f"Warning: upload failed: {e}", file=sys.stderr)
             channel.log(f"Batch upload failed: {e}")
@@ -2707,7 +2692,8 @@ def cmd_batch(dry_run=False, hours=None):
         if slow_queue:
             max_videos = max(1, int(cfg.get("queue_build_videos_per_run", 4) or 4))
             workers = max(1, min(3, int(cfg.get("queue_build_workers", 1) or 1)))
-            msg = (f"Upload limit reached or daily goal met ({done_today}/{daily_goal}). "
+            reason = "Upload limit reached" if upload_blocked else "Daily upload cap met"
+            msg = (f"{reason} ({done_today}/{daily_goal}). "
                    f"Slow queue build: up to {max_videos} video(s) per run.")
             print(msg)
             channel.log(msg)

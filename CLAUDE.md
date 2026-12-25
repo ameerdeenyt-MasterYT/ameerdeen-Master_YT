@@ -13,11 +13,13 @@ The channel posts two main video groups:
 - **PC videos**: 30 Reel Maker PC edits (`pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`pc_rig_notes`) each day.
 - **Soccer videos**: 50 comedy skit Shorts (`soccer`) each day from real finished FotMob matches.
 
-The daily target is fixed:
+The daily video target is fixed:
 - 30 Reel Maker PC edits
 - 20 Rig Notes cards
 - 50 soccer videos
 - 100 posting slots each day
+
+The channel uploads at most 75 videos per day (`daily_upload_goal` in `settings.json`). Extra videos stay in `queue/` for a later day.
 
 The channel is controlled by code in this repository.
 The cloud job is in `.github/workflows/studio.yml`.
@@ -146,7 +148,15 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
 ## 4. Upload limit rules and recent upload behavior
 
 YouTube accepts about 100 uploads per day per channel.
-In practice the limit acts like a rolling 24-hour window and can hit before the calendar-day goal of 100. For example, the channel reached the limit at 48 uploads today.
+The channel caps itself at 75 uploads per local day (`settings.json` `daily_upload_goal`). Extra videos stay in `queue/` for a later day.
+In practice the YouTube limit acts like a rolling 24-hour window and can hit before the 75 cap. For example, the channel reached the YouTube limit at 48 uploads on 2026-12-25.
+
+The upload cap works like this:
+- `channel.daily_upload_goal(cfg)` reads `daily_upload_goal` (default 75).
+- `channel.uploads_today(state, cfg, now=None)` counts saved entries whose `uploaded_at` local date is today.
+- `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots for today.
+- `studio.uploads_today()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
+- The content mix stays 30 Reel Maker edits + 20 Rig Notes + 50 soccer. Extra videos wait in the queue.
 
 Upload order in `channel._cmd_run_unlocked`:
 1. Proven Reel Maker PC topics first, highest proven public views first.
@@ -279,7 +289,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `reel_maker.py`: Reel Maker browser automation. Do not open Chrome locally.
 - `pc_parts_videos.py`, `intown_live.py`, `pc_pipeline.py`: older/off-style code. Do not enable off styles.
 - `config.json`: timezone, post days, 100 post times, channel config.
-- `settings.json`: model/engine settings, fixed daily rules, slot styles, worker counts, quality settings, repo limits, upload goal.
+- `settings.json`: model/engine settings, fixed daily rules, slot styles, worker counts, quality settings, repo limits, `daily_upload_goal` (75 uploads per day).
 - `state.json`: saved uploaded/scheduled entries (`scheduled`), optional `low_value_hold_until`. Each scheduled entry has `video_id`, `title`, `publish_at`, `uploaded_at`, and optional `soccer_clubs` list.
 - `studio_state.json`: planner state: `used`, `generated`, `used_custom`, `soccer_fixtures`, `soccer_clubs`.
 - `queue/`: waiting video files with sidecar `.json` metadata.

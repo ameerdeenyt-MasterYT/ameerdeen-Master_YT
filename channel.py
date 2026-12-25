@@ -40,6 +40,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
+SETTINGS_PATH = ROOT / "settings.json"
 CLIENT_SECRET_PATH = ROOT / "client_secret.json"
 TOKEN_PATH = ROOT / "token.json"
 STATE_PATH = ROOT / "state.json"
@@ -153,6 +154,54 @@ def save_state(state):
     tmp = STATE_PATH.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
     os.replace(tmp, STATE_PATH)
+
+
+def daily_upload_goal(cfg=None):
+    """Maximum uploads allowed per local channel day."""
+    value = None
+    if isinstance(cfg, dict) and cfg.get("daily_upload_goal") is not None:
+        value = cfg.get("daily_upload_goal")
+    else:
+        try:
+            settings = json.loads(SETTINGS_PATH.read_text(encoding="utf-8"))
+            if isinstance(settings, dict):
+                value = settings.get("daily_upload_goal")
+        except (OSError, json.JSONDecodeError):
+            value = None
+    try:
+        return max(1, int(value or 75))
+    except (TypeError, ValueError):
+        return 75
+
+
+def uploads_today(state=None, cfg=None, now=None):
+    """Count videos uploaded today in the channel timezone."""
+    if cfg is None:
+        cfg = load_config()
+    if state is None:
+        state = load_state()
+    tz = get_tz(cfg)
+    if now is None:
+        now = datetime.now(tz)
+    elif now.tzinfo is None:
+        now = now.replace(tzinfo=tz)
+    today = now.astimezone(tz).date()
+    count = 0
+    for entry in (state.get("scheduled") or {}).values():
+        if not isinstance(entry, dict):
+            continue
+        raw = entry.get("uploaded_at")
+        if not raw:
+            continue
+        try:
+            when = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=tz)
+        if when.astimezone(tz).date() == today:
+            count += 1
+    return count
 
 
 def log(msg):
@@ -1233,6 +1282,15 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         print("Queue is empty. Nothing to upload.")
         return
 
+    daily_goal = daily_upload_goal(cfg)
+    done_today = uploads_today(state, cfg)
+    remaining_today = max(0, daily_goal - done_today)
+    if remaining_today <= 0:
+        msg = f"Daily upload cap reached ({done_today}/{daily_goal}). Nothing uploaded today."
+        log(msg)
+        print(msg)
+        return "goal"
+
     after = datetime.now().astimezone() + timedelta(minutes=int(cfg["min_lead_minutes"]))
     taken = set()
     planned_titles_by_minute = {}
@@ -1401,6 +1459,11 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
 
     if limit is not None:
         plans = plans[:max(1, int(limit))]
+    if len(plans) > remaining_today:
+        kept = len(plans) - remaining_today
+        log(f"Daily upload cap {daily_goal}: {done_today} uploaded today. "
+            f"Keeping {kept} video(s) in queue for a later day.")
+        plans = plans[:remaining_today]
 
     if dry_run:
         print("Dry run. Nothing will be uploaded.\n")
