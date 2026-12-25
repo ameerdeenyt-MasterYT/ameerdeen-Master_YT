@@ -285,7 +285,6 @@
       "Kocaelispor beat Gençlerbirliği 2-1 in the Süper Lig",
       "Rizespor beat Başakşehir 2-0 in the Süper Lig",
       "Jablonec beat Iberia 1999 1-0 in the Conference League",
-      "New England Revolution beat Charlotte FC 2-0 in the Major League Soccer Playoff",
       "Excelsior beat PEC Zwolle 2-0 in the Eredivisie",
       "Real Betis and Racing Santander drew 1-1 in La Liga",
       "Angers beat Strasbourg 1-0 in Ligue 1",
@@ -440,7 +439,16 @@
       "Sochaux and Montpellier drew 0-0 in Ligue 2",
       "GKS Katowice beat Wisła Kraków 5-3 in the Ekstraklasa",
       "Granada and Girona drew 0-0 in LaLiga 2",
-      "Avellino beat Empoli 4-3 in Serie B"
+      "Avellino beat Empoli 4-3 in Serie B",
+      "FC Tokyo beat Avispa Fukuoka 3-1 in the J. League",
+      "Nagoya Grampus and Mito Hollyhock drew 1-1 in the J. League",
+      "Korona Kielce beat Jagiellonia Białystok 2-1 in the Ekstraklasa",
+      "Fagiano Okayama FC and Kashiwa Reysol drew 0-0 in the J. League",
+      "New England Revolution beat Charlotte FC 2-0 in the Major League Soccer Playoff",
+      "Yokohama F.Marinos beat V-Varen Nagasaki 1-0 in the J. League",
+      "Heracles beat De Graafschap 3-0 in the Eerste Divisie",
+      "Śląsk Wrocław and Górnik Zabrze drew 1-1 in the Ekstraklasa",
+      "Las Palmas and Celta Fortuna drew 1-1 in LaLiga 2"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -4549,6 +4557,78 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T04:39:01+00:00"
+    },
+    {
+      "file": "soccer-20261225-044012-193992.mp4",
+      "style": "soccer",
+      "idea": "FC Tokyo beat Avispa Fukuoka 3-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:54:00+00:00"
+    },
+    {
+      "file": "soccer-20261225-044014-326196.mp4",
+      "style": "soccer",
+      "idea": "Nagoya Grampus and Mito Hollyhock drew 1-1 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:54:23+00:00"
+    },
+    {
+      "file": "soccer-20261225-044011-829893.mp4",
+      "style": "soccer",
+      "idea": "Korona Kielce beat Jagiellonia Białystok 2-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T04:59:34+00:00"
+    },
+    {
+      "file": "soccer-20261225-045411-885627.mp4",
+      "style": "soccer",
+      "idea": "Fagiano Okayama FC and Kashiwa Reysol drew 0-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:10:03+00:00"
+    },
+    {
+      "file": "soccer-20261225-045947-790001.mp4",
+      "style": "soccer",
+      "idea": "New England Revolution beat Charlotte FC 2-0 in the Major League Soccer Playoff",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:12:38+00:00"
+    },
+    {
+      "file": "soccer-20261225-045436-962764.mp4",
+      "style": "soccer",
+      "idea": "Yokohama F.Marinos beat V-Varen Nagasaki 1-0 in the J. League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:14:15+00:00"
+    },
+    {
+      "file": "soccer-20261225-051431-722917.mp4",
+      "style": "soccer",
+      "idea": "Heracles beat De Graafschap 3-0 in the Eerste Divisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:25:57+00:00"
+    },
+    {
+      "file": "soccer-20261225-051251-880267.mp4",
+      "style": "soccer",
+      "idea": "Śląsk Wrocław and Górnik Zabrze drew 1-1 in the Ekstraklasa",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:28:50+00:00"
+    },
+    {
+      "file": "soccer-20261225-051019-752137.mp4",
+      "style": "soccer",
+      "idea": "Las Palmas and Celta Fortuna drew 1-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T05:36:15+00:00"
     }
   ],
   "used_custom": {
@@ -4614,6 +4694,15 @@
     "montpellier|sochaux": "2026-12-25",
     "gks katowice|wis a krak w": "2026-12-25",
     "girona|granada": "2026-12-25",
-    "avellino|empoli": "2026-12-25"
+    "avellino|empoli": "2026-12-25",
+    "avispa fukuoka|fc tokyo": "2026-12-25",
+    "mito hollyhock|nagoya grampus": "2026-12-25",
+    "jagiellonia bia ystok|korona kielce": "2026-12-25",
+    "fagiano okayama fc|kashiwa reysol": "2026-12-25",
+    "charlotte fc|new england revolution": "2026-12-25",
+    "v varen nagasaki|yokohama f marinos": "2026-12-25",
+    "de graafschap|heracles": "2026-12-25",
+    "gornik zabrze|slask wroc aw": "2026-12-25",
+    "celta fortuna|las palmas": "2026-12-25"
   }
 }
