@@ -756,14 +756,22 @@ def prune_missing_scheduled(token, state):
     return removed
 
 
+def _slot_minute(slot):
+    """Slot time cut to the minute, so two uploads never share one minute."""
+    return slot.replace(second=0, microsecond=0)
+
+
 def _next_free_slot(cfg, taken, after):
-    """First slot at or after `after` that is not in `taken`.
-    Prefer daytime and evening hours (11:00-23:00 local) for better views."""
+    """First slot at or after `after` that is not in `taken` and not in a
+    minute already used. Prefer daytime and evening hours (11:00-23:00 local)
+    for better views."""
     tz = get_tz(cfg)
+    taken_minutes = {_slot_minute(slot) for slot in taken}
     cursor = after
     for _ in range(50):
         candidates = next_slots(cfg, cursor, 30)
-        free = [slot for slot in candidates if slot not in taken]
+        free = [slot for slot in candidates
+                if slot not in taken and _slot_minute(slot) not in taken_minutes]
         if free:
             peak = [s for s in free if 11 <= s.astimezone(tz).hour < 23]
             return (peak or free)[0]
@@ -797,6 +805,7 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
             taken.add(datetime.fromisoformat(entry["publish_at"]))
         except Exception:
             continue
+    taken_minutes = {_slot_minute(slot) for slot in taken}
     items = [(p, load_video_meta(cfg, p)) for p in pending]
     # Upload in planned slot order so PC edits, Rig Notes and soccer videos
     # share the daily upload limit fairly, instead of one type taking it all.
@@ -814,14 +823,12 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         if token is None:
             token = access_token()
         remote_titles = channel_title_keys(token)
-    # Recent soccer fixtures come from the saved schedule and the dated fixture
-    # history, so the same two teams never get two videos in the recent window.
-    studio_state = {}
-    try:
-        studio_state = json.loads((ROOT / "studio_state.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError, AttributeError):
-        studio_state = {}
-    seen_fixtures = recent_soccer_fixture_keys(state.get("scheduled") or {}, studio_state)
+    # Recent soccer fixtures come from the saved schedule only, so the same two
+    # teams never get two uploaded videos in the recent window. The dated
+    # fixture list in studio_state.json also holds every match already made
+    # today, including the queued video itself; using it here skipped every
+    # new soccer upload as a duplicate.
+    seen_fixtures = recent_soccer_fixture_keys(state.get("scheduled") or {})
     seen_titles = set()
     seen_topics = set()
 
@@ -867,13 +874,15 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
                 want = datetime.fromisoformat(want_text)
                 if want.tzinfo is None:
                     want = want.replace(tzinfo=tz)
-                if want >= after and want not in taken:
+                if (want >= after and want not in taken
+                        and _slot_minute(want) not in taken_minutes):
                     slot = want
             except ValueError:
                 slot = None
         if slot is None:
             slot = _next_free_slot(cfg, taken, after)
         taken.add(slot)
+        taken_minutes.add(_slot_minute(slot))
         plans.append((path, slot, meta))
 
     if limit is not None:

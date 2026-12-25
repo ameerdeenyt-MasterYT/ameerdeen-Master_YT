@@ -5,7 +5,7 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 ## Video mix (per day)
 - 50 PC videos: 30 Reel Maker PC edits (`reel_maker_edits.py`, `pc_reelmaker_edit`) and 20 Rig Notes GPU ranking cards (`rig_notes.py`, `pc_rig_notes`, `motion_version` 7, hook caption for the first 3 seconds, Rows pulse on the phonk beat like an edit).
 - 50 soccer videos. Each soccer video is a football skit or match recap from a real FotMob match. Soccer skits rotate 8 formats (`studio_content.py`): crowded locker room, crowded press room, stadium tunnel, post-match pitch party, VAR room, commentary booth meltdown, fan group chat and post-match interview. All use the same FotMob facts and quality checks.
-- 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer.
+- 100 posting slots per day (`config.json`), split 30 Reel Maker PC edits + 20 Rig Notes cards + 50 soccer (`settings.json` `slot_styles`). The slots alternate PC and soccer. All slots are between 06:00 and 23:59 Pacific time; the dead night hours 00:00-05:59 are not used.
 
 ## Off
 - No trending topics.
@@ -47,7 +47,9 @@ These rules are active for the cloud job (`Studio auto post`) and the local scri
 - Rig Notes cards never repeat a used title. The card picker tries every (card, title) pair, so all unused titles can be reached. Each card has 18 title forms (324 titles).
 - Reel Maker PC edits have 3,127 topics (27 base + 60 hand-written + 3,040 generated in `reel_maker_topics.py`). Each day 30 topics are used and the start point moves every day, so topics stay fresh. Each topic has 18 title forms (more than 56,000 titles). Generated topics combine 25 PC areas, 4 list formats and 53 goals; they share each area's 14-15 tip pool, so some tips repeat across topics.
 - Each cloud run checks out the latest `main`, so it sees the newest schedule and does not remake videos from an older state.
-- The upload step checks the saved schedule, the studio history and all channel titles before upload. A duplicate video is removed from the queue.
+- The upload step checks the saved schedule and all channel titles before upload. A duplicate video is removed from the queue.
+- The upload step never puts two videos in the same minute.
+- The upload step checks soccer fixtures against scheduled videos only. The dated fixture list in `studio_state.json` is for the planner, so a new soccer video is not skipped by its own match entry.
 
 ## Limits
 - Each cloud run is short so uploads never wait long: the job limit is 150 min. Uploads run first, before PC cards. PC cards stop after 50 min (`pc_cards_time_budget_minutes`), and the soccer batch stops after 45 min (`batch_time_budget_minutes`). A run ends cleanly and the next run continues.
