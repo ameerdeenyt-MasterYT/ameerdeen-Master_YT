@@ -100,10 +100,8 @@
       "Real Betis beat Atletico Madrid 6-5 in La Liga",
       "Mainz 05 beat RB Leipzig 3-1 in the Bundesliga",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
-      "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
       "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
       "Barcelona beat Manchester City 2-1 in the Champions League",
-      "AC Milan and Como drew 1-1 in Serie A",
       "Barcelona beat Real Sociedad 3-0 in La Liga",
       "Juventus beat Roma 3-0 in Serie A",
       "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
@@ -490,7 +488,10 @@
       "Leganés and AD Ceuta FC drew 3-3 in LaLiga 2",
       "De Graafschap beat FC Dordrecht 2-0 in the Eerste Divisie",
       "Eibar beat AD Ceuta FC 2-0 in LaLiga 2",
-      "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie"
+      "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie",
+      "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
+      "AC Milan and Como drew 1-1 in Serie A",
+      "Castellón beat Córdoba 4-1 in LaLiga 2"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5007,6 +5008,30 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T17:41:04+00:00"
+    },
+    {
+      "file": "soccer-20261225-181444-608117.mp4",
+      "style": "soccer",
+      "idea": "Bayer Leverkusen beat Eintracht Frankfurt 4-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T18:28:03+00:00"
+    },
+    {
+      "file": "soccer-20261225-181444-008476.mp4",
+      "style": "soccer",
+      "idea": "AC Milan and Como drew 1-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T18:29:00+00:00"
+    },
+    {
+      "file": "soccer-20261225-181443-874862.mp4",
+      "style": "soccer",
+      "idea": "Castellón beat Córdoba 4-1 in LaLiga 2",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-25T18:29:46+00:00"
     }
   ],
   "used_custom": {
@@ -5123,6 +5148,17 @@
     "ad ceuta fc|leganes": "2026-12-25",
     "de graafschap|fc dordrecht": "2026-12-25",
     "ad ceuta fc|eibar": "2026-12-25",
-    "fc utrecht|rkc waalwijk": "2026-12-25"
+    "fc utrecht|rkc waalwijk": "2026-12-25",
+    "bayer leverkusen|eintracht frankfurt": "2026-12-25",
+    "ac milan|como": "2026-12-25",
+    "castellon|cordoba": "2026-12-25"
+  },
+  "soccer_clubs": {
+    "bayer leverkusen": "2026-12-25",
+    "eintracht frankfurt": "2026-12-25",
+    "ac milan": "2026-12-25",
+    "como": "2026-12-25",
+    "castellon": "2026-12-25",
+    "cordoba": "2026-12-25"
   }
 }
