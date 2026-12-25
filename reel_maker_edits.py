@@ -1140,33 +1140,43 @@ def _topic_strength(edit: dict) -> int:
     )
 
 
-# Public Reel Maker PC edits with the most views in the latest 100-video
-# analytics (2026-12-24 snapshot). These topics get extra weight each day.
-_PROVEN_TOPICS = {
-    "mouse_settings_edit",      # 138 views
-    "pc_terms_edit",            # 128 views
-    "cheap_upgrade_edit",       # 94 views
-    "win11_settings_edit",      # 69 views
-    "monitor_settings_edit",    # 58 views
-    "psu_cables_edit",          # 41 views
-    "game_settings_edit",       # 40 views
-    "resolution_edit",          # 35 views
-    "laptop_edit",              # 32 views
-    "first_boot_edit",          # 30 views
-    "keyboard_tips_edit",       # 29 views
-    "quiet_edit",               # 29 views
-    "windows_speed_edit",       # 28 views
-    "laptop_battery_edit",      # 24 views
-    "cable_tips_edit",          # 18 views
-    "fan_setup_edit",           # 17 views
-    "ssd_edit",                 # 17 views
-    "pc_freeze_edit",           # 14 views
-    "ssd_health_edit",          # 14 views
-    "dlss_fsr_edit",            # 13 views
-    "free_upgrade_edit",        # 12 views
-    "virus_edit",               # 11 views
-    "blue_screen_edit",         # 11 views
+# Public Reel Maker PC edits and their views in the latest 100-video analytics
+# (2026-12-24 snapshot). These topics get extra weight each day, and evening
+# peak slots get them first, in view order.
+_PROVEN_VIEWS = {
+    "mouse_settings_edit": 138,
+    "pc_terms_edit": 128,
+    "cheap_upgrade_edit": 94,
+    "win11_settings_edit": 69,
+    "monitor_settings_edit": 58,
+    "psu_cables_edit": 41,
+    "game_settings_edit": 40,
+    "resolution_edit": 35,
+    "laptop_edit": 32,
+    "first_boot_edit": 30,
+    "keyboard_tips_edit": 29,
+    "quiet_edit": 29,
+    "windows_speed_edit": 28,
+    "laptop_battery_edit": 24,
+    "cable_tips_edit": 18,
+    "fan_setup_edit": 17,
+    "ssd_edit": 17,
+    "pc_freeze_edit": 14,
+    "ssd_health_edit": 14,
+    "dlss_fsr_edit": 13,
+    "free_upgrade_edit": 12,
+    "virus_edit": 11,
+    "blue_screen_edit": 11,
 }
+_PROVEN_TOPICS = set(_PROVEN_VIEWS)
+_PEAK_START_HOUR = 16
+_PEAK_END_HOUR = 22
+_DAILY_PICK_COUNT = 30
+
+
+def _is_peak_slot(slot=None) -> bool:
+    """True for the evening peak slots (16:00-21:59 local time)."""
+    return slot is not None and _PEAK_START_HOUR <= int(slot.hour) < _PEAK_END_HOUR
 
 
 def _topic_weight(edit: dict) -> float:
@@ -1218,6 +1228,34 @@ def _daily_edits(day_ord: int) -> list[dict]:
     # The first 30 items use one area+goal per generated topic. The rest is a
     # fallback for duplicate-title days, then the full old topic pool at the end.
     return picked + repeated_group + weak
+
+
+def _ordered_edits_for_slot(order: list[dict], slot=None) -> list[dict]:
+    """Put stronger topics in peak slots.
+
+    The day's proven winners (from the latest analytics) fill evening peak
+    slots first, in view order. Morning off-peak slots use the other strong
+    topics first, so proven winners stay unused for peak hours.
+    """
+    if slot is None or not order:
+        return order
+    top = order[:_DAILY_PICK_COUNT]
+    proven_today = [e for e in top if str(e.get("id") or "") in _PROVEN_TOPICS]
+    proven_today.sort(key=lambda e: -int(_PROVEN_VIEWS.get(str(e.get("id") or ""), 0)))
+    if _is_peak_slot(slot):
+        first_ids = {str(e.get("id") or "") for e in proven_today}
+        return proven_today + [e for e in order if str(e.get("id") or "") not in first_ids]
+    off_peak = [e for e in order if str(e.get("id") or "") not in _PROVEN_TOPICS]
+    proven_rest = [e for e in order if str(e.get("id") or "") in _PROVEN_TOPICS]
+    return off_peak + proven_rest
+
+
+def _ordered_title_variants(variants: list[str], slot=None) -> list[str]:
+    """Peak slots try the strongest title form first; off-peak slots try the
+    plainer forms first, so the best titles stay unused for peak slots."""
+    if slot is None or _is_peak_slot(slot):
+        return list(variants)
+    return list(reversed(variants))
 
 # Phonk sounds modeled on the phonk styles that are popular on Shorts now.
 # Each video gets a new track: new style, BPM, key, melody, drums and pattern.
@@ -2212,13 +2250,14 @@ def queue_for_slot(slot=None) -> Path:
     state["phonk_seq"] = phonk_seq
     made_today = {str(t).strip().lower() for t in (rec.get("titles") or []) if str(t).strip()}
     # Analytics-led pick: high-appeal topics fill the 30 daily edits first.
-    order = _daily_edits(day_ord)
+    # Peak evening slots get the day's proven winners and strongest titles.
+    order = _ordered_edits_for_slot(_daily_edits(day_ord), slot)
     for edit in order:
         variants = _title_variants(edit)
         if any(v.strip().lower() in made_today for v in variants):
             continue  # this edit already has a video today
         title = ""
-        for cand in variants:
+        for cand in _ordered_title_variants(variants, slot):
             if cand.strip().lower() not in used:
                 title = cand
                 break
