@@ -2307,6 +2307,80 @@ def _pc_day_targets(cfg):
     }
 
 
+_DAILY_TARGET_LABELS = (
+    ("pc_reelmaker_edit", "PC edits"),
+    ("pc_rig_notes", "Rig Notes"),
+    ("soccer", "soccer"),
+)
+
+
+def daily_target_check(cfg=None, now=None):
+    """Log today's posted PC edits, Rig Notes and soccer videos against the
+    daily targets (30/20/50). Flag a large gap when a type is short by at
+    least 20% of its target and by at least 5 videos."""
+    cfg = cfg or load_settings()
+    try:
+        ch_cfg = channel.load_config()
+        tz = channel.get_tz(ch_cfg)
+    except channel.ChannelError:
+        tz = datetime.now().astimezone().tzinfo
+    now = now.astimezone(tz) if now is not None else datetime.now(tz)
+    day = now.date()
+    targets = dict(_pc_day_targets(cfg))
+    rules = cfg.get("daily_rules") if isinstance(cfg.get("daily_rules"), dict) else {}
+    try:
+        targets["soccer"] = max(0, int(rules.get("soccer_per_day", 50)))
+    except (TypeError, ValueError):
+        targets["soccer"] = 50
+    counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
+    try:
+        state = channel.load_state()
+    except channel.ChannelError:
+        state = {"scheduled": {}}
+    for fname, entry in (state.get("scheduled") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        style = channel._analytics_style(fname, entry.get("title"))
+        if style not in counts:
+            continue
+        try:
+            when = datetime.fromisoformat(str(entry.get("publish_at") or ""))
+        except ValueError:
+            continue
+        if when.tzinfo is None:
+            when = when.replace(tzinfo=tz)
+        if when.astimezone(tz).date() == day:
+            counts[style] += 1
+    gaps = {style: max(0, targets[style] - counts[style]) for style in counts}
+    flagged = []
+    for style, label in _DAILY_TARGET_LABELS:
+        target = targets[style]
+        if target <= 0:
+            continue
+        min_gap = max(5, (target * 20 + 99) // 100)
+        if gaps[style] >= min_gap:
+            flagged.append((style, label))
+    parts = ", ".join(
+        f"{label} {counts[style]}/{targets[style]}"
+        for style, label in _DAILY_TARGET_LABELS
+    )
+    line = f"Daily target check for {day.isoformat()}: posted today: {parts}."
+    if flagged:
+        short = ", ".join(f"{label} short by {gaps[style]}" for style, label in flagged)
+        line += f" LARGE GAP: {short}."
+    else:
+        line += " No large gaps."
+    channel.log(line)
+    print(line)
+    return {
+        "day": day.isoformat(),
+        "counts": counts,
+        "targets": targets,
+        "gaps": gaps,
+        "flagged": [style for style, _label in flagged],
+    }
+
+
 def pc_cards_plan(cfg, ch_cfg, hours=None, limit=50, now=None):
     """Plan PC videos for the free PC slots so both Reel Maker edits and Rig
     Notes reach their daily targets. Styles are mixed in the plan, so a run
@@ -2518,6 +2592,10 @@ def cmd_batch(dry_run=False, hours=None):
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
     channel.log("Rule: 50 PC videos (30 Reel Maker PC edits + 20 Rig Notes cards) and 50 soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    try:
+        daily_target_check(cfg)
+    except Exception as e:
+        channel.log(f"Daily target check skipped: {e}")
     if cfg.get("engine", "free") == "free":
         channel.log("Safety mode: approved image, voice and Agnes video providers only; unsafe public sites and hosts are blocked.")
     failed = False
