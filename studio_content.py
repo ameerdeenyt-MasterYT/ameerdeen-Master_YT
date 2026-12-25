@@ -2069,6 +2069,247 @@ def _soccer_post_interview(c, variant=0):
     ]
 
 
+def _soccer_bus_ride(c, variant=0):
+    """Team bus ride home skit: singing winners, quiet losers and two coaches."""
+    fav, dog = c["fav"], c["dog"]
+    fs, fs2, fc = c["fav_star"], c["fav_star2"], c["fav_coach"]
+    ds, ds2, dc = c["dog_star"], c["dog_star2"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    if c["draw"]:
+        fs_line = f"{fs['name']} said: A draw? I wanted a win, not a bus ride with extra thinking time."
+        ds_line = f"{ds['name']} said: We held {fav}! I am singing the whole way home."
+        fc_line = f"{fc['name']} said: {rs}. Everybody sit down and think about the first half."
+        dc_line = f"{dc['name']} said: A point against {fav}? Put it on the bus playlist."
+        fan_line = f"{c['dog_fan']['name']} shouted: We held {fav}! Somebody open the bus door, I have a scarf to wave!"
+    elif c["fav_won"]:
+        fs_line = f"{fs['name']} shouted: {rs}! Who is driving? I want a victory lap!"
+        ds_line = f"{ds['name']} said: We lost to {fav}, but I got the last seat by the window. Small wins."
+        fc_line = f"{fc['name']} said: {rs}. Enjoy it tonight. Tomorrow we train like we lost."
+        dc_line = f"{dc['name']} said: We gave {fav} a game. Now somebody pass me the pizza box."
+        fan_line = f"{c['fav_fan']['name']} shouted: {rs}! I am following the bus all the way home!"
+    else:
+        fs_line = f"{fs['name']} said: {rs}? I am putting my headphones on and pretending the bus is empty."
+        ds_line = f"{ds['name']} shouted: {rs}! We are singing until the bus reaches the stadium tomorrow!"
+        fc_line = f"{fc['name']} said: We lost to {dog}. I need a meeting about this meeting."
+        dc_line = f"{dc['name']} said: {rs}! Put the pizza box in the middle of the aisle, this is a party!"
+        fan_line = f"{c['dog_fan']['name']} shouted: {rs}! I have followed this team for years and today I can fly!"
+    return [
+        _soccer_scene(f"wide shot of a real human football team coach bus parked outside a glowing stadium at night, real human players in {c['team_a']} and {c['team_b']} kits walking to the bus, fans in scarves waving behind, photorealistic live-action photo",
+                     f"On the team bus! {rl}. {c['research_hook']}", "the camera follows the players walking toward the glowing team bus while fans wave scarves", None),
+        _soccer_scene(f"{lk(fs)} sitting by a big window on a team bus holding his phone, smiling or shocked, {lk(fs2)} beside him, night city lights outside, photorealistic live-action photo",
+                     fs_line, f"{fs['name']} leans toward the bus window and points at the city lights while {fs2['name']} laughs", fs['voice']),
+        _soccer_scene(f"{lk(ds)} sitting across the aisle on a team bus with headphones around his neck, arms crossed or laughing, {lk(ds2)} behind him, photorealistic live-action photo",
+                     ds_line, f"{ds['name']} puts his headphones on, then takes them off and points at the camera", ds['voice']),
+        _soccer_scene(f"{lk(fc)} standing in the aisle of a team bus holding a clipboard and a bottle of water, {lk(fs)} behind him, photorealistic live-action photo",
+                     fc_line, f"{fc['name']} taps the clipboard on the seat and makes everyone sit down with a funny serious face", fc['voice']),
+        _soccer_scene(f"{lk(dc)} sitting near the front of the team bus holding a pizza box, {lk(ds)} and {lk(ds2)} behind him, photorealistic live-action photo",
+                     dc_line, f"{dc['name']} opens the pizza box while the players behind him cheer and reach forward", dc['voice']),
+        _soccer_scene(f"a real human football fan in a {c['team_a']} or {c['team_b']} scarf standing outside the stadium waving at a moving team bus at night, other real human fans behind, photorealistic live-action photo",
+                     fan_line, "the fan waves the scarf over his head and runs beside the bus while fans behind him cheer", c['dog_fan']['voice']),
+        _soccer_scene(f"wide shot inside a moving team bus at night, real human football players {lk(fs)}, {lk(fs2)}, {lk(ds)} and {lk(ds2)} in club kits singing and dancing in the aisle with phone lights waving, photorealistic live-action photo",
+                     f"The whole bus is singing! {rl}. {c['research_fact']}", "the players sway together in the aisle while phone lights wave and the bus moves through city lights", fs['voice']),
+        _soccer_scene(f"{lk(fs)} and {lk(ds)} standing outside the team bus pointing at the camera, real human fans and stadium lights behind, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the bus lights flash behind them", fs['voice']),
+    ]
+
+
+def _soccer_training_next_day(c, variant=0):
+    """Next-day training ground skit: light session for winners, laps for the rest."""
+    fav, dog = c["fav"], c["dog"]
+    fs, fs2, fc = c["fav_star"], c["fav_star2"], c["fav_coach"]
+    ds, ds2, dc = c["dog_star"], c["dog_star2"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    if c["draw"]:
+        fs_line = f"{fs['name']} said: A draw? Fine, I will practice scoring and you practice watching."
+        ds_line = f"{ds['name']} said: We held {fav}! I am doing extra laps because I feel amazing."
+        fc_line = f"{fc['name']} said: {rs}. Today we practice finishing. All day."
+        dc_line = f"{dc['name']} said: A point away from home? Give everyone a bib and a smile."
+    elif c["fav_won"]:
+        fs_line = f"{fs['name']} said: {rs}! Easy session today. I will just do keepy-uppies."
+        ds_line = f"{ds['name']} said: We lost to {fav}. I have been running laps since sunrise."
+        fc_line = f"{fc['name']} said: {rs}. Enjoy the win, then do the passing drill."
+        dc_line = f"{dc['name']} said: We lost, so today we run. And then we run again."
+    else:
+        fs_line = f"{fs['name']} said: {rs}? I came to training early to forget yesterday."
+        ds_line = f"{ds['name']} shouted: {rs}! Training is a party today!"
+        fc_line = f"{fc['name']} said: We lost to {dog}. Today we train until the ball apologizes."
+        dc_line = f"{dc['name']} said: {rs}! No laps today. Only light jogging and big smiles."
+    return [
+        _soccer_scene(f"wide shot of a bright football training ground in the morning, green pitch with cones and bibs, real human players in {c['team_a']} and {c['team_b']} training kits doing drills, coaches with clipboards, photorealistic live-action photo",
+                     f"Next morning at training! {rl}. {c['research_hook']}", "the camera pans across the training ground while players jog between cones and coaches point", None),
+        _soccer_scene(f"{lk(fs)} in a training bib doing keepy-uppies with a football on a bright pitch, smiling, {lk(fs2)} counting behind him, photorealistic live-action photo",
+                     fs_line, f"{fs['name']} flicks the ball up and catches it while {fs2['name']} claps and laughs", fs['voice']),
+        _soccer_scene(f"{lk(ds)} in a training bib running laps around cones with a funny tired face, {lk(ds2)} behind him, bright training pitch, photorealistic live-action photo",
+                     ds_line, f"{ds['name']} runs past the camera, slows down and points at his legs while {ds2['name']} laughs", ds['voice']),
+        _soccer_scene(f"{lk(fc)} standing on a training pitch holding a clipboard and a cone, pointing at a small tactics board, players in the distance, photorealistic live-action photo",
+                     fc_line, f"{fc['name']} puts the cone on his head for a second and then points at the drill", fc['voice']),
+        _soccer_scene(f"{lk(dc)} standing on a training pitch holding a stopwatch and a water bottle, blowing a whistle, players behind him, photorealistic live-action photo",
+                     dc_line, f"{dc['name']} blows the whistle, checks the stopwatch and shakes his head with a smile", dc['voice']),
+        _soccer_scene(f"a real human football fan in a {c['team_a']} scarf leaning on a fence at a training ground holding a phone and waving, real human players training behind, photorealistic live-action photo",
+                     f"{c['fav_fan']['name']} shouted: {rs}! I skipped work to see this training session!", "the fan waves the scarf through the fence while the players wave back between drills", c['fav_fan']['voice']),
+        _soccer_scene(f"real human football players {lk(fs)}, {lk(fs2)}, {lk(ds)} and {lk(ds2)} in training bibs standing in a rondo circle laughing, a coach in the middle trying to steal the ball, photorealistic live-action photo",
+                     f"The rondo turned into chaos! {rl}. {c['research_fact']}", "the ball moves quickly around the circle while the coach spins around and the players laugh", fs2['voice']),
+        _soccer_scene(f"{lk(fs)}, {lk(ds)}, {lk(fc)} and {lk(dc)} standing together on the training pitch pointing at the camera, cones and footballs around them, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football chaos!", "the players and coaches point at the camera and laugh while a football rolls past", fs['voice']),
+    ]
+
+
+def _soccer_dugout(c, variant=0):
+    """Technical dugout skit: bench reactions, fourth official and two coaches."""
+    fav, dog = c["fav"], c["dog"]
+    fs, fs2, fc = c["fav_star"], c["fav_star2"], c["fav_coach"]
+    ds, ds2, dc = c["dog_star"], c["dog_star2"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    v4 = _soccer_free_voices(c, 1)[0]
+    if c["draw"]:
+        fc_line = f"{fc['name']} shouted: A draw? Somebody check the bench, maybe we left a goal under it!"
+        dc_line = f"{dc['name']} said: A point against {fav}? I am sitting down before I faint."
+        bench_line = f"{fs2['name']} said: I stood up for one minute and we still did not score."
+    elif c["fav_won"]:
+        fc_line = f"{fc['name']} shouted: {rs}! I told you the plan would work!"
+        dc_line = f"{dc['name']} said: We lost to {fav}. Where is the pizza? I need a seat and a slice."
+        bench_line = f"{fs2['name']} said: Best seat in the stadium. I jumped so high I dropped my water."
+    else:
+        fc_line = f"{fc['name']} shouted: {rs}? I have asked the fourth official to check the scoreboard!"
+        dc_line = f"{dc['name']} shouted: {rs}! I have never hugged a bench so hard!"
+        bench_line = f"{ds2['name']} said: We beat {fav}! Somebody tell the bench to calm down!"
+    return [
+        _soccer_scene(f"wide shot of a football technical dugout beside a packed pitch at night, real human coaches shouting and substitutes in club kits sitting on the bench with towels, real human fans behind, floodlights, photorealistic live-action photo",
+                     f"Dugout chaos! {rl}. {c['research_hook']}", "the camera sweeps across the dugout while coaches jump up and substitutes lean forward", None),
+        _soccer_scene(f"{lk(fc)} standing on the touchline in a dark suit shouting and pointing at the pitch, fourth official nearby, crowd behind, photorealistic live-action photo",
+                     fc_line, f"{fc['name']} throws both arms up and shouts toward the pitch while the crowd reacts behind him", fc['voice']),
+        _soccer_scene(f"{lk(dc)} standing in the dugout with arms crossed or holding his head, players behind him, floodlights, photorealistic live-action photo",
+                     dc_line, f"{dc['name']} turns to the camera, shrugs and points at the bench", dc['voice']),
+        _soccer_scene(f"{lk(fs2)} and {lk(ds2)} sitting on the bench in the dugout with towels around their necks, reacting with shocked and funny faces, teammates beside them, photorealistic live-action photo",
+                     bench_line, f"{fs2['name']} jumps off the bench and high-fives {ds2['name']} while the other substitutes grab their heads", fs2['voice']),
+        _soccer_scene(f"a real human fourth official in a black kit standing between the two dugouts holding up a glowing substitution board, both coaches pointing at it, crowd behind, photorealistic live-action photo",
+                     f"The fourth official held up the board and said: {rs}! Please sit down, both of you!", "the fourth official lifts the board high while both coaches lean in and argue with it", v4),
+        _soccer_scene(f"real human football fans in {c['team_a']} and {c['team_b']} scarves leaning over the dugout shouting and laughing, real human players and coaches below, floodlights, photorealistic live-action photo",
+                     f"{c['dog_fan']['name']} shouted: {rs}! I paid for this seat and I am standing on it!", "the fans wave scarves above the dugout while the coaches look up and laugh", c['dog_fan']['voice']),
+        _soccer_scene(f"wide shot of both benches and coaches in the dugout after the match, {lk(fs)} and {lk(ds)} in club kits walking past, real human fans cheering behind, glowing scoreboard showing {rs}, photorealistic live-action photo",
+                     f"The final whistle blew: {rl}. {c['research_fact']}", "the camera pans from the dugout to the glowing scoreboard while players shake hands and fans cheer", None),
+        _soccer_scene(f"{lk(fc)}, {lk(dc)}, {lk(fs)} and {lk(ds)} standing in front of the dugout pointing at the camera, floodlights and fans behind, photorealistic live-action photo",
+                     f"Who won the dugout today, {c['team_a']} or {c['team_b']}? Tell us in the comments and follow for more football chaos!", "the coaches and stars point at the camera and laugh while the bench claps behind them", fs['voice']),
+    ]
+
+
+def _soccer_recap_goals(c, variant=0):
+    """Match recap: the verified result, the goals and the key names."""
+    fav, dog = c["fav"], c["dog"]
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    research = c.get("research") or {}
+    goals_line = _soccer_natural_goals(research) or c["research_hook"]
+    pom, stats = _soccer_natural_facts(research)
+    if c["draw"]:
+        fav_line = f"{fs['name']} pushed forward for {fav}, but the winning goal never came."
+        dog_line = f"{ds['name']} kept {dog} in the game and held on for the draw."
+    elif c["fav_won"]:
+        fav_line = f"{fs['name']} and {fav} found the goals that decided the match."
+        dog_line = f"{ds['name']} fought for {dog}, but the result went against them."
+    else:
+        fav_line = f"{fs['name']} and {fav} could not stop the result from slipping away."
+        dog_line = f"{ds['name']} and {dog} took the big result."
+    return [
+        _soccer_scene(f"wide shot of a packed football stadium at night with a giant glowing scoreboard showing {c['team_a']} versus {c['team_b']}, real human fans in the stands, floodlights, photorealistic live-action photo",
+                     f"Match recap! {rl}. {c['research_hook']}", "the camera pans across the stadium while the scoreboard glows and fans cheer", None),
+        _soccer_scene(f"close-up of a glowing football stadium scoreboard showing {rs} between {c['team_a']} and {c['team_b']}, floodlights and real human fans below, photorealistic live-action photo",
+                     f"The full-time score: {rs}{c['comp_phrase']}. {goals_line}", "the camera zooms slowly into the scoreboard while the crowd moves in the stands below", None),
+        _soccer_scene(f"{lk(fs)} in a {c['team_a']} kit on a floodlit pitch during a match, running with the ball or celebrating, real human fans behind, photorealistic live-action photo",
+                     fav_line, f"{fs['name']} runs past the camera and points at the crowd while fans cheer", fs['voice']),
+        _soccer_scene(f"{lk(ds)} in a {c['team_b']} kit on a floodlit pitch during a match, chasing the ball or reacting, real human fans behind, photorealistic live-action photo",
+                     dog_line, f"{ds['name']} turns and looks up at the scoreboard while teammates run past", ds['voice']),
+        _soccer_scene(f"{lk(fc)} standing on the touchline in a dark suit pointing at the pitch, {lk(dc)} beside him with arms crossed, real human fans behind, photorealistic live-action photo",
+                     f"{fc['name']} and {dc['name']} watched every moment from the touchline. {rs} was the final result.", "both coaches step forward and point at the pitch, then look at each other", fc['voice']),
+        _soccer_scene(f"real human football fans in {c['team_a']} and {c['team_b']} scarves in the stands celebrating or holding their heads, floodlit stadium behind, photorealistic live-action photo",
+                     f"{c['dog_fan']['name']} said: {rs}! I am going to remember this match for a long time.", "the fans jump and wave scarves while the stadium lights shine behind them", c['dog_fan']['voice']),
+        _soccer_scene(f"close-up of a glowing football stats screen showing {c['team_a']} versus {c['team_b']} and {rs}, real human analyst pointing at the numbers, studio lights, photorealistic live-action photo",
+                     f"The match facts: {pom} {stats}".replace("  ", " ").strip() + f" {c['research_fact']}", "the analyst points at the glowing numbers while the camera pushes in on the screen", None),
+        _soccer_scene(f"{lk(fs)} and {lk(ds)} in club kits standing in front of a glowing scoreboard showing {rs} pointing at the camera, photorealistic live-action photo",
+                     f"Who was the real star of {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football chaos!", "both stars point at the camera and grin while the scoreboard glows behind them", ds['voice']),
+    ]
+
+
+def _soccer_recap_tactics(c, variant=0):
+    """Match recap: how the game was won and lost on the tactics board."""
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    research = c.get("research") or {}
+    _, stats = _soccer_natural_facts(research)
+    stats_line = (stats or c["research_fact"]).strip()
+    if c["draw"]:
+        turn_line = f"Neither side found the final goal. {rs} was the finish."
+        coach_line = f"{fc['name']} and {dc['name']} both changed shape, but the score stayed level."
+    elif c["fav_won"]:
+        turn_line = f"{c['fav']} found the goals that broke the game open."
+        coach_line = f"{fc['name']} set up {c['fav']} to win it, and {dc['name']} tried to answer."
+    else:
+        turn_line = f"{c['dog']} took the chances and changed the game."
+        coach_line = f"{dc['name']} set up {c['dog']} to win it, and {fc['name']} tried to answer."
+    return [
+        _soccer_scene(f"wide shot of a bright football tactics room with a big glowing tactics board and screens showing {c['team_a']} versus {c['team_b']}, real human coaches and analysts around the board, photorealistic live-action photo",
+                     f"Tactics recap! {rl}. {c['research_hook']}", "the camera glides toward the glowing tactics board while the analysts point at the pitches on screen", None),
+        _soccer_scene(f"{lk(fc)} standing at a glowing tactics board with magnets and arrows, pointing at the formation, real human analysts beside him, photorealistic live-action photo",
+                     f"{fc['name']} set up {c['team_a']} and made changes during the match. {rs} was the final score.", "the coach moves a magnet across the board and draws an arrow while the analysts nod", fc['voice']),
+        _soccer_scene(f"{lk(dc)} standing at a glowing tactics board with magnets and arrows, pointing at a different formation, real human analysts beside him, photorealistic live-action photo",
+                     f"{dc['name']} set up {c['team_b']} and tried to respond. {coach_line}", "the other coach taps the board and swaps two magnets while the analysts write notes", dc['voice']),
+        _soccer_scene(f"{lk(fs)} in a {c['team_a']} kit standing beside a glowing tactics board showing arrows and player positions, pointing at the board, photorealistic live-action photo",
+                     f"{fs['name']} followed the plan for {c['team_a']}. {turn_line}", f"{fs['name']} points at an arrow on the board and then at the camera", fs['voice']),
+        _soccer_scene(f"{lk(ds)} in a {c['team_b']} kit standing beside a glowing tactics board showing arrows and player positions, arms crossed or pointing, photorealistic live-action photo",
+                     f"{ds['name']} and {c['team_b']} had their moments too. {rs} was the score on the night.", f"{ds['name']} taps the board twice and shakes his head with a small smile", ds['voice']),
+        _soccer_scene(f"close-up of a glowing football analysis screen showing possession and shot numbers for {c['team_a']} versus {c['team_b']}, real human analyst pointing at the screen, studio lights, photorealistic live-action photo",
+                     f"The numbers tell the story: {stats_line}", "the analyst runs a finger along the glowing numbers and circles one stat on the screen", None),
+        _soccer_scene(f"real human football fans in {c['team_a']} and {c['team_b']} scarves watching a big screen showing the tactics board and {rs}, living room or fan zone, photorealistic live-action photo",
+                     f"{c['fav_fan']['name']} said: Now I understand the game. {rl}, and the tactics board explains a lot.", "the fans lean toward the screen and point at the tactics board while one holds a scarf up", c['fav_fan']['voice']),
+        _soccer_scene(f"{lk(fc)}, {lk(dc)}, {lk(fs)} and {lk(ds)} standing around a glowing tactics board pointing at the camera, photorealistic live-action photo",
+                     f"What was the key tactic in {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football chaos!", "the coaches and stars point at the camera while the tactics board glows behind them", fc['voice']),
+    ]
+
+
+def _soccer_recap_verdict(c, variant=0):
+    """Match recap: three talking points, the key player and the fan verdict."""
+    fs, ds, fc, dc = c["fav_star"], c["dog_star"], c["fav_coach"], c["dog_coach"]
+    lk = _soccer_cast_short
+    rs, rl = c["result_short"], c["result_line"]
+    research = c.get("research") or {}
+    pom, stats = _soccer_natural_facts(research)
+    pom_name = str(research.get("player_of_match") or "").strip()
+    pom_line = pom or f"{fs['name']} and {ds['name']} were at the center of the match."
+    v_host = _soccer_free_voices(c, 1)[0]
+    if c["draw"]:
+        point_one = f"{fc['name']} wanted a win, but {c['team_b']} held on for the draw."
+        point_two = f"{dc['name']} will be happy with a point against {c['fav']}."
+    elif c["fav_won"]:
+        point_one = f"{c['fav']} took the win, and the result says {rs}."
+        point_two = f"{c['dog']} will look at the chances they missed."
+    else:
+        point_one = f"{c['dog']} took the big result, and the score says {rs}."
+        point_two = f"{c['fav']} will look at what went wrong."
+    return [
+        _soccer_scene(f"wide shot of a bright football recap studio with a big glowing screen showing {c['team_a']} versus {c['team_b']}, a real human host at a desk with notes, studio lights, photorealistic live-action photo",
+                     f"Match recap and verdict! {rl}. {c['research_hook']}", "the camera moves toward the host while the glowing screen changes to the final score", v_host['voice']),
+        _soccer_scene(f"close-up of a glowing studio screen showing the final score {rs} between {c['team_a']} and {c['team_b']}, real human host pointing at it, photorealistic live-action photo",
+                     f"Talking point one: {point_one}", "the host taps the screen and the scoreboard graphic pulses while the camera zooms closer", v_host['voice']),
+        _soccer_scene(f"{lk(fc)} sitting in a bright studio holding a clipboard and pointing at a screen, {lk(dc)} beside him, photorealistic live-action photo",
+                     f"Talking point two: {point_two} {fc['name']} and {dc['name']} know the details.", "the two coaches point at the screen and then at each other while the host laughs", fc['voice']),
+        _soccer_scene(f"{lk(fs)} in a {c['team_a']} kit sitting in a bright studio reacting to the result, smiling or shaking his head, photorealistic live-action photo",
+                     f"{fs['name']} said: {rs}. That is the line that matters.", "the star leans toward the camera and points at the glowing scoreboard behind him", fs['voice']),
+        _soccer_scene(f"{lk(ds)} in a {c['team_b']} kit sitting in a bright studio laughing or holding his head, photorealistic live-action photo",
+                     f"{ds['name']} said: {rs}. I have already watched the highlights three times.", "the other star claps once and points at the camera while the host smiles", ds['voice']),
+        _soccer_scene(f"close-up of a real human football pundit in a suit holding a tablet with {c['team_a']} and {c['team_b']} graphics on a bright studio screen, photorealistic live-action photo",
+                     f"Player spotlight: {pom_line} {stats}".replace("  ", " ").strip(), "the pundit turns the tablet toward the camera while the player graphic glows behind", v_host['voice']),
+        _soccer_scene(f"real human football fans in {c['team_a']} and {c['team_b']} scarves in a bright fan zone looking at a big screen showing {rs}, photos and phones in hands, photorealistic live-action photo",
+                     f"Fan verdict: {c['dog_fan']['name']} said: {rs}! {c['research_fact']}", "the fans cheer and lift their scarves toward the big screen while phones light up", c['dog_fan']['voice']),
+        _soccer_scene(f"{lk(fs)}, {lk(ds)} and the real human host standing in the studio pointing at the camera, glowing screen behind them, photorealistic live-action photo",
+                     f"What was your verdict on {c['team_a']} versus {c['team_b']}? Tell us in the comments and follow for more football chaos!", "the stars and the host point at the camera and laugh while the studio screen glows", fs['voice']),
+    ]
+
+
 def _soccer_short_hook(c):
     """Short first line with the verified result and one short verified fact."""
     result = str(c.get("result_line") or "").strip().rstrip(" .")
@@ -2139,6 +2380,12 @@ def build_soccer_story(style, idea, variant=0):
         _soccer_commentary_meltdown,
         _soccer_fan_chat,
         _soccer_post_interview,
+        _soccer_bus_ride,
+        _soccer_training_next_day,
+        _soccer_dugout,
+        _soccer_recap_goals,
+        _soccer_recap_tactics,
+        _soccer_recap_verdict,
     )
     full = builders[v % len(builders)](c, v)
     fs, ds, fc = c['fav_star'], c['dog_star'], c['fav_coach']
@@ -3146,6 +3393,11 @@ STYLE_PATCH = {
             "{Idea} 👀⚽ Who called it? #soccer #shorts",
             "{Idea} 🤯⚽ #soccer #football #shorts",
             "{Idea} in one clip! 🎬⚽ #soccer #shorts",
+            "{Idea} — match recap! ⚽📋 #soccer #shorts",
+            "{Idea} — full-time recap! ⚽📋 #soccer #shorts",
+            "{Idea} — skit time! 😂⚽ #soccer #shorts",
+            "{Idea} — the full story! ⚽📖 #soccer #shorts",
+            "{Idea} — what happened! ⚽👀 #soccer #shorts",
         ],
         "description": "{idea}\n\nReal match football comedy with player voices! More AI football fun every day ⚽😂\nWho was right about this result? Tell us in the comments!\nFollow @Master_YT for more football videos!\n#soccer #football #footballcomedy #shorts #ai",
         "tags": ["soccer", "football", "football comedy", "match reaction", "mbappe", "yamal", "haaland", "shorts"],

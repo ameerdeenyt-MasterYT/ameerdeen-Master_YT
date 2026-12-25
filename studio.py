@@ -1406,6 +1406,10 @@ def _soccer_star_title(research, variant=0):
         f"{star} Runs the Show! 😱⚽ #soccer #shorts",
         f"{star} Was Unreal! 🤯⚽ #soccer #shorts",
         f"{star} Puts on a Masterclass! 🔥⚽ #soccer #shorts",
+        f"{star} Takes Over! ⚡⚽ #soccer #shorts",
+        f"{star} in the Spotlight! 🌟⚽ #soccer #shorts",
+        f"{star} Did That! 🤯⚽ #soccer #shorts",
+        f"{star} Shines Bright! ✨⚽ #soccer #shorts",
     )
     title = f"{score_line}! {endings[abs(int(variant or 0)) % len(endings)]}"
     if len(title) > 100:
