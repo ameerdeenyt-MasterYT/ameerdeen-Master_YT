@@ -223,7 +223,6 @@
       "Excelsior beat PEC Zwolle 2-0 in the Eredivisie",
       "Real Betis and Racing Santander drew 1-1 in La Liga",
       "Como beat Bologna 2-1 in Serie A",
-      "Le Havre beat Le Mans 2-0 in Ligue 1",
       "Lens beat Nice 2-1 in Ligue 1",
       "Rio Ave beat Marítimo 2-1 in the Liga Portugal",
       "Borussia Monchengladbach and Eintracht Frankfurt drew 2-2 in the Bundesliga",
@@ -491,7 +490,8 @@
       "Lorient beat Lille 2-0 in Ligue 1",
       "Jablonec beat Iberia 1999 1-0 in the Conference League",
       "Angers beat Strasbourg 1-0 in Ligue 1",
-      "Troyes beat Brest 1-0 in Ligue 1"
+      "Troyes beat Brest 1-0 in Ligue 1",
+      "Le Havre beat Le Mans 2-0 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5552,6 +5552,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T18:49:37+00:00"
+    },
+    {
+      "file": "soccer-20261226-185100-971261.mp4",
+      "style": "soccer",
+      "idea": "Le Havre beat Le Mans 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:57:55+00:00"
     }
   ],
   "used_custom": {
@@ -5736,7 +5744,8 @@
     "lille|lorient": "2026-12-26",
     "iberia 1999|jablonec": "2026-12-26",
     "angers|strasbourg": "2026-12-26",
-    "brest|troyes": "2026-12-26"
+    "brest|troyes": "2026-12-26",
+    "le havre|le mans": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5874,6 +5883,8 @@
     "angers": "2026-12-26",
     "strasbourg": "2026-12-26",
     "troyes": "2026-12-26",
-    "brest": "2026-12-26"
+    "brest": "2026-12-26",
+    "le havre": "2026-12-26",
+    "le mans": "2026-12-26"
   }
 }
