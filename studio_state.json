@@ -128,10 +128,7 @@
       "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
       "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
       "Sunderland and Crystal Palace drew 2-2 in the Premier League",
-      "Nottingham Forest beat Everton 2-1 in the Premier League",
       "Torino beat Cagliari 1-0 in Serie A",
-      "Monza beat Venezia 2-1 in Serie A",
-      "FC Groningen beat Cambuur 2-1 in the Eredivisie",
       "Rayo Vallecano beat Málaga 3-2 in La Liga",
       "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
       "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
@@ -176,7 +173,6 @@
       "Braga beat Egnatia 4-2 in the Conference League",
       "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
       "Monza beat Juventus 2-1 in Serie A",
-      "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
       "Porto beat Estrela da Amadora 3-2 in the Liga Portugal",
       "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
       "Braga beat Académico Viseu 3-2 in the Liga Portugal",
@@ -193,7 +189,6 @@
       "Beşiktaş beat Gaziantep FK 3-1 in the Süper Lig",
       "Sporting CP beat Estoril 3-1 in the Liga Portugal",
       "Celtic beat Omonia Nicosia 3-2 in the Europa League",
-      "Barcelona beat Málaga 6-0 in La Liga",
       "AC Milan beat Sunderland 3-0 in the Europa League",
       "Galatasaray beat Eyüpspor 4-0 in the Süper Lig",
       "LASK and Fenerbahce drew 2-2 in the Champions League",
@@ -491,7 +486,12 @@
       "Sevilla beat Racing Santander 4-0 in La Liga",
       "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
       "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
-      "Marseille beat Lyon 2-1 in Ligue 1"
+      "Marseille beat Lyon 2-1 in Ligue 1",
+      "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
+      "Barcelona beat Málaga 6-0 in La Liga",
+      "Nottingham Forest beat Everton 2-1 in the Premier League",
+      "Monza beat Venezia 2-1 in Serie A",
+      "FC Groningen beat Cambuur 2-1 in the Eredivisie"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5344,6 +5344,46 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T05:27:48+00:00"
+    },
+    {
+      "file": "soccer-20261226-054650-157781.mp4",
+      "style": "soccer",
+      "idea": "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:58:27+00:00"
+    },
+    {
+      "file": "soccer-20261226-054650-206492.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Málaga 6-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T06:08:22+00:00"
+    },
+    {
+      "file": "soccer-20261226-054651-156111.mp4",
+      "style": "soccer",
+      "idea": "Nottingham Forest beat Everton 2-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T06:08:37+00:00"
+    },
+    {
+      "file": "soccer-20261226-055831-018095.mp4",
+      "style": "soccer",
+      "idea": "Monza beat Venezia 2-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T06:14:46+00:00"
+    },
+    {
+      "file": "soccer-20261226-060824-562714.mp4",
+      "style": "soccer",
+      "idea": "FC Groningen beat Cambuur 2-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T06:18:22+00:00"
     }
   ],
   "used_custom": {
@@ -5502,7 +5542,12 @@
     "racing santander|sevilla": "2026-12-26",
     "al ahli|al ettifaq": "2026-12-26",
     "al fayha|al nassr": "2026-12-26",
-    "lyon|marseille": "2026-12-26"
+    "lyon|marseille": "2026-12-26",
+    "gil vicente|sporting cp": "2026-12-26",
+    "barcelona|malaga": "2026-12-26",
+    "everton|nottingham forest": "2026-12-26",
+    "monza|venezia": "2026-12-26",
+    "cambuur|fc groningen": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5588,6 +5633,16 @@
     "al nassr": "2026-12-26",
     "al fayha": "2026-12-26",
     "lyon": "2026-12-26",
-    "marseille": "2026-12-26"
+    "marseille": "2026-12-26",
+    "gil vicente": "2026-12-26",
+    "sporting cp": "2026-12-26",
+    "malaga": "2026-12-26",
+    "barcelona": "2026-12-26",
+    "everton": "2026-12-26",
+    "nottingham forest": "2026-12-26",
+    "venezia": "2026-12-26",
+    "monza": "2026-12-26",
+    "fc groningen": "2026-12-26",
+    "cambuur": "2026-12-26"
   }
 }
