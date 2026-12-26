@@ -25,6 +25,9 @@ FOTMOB_UA = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+# Winter break rule: soccer comes only from the top 5 leagues and the three
+# UEFA club competitions. All other leagues are off, so soccer pauses until
+# these competitions have recent finished matches again.
 FOTMOB_LEAGUES = (
     (47, "premier-league"),
     (87, "laliga"),
@@ -34,25 +37,27 @@ FOTMOB_LEAGUES = (
     (42, "champions-league"),
     (73, "europa-league"),
     (10216, "conference-league"),
-    (48, "championship"),
-    (57, "eredivisie"),
-    (61, "liga-portugal"),
-    (71, "super-lig"),
-    (64, "premiership"),
-    (46, "superligaen"),
-    (59, "eliteserien"),
-    (130, "mls"),
-    (536, "saudi-pro-league"),
-    (141, "coppa-italia"),
-    (146, "2-bundesliga"),
-    (140, "laliga2"),
-    (86, "serie-b"),
-    (110, "ligue-2"),
-    (135, "super-league-1"),
-    (196, "ekstraklasa"),
-    (111, "eerste-divisie"),
-    (223, "j-league"),
 )
+ALLOWED_COMPETITIONS = frozenset({
+    "Premier League",
+    "La Liga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1",
+    "Champions League",
+    "Europa League",
+    "Conference League",
+})
+_SLUG_COMPETITIONS = {
+    "premier-league": "Premier League",
+    "laliga": "La Liga",
+    "serie": "Serie A",
+    "bundesliga": "Bundesliga",
+    "ligue-1": "Ligue 1",
+    "champions-league": "Champions League",
+    "europa-league": "Europa League",
+    "conference-league": "Conference League",
+}
 RECENT_DAYS = 14
 MATCHES_TTL_SECONDS = 30 * 60
 _NEXT_DATA_RE = re.compile(
@@ -148,6 +153,12 @@ def _competition_name(raw):
     return str(raw or "").strip()
 
 
+def _allowed_competition(raw):
+    """Return the competition name when soccer may use it, else ""."""
+    name = _competition_name(raw)
+    return name if name in ALLOWED_COMPETITIONS else ""
+
+
 def _parse_score(value):
     m = re.search(r"(?<!\d)(\d{1,2})\s*[-–—]\s*(\d{1,2})(?!\d)", str(value or ""))
     if not m:
@@ -187,8 +198,10 @@ def _fetch_league_candidates(league_id, slug, now, timeout):
     competition = _competition_name(
         (props.get("details") or {}).get("name")
         or (props.get("overview") or {}).get("leagueName")
-        or slug.replace("-", " ")
+        or _SLUG_COMPETITIONS.get(slug, slug.replace("-", " "))
     )
+    if competition not in ALLOWED_COMPETITIONS:
+        return []
     matches = ((props.get("fixtures") or {}).get("allMatches")) or []
     out = []
     for item in matches:
@@ -426,6 +439,8 @@ def _match_page_research(match_id, timeout=30):
         .get("infoBox", {}).get("Tournament", {}).get("leagueName")
         or ""
     )
+    if competition not in ALLOWED_COMPETITIONS:
+        return None
     idea = _build_idea(home_club, away_club, hs, as_, competition)
     parsed_match = studio_content.parse_soccer_match(idea)
     if not parsed_match:
@@ -691,6 +706,9 @@ def _find_by_search_api(team_a, team_b, timeout=30):
             hs, as_ = payload.get("homeScore"), payload.get("awayScore")
             if not isinstance(hs, int) or not isinstance(as_, int):
                 continue
+            league = _allowed_competition(payload.get("leagueName") or "")
+            if not league:
+                continue
             if best is None or when > best["when"]:
                 best = {
                     "when": when,
@@ -701,7 +719,7 @@ def _find_by_search_api(team_a, team_b, timeout=30):
                     "away_club": away_club,
                     "home_score": hs,
                     "away_score": as_,
-                    "league": _competition_name(payload.get("leagueName") or ""),
+                    "league": league,
                 }
     return best
 

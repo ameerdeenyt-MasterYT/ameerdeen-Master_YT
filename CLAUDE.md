@@ -77,6 +77,7 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
   - `require_all_scenes_motion`
 - Soccer scores and facts must be checked on FotMob before making a video.
 - The FotMob league page and match page must agree on teams and score.
+- Winter break rule (user request, 2026-12-25): soccer comes only from the top 5 leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1) and the UEFA Champions League, Europa League and Conference League. Other leagues are off. When FotMob has no recent finished match from these competitions, no soccer video is made. This lives in `soccer_research.py` (`FOTMOB_LEAGUES`, `ALLOWED_COMPETITIONS`) and is checked on the league page, the match page and the search fallback.
 - Soccer skits rotate 11 formats in `studio_content.py`:
   1. crowded locker room
   2. crowded press room
