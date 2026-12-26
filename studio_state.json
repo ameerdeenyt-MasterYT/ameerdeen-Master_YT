@@ -157,9 +157,6 @@
       "Getafe beat Ajax 2-1 in the Conference League",
       "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
       "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
-      "FC Twente beat Feyenoord 4-1 in the Eredivisie",
-      "Rangers beat Heart of Midlothian 4-1 in the Premiership",
-      "Celtic beat Aberdeen 3-0 in the Premiership",
       "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
       "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
       "NEC Nijmegen beat ADO Den Haag 3-0 in the Eredivisie",
@@ -173,16 +170,12 @@
       "Espanyol beat Valencia 2-0 in La Liga",
       "Bournemouth and Coventry drew 1-1 in the Premier League",
       "Leeds beat Fulham 3-0 in the Premier League",
-      "Sevilla beat Racing Santander 4-0 in La Liga",
       "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
       "Lazio beat Frosinone 6-2 in Serie A",
       "Getafe beat Ajax 2-1 in the Conference League",
       "Braga beat Egnatia 4-2 in the Conference League",
-      "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
       "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
-      "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
       "Monza beat Juventus 2-1 in Serie A",
-      "Marseille beat Lyon 2-1 in Ligue 1",
       "Sporting CP beat Gil Vicente 4-0 in the Liga Portugal",
       "Porto beat Estrela da Amadora 3-2 in the Liga Portugal",
       "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
@@ -491,7 +484,14 @@
       "Porto beat Famalicão 4-3 in the Liga Portugal",
       "Al Ittihad and Al Shabab drew 4-4 in the Saudi Pro League",
       "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
-      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League"
+      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
+      "FC Twente beat Feyenoord 4-1 in the Eredivisie",
+      "Celtic beat Aberdeen 3-0 in the Premiership",
+      "Rangers beat Heart of Midlothian 4-1 in the Premiership",
+      "Sevilla beat Racing Santander 4-0 in La Liga",
+      "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
+      "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
+      "Marseille beat Lyon 2-1 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5288,6 +5288,62 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T04:19:42+00:00"
+    },
+    {
+      "file": "soccer-20261226-045140-884095.mp4",
+      "style": "soccer",
+      "idea": "FC Twente beat Feyenoord 4-1 in the Eredivisie",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:03:47+00:00"
+    },
+    {
+      "file": "soccer-20261226-045140-838073.mp4",
+      "style": "soccer",
+      "idea": "Celtic beat Aberdeen 3-0 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:07:20+00:00"
+    },
+    {
+      "file": "soccer-20261226-045140-946115.mp4",
+      "style": "soccer",
+      "idea": "Rangers beat Heart of Midlothian 4-1 in the Premiership",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:08:01+00:00"
+    },
+    {
+      "file": "soccer-20261226-050350-001316.mp4",
+      "style": "soccer",
+      "idea": "Sevilla beat Racing Santander 4-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:17:39+00:00"
+    },
+    {
+      "file": "soccer-20261226-050803-467346.mp4",
+      "style": "soccer",
+      "idea": "Al Ahli beat Al-Ettifaq 3-1 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:21:46+00:00"
+    },
+    {
+      "file": "soccer-20261226-050723-109194.mp4",
+      "style": "soccer",
+      "idea": "Al Nassr beat Al-Fayha 4-2 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:23:25+00:00"
+    },
+    {
+      "file": "soccer-20261226-051741-661339.mp4",
+      "style": "soccer",
+      "idea": "Marseille beat Lyon 2-1 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T05:27:48+00:00"
     }
   ],
   "used_custom": {
@@ -5439,7 +5495,14 @@
     "famalicao|porto": "2026-12-26",
     "al ittihad|al shabab": "2026-12-26",
     "besiktas|rizespor": "2026-12-26",
-    "al hilal|al riyadh": "2026-12-26"
+    "al hilal|al riyadh": "2026-12-26",
+    "fc twente|feyenoord": "2026-12-26",
+    "aberdeen|celtic": "2026-12-26",
+    "heart of midlothian|rangers": "2026-12-26",
+    "racing santander|sevilla": "2026-12-26",
+    "al ahli|al ettifaq": "2026-12-26",
+    "al fayha|al nassr": "2026-12-26",
+    "lyon|marseille": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5511,6 +5574,20 @@
     "rizespor": "2026-12-26",
     "besiktas": "2026-12-26",
     "al hilal": "2026-12-26",
-    "al riyadh": "2026-12-26"
+    "al riyadh": "2026-12-26",
+    "fc twente": "2026-12-26",
+    "feyenoord": "2026-12-26",
+    "celtic": "2026-12-26",
+    "aberdeen": "2026-12-26",
+    "heart of midlothian": "2026-12-26",
+    "rangers": "2026-12-26",
+    "racing santander": "2026-12-26",
+    "sevilla": "2026-12-26",
+    "al ahli": "2026-12-26",
+    "al ettifaq": "2026-12-26",
+    "al nassr": "2026-12-26",
+    "al fayha": "2026-12-26",
+    "lyon": "2026-12-26",
+    "marseille": "2026-12-26"
   }
 }
