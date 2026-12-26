@@ -124,7 +124,6 @@
       "Manchester City beat Hull 2-1 in the Premier League",
       "Porto beat Liverpool 2-1 in the Champions League",
       "Aston Villa beat Chelsea 2-0 in the Premier League",
-      "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
       "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
       "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
       "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
@@ -143,7 +142,6 @@
       "Villarreal beat Osasuna 3-1 in La Liga",
       "Sparta Rotterdam beat Fortuna Sittard 2-1 in the Eredivisie",
       "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
-      "Porto beat Famalicão 4-3 in the Liga Portugal",
       "Leeds beat Fulham 3-0 in the Premier League",
       "Bournemouth and Coventry drew 1-1 in the Premier League",
       "Espanyol beat Valencia 2-0 in La Liga",
@@ -157,11 +155,8 @@
       "Dundee United beat Kilmarnock 1-0 in the Premiership",
       "Benfica beat Rio Ave 5-2 in the Liga Portugal",
       "Getafe beat Ajax 2-1 in the Conference League",
-      "Al Ittihad and Al Shabab drew 4-4 in the Saudi Pro League",
       "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
       "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
-      "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
-      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
       "FC Twente beat Feyenoord 4-1 in the Eredivisie",
       "Rangers beat Heart of Midlothian 4-1 in the Premiership",
       "Celtic beat Aberdeen 3-0 in the Premiership",
@@ -491,7 +486,12 @@
       "Manchester City and Chelsea drew 3-3 in the Premier League",
       "Lazio beat Roma 2-1 in Serie A",
       "Newcastle United beat Brentford 4-1 in the Premier League",
-      "Benfica beat Braga 3-2 in the Liga Portugal"
+      "Benfica beat Braga 3-2 in the Liga Portugal",
+      "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
+      "Porto beat Famalicão 4-3 in the Liga Portugal",
+      "Al Ittihad and Al Shabab drew 4-4 in the Saudi Pro League",
+      "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
+      "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5248,6 +5248,46 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T03:34:11+00:00"
+    },
+    {
+      "file": "soccer-20261226-035047-341531.mp4",
+      "style": "soccer",
+      "idea": "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T04:04:55+00:00"
+    },
+    {
+      "file": "soccer-20261226-035047-339184.mp4",
+      "style": "soccer",
+      "idea": "Porto beat Famalicão 4-3 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T04:08:51+00:00"
+    },
+    {
+      "file": "soccer-20261226-035047-380418.mp4",
+      "style": "soccer",
+      "idea": "Al Ittihad and Al Shabab drew 4-4 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T04:15:22+00:00"
+    },
+    {
+      "file": "soccer-20261226-040457-471837.mp4",
+      "style": "soccer",
+      "idea": "Beşiktaş beat Rizespor 3-0 in the Süper Lig",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T04:15:28+00:00"
+    },
+    {
+      "file": "soccer-20261226-040853-675396.mp4",
+      "style": "soccer",
+      "idea": "Al Hilal beat Al Riyadh 4-0 in the Saudi Pro League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T04:19:42+00:00"
     }
   ],
   "used_custom": {
@@ -5394,7 +5434,12 @@
     "chelsea|manchester city": "2026-12-26",
     "lazio|roma": "2026-12-26",
     "brentford|newcastle united": "2026-12-26",
-    "benfica|braga": "2026-12-26"
+    "benfica|braga": "2026-12-26",
+    "fenerbahce|trabzonspor": "2026-12-26",
+    "famalicao|porto": "2026-12-26",
+    "al ittihad|al shabab": "2026-12-26",
+    "besiktas|rizespor": "2026-12-26",
+    "al hilal|al riyadh": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5456,6 +5501,16 @@
     "newcastle united": "2026-12-26",
     "brentford": "2026-12-26",
     "benfica": "2026-12-26",
-    "braga": "2026-12-26"
+    "braga": "2026-12-26",
+    "trabzonspor": "2026-12-26",
+    "fenerbahce": "2026-12-26",
+    "famalicao": "2026-12-26",
+    "porto": "2026-12-26",
+    "al ittihad": "2026-12-26",
+    "al shabab": "2026-12-26",
+    "rizespor": "2026-12-26",
+    "besiktas": "2026-12-26",
+    "al hilal": "2026-12-26",
+    "al riyadh": "2026-12-26"
   }
 }
