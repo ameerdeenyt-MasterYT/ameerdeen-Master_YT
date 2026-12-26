@@ -140,12 +140,7 @@
       "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
       "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
       "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
-      "Alaves beat Elche 2-0 in La Liga",
-      "Nacional and Moreirense drew 1-1 in the Liga Portugal",
       "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
-      "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
-      "Freiburg beat Stuttgart 2-1 in the Bundesliga",
-      "Brighton beat Ipswich 4-0 in the Premier League",
       "Sunderland and Crystal Palace drew 2-2 in the Premier League",
       "Nottingham Forest beat Everton 2-1 in the Premier League",
       "Torino beat Cagliari 1-0 in Serie A",
@@ -491,7 +486,12 @@
       "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
       "Udinese beat Genoa 2-0 in Serie A",
       "Crystal Palace beat Manchester United 2-1 in the Premier League",
-      "Getafe beat Levante 1-0 in La Liga"
+      "Getafe beat Levante 1-0 in La Liga",
+      "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
+      "Nacional and Moreirense drew 1-1 in the Liga Portugal",
+      "Alaves beat Elche 2-0 in La Liga",
+      "Freiburg beat Stuttgart 2-1 in the Bundesliga",
+      "Brighton beat Ipswich 4-0 in the Premier League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5104,6 +5104,46 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T00:17:25+00:00"
+    },
+    {
+      "file": "soccer-20261226-010405-850472.mp4",
+      "style": "soccer",
+      "idea": "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T01:17:57+00:00"
+    },
+    {
+      "file": "soccer-20261226-010407-701331.mp4",
+      "style": "soccer",
+      "idea": "Nacional and Moreirense drew 1-1 in the Liga Portugal",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T01:19:34+00:00"
+    },
+    {
+      "file": "soccer-20261226-010405-739076.mp4",
+      "style": "soccer",
+      "idea": "Alaves beat Elche 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T01:23:30+00:00"
+    },
+    {
+      "file": "soccer-20261226-011759-264772.mp4",
+      "style": "soccer",
+      "idea": "Freiburg beat Stuttgart 2-1 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T01:29:20+00:00"
+    },
+    {
+      "file": "soccer-20261226-011936-946812.mp4",
+      "style": "soccer",
+      "idea": "Brighton beat Ipswich 4-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T01:31:17+00:00"
     }
   ],
   "used_custom": {
@@ -5232,7 +5272,12 @@
     "estrela da amadora|maritimo": "2026-12-25",
     "genoa|udinese": "2026-12-25",
     "crystal palace|manchester united": "2026-12-25",
-    "getafe|levante": "2026-12-26"
+    "getafe|levante": "2026-12-26",
+    "hoffenheim|union berlin": "2026-12-26",
+    "moreirense|nacional": "2026-12-26",
+    "alaves|elche": "2026-12-26",
+    "freiburg|stuttgart": "2026-12-26",
+    "brighton|ipswich": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5258,6 +5303,16 @@
     "manchester united": "2026-12-25",
     "crystal palace": "2026-12-25",
     "getafe": "2026-12-26",
-    "levante": "2026-12-26"
+    "levante": "2026-12-26",
+    "union berlin": "2026-12-26",
+    "hoffenheim": "2026-12-26",
+    "nacional": "2026-12-26",
+    "moreirense": "2026-12-26",
+    "elche": "2026-12-26",
+    "alaves": "2026-12-26",
+    "stuttgart": "2026-12-26",
+    "freiburg": "2026-12-26",
+    "brighton": "2026-12-26",
+    "ipswich": "2026-12-26"
   }
 }
