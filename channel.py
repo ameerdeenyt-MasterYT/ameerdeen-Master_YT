@@ -38,6 +38,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import studio_content
+
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "config.json"
 SETTINGS_PATH = ROOT / "settings.json"
@@ -823,6 +825,40 @@ def upload_priority_key(path, meta):
     return (2, 1, 0, slot or "9999", name)
 
 
+def is_soccer_queue_item(path, meta):
+    """True when a queued video is a soccer video."""
+    meta = meta or {}
+    style = str(meta.get("style") or "")
+    if style:
+        return style == "soccer"
+    name = getattr(path, "name", "")
+    if name.startswith("soccer-"):
+        return True
+    title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or "")
+    return _is_soccer_title(title)
+
+
+def queued_soccer_competition(meta):
+    """Competition name for a queued soccer video, or '' when unknown."""
+    meta = meta or {}
+    idea = str(meta.get("idea") or "")
+    title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or "")
+    for text in (idea, title):
+        comp = studio_content.soccer_competition_from_text(text)
+        if comp:
+            return comp
+    research = meta.get("research") if isinstance(meta.get("research"), dict) else {}
+    raw = str(research.get("competition") or research.get("league") or "").strip()
+    return studio_content.soccer_competition_from_text(raw) or raw
+
+
+def soccer_competition_allowed(meta):
+    """True when a queued soccer video comes from the top 5 leagues or a UEFA
+    club competition. Unknown competitions are not allowed."""
+    comp = studio_content.soccer_competition_from_text(queued_soccer_competition(meta))
+    return comp in studio_content.SOCCER_ALLOWED_COMPETITIONS
+
+
 def hold_low_value_queue(items, hold_day):
     """Mark queued videos that are not proven PC or big-club soccer to wait."""
     held = 0
@@ -1309,6 +1345,17 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     today = datetime.now(tz).date()
     state_hold = _parse_day(state.get("low_value_hold_until"))
     loaded_items = [(p, load_video_meta(cfg, p)) for p in pending]
+    # Soccer rule: skip and remove queued soccer videos from the top 5 leagues
+    # and UEFA competitions only. No random lower-league matches are uploaded.
+    kept_items = []
+    for p, meta in loaded_items:
+        if is_soccer_queue_item(p, meta) and not soccer_competition_allowed(meta):
+            log(f"Off-rule soccer video skipped ({queued_soccer_competition(meta) or 'unknown competition'}): {p.name}")
+            if not dry_run:
+                remove_from_queue(p)
+            continue
+        kept_items.append((p, meta))
+    loaded_items = kept_items
     items = []
     held_count = 0
     for p, meta in loaded_items:

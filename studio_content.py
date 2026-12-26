@@ -11,6 +11,7 @@ The studio rotates templates by posting hour, so videos look different.
 
 import re
 import threading
+import unicodedata
 
 _SOCCER_CLUB_LOCK = threading.RLock()
 
@@ -977,6 +978,55 @@ SOCCER_COMPETITIONS = (
     ("Saudi Pro League", ("saudi pro league",)),
 )
 
+# Soccer rule (user request, 2026-12-26): soccer videos come only from the top
+# 5 leagues and the three UEFA club competitions. Other leagues are off, so no
+# random lower-league matches are made or uploaded.
+SOCCER_ALLOWED_COMPETITIONS = frozenset({
+    "Premier League",
+    "La Liga",
+    "Serie A",
+    "Bundesliga",
+    "Ligue 1",
+    "Champions League",
+    "Europa League",
+    "Conference League",
+})
+
+
+def _soccer_comp_norm(text):
+    value = unicodedata.normalize("NFKD", str(text or ""))
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = value.lower().replace("&", " and ")
+    value = re.sub(r"[^a-z0-9]+", " ", value)
+    return " ".join(value.split())
+
+
+def soccer_competition_from_text(text):
+    """Return the canonical competition name that best fits the text.
+
+    An exact name or alias wins first. Otherwise the longest name or alias
+    wins, so '2. Bundesliga' does not match as 'Bundesliga' and 'LaLiga 2'
+    does not match as 'La Liga'. Returns '' when no competition is named.
+    """
+    low = _soccer_comp_norm(text)
+    if not low:
+        return ""
+    best = ""
+    best_len = 0
+    for name, aliases in SOCCER_COMPETITIONS:
+        cands = [_soccer_comp_norm(name)] + [_soccer_comp_norm(a) for a in aliases]
+        for cand in cands:
+            if not cand:
+                continue
+            if cand == low:
+                return name
+            if len(cand) <= best_len:
+                continue
+            if re.search(r"(?<![a-z0-9])" + re.escape(cand) + r"(?![a-z0-9])", low):
+                best = name
+                best_len = len(cand)
+    return best
+
 SOCCER_VOICES = {
     # Player voices matched to real nationality/accent, gender and age.
     # Native-language voices give the closest free approximation of each player.
@@ -1141,11 +1191,7 @@ def parse_soccer_match(idea):
         elif not winner and a != b:
             winner, loser = (team_a, team_b) if a > b else (team_b, team_a)
             score = f"{max(a, b)}-{min(a, b)}"
-    comp = ""
-    for name, aliases in SOCCER_COMPETITIONS:
-        if any(a in low for a in aliases):
-            comp = name
-            break
+    comp = soccer_competition_from_text(text)
     info_a = SOCCER_CLUB_INFO.get(team_a, {})
     info_b = SOCCER_CLUB_INFO.get(team_b, {})
     big_a = bool(info_a.get("big"))
