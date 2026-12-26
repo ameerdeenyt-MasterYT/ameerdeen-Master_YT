@@ -202,34 +202,26 @@
       "West Brom beat Sheffield United 2-0 in the Championship",
       "Telstar beat Willem II 2-0 in the Eredivisie",
       "Amed Sportif beat Göztepe 3-0 in the Süper Lig",
-      "Nordsjælland beat KuPS 5-1 in the Conference League",
       "FC Twente beat Kairat Almaty 1-0 in the Conference League",
-      "Gent beat Brann 2-0 in the Conference League",
       "Al-Taawoun beat Al-Faisaly 2-0 in the Saudi Pro League",
       "Atalanta beat Mjällby 4-0 in the Conference League",
       "Al Diriyah beat Al Khaleej 5-1 in the Saudi Pro League",
       "Al Shabab beat Neom SC 4-2 in the Saudi Pro League",
-      "Riga FC beat Borac Banja Luka 6-0 in the Conference League",
       "Al Kholood beat Al Fateh FC 2-1 in the Saudi Pro League",
       "Vitória de Guimarães beat Alverca 2-1 in the Liga Portugal",
       "Real Sociedad beat Getafe 2-0 in La Liga",
       "Al Qadsiah beat Al Hazem 6-1 in the Saudi Pro League",
       "Tromsø beat Lillestrøm 3-0 in the Eliteserien",
-      "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
       "Sandefjord beat Vålerenga 3-0 in the Eliteserien",
       "Rosenborg beat KFUM 5-1 in the Eliteserien",
       "Kristiansund beat Start 3-1 in the Eliteserien",
       "Viking beat Hamarkameratene 3-0 in the Eliteserien",
       "Moreirense and Famalicão drew 2-2 in the Liga Portugal",
       "Deportivo A Coruña and Athletic Club drew 1-1 in La Liga",
-      "Lorient beat Lille 2-0 in Ligue 1",
       "Kocaelispor beat Gençlerbirliği 2-1 in the Süper Lig",
       "Rizespor beat Başakşehir 2-0 in the Süper Lig",
-      "Jablonec beat Iberia 1999 1-0 in the Conference League",
       "Excelsior beat PEC Zwolle 2-0 in the Eredivisie",
       "Real Betis and Racing Santander drew 1-1 in La Liga",
-      "Angers beat Strasbourg 1-0 in Ligue 1",
-      "Troyes beat Brest 1-0 in Ligue 1",
       "Como beat Bologna 2-1 in Serie A",
       "Le Havre beat Le Mans 2-0 in Ligue 1",
       "Lens beat Nice 2-1 in Ligue 1",
@@ -491,7 +483,15 @@
       "Elversberg and Hamburger SV drew 1-1 in the Bundesliga",
       "Mainz 05 and FC Koln drew 2-2 in the Bundesliga",
       "Sassuolo beat Parma 4-1 in Serie A",
-      "FC Midtjylland and Hajduk Split drew 0-0 in the Conference League"
+      "FC Midtjylland and Hajduk Split drew 0-0 in the Conference League",
+      "Nordsjælland beat KuPS 5-1 in the Conference League",
+      "Riga FC beat Borac Banja Luka 6-0 in the Conference League",
+      "Gent beat Brann 2-0 in the Conference League",
+      "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
+      "Lorient beat Lille 2-0 in Ligue 1",
+      "Jablonec beat Iberia 1999 1-0 in the Conference League",
+      "Angers beat Strasbourg 1-0 in Ligue 1",
+      "Troyes beat Brest 1-0 in Ligue 1"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5488,6 +5488,70 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T18:04:41+00:00"
+    },
+    {
+      "file": "soccer-20261226-180619-008058.mp4",
+      "style": "soccer",
+      "idea": "Nordsjælland beat KuPS 5-1 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:17:09+00:00"
+    },
+    {
+      "file": "soccer-20261226-180618-511468.mp4",
+      "style": "soccer",
+      "idea": "Riga FC beat Borac Banja Luka 6-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:22:07+00:00"
+    },
+    {
+      "file": "soccer-20261226-180618-250229.mp4",
+      "style": "soccer",
+      "idea": "Gent beat Brann 2-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:28:05+00:00"
+    },
+    {
+      "file": "soccer-20261226-181711-673511.mp4",
+      "style": "soccer",
+      "idea": "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:30:35+00:00"
+    },
+    {
+      "file": "soccer-20261226-182209-205328.mp4",
+      "style": "soccer",
+      "idea": "Lorient beat Lille 2-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:37:53+00:00"
+    },
+    {
+      "file": "soccer-20261226-182806-897599.mp4",
+      "style": "soccer",
+      "idea": "Jablonec beat Iberia 1999 1-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:47:51+00:00"
+    },
+    {
+      "file": "soccer-20261226-183037-615240.mp4",
+      "style": "soccer",
+      "idea": "Angers beat Strasbourg 1-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:48:14+00:00"
+    },
+    {
+      "file": "soccer-20261226-183756-537810.mp4",
+      "style": "soccer",
+      "idea": "Troyes beat Brest 1-0 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T18:49:37+00:00"
     }
   ],
   "used_custom": {
@@ -5664,7 +5728,15 @@
     "elversberg|hamburger sv": "2026-12-26",
     "fc koln|mainz 05": "2026-12-26",
     "parma|sassuolo": "2026-12-26",
-    "fc midtjylland|hajduk split": "2026-12-26"
+    "fc midtjylland|hajduk split": "2026-12-26",
+    "kups|nordsj lland": "2026-12-26",
+    "borac banja luka|riga fc": "2026-12-26",
+    "brann|gent": "2026-12-26",
+    "agf|inter club d escaldes": "2026-12-26",
+    "lille|lorient": "2026-12-26",
+    "iberia 1999|jablonec": "2026-12-26",
+    "angers|strasbourg": "2026-12-26",
+    "brest|troyes": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5786,6 +5858,22 @@
     "parma": "2026-12-26",
     "sassuolo": "2026-12-26",
     "hajduk split": "2026-12-26",
-    "fc midtjylland": "2026-12-26"
+    "fc midtjylland": "2026-12-26",
+    "kups": "2026-12-26",
+    "nordsj lland": "2026-12-26",
+    "borac banja luka": "2026-12-26",
+    "riga fc": "2026-12-26",
+    "brann": "2026-12-26",
+    "gent": "2026-12-26",
+    "inter club d escaldes": "2026-12-26",
+    "agf": "2026-12-26",
+    "lille": "2026-12-26",
+    "lorient": "2026-12-26",
+    "jablonec": "2026-12-26",
+    "iberia 1999": "2026-12-26",
+    "angers": "2026-12-26",
+    "strasbourg": "2026-12-26",
+    "troyes": "2026-12-26",
+    "brest": "2026-12-26"
   }
 }
