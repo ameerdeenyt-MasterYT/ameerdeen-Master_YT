@@ -140,7 +140,6 @@
       "Fenerbahce beat Trabzonspor 3-1 in the Süper Lig",
       "Bayer Leverkusen beat Beşiktaş 4-0 in the Europa League",
       "Al Ittihad and Al Ahli drew 1-1 in the Saudi Pro League",
-      "Getafe beat Levante 1-0 in La Liga",
       "Alaves beat Elche 2-0 in La Liga",
       "Nacional and Moreirense drew 1-1 in the Liga Portugal",
       "PSV Eindhoven and Atletico Madrid drew 1-1 in the Champions League",
@@ -491,7 +490,8 @@
       "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
       "Estrela da Amadora and Marítimo drew 1-1 in the Liga Portugal",
       "Udinese beat Genoa 2-0 in Serie A",
-      "Crystal Palace beat Manchester United 2-1 in the Premier League"
+      "Crystal Palace beat Manchester United 2-1 in the Premier League",
+      "Getafe beat Levante 1-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5096,6 +5096,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-25T19:54:55+00:00"
+    },
+    {
+      "file": "soccer-20261226-001152-587176.mp4",
+      "style": "soccer",
+      "idea": "Getafe beat Levante 1-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T00:17:25+00:00"
     }
   ],
   "used_custom": {
@@ -5223,7 +5231,8 @@
     "santa clara|vitoria de guimaraes": "2026-12-25",
     "estrela da amadora|maritimo": "2026-12-25",
     "genoa|udinese": "2026-12-25",
-    "crystal palace|manchester united": "2026-12-25"
+    "crystal palace|manchester united": "2026-12-25",
+    "getafe|levante": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5247,6 +5256,8 @@
     "udinese": "2026-12-25",
     "genoa": "2026-12-25",
     "manchester united": "2026-12-25",
-    "crystal palace": "2026-12-25"
+    "crystal palace": "2026-12-25",
+    "getafe": "2026-12-26",
+    "levante": "2026-12-26"
   }
 }
