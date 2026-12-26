@@ -142,9 +142,6 @@
       "Leeds beat Fulham 3-0 in the Premier League",
       "Bournemouth and Coventry drew 1-1 in the Premier League",
       "Espanyol beat Valencia 2-0 in La Liga",
-      "Burnley and Stoke drew 3-3 in the Championship",
-      "Derby and Lincoln City drew 1-1 in the Championship",
-      "Middlesbrough beat Portsmouth 1-0 in the Championship",
       "Norwich beat Wolves 3-1 in the Championship",
       "Southampton beat Blackburn 3-2 in the Championship",
       "Wrexham beat QPR 2-1 in the Championship",
@@ -491,7 +488,10 @@
       "Barcelona beat Málaga 6-0 in La Liga",
       "Nottingham Forest beat Everton 2-1 in the Premier League",
       "Monza beat Venezia 2-1 in Serie A",
-      "FC Groningen beat Cambuur 2-1 in the Eredivisie"
+      "FC Groningen beat Cambuur 2-1 in the Eredivisie",
+      "Burnley and Stoke drew 3-3 in the Championship",
+      "Middlesbrough beat Portsmouth 1-0 in the Championship",
+      "Derby and Lincoln City drew 1-1 in the Championship"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5384,6 +5384,30 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T06:18:22+00:00"
+    },
+    {
+      "file": "soccer-20261226-065939-681336.mp4",
+      "style": "soccer",
+      "idea": "Burnley and Stoke drew 3-3 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T07:19:27+00:00"
+    },
+    {
+      "file": "soccer-20261226-065939-622804.mp4",
+      "style": "soccer",
+      "idea": "Middlesbrough beat Portsmouth 1-0 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T07:21:59+00:00"
+    },
+    {
+      "file": "soccer-20261226-065939-600584.mp4",
+      "style": "soccer",
+      "idea": "Derby and Lincoln City drew 1-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T07:22:52+00:00"
     }
   ],
   "used_custom": {
@@ -5547,7 +5571,10 @@
     "barcelona|malaga": "2026-12-26",
     "everton|nottingham forest": "2026-12-26",
     "monza|venezia": "2026-12-26",
-    "cambuur|fc groningen": "2026-12-26"
+    "cambuur|fc groningen": "2026-12-26",
+    "burnley|stoke": "2026-12-26",
+    "middlesbrough|portsmouth": "2026-12-26",
+    "derby|lincoln city": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5643,6 +5670,12 @@
     "venezia": "2026-12-26",
     "monza": "2026-12-26",
     "fc groningen": "2026-12-26",
-    "cambuur": "2026-12-26"
+    "cambuur": "2026-12-26",
+    "burnley": "2026-12-26",
+    "stoke": "2026-12-26",
+    "portsmouth": "2026-12-26",
+    "middlesbrough": "2026-12-26",
+    "derby": "2026-12-26",
+    "lincoln city": "2026-12-26"
   }
 }
