@@ -104,19 +104,13 @@
       "Barcelona beat Manchester City 2-1 in the Champions League",
       "Barcelona beat Real Sociedad 3-0 in La Liga",
       "Juventus beat Roma 3-0 in Serie A",
-      "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
       "Manchester United and RB Leipzig drew 1-1 in the Champions League",
       "Roma and Sporting CP drew 0-0 in the Champions League",
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
       "Hull beat Tottenham Hotspur 2-0 in the Premier League",
       "Bayer Leverkusen beat Werder Bremen 3-0 in the Bundesliga",
-      "Aston Villa beat Coventry 6-0 in the Premier League",
       "Hoffenheim beat Bayern Munich 3-1 in the Bundesliga",
-      "Rennes beat Monaco 4-2 in Ligue 1",
-      "Atletico Madrid beat Celta Vigo 2-0 in La Liga",
       "Arsenal beat Manchester United 3-2 in the Premier League",
-      "Arsenal beat Bournemouth 4-1 in the Premier League",
-      "Inter Milan and Torino drew 3-3 in Serie A",
       "Atalanta and Napoli drew 2-2 in Serie A",
       "Newcastle United beat Ipswich 3-0 in the Premier League",
       "Atletico Madrid and Valencia drew 2-2 in La Liga",
@@ -491,7 +485,13 @@
       "Nacional and Moreirense drew 1-1 in the Liga Portugal",
       "Alaves beat Elche 2-0 in La Liga",
       "Freiburg beat Stuttgart 2-1 in the Bundesliga",
-      "Brighton beat Ipswich 4-0 in the Premier League"
+      "Brighton beat Ipswich 4-0 in the Premier League",
+      "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
+      "Rennes beat Monaco 4-2 in Ligue 1",
+      "Aston Villa beat Coventry 6-0 in the Premier League",
+      "Atletico Madrid beat Celta Vigo 2-0 in La Liga",
+      "Arsenal beat Bournemouth 4-1 in the Premier League",
+      "Inter Milan and Torino drew 3-3 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5144,6 +5144,54 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T01:31:17+00:00"
+    },
+    {
+      "file": "soccer-20261226-020032-544635.mp4",
+      "style": "soccer",
+      "idea": "RB Leipzig beat Borussia Dortmund 2-0 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:12:45+00:00"
+    },
+    {
+      "file": "soccer-20261226-020032-483888.mp4",
+      "style": "soccer",
+      "idea": "Rennes beat Monaco 4-2 in Ligue 1",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:15:19+00:00"
+    },
+    {
+      "file": "soccer-20261226-020032-619236.mp4",
+      "style": "soccer",
+      "idea": "Aston Villa beat Coventry 6-0 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:25:01+00:00"
+    },
+    {
+      "file": "soccer-20261226-021247-415482.mp4",
+      "style": "soccer",
+      "idea": "Atletico Madrid beat Celta Vigo 2-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:26:53+00:00"
+    },
+    {
+      "file": "soccer-20261226-021521-727981.mp4",
+      "style": "soccer",
+      "idea": "Arsenal beat Bournemouth 4-1 in the Premier League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:27:39+00:00"
+    },
+    {
+      "file": "soccer-20261226-022503-936404.mp4",
+      "style": "soccer",
+      "idea": "Inter Milan and Torino drew 3-3 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T02:35:00+00:00"
     }
   ],
   "used_custom": {
@@ -5277,7 +5325,13 @@
     "moreirense|nacional": "2026-12-26",
     "alaves|elche": "2026-12-26",
     "freiburg|stuttgart": "2026-12-26",
-    "brighton|ipswich": "2026-12-26"
+    "brighton|ipswich": "2026-12-26",
+    "borussia dortmund|rb leipzig": "2026-12-26",
+    "monaco|rennes": "2026-12-26",
+    "aston villa|coventry": "2026-12-26",
+    "atletico madrid|celta vigo": "2026-12-26",
+    "arsenal|bournemouth": "2026-12-26",
+    "inter milan|torino": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5313,6 +5367,18 @@
     "stuttgart": "2026-12-26",
     "freiburg": "2026-12-26",
     "brighton": "2026-12-26",
-    "ipswich": "2026-12-26"
+    "ipswich": "2026-12-26",
+    "borussia dortmund": "2026-12-26",
+    "rb leipzig": "2026-12-26",
+    "rennes": "2026-12-26",
+    "monaco": "2026-12-26",
+    "aston villa": "2026-12-26",
+    "coventry": "2026-12-26",
+    "celta vigo": "2026-12-26",
+    "atletico madrid": "2026-12-26",
+    "arsenal": "2026-12-26",
+    "bournemouth": "2026-12-26",
+    "torino": "2026-12-26",
+    "inter milan": "2026-12-26"
   }
 }
