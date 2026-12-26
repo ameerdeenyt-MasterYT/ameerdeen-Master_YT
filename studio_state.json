@@ -142,7 +142,6 @@
       "Leeds beat Fulham 3-0 in the Premier League",
       "Bournemouth and Coventry drew 1-1 in the Premier League",
       "Espanyol beat Valencia 2-0 in La Liga",
-      "Norwich beat Wolves 3-1 in the Championship",
       "Southampton beat Blackburn 3-2 in the Championship",
       "Wrexham beat QPR 2-1 in the Championship",
       "Hibernian and St. Johnstone drew 2-2 in the Premiership",
@@ -491,7 +490,8 @@
       "FC Groningen beat Cambuur 2-1 in the Eredivisie",
       "Burnley and Stoke drew 3-3 in the Championship",
       "Middlesbrough beat Portsmouth 1-0 in the Championship",
-      "Derby and Lincoln City drew 1-1 in the Championship"
+      "Derby and Lincoln City drew 1-1 in the Championship",
+      "Norwich beat Wolves 3-1 in the Championship"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5408,6 +5408,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-26T07:22:52+00:00"
+    },
+    {
+      "file": "soccer-20261226-092638-003250.mp4",
+      "style": "soccer",
+      "idea": "Norwich beat Wolves 3-1 in the Championship",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-26T09:32:53+00:00"
     }
   ],
   "used_custom": {
@@ -5574,7 +5582,8 @@
     "cambuur|fc groningen": "2026-12-26",
     "burnley|stoke": "2026-12-26",
     "middlesbrough|portsmouth": "2026-12-26",
-    "derby|lincoln city": "2026-12-26"
+    "derby|lincoln city": "2026-12-26",
+    "norwich|wolves": "2026-12-26"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5676,6 +5685,8 @@
     "portsmouth": "2026-12-26",
     "middlesbrough": "2026-12-26",
     "derby": "2026-12-26",
-    "lincoln city": "2026-12-26"
+    "lincoln city": "2026-12-26",
+    "wolves": "2026-12-26",
+    "norwich": "2026-12-26"
   }
 }
