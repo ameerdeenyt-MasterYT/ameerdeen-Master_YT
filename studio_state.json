@@ -305,7 +305,6 @@
       "Atalanta beat Riga FC 6-1 in the Conference League",
       "Heart of Midlothian beat Pafos FC 2-0 in the Conference League",
       "Panathinaikos and Brighton drew 1-1 in the Conference League",
-      "FC København beat Universitatea Craiova 3-0 in the Conference League",
       "Lincoln City and Norwich drew 2-2 in the Championship",
       "Parma beat Fiorentina 1-0 in Serie A",
       "Göztepe beat Konyaspor 3-1 in the Süper Lig",
@@ -491,7 +490,8 @@
       "Angers beat Strasbourg 1-0 in Ligue 1",
       "Troyes beat Brest 1-0 in Ligue 1",
       "Le Havre beat Le Mans 2-0 in Ligue 1",
-      "Lugano beat St.Truiden 2-0 in the Conference League"
+      "Lugano beat St.Truiden 2-0 in the Conference League",
+      "FC København beat Universitatea Craiova 3-0 in the Conference League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5568,6 +5568,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-27T00:14:10+00:00"
+    },
+    {
+      "file": "soccer-20261227-010329-142270.mp4",
+      "style": "soccer",
+      "idea": "FC København beat Universitatea Craiova 3-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-27T01:11:09+00:00"
     }
   ],
   "used_custom": {
@@ -5754,7 +5762,8 @@
     "angers|strasbourg": "2026-12-26",
     "brest|troyes": "2026-12-26",
     "le havre|le mans": "2026-12-26",
-    "lugano|st truiden": "2026-12-27"
+    "lugano|st truiden": "2026-12-27",
+    "fc k benhavn|universitatea craiova": "2026-12-27"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-25",
@@ -5896,6 +5905,8 @@
     "le havre": "2026-12-26",
     "le mans": "2026-12-26",
     "lugano": "2026-12-27",
-    "st truiden": "2026-12-27"
+    "st truiden": "2026-12-27",
+    "fc k benhavn": "2026-12-27",
+    "universitatea craiova": "2026-12-27"
   }
 }
