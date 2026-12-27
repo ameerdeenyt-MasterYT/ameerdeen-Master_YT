@@ -823,6 +823,90 @@
           "avg_views": 45.0
         }
       }
+    },
+    {
+      "date": "2026-12-27",
+      "captured_at_utc": "2026-12-27T08:43:32Z",
+      "captured_at_pst": "2026-12-27T00:43:32-08:00",
+      "channel_views": 478078,
+      "video_views_sum": 472924,
+      "likes": 5991,
+      "comments": 158,
+      "subscribers": 355,
+      "uploads_total": 700,
+      "public_videos": 578,
+      "videos_posted_today": 59,
+      "latest_100_views": 162,
+      "latest_100_avg_views": 1.6,
+      "latest_100_public": 30,
+      "latest_100_scheduled": 70,
+      "latest_100_by_style": {
+        "soccer": {
+          "count": 22,
+          "views": 3,
+          "avg_views": 0.1,
+          "zero_views": 20,
+          "public": 12
+        },
+        "pc_reelmaker_edit": {
+          "count": 34,
+          "views": 1,
+          "avg_views": 0.0,
+          "zero_views": 33,
+          "public": 5
+        },
+        "pc_rig_notes": {
+          "count": 24,
+          "views": 0,
+          "avg_views": 0.0,
+          "zero_views": 24,
+          "public": 0
+        },
+        "other": {
+          "count": 20,
+          "views": 158,
+          "avg_views": 7.9,
+          "zero_views": 16,
+          "public": 13
+        }
+      },
+      "latest_100_by_hour_pt": {
+        "21": {
+          "count": 3,
+          "views": 132,
+          "avg_views": 44.0
+        },
+        "20": {
+          "count": 8,
+          "views": 1,
+          "avg_views": 0.1
+        },
+        "19": {
+          "count": 12,
+          "views": 1,
+          "avg_views": 0.1
+        },
+        "18": {
+          "count": 3,
+          "views": 3,
+          "avg_views": 1.0
+        },
+        "17": {
+          "count": 2,
+          "views": 0,
+          "avg_views": 0.0
+        },
+        "16": {
+          "count": 1,
+          "views": 0,
+          "avg_views": 0.0
+        },
+        "22": {
+          "count": 1,
+          "views": 25,
+          "avg_views": 25.0
+        }
+      }
     }
   ]
 }
