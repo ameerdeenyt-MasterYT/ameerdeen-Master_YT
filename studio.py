@@ -1105,6 +1105,25 @@ def _remote_soccer_window_keys():
     return set(fixtures), set(clubs)
 
 
+def _soccer_window_keys():
+    """Fixtures and clubs used by real videos in the soccer duplicate window.
+
+    Real videos only: the saved schedule, soccer videos waiting in queue/ and
+    recent channel videos. studio_state.json also holds old deleted and planned
+    videos, so it is not used here."""
+    try:
+        scheduled = channel.load_state().get("scheduled") or {}
+    except Exception:
+        scheduled = {}
+    used_fixtures = channel.recent_soccer_fixture_keys(scheduled, None)
+    used_clubs = channel.recent_soccer_club_keys(scheduled, None)
+    pending_fixtures, pending_clubs = _pending_soccer_window_keys(scheduled)
+    remote_fixtures, remote_clubs = _remote_soccer_window_keys()
+    used_fixtures |= pending_fixtures | remote_fixtures
+    used_clubs |= pending_clubs | remote_clubs
+    return used_fixtures, used_clubs
+
+
 def next_idea(cfg, style_name, exclude=None, prefer=None):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
@@ -1140,16 +1159,7 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
         # videos only: the saved schedule, videos waiting in queue/ and recent
         # videos on the channel. studio_state.json also holds old deleted and
         # planned videos, so it must not block new soccer picks.
-        try:
-            scheduled = channel.load_state().get("scheduled") or {}
-        except Exception:
-            scheduled = {}
-        used_fixtures = channel.recent_soccer_fixture_keys(scheduled, None)
-        used_clubs = channel.recent_soccer_club_keys(scheduled, None)
-        pending_fixtures, pending_clubs = _pending_soccer_window_keys(scheduled)
-        remote_fixtures, remote_clubs = _remote_soccer_window_keys()
-        used_fixtures |= pending_fixtures | remote_fixtures
-        used_clubs |= pending_clubs | remote_clubs
+        used_fixtures, used_clubs = _soccer_window_keys()
 
         def club_ok(idea):
             clubs = channel.soccer_title_club_keys(idea)
@@ -2387,14 +2397,12 @@ _DAILY_TARGET_LABELS = (
 )
 
 
-def daily_target_check(cfg=None, now=None):
-    """Log today's posted and scheduled PC edits, Rig Notes and soccer videos
-    against the daily targets (24/16/35). Posted counts use only uploaded and
-    scheduled videos whose publish time has passed; scheduled counts show
-    uploaded videos still due later today. Queue videos never count. Flag a
-    large gap when a type is short by at least 20% of its target and by at
-    least 5 videos."""
-    cfg = cfg or load_settings()
+def _today_style_counts(cfg, now=None):
+    """Return (day, targets, posted_counts, scheduled_counts) for today.
+
+    posted_counts use uploaded and scheduled videos whose publish time has
+    passed. scheduled_counts hold uploaded videos still due later today. Queue
+    videos never count."""
     try:
         ch_cfg = channel.load_config()
         tz = channel.get_tz(ch_cfg)
@@ -2428,6 +2436,18 @@ def daily_target_check(cfg=None, now=None):
             counts[style] += 1
         else:
             scheduled_counts[style] += 1
+    return day, targets, counts, scheduled_counts
+
+
+def daily_target_check(cfg=None, now=None):
+    """Log today's posted and scheduled PC edits, Rig Notes and soccer videos
+    against the daily targets (24/16/35). Posted counts use only uploaded and
+    scheduled videos whose publish time has passed; scheduled counts show
+    uploaded videos still due later today. Queue videos never count. Flag a
+    large gap when a type is short by at least 20% of its target and by at
+    least 5 videos."""
+    cfg = cfg or load_settings()
+    day, targets, counts, scheduled_counts = _today_style_counts(cfg, now)
     gaps = {style: max(0, targets[style] - counts[style]) for style in counts}
     flagged = []
     for style, label in _DAILY_TARGET_LABELS:
@@ -2464,6 +2484,100 @@ def daily_target_check(cfg=None, now=None):
         "gaps": gaps,
         "flagged": [style for style, _label in flagged],
     }
+
+
+def queue_status_counts():
+    """Count waiting videos in queue/ (not uploaded yet) by type."""
+    counts = {"pc_reelmaker_edit": 0, "pc_rig_notes": 0, "soccer": 0, "other": 0}
+    try:
+        scheduled = channel.load_state().get("scheduled") or {}
+    except Exception:
+        scheduled = {}
+    try:
+        for path in channel.scan_queue():
+            if path.name in scheduled:
+                continue
+            style = ""
+            try:
+                meta = json.loads(path.with_name(path.name + ".json").read_text(encoding="utf-8"))
+                style = str(meta.get("style") or "")
+            except Exception:
+                style = ""
+            counts[style if style in counts else "other"] += 1
+    except Exception:
+        pass
+    return counts
+
+
+def soccer_pool_status():
+    """Count allowed recent soccer matches and how many are free right now.
+
+    free = not used by the bot before, not used by another style, and no club
+    or fixture inside the 5-day duplicate window (real videos only)."""
+    topics = soccer_news_topics()
+    total = len(topics)
+    try:
+        st = load_studio_state()
+        used_set = set(st["used"].get("soccer", []))
+        other_keys = _other_used_topic_keys(st, "soccer")
+    except Exception:
+        used_set, other_keys = set(), set()
+    used_fixtures, used_clubs = _soccer_window_keys()
+    free = 0
+    for idea, _club, _result in topics:
+        if idea in used_set or _topic_key(idea) in other_keys:
+            continue
+        if channel.soccer_title_club_keys(idea) & used_clubs:
+            continue
+        fx = soccer_fixture_key(idea)
+        if fx and fx in used_fixtures:
+            continue
+        free += 1
+    return {"total": total, "free": free}
+
+
+def log_run_status(cfg=None, target_info=None):
+    """Log a short status block for this run: queue size by type, uploads in
+    the last 24 hours, free allowed soccer matches, and today's posted counts.
+    Log a warning when the free soccer pool is low for the day's soccer slots."""
+    cfg = cfg or load_settings()
+    q = queue_status_counts()
+    total_q = sum(q.values())
+    try:
+        done_recent = channel.uploads_last_24h()
+    except channel.ChannelError:
+        done_recent = 0
+    goal = channel.daily_upload_goal(cfg)
+    pool = soccer_pool_status()
+    if isinstance(target_info, dict) and "counts" in target_info:
+        day = target_info.get("day")
+        counts = target_info.get("counts") or {}
+        targets = target_info.get("targets") or _daily_targets(cfg)
+        scheduled_counts = target_info.get("scheduled_counts") or target_info.get("scheduled_today") or {}
+    else:
+        day, targets, counts, scheduled_counts = _today_style_counts(cfg)
+    channel.log(
+        f"Run status: queue {total_q} waiting (PC edits {q['pc_reelmaker_edit']}, "
+        f"Rig Notes {q['pc_rig_notes']}, soccer {q['soccer']}, other {q['other']})."
+    )
+    channel.log(
+        f"Run status: uploads last 24h {done_recent}/{goal}. "
+        f"Soccer pool: {pool['total']} allowed match(es), {pool['free']} free."
+    )
+    channel.log(
+        f"Run status: posted today ({day}): "
+        f"PC edits {counts.get('pc_reelmaker_edit', 0)}/{targets.get('pc_reelmaker_edit', 0)}, "
+        f"Rig Notes {counts.get('pc_rig_notes', 0)}/{targets.get('pc_rig_notes', 0)}, "
+        f"soccer {counts.get('soccer', 0)}/{targets.get('soccer', 0)}."
+    )
+    target_soccer = int(targets.get("soccer", 0) or 0)
+    have_today = int(counts.get("soccer", 0) or 0) + int(scheduled_counts.get("soccer", 0) or 0)
+    left = max(0, target_soccer - have_today)
+    if left > 0 and pool["free"] < left:
+        channel.log(
+            f"Soccer pool low: {pool['free']} free top-5 league or UEFA match(es) "
+            f"for {left} soccer video(s) still needed today."
+        )
 
 
 def pc_cards_plan(cfg, ch_cfg, hours=None, limit=40, now=None):
@@ -2678,8 +2792,9 @@ def cmd_batch(dry_run=False, hours=None):
         channel.log(f"Daily analytics skipped: {e}")
     rule_targets = _daily_targets(cfg)
     channel.log(f"Rule: {sum(rule_targets.values())} videos ({rule_targets['pc_reelmaker_edit']} Reel Maker PC edits + {rule_targets['pc_rig_notes']} Rig Notes cards) and {rule_targets['soccer']} soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
+    target_check = None
     try:
-        daily_target_check(cfg)
+        target_check = daily_target_check(cfg)
     except Exception as e:
         channel.log(f"Daily target check skipped: {e}")
     if cfg.get("engine", "free") == "free":
@@ -2767,6 +2882,11 @@ def cmd_batch(dry_run=False, hours=None):
             channel.log(msg)
         else:
             workers = max(1, min(3, int(cfg.get("batch_workers", 2) or 2)))
+
+        try:
+            log_run_status(cfg, target_check)
+        except Exception as e:
+            channel.log(f"Run status skipped: {e}")
 
         if upload_blocked:
             waiting_cap = int(cfg.get("max_waiting_when_blocked", 2) or 0)

@@ -224,6 +224,13 @@ Return dict includes:
 - `scheduled_today`
 - `scheduled_counts`
 - `targets`
+
+Run status block (`studio.log_run_status`, called once per `studio.py batch` run after the upload attempt):
+- `Run status: queue N waiting (PC edits A, Rig Notes B, soccer C, other D).` — waiting videos in `queue/` by meta style (not yet uploaded).
+- `Run status: uploads last 24h X/75. Soccer pool: T allowed match(es), F free.` — uploads from `channel.uploads_last_24h`; free = allowed FotMob matches unused, not used by other styles, and no club or fixture inside the real-video 5-day window.
+- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.`
+- `Soccer pool low: F free top-5 league or UEFA match(es) for L soccer video(s) still needed today.` — logged only when `F` is smaller than the soccer videos still needed today (target minus posted today and scheduled later today). No warning when `L` is 0.
+- Errors in the block log `Run status skipped: ...` and do not fail the run.
 - `gaps`
 - `flagged`
 
@@ -296,6 +303,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `queue/`: waiting video files with sidecar `.json` metadata.
 - `analytics_last100.json`, `analytics_last100.md`, `analytics_history.json`, `analytics_monthly.md`: analytics outputs.
 - `test_ad_content.py`: existing unit test for the ad-content regex.
+- `test_soccer_competition.py`: unit tests for the soccer competition rule and the upload filter. It covers the 8 allowed competitions and aliases, tricky off-rule names (Championship, LaLiga 2, 2. Bundesliga, Liga Portugal and more), and `channel.filter_off_rule_soccer` removing off-rule soccer from a temporary queue while keeping allowed soccer and PC videos.
 - `run.log`: cloud run log, useful for checking real upload errors and limit messages.
 - `.github/workflows/studio.yml`: cloud workflow. It restores queue cache, blocks bad queue videos, uploads waiting videos, makes PC cards, runs batch, saves queue, commits state/analytics/log files.
 
@@ -317,10 +325,11 @@ Compile check:
 python3 -m py_compile channel.py studio.py reel_maker_edits.py
 ```
 
-Existing focused test:
+Existing focused tests:
 
 ```bash
 PYTHONPATH="$R/.vendor:$R" python3 -m unittest test_ad_content -v
+PYTHONPATH="$R/.vendor:$R" python3 -m unittest test_soccer_competition -v
 ```
 
 Use `PYTHONPATH="$R/.vendor:$R"` for local imports that need vendored libraries.
