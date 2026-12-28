@@ -859,6 +859,21 @@ def soccer_competition_allowed(meta):
     return comp in studio_content.SOCCER_ALLOWED_COMPETITIONS
 
 
+def filter_off_rule_soccer(items, dry_run=False):
+    """Upload filter: drop queued soccer videos that are not from the top 5
+    leagues or a UEFA club competition. Returns the kept (path, meta) items.
+    Unless dry_run is set, each dropped video and its metadata leave queue/."""
+    kept = []
+    for p, meta in items:
+        if is_soccer_queue_item(p, meta) and not soccer_competition_allowed(meta):
+            log(f"Off-rule soccer video skipped ({queued_soccer_competition(meta) or 'unknown competition'}): {p.name}")
+            if not dry_run:
+                remove_from_queue(p)
+            continue
+        kept.append((p, meta))
+    return kept
+
+
 def hold_low_value_queue(items, hold_day):
     """Mark queued videos that are not proven PC or big-club soccer to wait."""
     held = 0
@@ -1347,15 +1362,7 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
     loaded_items = [(p, load_video_meta(cfg, p)) for p in pending]
     # Soccer rule: skip and remove queued soccer videos from the top 5 leagues
     # and UEFA competitions only. No random lower-league matches are uploaded.
-    kept_items = []
-    for p, meta in loaded_items:
-        if is_soccer_queue_item(p, meta) and not soccer_competition_allowed(meta):
-            log(f"Off-rule soccer video skipped ({queued_soccer_competition(meta) or 'unknown competition'}): {p.name}")
-            if not dry_run:
-                remove_from_queue(p)
-            continue
-        kept_items.append((p, meta))
-    loaded_items = kept_items
+    loaded_items = filter_off_rule_soccer(loaded_items, dry_run=dry_run)
     items = []
     held_count = 0
     for p, meta in loaded_items:

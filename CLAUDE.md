@@ -303,6 +303,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `queue/`: waiting video files with sidecar `.json` metadata.
 - `analytics_last100.json`, `analytics_last100.md`, `analytics_history.json`, `analytics_monthly.md`: analytics outputs.
 - `test_ad_content.py`: existing unit test for the ad-content regex.
+- `test_soccer_competition.py`: unit tests for the soccer competition rule and the upload filter. It covers the 8 allowed competitions and aliases, tricky off-rule names (Championship, LaLiga 2, 2. Bundesliga, Liga Portugal and more), and `channel.filter_off_rule_soccer` removing off-rule soccer from a temporary queue while keeping allowed soccer and PC videos.
 - `run.log`: cloud run log, useful for checking real upload errors and limit messages.
 - `.github/workflows/studio.yml`: cloud workflow. It restores queue cache, blocks bad queue videos, uploads waiting videos, makes PC cards, runs batch, saves queue, commits state/analytics/log files.
 
@@ -324,10 +325,11 @@ Compile check:
 python3 -m py_compile channel.py studio.py reel_maker_edits.py
 ```
 
-Existing focused test:
+Existing focused tests:
 
 ```bash
 PYTHONPATH="$R/.vendor:$R" python3 -m unittest test_ad_content -v
+PYTHONPATH="$R/.vendor:$R" python3 -m unittest test_soccer_competition -v
 ```
 
 Use `PYTHONPATH="$R/.vendor:$R"` for local imports that need vendored libraries.
