@@ -1049,6 +1049,62 @@ def _soccer_match_rank(idea):
     return 2
 
 
+class NoSoccerMatch(channel.ChannelError):
+    """No top-5 league or UEFA match is free for a new soccer video now."""
+
+
+_REMOTE_SOCCER_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set()}
+REMOTE_SOCCER_TTL_SECONDS = 20 * 60
+
+
+def _pending_soccer_window_keys(scheduled=None):
+    """Soccer fixtures and clubs of videos waiting in queue/. They will post
+    soon, so a new soccer video must not repeat their fixture or clubs."""
+    fixtures, clubs = set(), set()
+    try:
+        scheduled = scheduled or {}
+        for path in channel.scan_queue():
+            if path.name in scheduled:
+                continue
+            meta_path = path.with_name(path.name + ".json")
+            if not meta_path.exists():
+                continue
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            if str(meta.get("style") or "") != "soccer":
+                continue
+            text = str(meta.get("idea") or meta.get("title") or "")
+            if not text:
+                continue
+            fx = soccer_fixture_key(text)
+            if fx:
+                fixtures.add(fx)
+            clubs.update(channel.soccer_title_club_keys(text))
+    except Exception:
+        pass
+    return fixtures, clubs
+
+
+def _remote_soccer_window_keys():
+    """Soccer fixtures and clubs of real recent channel videos (public,
+    private and scheduled). Other videos on the channel count too, so the
+    upload duplicate check does not block a new soccer video later."""
+    now = time.time()
+    if now - _REMOTE_SOCCER_CACHE["at"] < REMOTE_SOCCER_TTL_SECONDS:
+        return set(_REMOTE_SOCCER_CACHE["fixtures"]), set(_REMOTE_SOCCER_CACHE["clubs"])
+    fixtures, clubs = set(), set()
+    try:
+        token = channel.access_token()
+        _titles, fixtures, clubs, _sched = channel.channel_title_and_scheduled(token)
+        fixtures, clubs = set(fixtures), set(clubs)
+    except Exception:
+        fixtures, clubs = set(), set()
+    _REMOTE_SOCCER_CACHE.update({"at": now, "fixtures": fixtures, "clubs": clubs})
+    return set(fixtures), set(clubs)
+
+
 def next_idea(cfg, style_name, exclude=None, prefer=None):
     """Return (idea, new_cycle, source). Your prompts in ideas/custom_<style>.txt go
     first, one per video. For 'trending', today's top Google News headline is used
@@ -1075,19 +1131,25 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
     if style_name == "soccer":
         topics = soccer_news_topics()
         if not topics:
-            raise channel.ChannelError(
-                "FotMob has no recent finished soccer matches right now. "
-                "No soccer video was made until the result can be checked."
+            raise NoSoccerMatch(
+                "FotMob has no recent finished top-5 league or UEFA match right now."
             )
         # Never make two videos for the same two teams or the same club in the
         # recent window (channel.SOCCER_FIXTURE_WINDOW_DAYS, 5 days). An older
-        # fixture or club can return after the window.
+        # fixture or club can return after the window. The window uses real
+        # videos only: the saved schedule, videos waiting in queue/ and recent
+        # videos on the channel. studio_state.json also holds old deleted and
+        # planned videos, so it must not block new soccer picks.
         try:
             scheduled = channel.load_state().get("scheduled") or {}
         except Exception:
             scheduled = {}
-        used_fixtures = channel.recent_soccer_fixture_keys(scheduled, st)
-        used_clubs = channel.recent_soccer_club_keys(scheduled, st)
+        used_fixtures = channel.recent_soccer_fixture_keys(scheduled, None)
+        used_clubs = channel.recent_soccer_club_keys(scheduled, None)
+        pending_fixtures, pending_clubs = _pending_soccer_window_keys(scheduled)
+        remote_fixtures, remote_clubs = _remote_soccer_window_keys()
+        used_fixtures |= pending_fixtures | remote_fixtures
+        used_clubs |= pending_clubs | remote_clubs
 
         def club_ok(idea):
             clubs = channel.soccer_title_club_keys(idea)
@@ -1130,7 +1192,7 @@ def next_idea(cfg, style_name, exclude=None, prefer=None):
         if fresh:
             return fresh[0], False, "soccer_news"
         if not cands:
-            raise channel.ChannelError("No unused soccer fixtures or clubs are left for this batch.")
+            raise NoSoccerMatch("No unused top-5 league or UEFA match is free right now.")
         pick = _least_recent_topic(cands, used_list) or cands[0]
         return pick, True, "soccer_news"
 
@@ -2743,6 +2805,7 @@ def cmd_batch(dry_run=False, hours=None):
             return prime_start <= hour < prime_end
 
         pick_order = sorted(todo, key=lambda s: (0 if _is_prime(s) else 1, s))
+        pick_skipped = set()
         for s in pick_order:
             style_name = slot_styles.get(s.strftime("%H:%M")) or cfg["style"]
             if style_name not in ALLOWED_STYLES:
@@ -2750,9 +2813,17 @@ def cmd_batch(dry_run=False, hours=None):
             if style_name == "pc_rig_notes":
                 jobs.append((s, style_name, "", "rig_notes"))
                 continue
+            if style_name in pick_skipped:
+                continue
             prefer = "big" if _is_prime(s) else "small"
             try:
                 idea, _new_cycle, source = next_idea(cfg, style_name, exclude=reserved, prefer=prefer)
+            except NoSoccerMatch as e:
+                # A quiet day in the top 5 leagues or UEFA cups is normal, not
+                # an error. Soccer waits for the next real match in those cups.
+                pick_skipped.add(style_name)
+                channel.log(f"Soccer skipped: {e} Soccer posts again when a top-5 league or UEFA match is free.")
+                continue
             except channel.ChannelError as e:
                 print(f"Error: could not pick a topic for {style_name}: {e}", file=sys.stderr)
                 channel.log(f"Batch topic pick failed for {style_name}: {e}")
