@@ -117,7 +117,6 @@
       "FC Koln beat RB Leipzig 4-1 in the Bundesliga",
       "Borussia Dortmund beat Augsburg 4-2 in the Bundesliga",
       "Elche and Sevilla drew 0-0 in La Liga",
-      "Inter Milan beat Lecce 5-1 in Serie A",
       "Napoli and AC Milan drew 1-1 in Serie A",
       "Real Madrid beat Arsenal 4-2 in the Champions League",
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
@@ -493,7 +492,8 @@
       "Heart of Midlothian beat Pafos FC 2-0 in the Conference League",
       "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
       "Torino beat Cagliari 1-0 in Serie A",
-      "FC Twente beat Kairat Almaty 1-0 in the Conference League"
+      "FC Twente beat Kairat Almaty 1-0 in the Conference League",
+      "Inter Milan beat Lecce 5-1 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5698,6 +5698,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-28T03:35:54+00:00"
+    },
+    {
+      "file": "soccer-20261228-060732-240297.mp4",
+      "style": "soccer",
+      "idea": "Inter Milan beat Lecce 5-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-28T06:14:57+00:00"
     }
   ],
   "used_custom": {
@@ -5894,7 +5902,8 @@
     "fk crvena zvezda|trabzonspor": "2026-12-28",
     "heart of midlothian|pafos fc": "2026-12-28",
     "fc twente|kairat almaty": "2026-12-28",
-    "cagliari|torino": "2026-12-28"
+    "cagliari|torino": "2026-12-28",
+    "inter milan|lecce": "2026-12-28"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-28",
@@ -5942,7 +5951,7 @@
     "arsenal": "2026-12-26",
     "bournemouth": "2026-12-28",
     "torino": "2026-12-28",
-    "inter milan": "2026-12-26",
+    "inter milan": "2026-12-28",
     "atalanta": "2026-12-26",
     "napoli": "2026-12-26",
     "werder bremen": "2026-12-26",
@@ -6046,6 +6055,7 @@
     "fk crvena zvezda": "2026-12-28",
     "pafos fc": "2026-12-28",
     "kairat almaty": "2026-12-28",
-    "cagliari": "2026-12-28"
+    "cagliari": "2026-12-28",
+    "lecce": "2026-12-28"
   }
 }
