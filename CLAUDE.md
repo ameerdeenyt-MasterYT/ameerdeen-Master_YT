@@ -224,6 +224,13 @@ Return dict includes:
 - `scheduled_today`
 - `scheduled_counts`
 - `targets`
+
+Run status block (`studio.log_run_status`, called once per `studio.py batch` run after the upload attempt):
+- `Run status: queue N waiting (PC edits A, Rig Notes B, soccer C, other D).` — waiting videos in `queue/` by meta style (not yet uploaded).
+- `Run status: uploads last 24h X/75. Soccer pool: T allowed match(es), F free.` — uploads from `channel.uploads_last_24h`; free = allowed FotMob matches unused, not used by other styles, and no club or fixture inside the real-video 5-day window.
+- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.`
+- `Soccer pool low: F free top-5 league or UEFA match(es) for L soccer video(s) still needed today.` — logged only when `F` is smaller than the soccer videos still needed today (target minus posted today and scheduled later today). No warning when `L` is 0.
+- Errors in the block log `Run status skipped: ...` and do not fail the run.
 - `gaps`
 - `flagged`
 
