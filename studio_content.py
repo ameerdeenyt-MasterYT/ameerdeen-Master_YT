@@ -2445,9 +2445,18 @@ SOCCER_SKIT_HOOKS = (
     "DUGOUT CHAOS!",
 )
 
+# Short opening hook words for the 3 match recap formats, in builder order.
+SOCCER_RECAP_HOOKS = (
+    "MATCH RECAP!",
+    "TACTICS RECAP!",
+    "FAN VERDICT!",
+)
+# All soccer format hooks: 11 skits, then 3 match recaps.
+SOCCER_FORMAT_HOOKS = SOCCER_SKIT_HOOKS + SOCCER_RECAP_HOOKS
+
 
 def build_soccer_story(style, idea, variant=0):
-    """Build a funny 6-scene skit from a FotMob-verified match result, with a voice for each player."""
+    """Build a funny skit or match recap from a FotMob-verified match result, with a voice for each player."""
     match = parse_soccer_match(idea)
     if not match:
         return None
@@ -2485,7 +2494,7 @@ def build_soccer_story(style, idea, variant=0):
         match["research"] = research
     c = _soccer_ctx(match)
     v = abs(int(variant or 0))
-    # Every soccer video is a skit. Match recap formats are not rotated.
+    # Soccer videos rotate 11 skit formats and 3 match recap formats.
     builders = (
         _soccer_chaos_locker,
         _soccer_chaos_press,
@@ -2498,6 +2507,9 @@ def build_soccer_story(style, idea, variant=0):
         _soccer_bus_ride,
         _soccer_training_next_day,
         _soccer_dugout,
+        _soccer_recap_goals,
+        _soccer_recap_tactics,
+        _soccer_recap_verdict,
     )
     full = builders[v % len(builders)](c, v)
     fs, ds, fc = c['fav_star'], c['dog_star'], c['fav_coach']
@@ -3478,7 +3490,7 @@ STYLE_PATCH = {
         "tags": ["roblox", "in this town", "roblox story", "roblox horror", "roblox shorts", "shorts"],
     },
     "soccer": {
-        "label": "Real match football comedy skit (real humans, character voices)",
+        "label": "Real match football comedy skits and match recaps (real humans, character voices)",
         "story_builder": build_soccer_story,
         "stories": [SOCCER_CHAOS_1, SOCCER_CHAOS_2, SOCCER_CHAOS_3, SOCCER_CHAOS_4, SOCCER_CHAOS_5],
         "captions": {"size": 50, "chars": 42},

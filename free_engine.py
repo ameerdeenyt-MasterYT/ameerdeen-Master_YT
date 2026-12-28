@@ -1840,7 +1840,7 @@ def _soccer_hook_text(idea, variant=0):
     """
     try:
         import studio_content
-        hooks = studio_content.SOCCER_SKIT_HOOKS
+        hooks = studio_content.SOCCER_FORMAT_HOOKS
         prefix = hooks[abs(int(variant or 0)) % len(hooks)]
     except Exception:
         prefix = ""

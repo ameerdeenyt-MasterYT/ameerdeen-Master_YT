@@ -11,7 +11,7 @@ This project runs an automated YouTube Shorts channel named **Master_YT**.
 
 The channel posts two main video groups:
 - **PC videos**: 24 Reel Maker PC edits (`pc_reelmaker_edit`) and 16 Rig Notes GPU ranking cards (`pc_rig_notes`) each day.
-- **Soccer videos**: 35 comedy skit Shorts (`soccer`) each day from real finished FotMob matches.
+- **Soccer videos**: 35 comedy skit and match recap Shorts (`soccer`) each day from real finished FotMob matches.
 
 The daily video target is fixed:
 - 24 Reel Maker PC edits
@@ -78,7 +78,7 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
 - Soccer scores and facts must be checked on FotMob before making a video.
 - The FotMob league page and match page must agree on teams and score.
 - Soccer competition rule (user request, 2026-12-26): soccer videos come only from the top 5 leagues (Premier League, La Liga, Serie A, Bundesliga, Ligue 1) and the UEFA Champions League, Europa League and Conference League. Other leagues are off, so no random matches are made or posted. Soccer videos are made only when FotMob has a recent finished match from these competitions. Otherwise soccer is skipped until those matches come. This lives in `soccer_research.py` (`FOTMOB_LEAGUES`, `ALLOWED_COMPETITIONS`) with the competition matcher `studio_content.soccer_competition_from_text`, and is checked on the league page, the match page and the search fallback. The upload step in `channel.py` (`is_soccer_queue_item`, `queued_soccer_competition`, `soccer_competition_allowed`) removes queued soccer videos from other competitions before upload; the cloud workflow block step also removes them with the same check. The 5-day soccer duplicate window in `studio.next_idea` uses real videos only: saved schedule, soccer videos waiting in `queue/` (`_pending_soccer_window_keys`) and recent channel videos (`_remote_soccer_window_keys`). It does not read the old `studio_state.json` `soccer_fixtures`/`soccer_clubs` lists. When no allowed match is free, `next_idea` raises `studio.NoSoccerMatch` and the batch logs one `Soccer skipped: ...` line and does not mark the run failed.
-- Soccer skits rotate 11 formats in `studio_content.py`:
+- Soccer videos rotate 14 formats in `studio_content.py` (user request, 2026-12-28: keep PC videos, soccer skits and recaps):
   1. crowded locker room
   2. crowded press room
   3. stadium tunnel
@@ -90,10 +90,13 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
   9. team bus ride
   10. next-day training ground
   11. dugout chaos
-- Do not use match recap formats for soccer.
-- Soccer skit titles lead with a funny skit hook and include the checked teams and score, with emojis and hashtags.
+  12. match recap: goals
+  13. match recap: tactics
+  14. match recap: verdict
+- The variant picks the format (`variant % 14` in `build_soccer_story`). The first 11 are skits (`SOCCER_SKIT_HOOKS`), the last 3 are recaps (`SOCCER_RECAP_HOOKS`). `SOCCER_FORMAT_HOOKS` joins both for the hook caption.
+- Skit titles lead with a funny skit hook; recap titles lead with recap wording (for example `Match recap!` or `Tactics recap!`). Both include the checked teams and score, with emojis and hashtags.
 - Every soccer scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest.
-- Soccer hook and thumbnail text: short skit hook plus checked result and league. No hashtags, emojis, or filler. Hook caption shows for the first 3 seconds.
+- Soccer hook and thumbnail text: short format hook (skit or recap) plus checked result and league. No hashtags, emojis, or filler. Hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade, and a sharpened picture.
 - Reel Maker PC edit thumbnails: bright 1080x1920 cover card with the big hook text, topic word, #1 list item, and `FOLLOW @Master_YT`. The cover is separate from the first video card.
 - Never add nudity, sexual content, ads, sponsors, promos, affiliate links, weird stories, or clickbait.

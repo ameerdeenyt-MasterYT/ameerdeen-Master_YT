@@ -1445,11 +1445,12 @@ def _story_variant(cfg, style_name, slot, idea):
 
 
 def _soccer_skit_title(research, variant=0):
-    """Skit-style title with the checked teams and score.
+    """Soccer title with the checked teams and score.
 
-    Leads with a funny football skit hook like a viral football comedy short,
-    then the checked teams and score. Returns '' when the facts are not
-    enough, so the caller keeps the normal title.
+    Skit variants (the first 11 formats) lead with a funny football skit hook
+    like a viral football comedy short. Recap variants (the last 3 formats:
+    goals, tactics, verdict) use match recap wording. Returns '' when the
+    facts are not enough, so the caller keeps the normal title.
     """
     if not isinstance(research, dict):
         return ""
@@ -1491,13 +1492,35 @@ def _soccer_skit_title(research, variant=0):
             f"Wait for the pizza party! {line} 😂🍕⚽ #soccer #shorts",
             f"Who takes it home? {line} 🏆🤔⚽ #soccer #shorts",
         )
-    if comp:
+    v = abs(int(variant or 0))
+    skits = len(studio_content.SOCCER_SKIT_HOOKS)
+    recaps = len(studio_content.SOCCER_RECAP_HOOKS)
+    kind = (v % (skits + recaps)) - skits if recaps else -1
+    if kind == 0:
+        variants = (
+            f"Match recap! {line} ⚽📋 #soccer #shorts",
+            f"Full-time recap! {line} ⚽📋 #soccer #shorts",
+            f"{line} — match recap! ⚽🔥 #soccer #shorts",
+        )
+    elif kind == 1:
+        variants = (
+            f"Tactics recap! {line} ⚽🧠 #soccer #shorts",
+            f"{line} — tactics recap! ⚽📋 #soccer #shorts",
+            f"How this game was won! {line} ⚽🧠 #soccer #shorts",
+        )
+    elif kind == 2:
+        variants = (
+            f"Match verdict! {line} ⚽🗣 #soccer #shorts",
+            f"{line} — fan verdict! ⚽🗣 #soccer #shorts",
+            f"Recap and verdict! {line} ⚽📋 #soccer #shorts",
+        )
+    elif comp:
         variants = variants + (
             f"{comp} chaos! {line} 😂⚽ #soccer #shorts",
         )
-    title = variants[abs(int(variant or 0)) % len(variants)]
+    title = variants[v % len(variants)]
     if len(title) > 100:
-        title = f"Soccer skit chaos! {line} 😂⚽ #soccer #shorts"
+        title = f"Match recap! {line} ⚽📋 #soccer #shorts" if kind >= 0 else f"Soccer skit chaos! {line} 😂⚽ #soccer #shorts"
     return title if len(title) <= 100 else ""
 
 
