@@ -178,8 +178,72 @@ def daily_upload_goal(cfg=None):
         return 75
 
 
-def uploads_last_24h(state=None, cfg=None, now=None):
-    """Count videos uploaded in the last 24 hours."""
+def channel_upload_times(token=None, since=None, now=None):
+    """Return {video_id: uploaded_at} for channel videos uploaded after
+    `since` (default: 24 hours before now). In the uploads playlist the
+    snippet publishedAt is the upload time and the newest uploads come first,
+    so the read stops when an upload is older than `since`. This includes
+    videos uploaded outside the bot, for example the manual batch. Raises
+    ChannelError on a read error."""
+    if token is None:
+        token = access_token()
+    tz_now = now or datetime.now(timezone.utc)
+    if tz_now.tzinfo is None:
+        tz_now = tz_now.replace(tzinfo=timezone.utc)
+    tz_now = tz_now.astimezone(timezone.utc)
+    cutoff = since or (tz_now - timedelta(hours=24))
+    if cutoff.tzinfo is None:
+        cutoff = cutoff.replace(tzinfo=timezone.utc)
+    cutoff = cutoff.astimezone(timezone.utc)
+    data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
+    items = data.get("items") or []
+    uploads_id = ""
+    if items:
+        uploads_id = str((((items[0].get("contentDetails") or {})
+                          .get("relatedPlaylists") or {}).get("uploads")) or "")
+    if not uploads_id:
+        raise ChannelError("Channel uploads playlist not found.")
+    out = {}
+    page_token = ""
+    pages = 0
+    while True:
+        params = {"part": "snippet,contentDetails", "playlistId": uploads_id,
+                  "maxResults": 50}
+        if page_token:
+            params["pageToken"] = page_token
+        page = api_get(token, "playlistItems", params)
+        older = False
+        for item in page.get("items") or []:
+            snippet = item.get("snippet") or {}
+            vid = str((item.get("contentDetails") or {}).get("videoId")
+                      or (snippet.get("resourceId") or {}).get("videoId") or "")
+            when = _parse_utc(snippet.get("publishedAt"))
+            if not vid or when is None:
+                continue
+            if when <= cutoff:
+                older = True
+                continue
+            if when <= tz_now:
+                out[vid] = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+        page_token = page.get("nextPageToken") or ""
+        pages += 1
+        if older or not page_token or pages >= 60:
+            break
+    return out
+
+
+def uploads_last_24h(state=None, cfg=None, now=None, channel_uploads=None,
+                     token=None):
+    """Count all uploads on the channel in the last 24 hours, not only bot
+    uploads in state.json. The channel upload list gives the upload time of
+    every scheduled video and the publish time of every public video, so
+    manual uploads (for example the new 7-a-day batch) count too. For a video
+    id that is also in state.json, the exact saved upload time is used.
+
+    A video counts once. An upload at or before now - 24 hours does not count.
+    A future time does not count. When channel_uploads is None the channel is
+    read here. If the channel read fails, only state.json uploads count and a
+    log line says the check was skipped."""
     if cfg is None:
         cfg = load_config()
     if state is None:
@@ -191,8 +255,8 @@ def uploads_last_24h(state=None, cfg=None, now=None):
         now = now.replace(tzinfo=tz)
     now = now.astimezone(tz)
     cutoff = now - timedelta(hours=24)
-    count = 0
-    for entry in (state.get("scheduled") or {}).values():
+    state_times = {}
+    for fname, entry in (state.get("scheduled") or {}).items():
         if not isinstance(entry, dict):
             continue
         raw = entry.get("uploaded_at")
@@ -205,6 +269,27 @@ def uploads_last_24h(state=None, cfg=None, now=None):
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
         when = when.astimezone(tz)
+        key = str(entry.get("video_id") or "") or ("state:" + str(fname))
+        state_times[key] = when
+    if channel_uploads is None:
+        try:
+            channel_uploads = channel_upload_times(token=token, now=now)
+        except Exception as e:
+            log(f"Upload count check skipped: {e}")
+            channel_uploads = None
+    if channel_uploads is None:
+        # Safe fallback: the channel read failed, so use state.json alone.
+        return sum(1 for when in state_times.values() if cutoff < when <= now)
+    count = 0
+    for vid, raw in (channel_uploads or {}).items():
+        if not vid:
+            continue
+        when = state_times.get(str(vid))
+        if when is None:
+            when = _parse_utc(raw)
+            if when is None:
+                continue
+            when = when.astimezone(tz)
         if cutoff < when <= now:
             count += 1
     return count
@@ -1177,9 +1262,11 @@ the window can return. A missing local state entry is still seen."""
     clubs = set()
     scheduled = {}
     scheduled_videos = []
+    upload_times = {}
     video_titles = {}
     result = {"titles": keys, "fixtures": fixtures, "clubs": clubs,
-              "scheduled": scheduled, "scheduled_videos": scheduled_videos}
+              "scheduled": scheduled, "scheduled_videos": scheduled_videos,
+              "upload_times": upload_times}
     today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
@@ -1202,6 +1289,10 @@ the window can return. A missing local state entry is still seen."""
                 vid = str(details.get("videoId") or (snippet.get("resourceId") or {}).get("videoId") or "")
                 if vid and title:
                     video_titles[vid] = title
+                if vid:
+                    uploaded = _parse_utc(snippet.get("publishedAt"))
+                    if uploaded is not None:
+                        upload_times[vid] = uploaded.strftime("%Y-%m-%dT%H:%M:%SZ")
                 k = title_key(title)
                 if k:
                     keys.add(k)
@@ -1355,7 +1446,7 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         return
 
     daily_goal = daily_upload_goal(cfg)
-    done_recent = uploads_last_24h(state, cfg)
+    done_recent = uploads_last_24h(state, cfg, token=token)
     remaining_recent = max(0, daily_goal - done_recent)
     if remaining_recent <= 0:
         msg = (f"24-hour upload cap reached ({done_recent}/{daily_goal} uploads in the last "

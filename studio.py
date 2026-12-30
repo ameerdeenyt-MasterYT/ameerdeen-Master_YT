@@ -1054,7 +1054,8 @@ class NoSoccerMatch(channel.ChannelError):
 
 
 _REMOTE_CHANNEL_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set(),
-                         "scheduled": {}, "scheduled_videos": []}
+                         "scheduled": {}, "scheduled_videos": [],
+                         "upload_times": {}}
 REMOTE_CHANNEL_TTL_SECONDS = 20 * 60
 
 
@@ -1089,18 +1090,22 @@ def _pending_soccer_window_keys(scheduled=None):
 
 
 def _remote_channel_data():
-    """Return (fixtures, clubs, scheduled, scheduled_videos) from the channel.
-    `fixtures` and `clubs` are recent soccer keys; `scheduled` maps scheduled
-    publish minutes to titles, including videos not saved in state.json (for
-    example the fixed manual batch); `scheduled_videos` lists those videos
-    with their video ids. One channel scan is cached for this process."""
+    """Return (fixtures, clubs, scheduled, scheduled_videos, upload_times)
+    from the channel. `fixtures` and `clubs` are recent soccer keys;
+    `scheduled` maps scheduled publish minutes to titles, including videos not
+    saved in state.json (for example the fixed manual batch);
+    `scheduled_videos` lists those videos with their video ids; `upload_times`
+    maps every channel video id to its upload or publish time (None when the
+    channel read failed). One channel scan is cached for this process."""
     now = time.time()
     if now - _REMOTE_CHANNEL_CACHE["at"] < REMOTE_CHANNEL_TTL_SECONDS:
         return (set(_REMOTE_CHANNEL_CACHE["fixtures"]),
                 set(_REMOTE_CHANNEL_CACHE["clubs"]),
                 dict(_REMOTE_CHANNEL_CACHE["scheduled"]),
-                list(_REMOTE_CHANNEL_CACHE["scheduled_videos"]))
-    fixtures, clubs, scheduled, scheduled_videos = set(), set(), {}, []
+                list(_REMOTE_CHANNEL_CACHE["scheduled_videos"]),
+                dict(_REMOTE_CHANNEL_CACHE["upload_times"])
+                if _REMOTE_CHANNEL_CACHE["upload_times"] is not None else None)
+    fixtures, clubs, scheduled, scheduled_videos, upload_times = set(), set(), {}, [], None
     try:
         token = channel.access_token()
         scan = channel.channel_scan(token)
@@ -1108,20 +1113,24 @@ def _remote_channel_data():
         clubs = set(scan.get("clubs") or ())
         scheduled = {k: list(v) for k, v in (scan.get("scheduled") or {}).items()}
         scheduled_videos = list(scan.get("scheduled_videos") or [])
+        upload_times = dict(scan.get("upload_times") or {})
     except Exception as e:
         channel.log(f"Channel schedule check skipped: {e}")
-        fixtures, clubs, scheduled, scheduled_videos = set(), set(), {}, []
+        fixtures, clubs, scheduled, scheduled_videos, upload_times = set(), set(), {}, [], None
     _REMOTE_CHANNEL_CACHE.update({"at": now, "fixtures": fixtures,
                                   "clubs": clubs, "scheduled": scheduled,
-                                  "scheduled_videos": scheduled_videos})
-    return set(fixtures), set(clubs), dict(scheduled), list(scheduled_videos)
+                                  "scheduled_videos": scheduled_videos,
+                                  "upload_times": upload_times})
+    return (set(fixtures), set(clubs), dict(scheduled),
+            list(scheduled_videos),
+            dict(upload_times) if upload_times is not None else None)
 
 
 def _remote_soccer_window_keys():
     """Soccer fixtures and clubs of real recent channel videos (public,
     private and scheduled). Other videos on the channel count too, so the
     upload duplicate check does not block a new soccer video later."""
-    fixtures, clubs, _scheduled, _details = _remote_channel_data()
+    fixtures, clubs, _scheduled, _details, _uploads = _remote_channel_data()
     return fixtures, clubs
 
 
@@ -1129,15 +1138,24 @@ def channel_scheduled_details():
     """Videos scheduled on the channel with their ids and publish times.
     This includes videos scheduled outside the bot, for example the fixed
     manual batch, so the 24h and 48h view tracking can follow them."""
-    _fixtures, _clubs, _scheduled, details = _remote_channel_data()
+    _fixtures, _clubs, _scheduled, details, _uploads = _remote_channel_data()
     return list(details)
+
+
+def channel_uploaded_times():
+    """Upload or publish time of every video on the channel
+    ({video_id: time}), including videos uploaded outside the bot. Returns
+    None when the channel read failed, so the upload cap falls back to
+    state.json."""
+    _fixtures, _clubs, _scheduled, _details, upload_times = _remote_channel_data()
+    return dict(upload_times) if upload_times is not None else None
 
 
 def channel_scheduled_videos():
     """Scheduled publish minutes on the channel, mapped to their titles.
     This includes videos scheduled outside the bot, for example the fixed
     manual batch. Returns {UTC minute datetime: [titles]}."""
-    _fixtures, _clubs, scheduled, _details = _remote_channel_data()
+    _fixtures, _clubs, scheduled, _details, _uploads = _remote_channel_data()
     out = {}
     for minute, titles in scheduled.items():
         try:
@@ -1796,9 +1814,11 @@ def pending_count():
 
 
 def uploads_last_24h():
-    """Count videos uploaded in the last 24 hours."""
+    """Count all uploads on the channel in the last 24 hours: bot uploads in
+    state.json plus every other channel upload (for example the manual batch).
+    Falls back to state.json only when the channel read fails."""
     try:
-        return channel.uploads_last_24h()
+        return channel.uploads_last_24h(channel_uploads=channel_uploaded_times())
     except channel.ChannelError:
         return 0
 
@@ -2666,7 +2686,7 @@ def log_run_status(cfg=None, target_info=None):
     q = queue_status_counts()
     total_q = sum(q.values())
     try:
-        done_recent = channel.uploads_last_24h()
+        done_recent = channel.uploads_last_24h(channel_uploads=channel_uploaded_times())
     except channel.ChannelError:
         done_recent = 0
     goal = channel.daily_upload_goal(cfg)

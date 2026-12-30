@@ -157,9 +157,11 @@ In practice the YouTube limit also acts like a rolling 24-hour window and can hi
 
 The upload cap works like this:
 - `channel.daily_upload_goal(cfg)` reads `daily_upload_goal` (default 75).
-- `channel.uploads_last_24h(state, cfg, now=None)` counts saved entries whose `uploaded_at` is in the last 24 hours. An upload at or before `now - 24 hours` does not count. A future time does not count.
+- `channel.channel_upload_times(token=None, since=None, now=None)` reads the uploads playlist newest first and returns `{video_id: time}` for uploads in the last 24 hours. In the uploads playlist `snippet.publishedAt` is the upload time while a video is private/scheduled and the publish time once it is public, so manual uploads (for example the fixed 7-a-day batch) count too. Paging stops at the first upload older than the cutoff.
+- `channel.uploads_last_24h(state, cfg, now=None, channel_uploads=None, token=None)` counts all uploads on the channel in the last 24 hours. It uses the exact `uploaded_at` from `state.json` when the video id is saved there, else the channel time. Each video id counts once. Videos in `state.json` that are no longer on the channel do not count. An upload at or before `now - 24 hours` does not count. A future time does not count. If `channel_uploads` is None the channel is read here; if that read fails, only `state.json` counts and the log says `Upload count check skipped: ...`.
+- `channel.channel_scan(token)` also returns `upload_times` (`{video_id: time}` for every channel video). `studio._remote_channel_data()` caches it once per process and `studio.channel_uploaded_times()` returns the cached map, or None when the channel read failed so the cap falls back safely.
 - `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots in the 24-hour window.
-- `studio.uploads_last_24h()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
+- `studio.uploads_last_24h()` and `studio.log_run_status` use the same all-channel count (with the cached channel scan when available). `studio.cmd_batch` slows queue building after the cap and prints the cap message.
 - The content mix stays 24 Reel Maker edits + 16 Rig Notes + 35 soccer so the daily plan and the upload cap both equal 75.
 
 Upload order in `channel._cmd_run_unlocked`:
