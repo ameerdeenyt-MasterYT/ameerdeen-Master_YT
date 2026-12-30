@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T03:35:34Z",
+  "updated_at": "2026-12-30T04:35:05Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -74,8 +74,8 @@
     "PCjGGQj4-Vs": {
       "video_id": "PCjGGQj4-Vs",
       "title": "Top 10 BIOS & Board Tips: Stable Boot - Full Speed (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T05:11:00Z"
     },
     "nUz-9rzcCLQ": {
@@ -88,8 +88,8 @@
     "G8t-zAw5wek": {
       "video_id": "G8t-zAw5wek",
       "title": "Top 10 Laptop Tips: More Battery - Cooler Laptop #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T04:51:00Z"
     },
     "AAtnUEWXa8Y": {
@@ -102,15 +102,15 @@
     "qAhL3WKCfkg": {
       "video_id": "qAhL3WKCfkg",
       "title": "Top 10 PC Upgrade Tips: Big Gains - Less Cost #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T04:32:00Z"
     },
     "xfHsFPX0DB0": {
       "video_id": "xfHsFPX0DB0",
       "title": "60hz Vs 144hz Vs 240hz: What You Actually See #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T04:27:00Z"
     },
     "-xUCUZQHLzk": {
@@ -123,8 +123,8 @@
     "6qBHJpLM4rw": {
       "video_id": "6qBHJpLM4rw",
       "title": "Top 10 Network Tips: Lower Ping - Fewer Drops #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T04:08:00Z"
     },
     "rqSweVJkL4k": {
@@ -137,8 +137,8 @@
     "RMGMtNWLawU": {
       "video_id": "RMGMtNWLawU",
       "title": "Top 10 SSD & Storage Rules: More Space - Faster Loads #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T03:48:00Z"
     },
     "xv9gxml94eQ": {
@@ -907,14 +907,20 @@
       "title": "Top 10 CPU Rules: Faster PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T03:48:00Z"
+      "publish_at": "2026-12-28T03:48:00Z",
+      "views_48h": 12,
+      "age_48h_hours": 48.78,
+      "sampled_48h_at": "2026-12-30T04:35:05Z"
     },
     "CPJ8Xc0-ZaY": {
       "video_id": "CPJ8Xc0-ZaY",
       "title": "Top 10 Monitor Rules: Clear Screen - Smooth Motion #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T04:22:00Z"
+      "publish_at": "2026-12-28T04:22:00Z",
+      "views_48h": 11,
+      "age_48h_hours": 48.22,
+      "sampled_48h_at": "2026-12-30T04:35:05Z"
     },
     "PEDF4rmt9cM": {
       "video_id": "PEDF4rmt9cM",
@@ -1290,6 +1296,83 @@
       "style": "other",
       "type": "other",
       "publish_at": "2027-01-03T04:25:00Z"
+    },
+    "zcgivQzO5S4": {
+      "video_id": "zcgivQzO5S4",
+      "title": "Nobody expected Hoffenheim 5-1 Union Berlin! 😱⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T01:38:00Z"
+    },
+    "OZrN_GPiPpU": {
+      "video_id": "OZrN_GPiPpU",
+      "title": "The Getafe coach after beating Levante 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T01:28:00Z"
+    },
+    "kVEvBE0mctM": {
+      "video_id": "kVEvBE0mctM",
+      "title": "Udinese 2-0 Genoa but the coach lost the tactics board 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T01:18:00Z"
+    },
+    "aVm9OeSrmAI": {
+      "video_id": "aVm9OeSrmAI",
+      "title": "Who takes it home? FC København 3-0 Universitatea Craiova 🏆🤔⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T00:45:00Z"
+    },
+    "I4MpZ-8moJU": {
+      "video_id": "I4MpZ-8moJU",
+      "title": "La Liga chaos! Rayo Vallecano 3-2 Málaga 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T00:59:00Z"
+    },
+    "IFufg1fq2HA": {
+      "video_id": "IFufg1fq2HA",
+      "title": "Wait for the pizza party! Lugano 2-0 St.Truiden 😂🍕⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T00:35:00Z"
+    },
+    "Z-7RzcToIEM": {
+      "video_id": "Z-7RzcToIEM",
+      "title": "The fan chat went CRAZY! Crystal Palace 1-1 Arsenal 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:59:00Z"
+    },
+    "hy68UFcy__c": {
+      "video_id": "hy68UFcy__c",
+      "title": "Locker room chaos! Gent 2-0 Brann 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T00:06:00Z"
+    },
+    "tCvHNj6qFsE": {
+      "video_id": "tCvHNj6qFsE",
+      "title": "VAR room chaos! Jablonec 1-0 Iberia 1999 😂📺⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T00:25:00Z"
+    },
+    "PePFmKu8htc": {
+      "video_id": "PePFmKu8htc",
+      "title": "KDB the Greatest Midfielder Ever  Soccer Takes Roasted",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2027-01-09T02:45:00Z"
+    },
+    "GxYasyAKpTk": {
+      "video_id": "GxYasyAKpTk",
+      "title": "Jude Bellingham  England’s Greatest Midfielder in the Making",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-09T01:55:00Z"
     }
   }
 }
