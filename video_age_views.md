@@ -1,6 +1,6 @@
 # Views at 24 Hours and 48 Hours by Video Type
 
-Updated: 2026-12-30T02:44:36Z (UTC)
+Updated: 2026-12-30T03:35:34Z (UTC)
 
 Each video is sampled once after it goes public: the 24-hour sample is taken between 24 and 30 hours after publish, and the 48-hour sample between 48 and 54 hours after publish. The table shows the real view count at that age, so fresh videos are judged fairly. Soccer videos are split into skits and recaps.
 
@@ -10,11 +10,11 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 
 | Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | 48h samples | Views at 48h | Avg at 48h |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PC edits (Reel Maker) | 27 | 2 | 25 | 12.5 | 5 | 119 | 23.8 |
-| Rig Notes | 18 | 0 | 0 | 0.0 | 2 | 29 | 14.5 |
-| Soccer skits | 26 | 1 | 15 | 15.0 | 0 | 0 | 0.0 |
-| Soccer recaps | 1 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
-| Other | 73 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
+| PC edits (Reel Maker) | 29 | 4 | 67 | 16.8 | 9 | 228 | 25.3 |
+| Rig Notes | 16 | 1 | 20 | 20.0 | 2 | 29 | 14.5 |
+| Soccer skits | 36 | 1 | 15 | 15.0 | 0 | 0 | 0.0 |
+| Soccer recaps | 3 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
+| Other | 93 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
 
 ## Soccer skits vs recaps
 
@@ -30,6 +30,16 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 | 2027-01-15T02:45:00Z | Other | — | — | Winter Special Drafts  Claiming Vouchers and Reaching Level 124 |
 | 2027-01-15T01:55:00Z | Other | — | — | Winter Chain Pack Opening  Can We Pull a 124 |
 | 2027-01-15T01:05:00Z | Other | — | — | When Should You Trade Queens in Chess |
+| 2027-01-15T00:15:00Z | Other | — | — | We Must Eat 4 3 Million Calories Without Leaving This Store |
+| 2027-01-14T05:15:00Z | Other | — | — | We Must Eat 4 3 Million Calories Before the Food Expires! |
+| 2027-01-14T04:25:00Z | Other | — | — | We Don’t Believe in Ghosts  A Chess Tactic Revealed |
+| 2027-01-14T03:35:00Z | Other | — | — | We Beat Stockfish in a Wild Chess Endgame! |
+| 2027-01-14T02:45:00Z | Soccer skits | — | — | Was Real Madrid’s Champions League Three Peat Overrated |
+| 2027-01-14T01:55:00Z | Soccer skits | — | — | Was Real Madrid’s Champions League Era Overrated |
+| 2027-01-14T01:05:00Z | Other | — | — | Operation Heal Juan  The Patio Surprise That Worked |
+| 2027-01-14T00:15:00Z | Other | — | — | Operation Heal Juan  The DIY Recovery That Worked |
+| 2027-01-13T05:15:00Z | Other | — | — | Learning to Read and Write  A Heartwarming English Lesson |
+| 2027-01-13T04:25:00Z | Other | — | — | Kizik Shoes Review  The Slip On Sneakers We Wear Every Day |
 | 2027-01-13T03:35:00Z | Other | — | — | Juan Pushes Through the Pain for His Family |
 | 2027-01-13T02:45:00Z | Other | — | — | Joey Chestnut Takes on 16 Pounds of Beans for Cars |
 | 2027-01-13T01:55:00Z | Other | — | — | He Asked Her Parents for Permission to Propose—Their Answer Says It All |
@@ -55,13 +65,3 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 | 2027-01-10T02:45:00Z | Other | — | — | 4 3 Million Calories  The Team’s Grueling Daily Routine |
 | 2027-01-10T01:55:00Z | Other | — | — | Pack Opening  Chasing 123s and 124s—Did We Get Lucky |
 | 2027-01-10T01:05:00Z | Soccer skits | — | — | Mbappé vs Arsenal  The MLS Mix Up That Aged Badly |
-| 2027-01-10T00:15:00Z | Other | — | — | Luis Suárez vs Mbappé  Who’s the Greatest Striker |
-| 2027-01-09T05:15:00Z | Other | — | — | Luis Suárez vs Mbappé  Who Was Truly Better |
-| 2027-01-09T04:25:00Z | Other | — | — | Lewandowski vs Haaland  Who’s Better at Link Up Play |
-| 2027-01-09T03:35:00Z | Soccer skits | — | — | Lamine Yamal vs Inter  A Legendary Performance Without a Goal |
-| 2027-01-08T01:05:00Z | Other | — | — | Golden Pack Pull  Axel Witsel Wasn't the Player I Wanted |
-| 2027-01-08T00:15:00Z | Other | — | — | GOAT Debate  Is a First World Cup More Impressive |
-| 2027-01-07T05:15:00Z | Soccer skits | — | — | Football Hot Take  Is Reinald Cherkley Qatar’s Greatest Ever |
-| 2027-01-07T04:25:00Z | Other | — | — | FC Pack Opening  Huge Pulls, Then a Colombian Letdown |
-| 2027-01-07T03:35:00Z | Other | — | — | FC Mobile Winter Chain Pack  Scam or 124 Rated Win |
-| 2027-01-07T02:45:00Z | Other | — | — | FC Mobile Pack Opening  5,000 Points, No 124+ Players |

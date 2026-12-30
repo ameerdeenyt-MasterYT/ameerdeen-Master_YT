@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T02:44:36Z",
+  "updated_at": "2026-12-30T03:35:34Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -158,8 +158,8 @@
     "CU__WK9FZt4": {
       "video_id": "CU__WK9FZt4",
       "title": "Top 10 PC Security Must-Knows: Safer PC - Less Risk #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T03:19:00Z"
     },
     "-i0GYoVQxQA": {
@@ -172,8 +172,8 @@
     "xxZHx-nMjRI": {
       "video_id": "xxZHx-nMjRI",
       "title": "Top 10 CPU Rules: Faster PC - Less Stutter (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T03:05:00Z"
     },
     "8RDrop_EmQk": {
@@ -867,28 +867,40 @@
       "title": "Top 10 Windows 11 Must-Knows: Cleaner Windows - More Speed #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T02:50:00Z"
+      "publish_at": "2026-12-28T02:50:00Z",
+      "views_48h": 11,
+      "age_48h_hours": 48.76,
+      "sampled_48h_at": "2026-12-30T03:35:34Z"
     },
     "GtpyX9s8bZk": {
       "video_id": "GtpyX9s8bZk",
       "title": "Top 10 Free Games: Low Spec PC #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T03:00:00Z"
+      "publish_at": "2026-12-28T03:00:00Z",
+      "views_48h": 53,
+      "age_48h_hours": 48.59,
+      "sampled_48h_at": "2026-12-30T03:35:34Z"
     },
     "RRxia2gE3rw": {
       "video_id": "RRxia2gE3rw",
       "title": "Top 10 Gaming Motherboards: AM5 + Intel • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T03:10:00Z"
+      "publish_at": "2026-12-28T03:10:00Z",
+      "views_48h": 26,
+      "age_48h_hours": 48.43,
+      "sampled_48h_at": "2026-12-30T03:35:34Z"
     },
     "UXoYZI8uIiw": {
       "video_id": "UXoYZI8uIiw",
       "title": "Top 10 Monitor Tips: Clear Screen - Smooth Motion #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-28T03:34:00Z"
+      "publish_at": "2026-12-28T03:34:00Z",
+      "views_48h": 19,
+      "age_48h_hours": 48.03,
+      "sampled_48h_at": "2026-12-30T03:35:34Z"
     },
     "jSumU9plFNA": {
       "video_id": "jSumU9plFNA",
@@ -946,21 +958,30 @@
       "title": "Top 10 Blue Screen Fixes: Read The Code First (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-29T02:55:00Z"
+      "publish_at": "2026-12-29T02:55:00Z",
+      "views_24h": 12,
+      "age_24h_hours": 24.68,
+      "sampled_24h_at": "2026-12-30T03:35:34Z"
     },
     "9ggjX0wvq4g": {
       "video_id": "9ggjX0wvq4g",
       "title": "2026 4K NVIDIA GPU Tier List: Top 10 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-29T02:45:00Z"
+      "publish_at": "2026-12-29T02:45:00Z",
+      "views_24h": 20,
+      "age_24h_hours": 24.84,
+      "sampled_24h_at": "2026-12-30T03:35:34Z"
     },
     "kPRRzx53J8I": {
       "video_id": "kPRRzx53J8I",
       "title": "Top 10 Emulator Tips: Old Games On PC #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-29T03:19:00Z"
+      "publish_at": "2026-12-29T03:19:00Z",
+      "views_24h": 30,
+      "age_24h_hours": 24.28,
+      "sampled_24h_at": "2026-12-30T03:35:34Z"
     },
     "aDmG4mx2ntA": {
       "video_id": "aDmG4mx2ntA",
@@ -1045,6 +1066,230 @@
       "style": "soccer",
       "type": "soccer_recap",
       "publish_at": "2026-12-30T02:31:00Z"
+    },
+    "Di2_QImKEDQ": {
+      "video_id": "Di2_QImKEDQ",
+      "title": "VAR room chaos! Schalke 04 2-1 Borussia Monchengladbach 😂📺⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:49:00Z"
+    },
+    "lRnfyrMWlok": {
+      "video_id": "lRnfyrMWlok",
+      "title": "Locker room chaos! Sevilla 4-0 Racing Santander 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:25:00Z"
+    },
+    "u249ptUFHZ0": {
+      "video_id": "u249ptUFHZ0",
+      "title": "Press room chaos! Panathinaikos 1-1 Brighton 😂🎤⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:35:00Z"
+    },
+    "8N_wHTQEyto": {
+      "video_id": "8N_wHTQEyto",
+      "title": "The Bayern Munich coach after beating Werder Bremen 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:06:00Z"
+    },
+    "fRZMY7V-3GY": {
+      "video_id": "fRZMY7V-3GY",
+      "title": "Atalanta 2-2 Napoli — fan verdict! ⚽🗣 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-30T04:56:00Z"
+    },
+    "_4aULHmZuZs": {
+      "video_id": "_4aULHmZuZs",
+      "title": "Who takes it home? Ipswich 0-0 Brentford 🏆🤔⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T04:37:00Z"
+    },
+    "H9nVwlvT2yo": {
+      "video_id": "H9nVwlvT2yo",
+      "title": "Tactics recap! Atletico Madrid 2-0 Celta Vigo ⚽🧠 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-30T04:46:00Z"
+    },
+    "PzdXN9sUyyA": {
+      "video_id": "PzdXN9sUyyA",
+      "title": "Wait for the pizza party! Chelsea 3-1 Coventry 😂🍕⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T04:22:00Z"
+    },
+    "d-DLvVKV-Zo": {
+      "video_id": "d-DLvVKV-Zo",
+      "title": "Locker room chaos! Manchester United 2-0 Nottingham Forest 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T04:13:00Z"
+    },
+    "3n-IZkgNgqU": {
+      "video_id": "3n-IZkgNgqU",
+      "title": "POV: Manchester City 2-1 Newcastle United and the locker room goes CRAZY 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T03:44:00Z"
+    },
+    "USjpKriuKuY": {
+      "video_id": "USjpKriuKuY",
+      "title": "We Must Eat 4 3 Million Calories Without Leaving This Store",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-15T00:15:00Z"
+    },
+    "DDcB3v39uKo": {
+      "video_id": "DDcB3v39uKo",
+      "title": "We Must Eat 4 3 Million Calories Before the Food Expires!",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-14T05:15:00Z"
+    },
+    "SZYwzV-dqlo": {
+      "video_id": "SZYwzV-dqlo",
+      "title": "We Don’t Believe in Ghosts  A Chess Tactic Revealed",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-14T04:25:00Z"
+    },
+    "ATsyVaIMu6k": {
+      "video_id": "ATsyVaIMu6k",
+      "title": "We Beat Stockfish in a Wild Chess Endgame!",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-14T03:35:00Z"
+    },
+    "5-PDpzDGOmM": {
+      "video_id": "5-PDpzDGOmM",
+      "title": "Was Real Madrid’s Champions League Three Peat Overrated",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2027-01-14T02:45:00Z"
+    },
+    "NCGnWaO04ss": {
+      "video_id": "NCGnWaO04ss",
+      "title": "Was Real Madrid’s Champions League Era Overrated",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2027-01-14T01:55:00Z"
+    },
+    "IK84mfI6S5U": {
+      "video_id": "IK84mfI6S5U",
+      "title": "Operation Heal Juan  The Patio Surprise That Worked",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-14T01:05:00Z"
+    },
+    "LI3u-nHqnVw": {
+      "video_id": "LI3u-nHqnVw",
+      "title": "Operation Heal Juan  The DIY Recovery That Worked",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-14T00:15:00Z"
+    },
+    "wxavaYPso2c": {
+      "video_id": "wxavaYPso2c",
+      "title": "Learning to Read and Write  A Heartwarming English Lesson",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-13T05:15:00Z"
+    },
+    "VIlbenf9Tck": {
+      "video_id": "VIlbenf9Tck",
+      "title": "Kizik Shoes Review  The Slip On Sneakers We Wear Every Day",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-13T04:25:00Z"
+    },
+    "FCJDdz42WAg": {
+      "video_id": "FCJDdz42WAg",
+      "title": "John Terry  The Premier League’s Most Complete Center Back",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-09T01:05:00Z"
+    },
+    "D0n-A7T_N9Q": {
+      "video_id": "D0n-A7T_N9Q",
+      "title": "Is Van Dijk Overrated  The Greatest Defender Debate",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-09T00:15:00Z"
+    },
+    "B4yGaj4dU0k": {
+      "video_id": "B4yGaj4dU0k",
+      "title": "Is This Disrespectful Chess Opening Actually Losing",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T01:55:00Z"
+    },
+    "DoTNhrhOjSE": {
+      "video_id": "DoTNhrhOjSE",
+      "title": "Is Luis Suárez the Greatest Striker of All Time",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-08T05:15:00Z"
+    },
+    "5db3a4-mja8": {
+      "video_id": "5db3a4-mja8",
+      "title": "Is Luis Suárez the Best No  9 of All Time",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-08T04:25:00Z"
+    },
+    "ywvx9NLzD4A": {
+      "video_id": "ywvx9NLzD4A",
+      "title": "Iniesta vs Zidane  Who Was the Better Midfielder",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-08T03:35:00Z"
+    },
+    "oB--NTiFBvE": {
+      "video_id": "oB--NTiFBvE",
+      "title": "Iniesta vs Zidane  The Trophy Gap That Ends the Debate",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-08T02:45:00Z"
+    },
+    "DjtvjsUIjHI": {
+      "video_id": "DjtvjsUIjHI",
+      "title": "I Packed 1123 Rated Oblak in FC Mobile!",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-08T01:55:00Z"
+    },
+    "x7J1AUScA4g": {
+      "video_id": "x7J1AUScA4g",
+      "title": "How to Crush Stockfish Without Checkmate  A Positional Masterclass",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T01:05:00Z"
+    },
+    "oq_6ZrKt11I": {
+      "video_id": "oq_6ZrKt11I",
+      "title": "Gotham vs  Mittens  The Threefold Repetition Draw",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T00:15:00Z"
+    },
+    "Hi9f958Txng": {
+      "video_id": "Hi9f958Txng",
+      "title": "Cafu vs Achraf Hakimi  Who’s the Better Right Back",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-03T05:15:00Z"
+    },
+    "OVh9Vj0gozo": {
+      "video_id": "OVh9Vj0gozo",
+      "title": "Bruno Fernandes Stat Padding  The Teams Behind His G A",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-03T04:25:00Z"
     }
   }
 }
