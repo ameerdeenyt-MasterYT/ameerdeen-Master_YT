@@ -1053,7 +1053,8 @@ class NoSoccerMatch(channel.ChannelError):
     """No top-5 league or UEFA match is free for a new soccer video now."""
 
 
-_REMOTE_CHANNEL_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set(), "scheduled": {}}
+_REMOTE_CHANNEL_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set(),
+                         "scheduled": {}, "scheduled_videos": []}
 REMOTE_CHANNEL_TTL_SECONDS = 20 * 60
 
 
@@ -1088,42 +1089,55 @@ def _pending_soccer_window_keys(scheduled=None):
 
 
 def _remote_channel_data():
-    """Return (fixtures, clubs, scheduled) from the channel. `fixtures` and
-    `clubs` are recent soccer keys; `scheduled` maps scheduled publish minutes
-    to titles, including videos not saved in state.json (for example the fixed
-    manual batch). One channel scan is cached for this process."""
+    """Return (fixtures, clubs, scheduled, scheduled_videos) from the channel.
+    `fixtures` and `clubs` are recent soccer keys; `scheduled` maps scheduled
+    publish minutes to titles, including videos not saved in state.json (for
+    example the fixed manual batch); `scheduled_videos` lists those videos
+    with their video ids. One channel scan is cached for this process."""
     now = time.time()
     if now - _REMOTE_CHANNEL_CACHE["at"] < REMOTE_CHANNEL_TTL_SECONDS:
         return (set(_REMOTE_CHANNEL_CACHE["fixtures"]),
                 set(_REMOTE_CHANNEL_CACHE["clubs"]),
-                dict(_REMOTE_CHANNEL_CACHE["scheduled"]))
-    fixtures, clubs, scheduled = set(), set(), {}
+                dict(_REMOTE_CHANNEL_CACHE["scheduled"]),
+                list(_REMOTE_CHANNEL_CACHE["scheduled_videos"]))
+    fixtures, clubs, scheduled, scheduled_videos = set(), set(), {}, []
     try:
         token = channel.access_token()
-        _titles, fixtures, clubs, scheduled = channel.channel_title_and_scheduled(token)
-        fixtures, clubs = set(fixtures), set(clubs)
-        scheduled = {k: list(v) for k, v in (scheduled or {}).items()}
+        scan = channel.channel_scan(token)
+        fixtures = set(scan.get("fixtures") or ())
+        clubs = set(scan.get("clubs") or ())
+        scheduled = {k: list(v) for k, v in (scan.get("scheduled") or {}).items()}
+        scheduled_videos = list(scan.get("scheduled_videos") or [])
     except Exception as e:
         channel.log(f"Channel schedule check skipped: {e}")
-        fixtures, clubs, scheduled = set(), set(), {}
+        fixtures, clubs, scheduled, scheduled_videos = set(), set(), {}, []
     _REMOTE_CHANNEL_CACHE.update({"at": now, "fixtures": fixtures,
-                                  "clubs": clubs, "scheduled": scheduled})
-    return set(fixtures), set(clubs), dict(scheduled)
+                                  "clubs": clubs, "scheduled": scheduled,
+                                  "scheduled_videos": scheduled_videos})
+    return set(fixtures), set(clubs), dict(scheduled), list(scheduled_videos)
 
 
 def _remote_soccer_window_keys():
     """Soccer fixtures and clubs of real recent channel videos (public,
     private and scheduled). Other videos on the channel count too, so the
     upload duplicate check does not block a new soccer video later."""
-    fixtures, clubs, _scheduled = _remote_channel_data()
+    fixtures, clubs, _scheduled, _details = _remote_channel_data()
     return fixtures, clubs
+
+
+def channel_scheduled_details():
+    """Videos scheduled on the channel with their ids and publish times.
+    This includes videos scheduled outside the bot, for example the fixed
+    manual batch, so the 24h and 48h view tracking can follow them."""
+    _fixtures, _clubs, _scheduled, details = _remote_channel_data()
+    return list(details)
 
 
 def channel_scheduled_videos():
     """Scheduled publish minutes on the channel, mapped to their titles.
     This includes videos scheduled outside the bot, for example the fixed
     manual batch. Returns {UTC minute datetime: [titles]}."""
-    _fixtures, _clubs, scheduled = _remote_channel_data()
+    _fixtures, _clubs, scheduled, _details = _remote_channel_data()
     out = {}
     for minute, titles in scheduled.items():
         try:
@@ -2905,6 +2919,17 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
+    try:
+        age_info = channel.update_age_view_tracking(
+            scheduled_videos=channel_scheduled_details()
+        )
+        channel.log(
+            f"Age views: {age_info['tracked']} video(s) tracked, "
+            f"{age_info['sampled_24h']} new 24h sample(s), "
+            f"{age_info['sampled_48h']} new 48h sample(s)."
+        )
+    except Exception as e:
+        channel.log(f"Age view tracking skipped: {e}")
     rule_targets = _daily_targets(cfg)
     channel.log(f"Rule: {sum(rule_targets.values())} videos ({rule_targets['pc_reelmaker_edit']} Reel Maker PC edits + {rule_targets['pc_rig_notes']} Rig Notes cards) and {rule_targets['soccer']} soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     target_check = None
