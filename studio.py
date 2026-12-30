@@ -30,7 +30,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import channel
@@ -1053,8 +1053,10 @@ class NoSoccerMatch(channel.ChannelError):
     """No top-5 league or UEFA match is free for a new soccer video now."""
 
 
-_REMOTE_SOCCER_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set()}
-REMOTE_SOCCER_TTL_SECONDS = 20 * 60
+_REMOTE_CHANNEL_CACHE = {"at": 0.0, "fixtures": set(), "clubs": set(),
+                         "scheduled": {}, "scheduled_videos": [],
+                         "upload_times": {}}
+REMOTE_CHANNEL_TTL_SECONDS = 20 * 60
 
 
 def _pending_soccer_window_keys(scheduled=None):
@@ -1087,22 +1089,81 @@ def _pending_soccer_window_keys(scheduled=None):
     return fixtures, clubs
 
 
+def _remote_channel_data():
+    """Return (fixtures, clubs, scheduled, scheduled_videos, upload_times)
+    from the channel. `fixtures` and `clubs` are recent soccer keys;
+    `scheduled` maps scheduled publish minutes to titles, including videos not
+    saved in state.json (for example the fixed manual batch);
+    `scheduled_videos` lists those videos with their video ids; `upload_times`
+    maps every channel video id to its upload or publish time (None when the
+    channel read failed). One channel scan is cached for this process."""
+    now = time.time()
+    if now - _REMOTE_CHANNEL_CACHE["at"] < REMOTE_CHANNEL_TTL_SECONDS:
+        return (set(_REMOTE_CHANNEL_CACHE["fixtures"]),
+                set(_REMOTE_CHANNEL_CACHE["clubs"]),
+                dict(_REMOTE_CHANNEL_CACHE["scheduled"]),
+                list(_REMOTE_CHANNEL_CACHE["scheduled_videos"]),
+                dict(_REMOTE_CHANNEL_CACHE["upload_times"])
+                if _REMOTE_CHANNEL_CACHE["upload_times"] is not None else None)
+    fixtures, clubs, scheduled, scheduled_videos, upload_times = set(), set(), {}, [], None
+    try:
+        token = channel.access_token()
+        scan = channel.channel_scan(token)
+        fixtures = set(scan.get("fixtures") or ())
+        clubs = set(scan.get("clubs") or ())
+        scheduled = {k: list(v) for k, v in (scan.get("scheduled") or {}).items()}
+        scheduled_videos = list(scan.get("scheduled_videos") or [])
+        upload_times = dict(scan.get("upload_times") or {})
+    except Exception as e:
+        channel.log(f"Channel schedule check skipped: {e}")
+        fixtures, clubs, scheduled, scheduled_videos, upload_times = set(), set(), {}, [], None
+    _REMOTE_CHANNEL_CACHE.update({"at": now, "fixtures": fixtures,
+                                  "clubs": clubs, "scheduled": scheduled,
+                                  "scheduled_videos": scheduled_videos,
+                                  "upload_times": upload_times})
+    return (set(fixtures), set(clubs), dict(scheduled),
+            list(scheduled_videos),
+            dict(upload_times) if upload_times is not None else None)
+
+
 def _remote_soccer_window_keys():
     """Soccer fixtures and clubs of real recent channel videos (public,
     private and scheduled). Other videos on the channel count too, so the
     upload duplicate check does not block a new soccer video later."""
-    now = time.time()
-    if now - _REMOTE_SOCCER_CACHE["at"] < REMOTE_SOCCER_TTL_SECONDS:
-        return set(_REMOTE_SOCCER_CACHE["fixtures"]), set(_REMOTE_SOCCER_CACHE["clubs"])
-    fixtures, clubs = set(), set()
-    try:
-        token = channel.access_token()
-        _titles, fixtures, clubs, _sched = channel.channel_title_and_scheduled(token)
-        fixtures, clubs = set(fixtures), set(clubs)
-    except Exception:
-        fixtures, clubs = set(), set()
-    _REMOTE_SOCCER_CACHE.update({"at": now, "fixtures": fixtures, "clubs": clubs})
-    return set(fixtures), set(clubs)
+    fixtures, clubs, _scheduled, _details, _uploads = _remote_channel_data()
+    return fixtures, clubs
+
+
+def channel_scheduled_details():
+    """Videos scheduled on the channel with their ids and publish times.
+    This includes videos scheduled outside the bot, for example the fixed
+    manual batch, so the 24h and 48h view tracking can follow them."""
+    _fixtures, _clubs, _scheduled, details, _uploads = _remote_channel_data()
+    return list(details)
+
+
+def channel_uploaded_times():
+    """Upload or publish time of every video on the channel
+    ({video_id: time}), including videos uploaded outside the bot. Returns
+    None when the channel read failed, so the upload cap falls back to
+    state.json."""
+    _fixtures, _clubs, _scheduled, _details, upload_times = _remote_channel_data()
+    return dict(upload_times) if upload_times is not None else None
+
+
+def channel_scheduled_videos():
+    """Scheduled publish minutes on the channel, mapped to their titles.
+    This includes videos scheduled outside the bot, for example the fixed
+    manual batch. Returns {UTC minute datetime: [titles]}."""
+    _fixtures, _clubs, scheduled, _details, _uploads = _remote_channel_data()
+    out = {}
+    for minute, titles in scheduled.items():
+        try:
+            key = minute.astimezone(timezone.utc).replace(second=0, microsecond=0)
+        except Exception:
+            continue
+        out.setdefault(key, []).extend(str(t) for t in titles)
+    return out
 
 
 def _soccer_window_keys():
@@ -1753,9 +1814,11 @@ def pending_count():
 
 
 def uploads_last_24h():
-    """Count videos uploaded in the last 24 hours."""
+    """Count all uploads on the channel in the last 24 hours: bot uploads in
+    state.json plus every other channel upload (for example the manual batch).
+    Falls back to state.json only when the channel read fails."""
     try:
-        return channel.uploads_last_24h()
+        return channel.uploads_last_24h(channel_uploads=channel_uploaded_times())
     except channel.ChannelError:
         return 0
 
@@ -2091,6 +2154,15 @@ def planned_free_slots(cfg, ch_cfg, horizon, max_videos, now=None):
                 merged["scheduled"]["__pending__" + p.name] = {"publish_at": meta["slot"]}
     except channel.ChannelError:
         pass
+    # Reserve minutes that already have a video scheduled on the channel,
+    # even when that video is not in state.json (for example the fixed batch).
+    try:
+        for minute in channel_scheduled_videos():
+            merged["scheduled"]["__channel__" + minute.isoformat()] = {
+                "publish_at": minute.isoformat()
+            }
+    except Exception:
+        pass
     slots_per_day = max(1, len(ch_cfg.get("post_times") or []))
     lookahead = int(slots_per_day * (horizon / 24.0) * 1.5) + max_videos * 2
     free = channel.plan_slots(ch_cfg, merged, max(60, lookahead), now=now)
@@ -2348,11 +2420,9 @@ def _pc_day_counts(ch_cfg, day):
     except channel.ChannelError:
         state = {"scheduled": {}}
     scheduled = state.get("scheduled") or {}
+    seen = set()
     for name, entry in scheduled.items():
         if not isinstance(entry, dict):
-            continue
-        style = _pc_style_from_name(name)
-        if not style:
             continue
         try:
             when = datetime.fromisoformat(str(entry.get("publish_at") or ""))
@@ -2360,8 +2430,26 @@ def _pc_day_counts(ch_cfg, day):
             continue
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
-        if when.astimezone(tz).date() == day:
+        when = when.astimezone(tz)
+        seen.add((when.astimezone(timezone.utc).replace(second=0, microsecond=0),
+                  channel.title_key(entry.get("title"))))
+        style = _pc_style_from_name(name)
+        if not style:
+            continue
+        if when.date() == day:
             counts[style] += 1
+    # PC videos scheduled on the channel outside this bot count too.
+    for minute, titles in channel_scheduled_videos().items():
+        for title in titles:
+            key = (minute, channel.title_key(title))
+            if key in seen:
+                continue
+            seen.add(key)
+            if minute.astimezone(tz).date() != day:
+                continue
+            style = channel._analytics_style("", title)
+            if style in counts:
+                counts[style] += 1
     try:
         pending = channel.scan_queue()
     except channel.ChannelError:
@@ -2421,11 +2509,14 @@ _DAILY_TARGET_LABELS = (
 
 
 def _today_style_counts(cfg, now=None):
-    """Return (day, targets, posted_counts, scheduled_counts) for today.
+    """Return (day, targets, posted_counts, scheduled_counts, other_counts)
+    for today.
 
     posted_counts use uploaded and scheduled videos whose publish time has
     passed. scheduled_counts hold uploaded videos still due later today. Queue
-    videos never count."""
+    videos never count. Videos scheduled on the channel but missing from
+    state.json (for example the fixed manual batch) count too, classified by
+    title. other_counts holds posted and scheduled videos of no target type."""
     try:
         ch_cfg = channel.load_config()
         tz = channel.get_tz(ch_cfg)
@@ -2436,16 +2527,16 @@ def _today_style_counts(cfg, now=None):
     targets = _daily_targets(cfg)
     counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
     scheduled_counts = {style: 0 for style, _label in _DAILY_TARGET_LABELS}
+    other_counts = {"posted": 0, "scheduled": 0}
     try:
         state = channel.load_state()
     except channel.ChannelError:
         state = {"scheduled": {}}
+    seen = set()
     for fname, entry in (state.get("scheduled") or {}).items():
         if not isinstance(entry, dict):
             continue
-        style = channel._analytics_style(fname, entry.get("title"))
-        if style not in counts:
-            continue
+        title = entry.get("title")
         try:
             when = datetime.fromisoformat(str(entry.get("publish_at") or ""))
         except ValueError:
@@ -2453,13 +2544,37 @@ def _today_style_counts(cfg, now=None):
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
         when = when.astimezone(tz)
+        seen.add((when.astimezone(timezone.utc).replace(second=0, microsecond=0),
+                  channel.title_key(title)))
+        style = channel._analytics_style(fname, title)
+        if style not in counts:
+            continue
         if when.date() != day:
             continue
         if when <= now:
             counts[style] += 1
         else:
             scheduled_counts[style] += 1
-    return day, targets, counts, scheduled_counts
+    # Videos scheduled on the channel outside this bot count in today's mix.
+    for minute, titles in channel_scheduled_videos().items():
+        for title in titles:
+            key = (minute, channel.title_key(title))
+            if key in seen:
+                continue
+            seen.add(key)
+            when = minute.astimezone(tz)
+            if when.date() != day:
+                continue
+            style = channel._analytics_style("", title)
+            posted = when <= now
+            if style in counts:
+                if posted:
+                    counts[style] += 1
+                else:
+                    scheduled_counts[style] += 1
+            else:
+                other_counts["posted" if posted else "scheduled"] += 1
+    return day, targets, counts, scheduled_counts, other_counts
 
 
 def daily_target_check(cfg=None, now=None):
@@ -2470,7 +2585,7 @@ def daily_target_check(cfg=None, now=None):
     large gap when a type is short by at least 20% of its target and by at
     least 5 videos."""
     cfg = cfg or load_settings()
-    day, targets, counts, scheduled_counts = _today_style_counts(cfg, now)
+    day, targets, counts, scheduled_counts, other_counts = _today_style_counts(cfg, now)
     gaps = {style: max(0, targets[style] - counts[style]) for style in counts}
     flagged = []
     for style, label in _DAILY_TARGET_LABELS:
@@ -2490,6 +2605,9 @@ def daily_target_check(cfg=None, now=None):
     )
     line = (f"Daily target check for {day.isoformat()}: posted today: {parts}. "
             f"Scheduled today: {scheduled_parts}.")
+    if other_counts["posted"] or other_counts["scheduled"]:
+        line += (f" Other videos today: {other_counts['posted']} posted, "
+                 f"{other_counts['scheduled']} scheduled.")
     if flagged:
         short = ", ".join(f"{label} short by {gaps[style]}" for style, label in flagged)
         line += f" LARGE GAP: {short}."
@@ -2503,6 +2621,7 @@ def daily_target_check(cfg=None, now=None):
         "posted_today": dict(counts),
         "scheduled_today": dict(scheduled_counts),
         "scheduled_counts": dict(scheduled_counts),
+        "other_today": dict(other_counts),
         "targets": targets,
         "gaps": gaps,
         "flagged": [style for style, _label in flagged],
@@ -2567,7 +2686,7 @@ def log_run_status(cfg=None, target_info=None):
     q = queue_status_counts()
     total_q = sum(q.values())
     try:
-        done_recent = channel.uploads_last_24h()
+        done_recent = channel.uploads_last_24h(channel_uploads=channel_uploaded_times())
     except channel.ChannelError:
         done_recent = 0
     goal = channel.daily_upload_goal(cfg)
@@ -2577,8 +2696,9 @@ def log_run_status(cfg=None, target_info=None):
         counts = target_info.get("counts") or {}
         targets = target_info.get("targets") or _daily_targets(cfg)
         scheduled_counts = target_info.get("scheduled_counts") or target_info.get("scheduled_today") or {}
+        other_counts = target_info.get("other_today") or {"posted": 0, "scheduled": 0}
     else:
-        day, targets, counts, scheduled_counts = _today_style_counts(cfg)
+        day, targets, counts, scheduled_counts, other_counts = _today_style_counts(cfg)
     channel.log(
         f"Run status: queue {total_q} waiting (PC edits {q['pc_reelmaker_edit']}, "
         f"Rig Notes {q['pc_rig_notes']}, soccer {q['soccer']}, other {q['other']})."
@@ -2593,6 +2713,12 @@ def log_run_status(cfg=None, target_info=None):
         f"Rig Notes {counts.get('pc_rig_notes', 0)}/{targets.get('pc_rig_notes', 0)}, "
         f"soccer {counts.get('soccer', 0)}/{targets.get('soccer', 0)}."
     )
+    if other_counts.get("posted") or other_counts.get("scheduled"):
+        channel.log(
+            f"Run status: other videos today ({day}): "
+            f"{other_counts.get('posted', 0)} posted, "
+            f"{other_counts.get('scheduled', 0)} scheduled."
+        )
     target_soccer = int(targets.get("soccer", 0) or 0)
     have_today = int(counts.get("soccer", 0) or 0) + int(scheduled_counts.get("soccer", 0) or 0)
     left = max(0, target_soccer - have_today)
@@ -2813,6 +2939,17 @@ def cmd_batch(dry_run=False, hours=None):
         capture_daily_analytics()
     except Exception as e:
         channel.log(f"Daily analytics skipped: {e}")
+    try:
+        age_info = channel.update_age_view_tracking(
+            scheduled_videos=channel_scheduled_details()
+        )
+        channel.log(
+            f"Age views: {age_info['tracked']} video(s) tracked, "
+            f"{age_info['sampled_24h']} new 24h sample(s), "
+            f"{age_info['sampled_48h']} new 48h sample(s)."
+        )
+    except Exception as e:
+        channel.log(f"Age view tracking skipped: {e}")
     rule_targets = _daily_targets(cfg)
     channel.log(f"Rule: {sum(rule_targets.values())} videos ({rule_targets['pc_reelmaker_edit']} Reel Maker PC edits + {rule_targets['pc_rig_notes']} Rig Notes cards) and {rule_targets['soccer']} soccer videos per day. No trending topics. No In this town. PC videos use one shared Chrome in the daily pc-cards batch; this batch makes soccer only.")
     target_check = None

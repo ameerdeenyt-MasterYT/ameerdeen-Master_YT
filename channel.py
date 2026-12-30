@@ -50,6 +50,8 @@ ANALYTICS_PATH = ROOT / "analytics_history.json"
 MONTHLY_ANALYTICS_PATH = ROOT / "analytics_monthly.md"
 ANALYTICS_LAST100_PATH = ROOT / "analytics_last100.json"
 ANALYTICS_REPORT_PATH = ROOT / "analytics_last100.md"
+AGE_VIEWS_PATH = ROOT / "video_age_views.json"
+AGE_VIEWS_REPORT_PATH = ROOT / "video_age_views.md"
 LOG_PATH = ROOT / "upload_log.txt"
 UPLOAD_LOCK_PATH = ROOT / ".upload.lock"
 QUEUE_DIR = ROOT / "queue"
@@ -176,8 +178,72 @@ def daily_upload_goal(cfg=None):
         return 75
 
 
-def uploads_last_24h(state=None, cfg=None, now=None):
-    """Count videos uploaded in the last 24 hours."""
+def channel_upload_times(token=None, since=None, now=None):
+    """Return {video_id: uploaded_at} for channel videos uploaded after
+    `since` (default: 24 hours before now). In the uploads playlist the
+    snippet publishedAt is the upload time and the newest uploads come first,
+    so the read stops when an upload is older than `since`. This includes
+    videos uploaded outside the bot, for example the manual batch. Raises
+    ChannelError on a read error."""
+    if token is None:
+        token = access_token()
+    tz_now = now or datetime.now(timezone.utc)
+    if tz_now.tzinfo is None:
+        tz_now = tz_now.replace(tzinfo=timezone.utc)
+    tz_now = tz_now.astimezone(timezone.utc)
+    cutoff = since or (tz_now - timedelta(hours=24))
+    if cutoff.tzinfo is None:
+        cutoff = cutoff.replace(tzinfo=timezone.utc)
+    cutoff = cutoff.astimezone(timezone.utc)
+    data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
+    items = data.get("items") or []
+    uploads_id = ""
+    if items:
+        uploads_id = str((((items[0].get("contentDetails") or {})
+                          .get("relatedPlaylists") or {}).get("uploads")) or "")
+    if not uploads_id:
+        raise ChannelError("Channel uploads playlist not found.")
+    out = {}
+    page_token = ""
+    pages = 0
+    while True:
+        params = {"part": "snippet,contentDetails", "playlistId": uploads_id,
+                  "maxResults": 50}
+        if page_token:
+            params["pageToken"] = page_token
+        page = api_get(token, "playlistItems", params)
+        older = False
+        for item in page.get("items") or []:
+            snippet = item.get("snippet") or {}
+            vid = str((item.get("contentDetails") or {}).get("videoId")
+                      or (snippet.get("resourceId") or {}).get("videoId") or "")
+            when = _parse_utc(snippet.get("publishedAt"))
+            if not vid or when is None:
+                continue
+            if when <= cutoff:
+                older = True
+                continue
+            if when <= tz_now:
+                out[vid] = when.strftime("%Y-%m-%dT%H:%M:%SZ")
+        page_token = page.get("nextPageToken") or ""
+        pages += 1
+        if older or not page_token or pages >= 60:
+            break
+    return out
+
+
+def uploads_last_24h(state=None, cfg=None, now=None, channel_uploads=None,
+                     token=None):
+    """Count all uploads on the channel in the last 24 hours, not only bot
+    uploads in state.json. The channel upload list gives the upload time of
+    every scheduled video and the publish time of every public video, so
+    manual uploads (for example the new 7-a-day batch) count too. For a video
+    id that is also in state.json, the exact saved upload time is used.
+
+    A video counts once. An upload at or before now - 24 hours does not count.
+    A future time does not count. When channel_uploads is None the channel is
+    read here. If the channel read fails, only state.json uploads count and a
+    log line says the check was skipped."""
     if cfg is None:
         cfg = load_config()
     if state is None:
@@ -189,8 +255,8 @@ def uploads_last_24h(state=None, cfg=None, now=None):
         now = now.replace(tzinfo=tz)
     now = now.astimezone(tz)
     cutoff = now - timedelta(hours=24)
-    count = 0
-    for entry in (state.get("scheduled") or {}).values():
+    state_times = {}
+    for fname, entry in (state.get("scheduled") or {}).items():
         if not isinstance(entry, dict):
             continue
         raw = entry.get("uploaded_at")
@@ -203,6 +269,27 @@ def uploads_last_24h(state=None, cfg=None, now=None):
         if when.tzinfo is None:
             when = when.replace(tzinfo=tz)
         when = when.astimezone(tz)
+        key = str(entry.get("video_id") or "") or ("state:" + str(fname))
+        state_times[key] = when
+    if channel_uploads is None:
+        try:
+            channel_uploads = channel_upload_times(token=token, now=now)
+        except Exception as e:
+            log(f"Upload count check skipped: {e}")
+            channel_uploads = None
+    if channel_uploads is None:
+        # Safe fallback: the channel read failed, so use state.json alone.
+        return sum(1 for when in state_times.values() if cutoff < when <= now)
+    count = 0
+    for vid, raw in (channel_uploads or {}).items():
+        if not vid:
+            continue
+        when = state_times.get(str(vid))
+        if when is None:
+            when = _parse_utc(raw)
+            if when is None:
+                continue
+            when = when.astimezone(tz)
         if cutoff < when <= now:
             count += 1
     return count
@@ -1162,25 +1249,31 @@ def is_duplicate_title(title, seen_titles, seen_topics, seen_fixtures=None,
     return False
 
 
-def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
-    """Return (normalized titles, recent soccer fixture keys, recent soccer
-    club keys, scheduled) for every real video on the channel (public, private
-    and scheduled). Fixture and club keys use the channel upload date, so old
-    matches outside the window can return. `scheduled` maps the whole publish
-    minute to the titles of videos the channel has scheduled, so a missing
-    local state entry is still seen."""
+def channel_scan(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Read the channel once. Returns a dict with:
+    - titles: normalized titles of every video on the channel
+    - fixtures, clubs: recent soccer fixture and club keys
+    - scheduled: {whole publish minute: [titles]} for scheduled videos
+    - scheduled_videos: [{video_id, title, publish_at}] for scheduled videos
+    Fixture and club keys use the channel upload date, so old matches outside
+the window can return. A missing local state entry is still seen."""
     keys = set()
     fixtures = set()
     clubs = set()
     scheduled = {}
+    scheduled_videos = []
+    upload_times = {}
     video_titles = {}
+    result = {"titles": keys, "fixtures": fixtures, "clubs": clubs,
+              "scheduled": scheduled, "scheduled_videos": scheduled_videos,
+              "upload_times": upload_times}
     today = today or datetime.now().astimezone().date()
     try:
         data = api_get(token, "channels", {"part": "contentDetails", "mine": "true"})
         items = data.get("items") or []
         if not items:
             log("Duplicate check: channel uploads playlist not found; using local state only.")
-            return keys, fixtures, clubs, scheduled
+            return result
         uploads = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
         page_token = ""
         pages = 0
@@ -1196,6 +1289,10 @@ def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=No
                 vid = str(details.get("videoId") or (snippet.get("resourceId") or {}).get("videoId") or "")
                 if vid and title:
                     video_titles[vid] = title
+                if vid:
+                    uploaded = _parse_utc(snippet.get("publishedAt"))
+                    if uploaded is not None:
+                        upload_times[vid] = uploaded.strftime("%Y-%m-%dT%H:%M:%SZ")
                 k = title_key(title)
                 if k:
                     keys.add(k)
@@ -1232,12 +1329,25 @@ def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=No
                 title = video_titles.get(str(item.get("id") or ""), "")
                 if title:
                     scheduled.setdefault(_slot_minute(when), []).append(title)
+                    scheduled_videos.append({
+                        "video_id": str(item.get("id") or ""),
+                        "title": title,
+                        "publish_at": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    })
         log(f"Duplicate check: {len(keys)} existing title(s) on the channel, "
             f"{len(fixtures)} recent soccer fixture(s), {len(clubs)} recent soccer club(s), "
             f"{sum(len(v) for v in scheduled.values())} scheduled video(s).")
     except Exception as e:
         log(f"Duplicate check could not read channel titles: {e}")
-    return keys, fixtures, clubs, scheduled
+    return result
+
+
+def channel_title_and_scheduled(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
+    """Return (normalized titles, recent soccer fixture keys, recent soccer
+    club keys, scheduled) for every real video on the channel (public, private
+    and scheduled). See channel_scan for the details."""
+    scan = channel_scan(token, days=days, today=today)
+    return scan["titles"], scan["fixtures"], scan["clubs"], scan["scheduled"]
 
 
 def channel_title_and_fixture_keys(token, days=SOCCER_FIXTURE_WINDOW_DAYS, today=None):
@@ -1336,7 +1446,7 @@ def _cmd_run_unlocked(dry_run=False, limit=None):
         return
 
     daily_goal = daily_upload_goal(cfg)
-    done_recent = uploads_last_24h(state, cfg)
+    done_recent = uploads_last_24h(state, cfg, token=token)
     remaining_recent = max(0, daily_goal - done_recent)
     if remaining_recent <= 0:
         msg = (f"24-hour upload cap reached ({done_recent}/{daily_goal} uploads in the last "
@@ -1827,6 +1937,351 @@ def _analytics_style(fname, title):
     if soccer_club_keys(title):
         return "soccer"
     return "other"
+
+
+# Views are sampled once after each video goes public: at 24 hours (between
+# 24 and 30 hours after publish) and at 48 hours (between 48 and 54 hours).
+# The samples use the real view count at that age, so fresh videos are judged
+# fairly and soccer skits can be compared with soccer recaps.
+AGE_VIEW_WINDOWS = (
+    ("views_24h", "age_24h_hours", "sampled_24h_at", 24.0, 30.0),
+    ("views_48h", "age_48h_hours", "sampled_48h_at", 48.0, 54.0),
+)
+AGE_VIEW_KEEP_DAYS = 7
+AGE_VIEW_LOOKBACK_DAYS = 4
+AGE_VIEW_TYPE_ORDER = ("pc_reelmaker_edit", "pc_rig_notes", "soccer_skit",
+                       "soccer_recap", "other")
+AGE_VIEW_TYPE_LABELS = {
+    "pc_reelmaker_edit": "PC edits (Reel Maker)",
+    "pc_rig_notes": "Rig Notes",
+    "soccer_skit": "Soccer skits",
+    "soccer_recap": "Soccer recaps",
+    "other": "Other",
+}
+_SOCCER_RECAP_RE = re.compile(
+    r"\b(match recap|full-time recap|tactics recap|match verdict|"
+    r"fan verdict|recap and verdict)\b",
+    re.I,
+)
+
+
+def analytics_type_label(style, title):
+    """Report type for a video. Soccer videos split into skits and recaps."""
+    style = str(style or "other")
+    if style == "soccer":
+        if _SOCCER_RECAP_RE.search(str(title or "")):
+            return "soccer_recap"
+        return "soccer_skit"
+    return style
+
+
+def _parse_utc(text):
+    raw = str(text or "").strip()
+    if not raw:
+        return None
+    try:
+        when = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when.astimezone(timezone.utc)
+
+
+def load_age_views():
+    """Load the 24h and 48h view tracking file."""
+    if not AGE_VIEWS_PATH.exists():
+        return {"updated_at": "", "videos": {}}
+    try:
+        data = json.loads(AGE_VIEWS_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"updated_at": "", "videos": {}}
+    if not isinstance(data, dict) or not isinstance(data.get("videos"), dict):
+        return {"updated_at": "", "videos": {}}
+    return data
+
+
+def save_age_views(data):
+    tmp = AGE_VIEWS_PATH.with_name(AGE_VIEWS_PATH.name + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, AGE_VIEWS_PATH)
+
+
+def age_view_summary(data=None):
+    """Per-type 24h and 48h view totals and averages from tracked videos."""
+    data = data if isinstance(data, dict) else load_age_views()
+    out = {}
+    for _vid, entry in (data.get("videos") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        label = str(entry.get("type") or analytics_type_label(entry.get("style"), entry.get("title")))
+        bucket = out.setdefault(label, {
+            "tracked": 0,
+            "v24": {"count": 0, "views": 0, "avg_views": 0.0},
+            "v48": {"count": 0, "views": 0, "avg_views": 0.0},
+        })
+        bucket["tracked"] += 1
+        for field, bucket_key in (("views_24h", "v24"), ("views_48h", "v48")):
+            value = entry.get(field)
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                continue
+            bucket[bucket_key]["count"] += 1
+            bucket[bucket_key]["views"] += int(value)
+    for bucket in out.values():
+        for key in ("v24", "v48"):
+            item = bucket[key]
+            item["avg_views"] = round(item["views"] / item["count"], 1) if item["count"] else 0.0
+    return out
+
+
+def write_age_views_report(data=None):
+    """Write the readable 24h and 48h view table by video type."""
+    data = data if isinstance(data, dict) else load_age_views()
+    summary = age_view_summary(data)
+    order = [t for t in AGE_VIEW_TYPE_ORDER if t in summary]
+    order += sorted(t for t in summary if t not in AGE_VIEW_TYPE_ORDER)
+    lines = [
+        "# Views at 24 Hours and 48 Hours by Video Type",
+        "",
+        f"Updated: {data.get('updated_at') or '—'} (UTC)",
+        "",
+        "Each video is sampled once after it goes public: the 24-hour sample is "
+        "taken between 24 and 30 hours after publish, and the 48-hour sample "
+        "between 48 and 54 hours after publish. The table shows the real view "
+        "count at that age, so fresh videos are judged fairly. Soccer videos "
+        "are split into skits and recaps.",
+        "",
+        f"Tracked videos stay in the file for {AGE_VIEW_KEEP_DAYS} days after "
+        "publish. Do not change content rules from one early snapshot; wait "
+        "for several days of samples first.",
+        "",
+        "## By video type",
+        "",
+        "| Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | "
+        "48h samples | Views at 48h | Avg at 48h |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for label in order:
+        b = summary[label]
+        lines.append(
+            f"| {_md_cell(AGE_VIEW_TYPE_LABELS.get(label, label))} | {b['tracked']} | "
+            f"{b['v24']['count']} | {b['v24']['views']} | {float(b['v24']['avg_views']):.1f} | "
+            f"{b['v48']['count']} | {b['v48']['views']} | {float(b['v48']['avg_views']):.1f} |"
+        )
+    if not order:
+        lines.append("| (no videos tracked yet) | 0 | 0 | 0 | 0.0 | 0 | 0 | 0 |")
+    skit = summary.get("soccer_skit")
+    recap = summary.get("soccer_recap")
+    if skit or recap:
+        lines += ["", "## Soccer skits vs recaps", ""]
+        for label, b in (("Soccer skits", skit), ("Soccer recaps", recap)):
+            if not b:
+                lines.append(f"- {label}: no samples yet.")
+                continue
+            lines.append(
+                f"- {label}: {b['v24']['count']} video(s) sampled at 24h, "
+                f"average {float(b['v24']['avg_views']):.1f} views; "
+                f"{b['v48']['count']} video(s) sampled at 48h, "
+                f"average {float(b['v48']['avg_views']):.1f} views."
+            )
+    entries = []
+    for vid, entry in (data.get("videos") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        entries.append((str(entry.get("publish_at") or ""), vid, entry))
+    entries.sort(reverse=True)
+    lines += [
+        "",
+        "## Recent tracked videos (newest first)",
+        "",
+        "| Published (UTC) | Type | Views at 24h | Views at 48h | Title |",
+        "| --- | --- | ---: | ---: | --- |",
+    ]
+    for _pub, _vid, entry in entries[:40]:
+        v24 = entry.get("views_24h")
+        v48 = entry.get("views_48h")
+        label = AGE_VIEW_TYPE_LABELS.get(
+            str(entry.get("type") or analytics_type_label(entry.get("style"), entry.get("title"))),
+            str(entry.get("type") or ""),
+        )
+        lines.append(
+            f"| {_md_cell(entry.get('publish_at'))} | {_md_cell(label)} | "
+            f"{'—' if v24 is None else v24} | {'—' if v48 is None else v48} | "
+            f"{_md_cell(entry.get('title'))} |"
+        )
+    if not entries:
+        lines.append("| — | — | — | — | (none yet) |")
+    text = "\n".join(lines).rstrip() + "\n"
+    tmp = AGE_VIEWS_REPORT_PATH.with_name(AGE_VIEWS_REPORT_PATH.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, AGE_VIEWS_REPORT_PATH)
+    return text
+
+
+def _age_entry(vid, title, publish_at, style=""):
+    pub = _parse_utc(publish_at)
+    if not vid or pub is None:
+        return None
+    title = str(title or "")
+    style_name = str(style or "") or _analytics_style("", title)
+    return {
+        "video_id": vid,
+        "title": title,
+        "style": style_name,
+        "type": analytics_type_label(style_name, title),
+        "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
+def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
+    """Add scheduled videos to video_age_views.json and save each video's
+    view count at 24 hours and 48 hours after publish.
+
+    scheduled_videos: [{video_id, title, publish_at}] from channel_scan. When
+    None, the channel is read here. Returns a small result dict."""
+    tz_now = now or datetime.now(timezone.utc)
+    if tz_now.tzinfo is None:
+        tz_now = tz_now.replace(tzinfo=timezone.utc)
+    tz_now = tz_now.astimezone(timezone.utc)
+    data = load_age_views()
+    tracked = data.setdefault("videos", {})
+    if token is None:
+        token = access_token()
+    if scheduled_videos is None:
+        try:
+            scheduled_videos = channel_scan(token).get("scheduled_videos") or []
+        except Exception as e:
+            log(f"Age view channel scan skipped: {e}")
+            scheduled_videos = []
+    candidates = {}
+    for item in scheduled_videos or []:
+        if not isinstance(item, dict):
+            continue
+        vid = str(item.get("video_id") or "").strip()
+        if vid:
+            candidates[vid] = item
+    # Bot uploads in state.json have their video id and publish time even
+    # after they go public. Recent ones count too.
+    try:
+        state = load_state()
+        for fname, entry in (state.get("scheduled") or {}).items():
+            if not isinstance(entry, dict):
+                continue
+            vid = str(entry.get("video_id") or "").strip()
+            if not vid or vid in candidates:
+                continue
+            pub = _parse_utc(entry.get("publish_at"))
+            if pub is None:
+                continue
+            age_days = (tz_now - pub).total_seconds() / 86400.0
+            if -AGE_VIEW_LOOKBACK_DAYS <= age_days <= AGE_VIEW_LOOKBACK_DAYS:
+                candidates[vid] = {
+                    "video_id": vid,
+                    "title": entry.get("title") or "",
+                    "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "style": _analytics_style(fname, entry.get("title")),
+                }
+    except ChannelError:
+        pass
+    changed = False
+    for vid, item in candidates.items():
+        fresh = _age_entry(vid, str(item.get("title") or ""),
+                           item.get("publish_at"), style=str(item.get("style") or ""))
+        if fresh is None:
+            continue
+        existing = tracked.get(vid)
+        if not isinstance(existing, dict):
+            tracked[vid] = fresh
+            changed = True
+            continue
+        for key in ("title", "style", "type"):
+            if fresh.get(key) and fresh.get(key) != existing.get(key):
+                existing[key] = fresh[key]
+                changed = True
+        if not existing.get("publish_at") and fresh.get("publish_at"):
+            existing["publish_at"] = fresh["publish_at"]
+            changed = True
+    # Drop old entries after the keep window.
+    cutoff = tz_now - timedelta(days=AGE_VIEW_KEEP_DAYS)
+    for vid in list(tracked):
+        if not isinstance(tracked.get(vid), dict):
+            del tracked[vid]
+            changed = True
+            continue
+        pub = _parse_utc(tracked[vid].get("publish_at"))
+        if pub is None or pub < cutoff:
+            del tracked[vid]
+            changed = True
+    # Find samples that are due now.
+    due = []
+    for vid, entry in tracked.items():
+        if not isinstance(entry, dict):
+            continue
+        pub = _parse_utc(entry.get("publish_at"))
+        if pub is None:
+            continue
+        age_hours = round((tz_now - pub).total_seconds() / 3600.0, 2)
+        for field, age_field, at_field, lo, hi in AGE_VIEW_WINDOWS:
+            if field in entry or not (lo <= age_hours < hi):
+                continue
+            due.append((vid, field, age_field, at_field, age_hours))
+    views = {}
+    if due:
+        ids = []
+        for vid, *_rest in due:
+            if vid not in ids:
+                ids.append(vid)
+        for i in range(0, len(ids), 50):
+            chunk = ids[i:i + 50]
+            try:
+                resp = api_get(token, "videos", {
+                    "part": "statistics,status",
+                    "id": ",".join(chunk),
+                    "maxResults": 50,
+                })
+            except Exception as e:
+                log(f"Age view fetch skipped: {e}")
+                continue
+            for item in resp.get("items") or []:
+                if not isinstance(item, dict):
+                    continue
+                vid = str(item.get("id") or "")
+                st = item.get("statistics") or {}
+                status = item.get("status") or {}
+                views[vid] = (int(st.get("viewCount") or 0), str(status.get("privacyStatus") or ""))
+    sampled_24 = 0
+    sampled_48 = 0
+    for vid, field, age_field, at_field, age_hours in due:
+        if vid not in views:
+            continue
+        count, privacy = views[vid]
+        if privacy != "public":
+            # Publish time reached but the video is not public yet. Skip this
+            # run; the sample window allows a late sample.
+            continue
+        entry = tracked.get(vid)
+        if not isinstance(entry, dict):
+            continue
+        entry[field] = count
+        entry[age_field] = age_hours
+        entry[at_field] = tz_now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        changed = True
+        if field == "views_24h":
+            sampled_24 += 1
+        else:
+            sampled_48 += 1
+    if changed or not AGE_VIEWS_PATH.exists():
+        data["updated_at"] = tz_now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        save_age_views(data)
+    summary = age_view_summary(data)
+    write_age_views_report(data)
+    return {
+        "tracked": len(tracked),
+        "sampled_24h": sampled_24,
+        "sampled_48h": sampled_48,
+        "updated": changed,
+        "summary": summary,
+    }
 
 
 def fetch_youtube_analytics(token=None):

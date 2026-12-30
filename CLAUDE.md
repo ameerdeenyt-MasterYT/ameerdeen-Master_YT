@@ -157,9 +157,11 @@ In practice the YouTube limit also acts like a rolling 24-hour window and can hi
 
 The upload cap works like this:
 - `channel.daily_upload_goal(cfg)` reads `daily_upload_goal` (default 75).
-- `channel.uploads_last_24h(state, cfg, now=None)` counts saved entries whose `uploaded_at` is in the last 24 hours. An upload at or before `now - 24 hours` does not count. A future time does not count.
+- `channel.channel_upload_times(token=None, since=None, now=None)` reads the uploads playlist newest first and returns `{video_id: time}` for uploads in the last 24 hours. In the uploads playlist `snippet.publishedAt` is the upload time while a video is private/scheduled and the publish time once it is public, so manual uploads (for example the fixed 7-a-day batch) count too. Paging stops at the first upload older than the cutoff.
+- `channel.uploads_last_24h(state, cfg, now=None, channel_uploads=None, token=None)` counts all uploads on the channel in the last 24 hours. It uses the exact `uploaded_at` from `state.json` when the video id is saved there, else the channel time. Each video id counts once. Videos in `state.json` that are no longer on the channel do not count. An upload at or before `now - 24 hours` does not count. A future time does not count. If `channel_uploads` is None the channel is read here; if that read fails, only `state.json` counts and the log says `Upload count check skipped: ...`.
+- `channel.channel_scan(token)` also returns `upload_times` (`{video_id: time}` for every channel video). `studio._remote_channel_data()` caches it once per process and `studio.channel_uploaded_times()` returns the cached map, or None when the channel read failed so the cap falls back safely.
 - `channel._cmd_run_unlocked` returns `"goal"` when the cap is met, and cuts the upload plans to the remaining slots in the 24-hour window.
-- `studio.uploads_last_24h()` uses the same count. `studio.cmd_batch` slows queue building after the cap and prints the cap message.
+- `studio.uploads_last_24h()` and `studio.log_run_status` use the same all-channel count (with the cached channel scan when available). `studio.cmd_batch` slows queue building after the cap and prints the cap message.
 - The content mix stays 24 Reel Maker edits + 16 Rig Notes + 35 soccer so the daily plan and the upload cap both equal 75.
 
 Upload order in `channel._cmd_run_unlocked`:
@@ -205,6 +207,7 @@ What it counts:
 - **Posted today**: uploaded and scheduled videos in `state.json["scheduled"]` whose `publish_at` local date is today and whose `publish_at` time is at or before `now`.
 - **Scheduled today**: uploaded and scheduled videos in `state.json["scheduled"]` whose `publish_at` local date is today and whose `publish_at` time is after `now`.
 - **Queue videos never count** in posted today or scheduled today.
+- Videos scheduled on the channel but missing from `state.json` (for example the fixed manual batch) count too, read through `studio.channel_scheduled_videos()` and classified by title with `channel._analytics_style("", title)`. Entries already in `state.json` are matched by UTC publish minute and title key, so they never count twice. Videos of no target type go to `other_today` (`posted`, `scheduled`).
 
 Targets:
 - PC edits 24
@@ -218,7 +221,7 @@ Large gap rule:
 - Soccer threshold: 7
 
 Log format:
-- `Daily target check for YYYY-MM-DD: posted today: PC edits X/24, Rig Notes Y/16, soccer Z/35. Scheduled today: PC edits A, Rig Notes B, soccer C. LARGE GAP: ...` or `No large gaps.`
+- `Daily target check for YYYY-MM-DD: posted today: PC edits X/24, Rig Notes Y/16, soccer Z/35. Scheduled today: PC edits A, Rig Notes B, soccer C.` Then, when other videos are scheduled today, `Other videos today: P posted, Q scheduled.` Then `LARGE GAP: ...` or `No large gaps.`
 
 Return dict includes:
 - `day`
@@ -226,18 +229,22 @@ Return dict includes:
 - `posted_today`
 - `scheduled_today`
 - `scheduled_counts`
+- `other_today` (`posted`, `scheduled`; videos of no target type, including channel-scheduled ones)
 - `targets`
 
 Run status block (`studio.log_run_status`, called once per `studio.py batch` run after the upload attempt):
 - `Run status: queue N waiting (PC edits A, Rig Notes B, soccer C, other D).` — waiting videos in `queue/` by meta style (not yet uploaded).
 - `Run status: uploads last 24h X/75. Soccer pool: T allowed match(es), F free.` — uploads from `channel.uploads_last_24h`; free = allowed FotMob matches unused, not used by other styles, and no club or fixture inside the real-video 5-day window.
-- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.`
+- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.` — includes channel-scheduled videos from the daily target check.
+- `Run status: other videos today (YYYY-MM-DD): X posted, Y scheduled.` — logged only when other videos are posted or scheduled today.
 - `Soccer pool low: F free top-5 league or UEFA match(es) for L soccer video(s) still needed today.` — logged only when `F` is smaller than the soccer videos still needed today (target minus posted today and scheduled later today). No warning when `L` is 0.
 - Errors in the block log `Run status skipped: ...` and do not fail the run.
 - `gaps`
 - `flagged`
 
-Do not count queue files as posted today. Do not use `_pc_day_counts` inside `daily_target_check`; `_pc_day_counts` is for planning and includes queue videos.
+Do not count queue files as posted today. Do not use `_pc_day_counts` inside `daily_target_check`; `_pc_day_counts` is for planning and includes queue videos as well as channel-scheduled PC videos.
+
+The slot planner (`studio.planned_free_slots`) reserves every minute in `studio.channel_scheduled_videos()` as well as the saved schedule and queued videos. `studio._pc_day_counts` counts channel-scheduled PC videos for the day, so `pc_cards_plan` makes fewer PC videos on days when a manual batch already has PC videos. One channel scan per process is shared by `_remote_channel_data` (used by `channel_scheduled_videos` and `_remote_soccer_window_keys`) and cached for 20 minutes.
 
 ## 6. Analytics report behavior
 
@@ -246,6 +253,16 @@ Files:
 - `analytics_last100.md` is the readable report.
 - `analytics_history.json` holds daily snapshots.
 - `analytics_monthly.md` is the monthly table.
+- `video_age_views.json` holds per-video view samples at 24h and 48h after publish.
+- `video_age_views.md` is the readable 24h/48h table by type, with soccer skits and recaps split.
+
+24-hour and 48-hour view tracking (`channel.update_age_view_tracking`, called on every `studio.py batch` run after daily analytics):
+- Adds every scheduled video on the channel by video id and publish time: videos from `channel_scan(token)['scheduled_videos']` passed by `studio.channel_scheduled_details()` (includes the fixed manual batch, which is not in `state.json`) plus recent `state.json` entries (within 4 days of publish).
+- Once a video is public, it saves its real view count once at 24 hours (window 24–30 hours after publish) and once at 48 hours (window 48–54 hours after publish), with the real sample age (`age_24h_hours`, `age_48h_hours`). Videos still private at that age wait for the next run inside the window.
+- Types: `pc_reelmaker_edit`, `pc_rig_notes`, `soccer_skit`, `soccer_recap`, `other`. `channel.analytics_type_label(style, title)` splits soccer: titles with recap wording (`Match recap!`, `Full-time recap!`, `Tactics recap!`, `Match verdict!`, `Fan verdict!`, `Recap and verdict!`) are `soccer_recap`; other soccer titles are `soccer_skit`.
+- `channel.age_view_summary()` returns per-type `v24` and `v48` counts, view totals and averages. Entries are kept for 7 days after publish (`AGE_VIEW_KEEP_DAYS`).
+- `channel.channel_scan(token)` is the shared channel read behind `channel_title_and_scheduled`; it also returns `scheduled_videos` with video ids. `studio._remote_channel_data()` caches it once per process.
+- These numbers are report-only. Do not change content rules, slot styles or the mix from one early snapshot; wait for several days of samples first. The existing `apply_low_views_quality_tuning` behavior is not changed.
 
 Important behavior in `channel.py`:
 - `analytics_due_today()` allows one snapshot per day.
@@ -305,6 +322,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `studio_state.json`: planner state: `used`, `generated`, `used_custom`, `soccer_fixtures`, `soccer_clubs`.
 - `queue/`: waiting video files with sidecar `.json` metadata.
 - `analytics_last100.json`, `analytics_last100.md`, `analytics_history.json`, `analytics_monthly.md`: analytics outputs.
+- `video_age_views.json`, `video_age_views.md`: 24h and 48h view tracking per video type (soccer skits and recaps split). Committed by the workflow.
 - `test_ad_content.py`: existing unit test for the ad-content regex.
 - `test_soccer_competition.py`: unit tests for the soccer competition rule and the upload filter. It covers the 8 allowed competitions and aliases, tricky off-rule names (Championship, LaLiga 2, 2. Bundesliga, Liga Portugal and more), and `channel.filter_off_rule_soccer` removing off-rule soccer from a temporary queue while keeping allowed soccer and PC videos.
 - `run.log`: cloud run log, useful for checking real upload errors and limit messages.
