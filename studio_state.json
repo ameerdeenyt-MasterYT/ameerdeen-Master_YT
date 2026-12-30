@@ -415,7 +415,6 @@
       "RKC Waalwijk beat FC Utrecht 2-1 in the Eerste Divisie",
       "Castellón beat Córdoba 4-1 in LaLiga 2",
       "Real Madrid beat Osasuna 5-0 in La Liga",
-      "Athletic Club beat Real Betis 2-1 in La Liga",
       "Liverpool beat Tottenham Hotspur 2-1 in the Premier League",
       "Schalke 04 beat Borussia Monchengladbach 2-1 in the Bundesliga",
       "Santa Clara and Vitória de Guimarães drew 1-1 in the Liga Portugal",
@@ -493,7 +492,8 @@
       "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
       "Torino beat Cagliari 1-0 in Serie A",
       "Inter Milan beat Lecce 5-1 in Serie A",
-      "FC Twente beat Kairat Almaty 1-0 in the Conference League"
+      "FC Twente beat Kairat Almaty 1-0 in the Conference League",
+      "Athletic Club beat Real Betis 2-1 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -5714,6 +5714,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-28T09:55:36+00:00"
+    },
+    {
+      "file": "soccer-20261230-001640-280213.mp4",
+      "style": "soccer",
+      "idea": "Athletic Club beat Real Betis 2-1 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-30T00:24:17+00:00"
     }
   ],
   "used_custom": {
@@ -5835,7 +5843,7 @@
     "ac milan|como": "2026-12-28",
     "castellon|cordoba": "2026-12-25",
     "osasuna|real madrid": "2026-12-25",
-    "athletic club|real betis": "2026-12-25",
+    "athletic club|real betis": "2026-12-30",
     "liverpool|tottenham hotspur": "2026-12-25",
     "borussia monchengladbach|schalke 04": "2026-12-25",
     "santa clara|vitoria de guimaraes": "2026-12-25",
@@ -5922,8 +5930,8 @@
     "cordoba": "2026-12-25",
     "real madrid": "2026-12-25",
     "osasuna": "2026-12-28",
-    "athletic club": "2026-12-25",
-    "real betis": "2026-12-25",
+    "athletic club": "2026-12-30",
+    "real betis": "2026-12-30",
     "liverpool": "2026-12-28",
     "tottenham hotspur": "2026-12-28",
     "schalke 04": "2026-12-25",
