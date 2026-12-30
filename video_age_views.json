@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T05:33:31Z",
+  "updated_at": "2026-12-30T06:34:51Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -937,7 +937,10 @@
       "title": "POV: Augsburg 3-2 Paderborn and the locker room goes CRAZY 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-28T05:49:00Z"
+      "publish_at": "2026-12-28T05:49:00Z",
+      "views_48h": 17,
+      "age_48h_hours": 48.76,
+      "sampled_48h_at": "2026-12-30T06:34:51Z"
     },
     "fQGZBxBUaQw": {
       "video_id": "fQGZBxBUaQw",
@@ -1004,14 +1007,20 @@
       "title": "Which 1440p NVIDIA GPU Wins? Top 10 Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-29T05:44:00Z"
+      "publish_at": "2026-12-29T05:44:00Z",
+      "views_24h": 10,
+      "age_24h_hours": 24.85,
+      "sampled_24h_at": "2026-12-30T06:34:51Z"
     },
     "VTxoVqWhd0Q": {
       "video_id": "VTxoVqWhd0Q",
       "title": "Top 10 PC Cases: Best Airflow • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-29T05:54:00Z"
+      "publish_at": "2026-12-29T05:54:00Z",
+      "views_24h": 28,
+      "age_24h_hours": 24.68,
+      "sampled_24h_at": "2026-12-30T06:34:51Z"
     },
     "yqMBPe_4MC4": {
       "video_id": "yqMBPe_4MC4",
@@ -1425,6 +1434,48 @@
       "style": "soccer",
       "type": "soccer_skit",
       "publish_at": "2026-12-30T05:15:00Z"
+    },
+    "RVRFBZ-8648": {
+      "video_id": "RVRFBZ-8648",
+      "title": "Locker room chaos! Villarreal 3-1 Osasuna 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T03:34:00Z"
+    },
+    "1zPKNL4LcEo": {
+      "video_id": "1zPKNL4LcEo",
+      "title": "Nobody expected Riga FC 6-0 Borac Banja Luka! 😱⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T03:24:00Z"
+    },
+    "xCX8NgTe7ik": {
+      "video_id": "xCX8NgTe7ik",
+      "title": "The Nordsjælland coach after beating KuPS 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T03:10:00Z"
+    },
+    "h7a5-sXqPZQ": {
+      "video_id": "h7a5-sXqPZQ",
+      "title": "FC Midtjylland 0-0 Hajduk Split but the coaches cannot stop arguing 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T03:00:00Z"
+    },
+    "hIOUHOjdOnM": {
+      "video_id": "hIOUHOjdOnM",
+      "title": "Premier League chaos! Liverpool 2-1 Tottenham Hotspur 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T02:41:00Z"
+    },
+    "H21Jn0DBjvs": {
+      "video_id": "H21Jn0DBjvs",
+      "title": "POV: Sassuolo 4-1 Parma and the locker room goes CRAZY 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T02:50:00Z"
     }
   }
 }
