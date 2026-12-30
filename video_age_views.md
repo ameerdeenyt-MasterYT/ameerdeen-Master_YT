@@ -1,0 +1,67 @@
+# Views at 24 Hours and 48 Hours by Video Type
+
+Updated: 2026-12-30T02:44:36Z (UTC)
+
+Each video is sampled once after it goes public: the 24-hour sample is taken between 24 and 30 hours after publish, and the 48-hour sample between 48 and 54 hours after publish. The table shows the real view count at that age, so fresh videos are judged fairly. Soccer videos are split into skits and recaps.
+
+Tracked videos stay in the file for 7 days after publish. Do not change content rules from one early snapshot; wait for several days of samples first.
+
+## By video type
+
+| Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | 48h samples | Views at 48h | Avg at 48h |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PC edits (Reel Maker) | 27 | 2 | 25 | 12.5 | 5 | 119 | 23.8 |
+| Rig Notes | 18 | 0 | 0 | 0.0 | 2 | 29 | 14.5 |
+| Soccer skits | 26 | 1 | 15 | 15.0 | 0 | 0 | 0.0 |
+| Soccer recaps | 1 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
+| Other | 73 | 0 | 0 | 0.0 | 0 | 0 | 0.0 |
+
+## Soccer skits vs recaps
+
+- Soccer skits: 1 video(s) sampled at 24h, average 15.0 views; 0 video(s) sampled at 48h, average 0.0 views.
+- Soccer recaps: 0 video(s) sampled at 24h, average 0.0 views; 0 video(s) sampled at 48h, average 0.0 views.
+
+## Recent tracked videos (newest first)
+
+| Published (UTC) | Type | Views at 24h | Views at 48h | Title |
+| --- | --- | ---: | ---: | --- |
+| 2027-01-15T04:25:00Z | Soccer skits | — | — | Would Ronaldo Have Saved Real Madrid Against Ajax |
+| 2027-01-15T03:35:00Z | Soccer skits | — | — | World Cup vs Champions League  What Defines Football’s GOAT |
+| 2027-01-15T02:45:00Z | Other | — | — | Winter Special Drafts  Claiming Vouchers and Reaching Level 124 |
+| 2027-01-15T01:55:00Z | Other | — | — | Winter Chain Pack Opening  Can We Pull a 124 |
+| 2027-01-15T01:05:00Z | Other | — | — | When Should You Trade Queens in Chess |
+| 2027-01-13T03:35:00Z | Other | — | — | Juan Pushes Through the Pain for His Family |
+| 2027-01-13T02:45:00Z | Other | — | — | Joey Chestnut Takes on 16 Pounds of Beans for Cars |
+| 2027-01-13T01:55:00Z | Other | — | — | He Asked Her Parents for Permission to Propose—Their Answer Says It All |
+| 2027-01-13T01:05:00Z | Other | — | — | Grocery Store Challenge  Can They Finish Before Time Runs Out |
+| 2027-01-13T00:15:00Z | Other | — | — | Grocery Store Challenge Turns Into a Bittersweet Goodbye |
+| 2027-01-12T05:15:00Z | Other | — | — | From Jailhouse Prank to Teamwork  The Crew Makes Room |
+| 2027-01-12T04:25:00Z | Soccer skits | — | — | Football Catch Challenge  Build a Team to Eat the Store |
+| 2027-01-12T03:35:00Z | Other | — | — | Fitbit Challenge Awards  Who Burned, Slept, and Stepped the Most |
+| 2027-01-12T02:45:00Z | Other | — | — | Can You Handle 5 Miles  Plan Your Run Smart |
+| 2027-01-12T01:55:00Z | Other | — | — | Can We Eat Everything in the Grocery Store  Day 3 |
+| 2027-01-12T01:05:00Z | Soccer skits | — | — | Can They Catch 7 Football Players’ Passes |
+| 2027-01-12T00:15:00Z | Other | — | — | Blindfolded Grocery Store Challenge  200,000 Calories in 10 Days! |
+| 2027-01-11T05:15:00Z | Soccer skits | — | — | After 150 Days, Juan Reunites With His Soccer Tradition |
+| 2027-01-11T04:25:00Z | Other | — | — | After 6 Months Apart, We’re Finally Eating Together Again |
+| 2027-01-11T03:35:00Z | Other | — | — | 202 Days in a Grocery Store—Their Emotional Final Meal |
+| 2027-01-11T02:45:00Z | Other | — | — | 100 Miles in 24 Hours to Give Away 600,000 Calories |
+| 2027-01-11T01:55:00Z | Other | — | — | 100 Days in a Grocery Store  $40,000 Family Surprise |
+| 2027-01-11T01:05:00Z | Other | — | — | 37,000 Calories Down… and the Grocery Store Was Still Full |
+| 2027-01-11T00:15:00Z | Other | — | — | 30 Day Calorie Challenge  Every Calorie Becomes Food for Those in Need |
+| 2027-01-10T05:15:00Z | Other | — | — | 24 Hour Grocery Store Challenge  One Player Gets Taken Away |
+| 2027-01-10T04:25:00Z | Other | — | — | 10,000 Calorie Grocery Store Challenge  Can They Finish |
+| 2027-01-10T03:35:00Z | Other | — | — | 4 3 Million Calories  The Team’s Grueling Daily Routine |
+| 2027-01-10T02:45:00Z | Other | — | — | 4 3 Million Calories  The Team’s Grueling Daily Routine |
+| 2027-01-10T01:55:00Z | Other | — | — | Pack Opening  Chasing 123s and 124s—Did We Get Lucky |
+| 2027-01-10T01:05:00Z | Soccer skits | — | — | Mbappé vs Arsenal  The MLS Mix Up That Aged Badly |
+| 2027-01-10T00:15:00Z | Other | — | — | Luis Suárez vs Mbappé  Who’s the Greatest Striker |
+| 2027-01-09T05:15:00Z | Other | — | — | Luis Suárez vs Mbappé  Who Was Truly Better |
+| 2027-01-09T04:25:00Z | Other | — | — | Lewandowski vs Haaland  Who’s Better at Link Up Play |
+| 2027-01-09T03:35:00Z | Soccer skits | — | — | Lamine Yamal vs Inter  A Legendary Performance Without a Goal |
+| 2027-01-08T01:05:00Z | Other | — | — | Golden Pack Pull  Axel Witsel Wasn't the Player I Wanted |
+| 2027-01-08T00:15:00Z | Other | — | — | GOAT Debate  Is a First World Cup More Impressive |
+| 2027-01-07T05:15:00Z | Soccer skits | — | — | Football Hot Take  Is Reinald Cherkley Qatar’s Greatest Ever |
+| 2027-01-07T04:25:00Z | Other | — | — | FC Pack Opening  Huge Pulls, Then a Colombian Letdown |
+| 2027-01-07T03:35:00Z | Other | — | — | FC Mobile Winter Chain Pack  Scam or 124 Rated Win |
+| 2027-01-07T02:45:00Z | Other | — | — | FC Mobile Pack Opening  5,000 Points, No 124+ Players |
