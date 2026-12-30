@@ -205,6 +205,7 @@ What it counts:
 - **Posted today**: uploaded and scheduled videos in `state.json["scheduled"]` whose `publish_at` local date is today and whose `publish_at` time is at or before `now`.
 - **Scheduled today**: uploaded and scheduled videos in `state.json["scheduled"]` whose `publish_at` local date is today and whose `publish_at` time is after `now`.
 - **Queue videos never count** in posted today or scheduled today.
+- Videos scheduled on the channel but missing from `state.json` (for example the fixed manual batch) count too, read through `studio.channel_scheduled_videos()` and classified by title with `channel._analytics_style("", title)`. Entries already in `state.json` are matched by UTC publish minute and title key, so they never count twice. Videos of no target type go to `other_today` (`posted`, `scheduled`).
 
 Targets:
 - PC edits 24
@@ -218,7 +219,7 @@ Large gap rule:
 - Soccer threshold: 7
 
 Log format:
-- `Daily target check for YYYY-MM-DD: posted today: PC edits X/24, Rig Notes Y/16, soccer Z/35. Scheduled today: PC edits A, Rig Notes B, soccer C. LARGE GAP: ...` or `No large gaps.`
+- `Daily target check for YYYY-MM-DD: posted today: PC edits X/24, Rig Notes Y/16, soccer Z/35. Scheduled today: PC edits A, Rig Notes B, soccer C.` Then, when other videos are scheduled today, `Other videos today: P posted, Q scheduled.` Then `LARGE GAP: ...` or `No large gaps.`
 
 Return dict includes:
 - `day`
@@ -226,18 +227,22 @@ Return dict includes:
 - `posted_today`
 - `scheduled_today`
 - `scheduled_counts`
+- `other_today` (`posted`, `scheduled`; videos of no target type, including channel-scheduled ones)
 - `targets`
 
 Run status block (`studio.log_run_status`, called once per `studio.py batch` run after the upload attempt):
 - `Run status: queue N waiting (PC edits A, Rig Notes B, soccer C, other D).` — waiting videos in `queue/` by meta style (not yet uploaded).
 - `Run status: uploads last 24h X/75. Soccer pool: T allowed match(es), F free.` — uploads from `channel.uploads_last_24h`; free = allowed FotMob matches unused, not used by other styles, and no club or fixture inside the real-video 5-day window.
-- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.`
+- `Run status: posted today (YYYY-MM-DD): PC edits X/24, Rig Notes Y/16, soccer Z/35.` — includes channel-scheduled videos from the daily target check.
+- `Run status: other videos today (YYYY-MM-DD): X posted, Y scheduled.` — logged only when other videos are posted or scheduled today.
 - `Soccer pool low: F free top-5 league or UEFA match(es) for L soccer video(s) still needed today.` — logged only when `F` is smaller than the soccer videos still needed today (target minus posted today and scheduled later today). No warning when `L` is 0.
 - Errors in the block log `Run status skipped: ...` and do not fail the run.
 - `gaps`
 - `flagged`
 
-Do not count queue files as posted today. Do not use `_pc_day_counts` inside `daily_target_check`; `_pc_day_counts` is for planning and includes queue videos.
+Do not count queue files as posted today. Do not use `_pc_day_counts` inside `daily_target_check`; `_pc_day_counts` is for planning and includes queue videos as well as channel-scheduled PC videos.
+
+The slot planner (`studio.planned_free_slots`) reserves every minute in `studio.channel_scheduled_videos()` as well as the saved schedule and queued videos. `studio._pc_day_counts` counts channel-scheduled PC videos for the day, so `pc_cards_plan` makes fewer PC videos on days when a manual batch already has PC videos. One channel scan per process is shared by `_remote_channel_data` (used by `channel_scheduled_videos` and `_remote_soccer_window_keys`) and cached for 20 minutes.
 
 ## 6. Analytics report behavior
 
