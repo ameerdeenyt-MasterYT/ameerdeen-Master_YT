@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T04:35:05Z",
+  "updated_at": "2026-12-30T05:33:31Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -39,8 +39,8 @@
     "We1oCvi24Sw": {
       "video_id": "We1oCvi24Sw",
       "title": "Top 10 Windows 11 Tips: Cleaner Windows - More Speed #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-30T05:54:00Z"
     },
     "XuUsQC7jUq8": {
@@ -994,7 +994,10 @@
       "title": "Top 10 Keys & Mouse Rules: Faster Input - Better Control #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-29T05:20:00Z"
+      "publish_at": "2026-12-29T05:20:00Z",
+      "views_24h": 15,
+      "age_24h_hours": 24.23,
+      "sampled_24h_at": "2026-12-30T05:33:31Z"
     },
     "r7Eqxm0DrYc": {
       "video_id": "r7Eqxm0DrYc",
@@ -1373,6 +1376,55 @@
       "style": "other",
       "type": "other",
       "publish_at": "2027-01-09T01:55:00Z"
+    },
+    "PkgAPaRDfpI": {
+      "video_id": "PkgAPaRDfpI",
+      "title": "Recap and verdict! Elversberg 1-1 Hamburger SV ⚽📋 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-31T02:21:00Z"
+    },
+    "3tY2hxMtgi4": {
+      "video_id": "3tY2hxMtgi4",
+      "title": "CSKA Sofia 4-1 Thun — tactics recap! ⚽📋 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-31T02:12:00Z"
+    },
+    "zXJ5g-SUcbY": {
+      "video_id": "zXJ5g-SUcbY",
+      "title": "Who takes it home? Mainz 05 2-2 FC Koln 🏆🤔⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T02:31:00Z"
+    },
+    "t5x8saW_0yo": {
+      "video_id": "t5x8saW_0yo",
+      "title": "Match recap! Bologna 3-1 Fiorentina ⚽📋 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-31T01:57:00Z"
+    },
+    "Sp331Et1kwU": {
+      "video_id": "Sp331Et1kwU",
+      "title": "Locker room chaos! Espanyol 2-0 Valencia 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T01:47:00Z"
+    },
+    "D-YqOEIVwm8": {
+      "video_id": "D-YqOEIVwm8",
+      "title": "POV: Monza 2-1 Venezia and the locker room goes CRAZY 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T01:09:00Z"
+    },
+    "boUU9Mhlf5A": {
+      "video_id": "boUU9Mhlf5A",
+      "title": "Nobody expected Alaves 2-0 Elche! 😱⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-30T05:15:00Z"
     }
   }
 }
