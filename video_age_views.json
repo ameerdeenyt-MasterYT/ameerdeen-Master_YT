@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T02:02:48Z",
+  "updated_at": "2026-12-31T02:56:54Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -181,7 +181,10 @@
       "title": "Top 10 Wi-Fi Fixes Edit | Lower Ping #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T02:55:00Z"
+      "publish_at": "2026-12-30T02:55:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.03,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "z-EK4gCQmDQ": {
       "video_id": "z-EK4gCQmDQ",
@@ -615,7 +618,10 @@
       "title": "Chess Positional Masterclass  The Slav Suffocation Game",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-30T02:45:00Z"
+      "publish_at": "2026-12-30T02:45:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.2,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "P7P_9EhZw0g": {
       "video_id": "P7P_9EhZw0g",
@@ -979,7 +985,10 @@
       "publish_at": "2026-12-29T02:55:00Z",
       "views_24h": 12,
       "age_24h_hours": 24.68,
-      "sampled_24h_at": "2026-12-30T03:35:34Z"
+      "sampled_24h_at": "2026-12-30T03:35:34Z",
+      "views_48h": 15,
+      "age_48h_hours": 48.03,
+      "sampled_48h_at": "2026-12-31T02:56:54Z"
     },
     "9ggjX0wvq4g": {
       "video_id": "9ggjX0wvq4g",
@@ -989,7 +998,10 @@
       "publish_at": "2026-12-29T02:45:00Z",
       "views_24h": 20,
       "age_24h_hours": 24.84,
-      "sampled_24h_at": "2026-12-30T03:35:34Z"
+      "sampled_24h_at": "2026-12-30T03:35:34Z",
+      "views_48h": 22,
+      "age_48h_hours": 48.2,
+      "sampled_48h_at": "2026-12-31T02:56:54Z"
     },
     "kPRRzx53J8I": {
       "video_id": "kPRRzx53J8I",
@@ -1066,42 +1078,60 @@
       "title": "Top 10 CPU Must-Knows: Faster PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T02:07:00Z"
+      "publish_at": "2026-12-30T02:07:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.83,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "UeulE7r5xKw": {
       "video_id": "UeulE7r5xKw",
       "title": "Top 10 Tools Every PC Builder Needs Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T02:16:00Z"
+      "publish_at": "2026-12-30T02:16:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.68,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "-s1Mnb2guds": {
       "video_id": "-s1Mnb2guds",
       "title": "NVIDIA GPUs for 4K: 10 Best Cards Ranked (2026) #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T02:26:00Z"
+      "publish_at": "2026-12-30T02:26:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.52,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "OrdUTEoIaY8": {
       "video_id": "OrdUTEoIaY8",
       "title": "Top 10 Startup Essentials: Faster Boot - Less Wait #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T02:36:00Z"
+      "publish_at": "2026-12-30T02:36:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.35,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "byNcERrR8rc": {
       "video_id": "byNcERrR8rc",
       "title": "Who takes it home? Sunderland 2-0 Everton 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T02:41:00Z"
+      "publish_at": "2026-12-30T02:41:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.27,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "BZcCsUFgzJY": {
       "video_id": "BZcCsUFgzJY",
       "title": "Leeds 5-0 Hull — tactics recap! ⚽📋 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-30T02:31:00Z"
+      "publish_at": "2026-12-30T02:31:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.43,
+      "sampled_24h_at": "2026-12-31T02:56:54Z"
     },
     "Di2_QImKEDQ": {
       "video_id": "Di2_QImKEDQ",
@@ -1561,8 +1591,8 @@
     "kmEL6iWOoj8": {
       "video_id": "kmEL6iWOoj8",
       "title": "Top 10 Things To Do: After A PC Reset #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T04:27:00Z"
     },
     "Akvp3sLshC8": {
@@ -1575,8 +1605,8 @@
     "ly5PcyO-Ibw": {
       "video_id": "ly5PcyO-Ibw",
       "title": "Top 10 Compatibility Checks: Before You Buy #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T04:08:00Z"
     },
     "_bkEEWXC5wo": {
@@ -1596,8 +1626,8 @@
     "B9nILmXROfo": {
       "video_id": "B9nILmXROfo",
       "title": "Top 10 Startup Tips: Faster Boot - Less Wait #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T03:39:00Z"
     },
     "9_fMmlGJJGY": {
@@ -1610,8 +1640,8 @@
     "tBHP5BMwGkM": {
       "video_id": "tBHP5BMwGkM",
       "title": "Top 10 RAM Rules: Smoother PC - Less Stutter #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T03:19:00Z"
     },
     "bAEGopQ3J1c": {
@@ -1624,15 +1654,15 @@
     "hDIGWMek7Ho": {
       "video_id": "hDIGWMek7Ho",
       "title": "Top 10 Power Saving Essentials: Lower Power - Less Heat #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T03:05:00Z"
     },
     "aC2vj2lTb6w": {
       "video_id": "aC2vj2lTb6w",
       "title": "Top 10 PC Upgrade Rules: Big Gains - Less Cost (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T02:55:00Z"
     },
     "bJHXIyUUjek": {
@@ -1659,8 +1689,8 @@
     "cKmZ94UmJvA": {
       "video_id": "cKmZ94UmJvA",
       "title": "Top 10 PC Cooling Tips: Cooler PC - Less Noise #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T02:16:00Z"
     },
     "LzuIs1IuEIo": {
@@ -1788,6 +1818,62 @@
       "style": "soccer",
       "type": "soccer_recap",
       "publish_at": "2026-12-31T04:46:00Z"
+    },
+    "bDWmo_U2mkg": {
+      "video_id": "bDWmo_U2mkg",
+      "title": "4K NVIDIA FPS Ranking: Top 10 Cards #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2026-12-31T05:44:00Z"
+    },
+    "3WLG82SwBs4": {
+      "video_id": "3WLG82SwBs4",
+      "title": "Top 10 Used PC Checks: Buy Safe • 2026 Edit #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2026-12-31T05:40:00Z"
+    },
+    "grrJjCadJcg": {
+      "video_id": "grrJjCadJcg",
+      "title": "NVIDIA Top 10: Best 1080p Gaming GPUs in 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2026-12-31T05:30:00Z"
+    },
+    "ZoOtxLxjth0": {
+      "video_id": "ZoOtxLxjth0",
+      "title": "Top 10 SSD & Storage Rules: More Space - Faster Loads (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2026-12-31T05:20:00Z"
+    },
+    "8TnzxoLM2rw": {
+      "video_id": "8TnzxoLM2rw",
+      "title": "Press room chaos! Inter Milan 5-1 Lecce 😂🎤⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T05:25:00Z"
+    },
+    "HF7eD1TDISY": {
+      "video_id": "HF7eD1TDISY",
+      "title": "Top 10 Windows 11 Must-Knows: Cleaner Windows - More Speed (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2026-12-31T05:11:00Z"
+    },
+    "u1A9yxZW8e4": {
+      "video_id": "u1A9yxZW8e4",
+      "title": "Nobody expected Monaco 6-0 Lincoln Red Imps FC! 😱⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T05:06:00Z"
+    },
+    "IIjDSXuHB0A": {
+      "video_id": "IIjDSXuHB0A",
+      "title": "Top 10 Laptop Must-Knows: More Battery - Cooler Laptop #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2026-12-31T05:54:00Z"
     }
   }
 }
