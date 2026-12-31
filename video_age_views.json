@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T01:06:01Z",
+  "updated_at": "2026-12-31T02:02:48Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -930,7 +930,10 @@
       "publish_at": "2026-12-29T01:28:00Z",
       "views_24h": 15,
       "age_24h_hours": 25.28,
-      "sampled_24h_at": "2026-12-30T02:44:36Z"
+      "sampled_24h_at": "2026-12-30T02:44:36Z",
+      "views_48h": 16,
+      "age_48h_hours": 48.58,
+      "sampled_48h_at": "2026-12-31T02:02:48Z"
     },
     "6HiJxUHL3C0": {
       "video_id": "6HiJxUHL3C0",
@@ -950,7 +953,10 @@
       "publish_at": "2026-12-29T01:33:00Z",
       "views_24h": 13,
       "age_24h_hours": 25.19,
-      "sampled_24h_at": "2026-12-30T02:44:36Z"
+      "sampled_24h_at": "2026-12-30T02:44:36Z",
+      "views_48h": 18,
+      "age_48h_hours": 48.5,
+      "sampled_48h_at": "2026-12-31T02:02:48Z"
     },
     "Gn0Qm6mpE7g": {
       "video_id": "Gn0Qm6mpE7g",
@@ -960,7 +966,10 @@
       "publish_at": "2026-12-29T01:52:00Z",
       "views_24h": 12,
       "age_24h_hours": 24.88,
-      "sampled_24h_at": "2026-12-30T02:44:36Z"
+      "sampled_24h_at": "2026-12-30T02:44:36Z",
+      "views_48h": 20,
+      "age_48h_hours": 48.18,
+      "sampled_48h_at": "2026-12-31T02:02:48Z"
     },
     "3u-tkQ0GEdc": {
       "video_id": "3u-tkQ0GEdc",
@@ -1027,21 +1036,30 @@
       "title": "1440p GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T01:43:00Z"
+      "publish_at": "2026-12-30T01:43:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.33,
+      "sampled_24h_at": "2026-12-31T02:02:48Z"
     },
     "jXPzV9sj_Do": {
       "video_id": "jXPzV9sj_Do",
       "title": "Top 10 Things to Do After a PC Reset Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T01:52:00Z"
+      "publish_at": "2026-12-30T01:52:00Z",
+      "views_24h": 6,
+      "age_24h_hours": 24.18,
+      "sampled_24h_at": "2026-12-31T02:02:48Z"
     },
     "JOgKA0Im7nQ": {
       "video_id": "JOgKA0Im7nQ",
       "title": "Top 10 NVIDIA GPUs by 4K FPS | 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T02:02:00Z"
+      "publish_at": "2026-12-30T02:02:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.01,
+      "sampled_24h_at": "2026-12-31T02:02:48Z"
     },
     "L4kw5Qc5rRY": {
       "video_id": "L4kw5Qc5rRY",
@@ -1676,15 +1694,15 @@
     "YQVZFI8zBWE": {
       "video_id": "YQVZFI8zBWE",
       "title": "Top 10 Laptop Essentials: More Battery - Cooler Laptop #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T01:33:00Z"
     },
     "v4cJ24ZazAw": {
       "video_id": "v4cJ24ZazAw",
       "title": "Top 10 PC Building Tips: Safe Build - Clean Cables #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T01:23:00Z"
     },
     "hcEL3Zg27FQ": {
@@ -1749,6 +1767,27 @@
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T00:01:00Z"
+    },
+    "yM4bJY7NyrI": {
+      "video_id": "yM4bJY7NyrI",
+      "title": "The Lazio coach after beating Frosinone 😂⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2026-12-31T04:56:00Z"
+    },
+    "JU2zHBGrUUg": {
+      "video_id": "JU2zHBGrUUg",
+      "title": "Tactics recap! Barcelona 3-0 Real Sociedad ⚽🧠 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-31T04:37:00Z"
+    },
+    "EBhT6E7XQfo": {
+      "video_id": "EBhT6E7XQfo",
+      "title": "Juventus 3-0 Roma — fan verdict! ⚽🗣 #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_recap",
+      "publish_at": "2026-12-31T04:46:00Z"
     }
   }
 }

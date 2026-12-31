@@ -476,7 +476,6 @@
       "Lugano beat St.Truiden 2-0 in the Conference League",
       "Rayo Vallecano beat Málaga 3-2 in La Liga",
       "FC København beat Universitatea Craiova 3-0 in the Conference League",
-      "Inter Milan beat Lecce 5-1 in Serie A",
       "Udinese beat Genoa 2-0 in Serie A",
       "Getafe beat Levante 1-0 in La Liga",
       "Hoffenheim beat Union Berlin 5-1 in the Bundesliga",
@@ -501,7 +500,8 @@
       "Lazio beat Frosinone 6-2 in Serie A",
       "Barcelona beat Real Sociedad 3-0 in La Liga",
       "Juventus beat Roma 3-0 in Serie A",
-      "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League"
+      "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
+      "Inter Milan beat Lecce 5-1 in Serie A"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -6138,6 +6138,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-31T00:34:21+00:00"
+    },
+    {
+      "file": "soccer-20261231-020317-537616.mp4",
+      "style": "soccer",
+      "idea": "Inter Milan beat Lecce 5-1 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-31T02:09:18+00:00"
     }
   ],
   "used_custom": {
@@ -6335,7 +6343,7 @@
     "heart of midlothian|pafos fc": "2026-12-30",
     "fc twente|kairat almaty": "2026-12-30",
     "cagliari|torino": "2026-12-30",
-    "inter milan|lecce": "2026-12-30",
+    "inter milan|lecce": "2026-12-31",
     "everton|sunderland": "2026-12-30",
     "brighton|tottenham hotspur": "2026-12-30",
     "hull|leeds": "2026-12-30",
@@ -6398,7 +6406,7 @@
     "arsenal": "2026-12-30",
     "bournemouth": "2026-12-28",
     "torino": "2026-12-30",
-    "inter milan": "2026-12-30",
+    "inter milan": "2026-12-31",
     "atalanta": "2026-12-30",
     "napoli": "2026-12-30",
     "werder bremen": "2026-12-30",
@@ -6503,7 +6511,7 @@
     "pafos fc": "2026-12-30",
     "kairat almaty": "2026-12-30",
     "cagliari": "2026-12-30",
-    "lecce": "2026-12-30",
+    "lecce": "2026-12-31",
     "sunderland": "2026-12-30",
     "ajax": "2026-12-30",
     "fk kauno zalgiris": "2026-12-30",
