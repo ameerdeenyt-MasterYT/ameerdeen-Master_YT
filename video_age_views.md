@@ -1,6 +1,6 @@
 # Views at 24 Hours and 48 Hours by Video Type
 
-Updated: 2026-12-31T09:26:08Z (UTC)
+Updated: 2026-12-31T09:30:36Z (UTC)
 
 Each video is sampled once after it goes public: the 24-hour sample is taken between 24 and 30 hours after publish, and the 48-hour sample between 48 and 54 hours after publish. The table shows the real view count at that age, so fresh videos are judged fairly. Soccer videos are split into skits and recaps.
 
@@ -11,10 +11,10 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 | Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | 48h samples | Views at 48h | Avg at 48h |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | PC edits (Reel Maker) | 63 | 23 | 206 | 9.0 | 17 | 425 | 25.0 |
-| Rig Notes | 48 | 13 | 73 | 5.6 | 4 | 64 | 16.0 |
+| Rig Notes | 53 | 13 | 73 | 5.6 | 4 | 64 | 16.0 |
 | Soccer skits | 63 | 17 | 39 | 2.3 | 2 | 33 | 16.5 |
 | Soccer recaps | 9 | 3 | 15 | 5.0 | 0 | 0 | 0.0 |
-| Other | 95 | 4 | 6 | 1.5 | 0 | 0 | 0.0 |
+| Other | 97 | 4 | 6 | 1.5 | 0 | 0 | 0.0 |
 
 ## Soccer skits vs recaps
 

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:26:08Z",
+  "updated_at": "2026-12-31T09:30:36Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -2195,6 +2195,55 @@
       "style": "other",
       "type": "other",
       "publish_at": "2027-01-01T00:01:00Z"
+    },
+    "0twUU8qy4Vk": {
+      "video_id": "0twUU8qy4Vk",
+      "title": "Top 10 Power Supply Tips: Safe Power - No Shutdowns #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T04:32:00Z"
+    },
+    "7LpoTH0WOOk": {
+      "video_id": "7LpoTH0WOOk",
+      "title": "Top 10 PC Upgrade Must-Knows: Big Gains - Less Cost (2026) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T04:27:00Z"
+    },
+    "NXR59b10mYY": {
+      "video_id": "NXR59b10mYY",
+      "title": "Top 10 Windows 11 Essentials: Cleaner Windows - More Speed (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T04:08:00Z"
+    },
+    "GuXfjiKr9dw": {
+      "video_id": "GuXfjiKr9dw",
+      "title": "Top 10 PC Building Must-Knows: Safe Build - Clean Cables (2026) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T03:48:00Z"
+    },
+    "6o5o7R7KryY": {
+      "video_id": "6o5o7R7KryY",
+      "title": "Top 10 PC Upgrade Tips for Gamers | Big Gains - Less Cost #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T03:39:00Z"
+    },
+    "h0SZSkp-zFw": {
+      "video_id": "h0SZSkp-zFw",
+      "title": "NVIDIA GPU List 2026 | Best Overall Gaming FPS #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T02:45:00Z"
+    },
+    "ioYwA4mYTeA": {
+      "video_id": "ioYwA4mYTeA",
+      "title": "Top 10 RAM Must-Knows: Smoother PC - Less Stutter #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T02:16:00Z"
     }
   }
 }

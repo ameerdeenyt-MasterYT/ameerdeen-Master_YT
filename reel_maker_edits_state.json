@@ -463,7 +463,7 @@
       ]
     },
     "2026-12-31": {
-      "count": 25,
+      "count": 26,
       "titles": [
         "Top 10 Mouse Settings: Better Aim - Low Latency #shorts",
         "Top 10 Keyboard Tips: Type Faster - Less Strain #shorts",
@@ -489,7 +489,8 @@
         "Top 10 Free PC Programs: Better Than Paid #shorts",
         "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed #shorts",
         "Top 10 PC Upgrade Tips for Budget Builds | Big Gains - Less Cost #shorts",
-        "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts"
+        "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts",
+        "Top 10 PC Cooling Rules: Cooler PC - Less Noise (2026) #shorts"
       ],
       "tracks": [
         "skye_shadows_noise",
@@ -516,9 +517,10 @@
         "podnebo_strangers",
         "podnebo_overlay",
         "podnebo_spark",
-        "podnebo_lee"
+        "podnebo_lee",
+        "podnebo_swan_song"
       ]
     }
   },
-  "phonk_seq": 164
+  "phonk_seq": 165
 }
