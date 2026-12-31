@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T09:30:36Z",
+  "updated_at": "2026-12-31T10:29:34Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -2244,6 +2244,48 @@
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
       "publish_at": "2027-01-01T02:16:00Z"
+    },
+    "cDfQt5TPUF0": {
+      "video_id": "cDfQt5TPUF0",
+      "title": "4K Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T05:44:00Z"
+    },
+    "IlqIyUK-mV8": {
+      "video_id": "IlqIyUK-mV8",
+      "title": "Top 10 PC Upgrade Tips for Budget Builds | Big Gains - Less Cost #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T05:40:00Z"
+    },
+    "f5Zy8jNiYps": {
+      "video_id": "f5Zy8jNiYps",
+      "title": "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-01T05:20:00Z"
+    },
+    "OV2mdVWjtlQ": {
+      "video_id": "OV2mdVWjtlQ",
+      "title": "Top 10 PC Cooling Rules: Cooler PC - Less Noise (2026) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-01T05:11:00Z"
+    },
+    "7rlrZsyENaE": {
+      "video_id": "7rlrZsyENaE",
+      "title": "Top 10 PC Cable Types Explained Edit #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-01T04:51:00Z"
+    },
+    "NQ-J6N7hyQU": {
+      "video_id": "NQ-J6N7hyQU",
+      "title": "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-01T05:54:00Z"
     }
   }
 }
