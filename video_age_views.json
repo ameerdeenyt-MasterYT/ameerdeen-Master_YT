@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T05:57:53Z",
+  "updated_at": "2026-12-31T07:14:27Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -1530,7 +1530,10 @@
       "title": "The fan chat went CRAZY! Crystal Palace 1-1 Arsenal 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:59:00Z"
+      "publish_at": "2026-12-30T05:59:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 25.26,
+      "sampled_24h_at": "2026-12-31T07:14:27Z"
     },
     "hy68UFcy__c": {
       "video_id": "hy68UFcy__c",
