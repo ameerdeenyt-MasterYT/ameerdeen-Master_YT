@@ -102,8 +102,6 @@
       "Borussia Dortmund beat Inter Milan 2-1 in the Champions League",
       "Aston Villa and Paris Saint-Germain drew 1-1 in the Champions League",
       "Barcelona beat Manchester City 2-1 in the Champions League",
-      "Barcelona beat Real Sociedad 3-0 in La Liga",
-      "Juventus beat Roma 3-0 in Serie A",
       "Manchester United and RB Leipzig drew 1-1 in the Champions League",
       "Roma and Sporting CP drew 0-0 in the Champions League",
       "Tottenham Hotspur and Arsenal drew 1-1 in the Premier League",
@@ -154,9 +152,7 @@
       "Bournemouth and Coventry drew 1-1 in the Premier League",
       "Leeds beat Fulham 3-0 in the Premier League",
       "Kasımpaşa and Fenerbahce drew 0-0 in the Süper Lig",
-      "Lazio beat Frosinone 6-2 in Serie A",
       "Getafe beat Ajax 2-1 in the Conference League",
-      "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
       "Monza beat Juventus 2-1 in Serie A",
       "Porto beat Estrela da Amadora 3-2 in the Liga Portugal",
       "Samsunspor and Gaziantep FK drew 1-1 in the Süper Lig",
@@ -501,7 +497,11 @@
       "Heart of Midlothian beat Pafos FC 2-0 in the Conference League",
       "Inter Club d'Escaldes and AGF drew 0-0 in the Conference League",
       "FC Twente beat Kairat Almaty 1-0 in the Conference League",
-      "Athletic Club beat Real Betis 2-1 in La Liga"
+      "Athletic Club beat Real Betis 2-1 in La Liga",
+      "Lazio beat Frosinone 6-2 in Serie A",
+      "Barcelona beat Real Sociedad 3-0 in La Liga",
+      "Juventus beat Roma 3-0 in Serie A",
+      "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -6106,6 +6106,38 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-30T07:13:29+00:00"
+    },
+    {
+      "file": "soccer-20261231-001336-870389.mp4",
+      "style": "soccer",
+      "idea": "Lazio beat Frosinone 6-2 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-31T00:23:38+00:00"
+    },
+    {
+      "file": "soccer-20261231-001336-976002.mp4",
+      "style": "soccer",
+      "idea": "Barcelona beat Real Sociedad 3-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-31T00:25:23+00:00"
+    },
+    {
+      "file": "soccer-20261231-001337-821236.mp4",
+      "style": "soccer",
+      "idea": "Juventus beat Roma 3-0 in Serie A",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-31T00:33:53+00:00"
+    },
+    {
+      "file": "soccer-20261231-002343-048775.mp4",
+      "style": "soccer",
+      "idea": "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2026-12-31T00:34:21+00:00"
     }
   ],
   "used_custom": {
@@ -6314,7 +6346,11 @@
     "chelsea|coventry": "2026-12-30",
     "brentford|ipswich": "2026-12-30",
     "brighton|panathinaikos": "2026-12-30",
-    "arsenal|crystal palace": "2026-12-30"
+    "arsenal|crystal palace": "2026-12-30",
+    "frosinone|lazio": "2026-12-31",
+    "barcelona|real sociedad": "2026-12-31",
+    "juventus|roma": "2026-12-31",
+    "lincoln red imps fc|monaco": "2026-12-31"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-30",
@@ -6354,7 +6390,7 @@
     "borussia dortmund": "2026-12-30",
     "rb leipzig": "2026-12-30",
     "rennes": "2026-12-26",
-    "monaco": "2026-12-26",
+    "monaco": "2026-12-31",
     "aston villa": "2026-12-26",
     "coventry": "2026-12-30",
     "celta vigo": "2026-12-30",
@@ -6371,8 +6407,8 @@
     "paris saint germain": "2026-12-26",
     "chelsea": "2026-12-30",
     "manchester city": "2026-12-30",
-    "lazio": "2026-12-26",
-    "roma": "2026-12-26",
+    "lazio": "2026-12-31",
+    "roma": "2026-12-31",
     "newcastle united": "2026-12-30",
     "brentford": "2026-12-30",
     "benfica": "2026-12-26",
@@ -6404,7 +6440,7 @@
     "gil vicente": "2026-12-26",
     "sporting cp": "2026-12-26",
     "malaga": "2026-12-30",
-    "barcelona": "2026-12-26",
+    "barcelona": "2026-12-31",
     "everton": "2026-12-30",
     "nottingham forest": "2026-12-30",
     "venezia": "2026-12-30",
@@ -6471,6 +6507,10 @@
     "sunderland": "2026-12-30",
     "ajax": "2026-12-30",
     "fk kauno zalgiris": "2026-12-30",
-    "panathinaikos": "2026-12-30"
+    "panathinaikos": "2026-12-30",
+    "frosinone": "2026-12-31",
+    "real sociedad": "2026-12-31",
+    "juventus": "2026-12-31",
+    "lincoln red imps fc": "2026-12-31"
   }
 }
