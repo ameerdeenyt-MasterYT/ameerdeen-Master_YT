@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T04:59:55Z",
+  "updated_at": "2026-12-31T05:57:53Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -56,49 +56,70 @@
       "title": "Top 10 Windows 11 Tips: Cleaner Windows - More Speed #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T05:54:00Z"
+      "publish_at": "2026-12-30T05:54:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.06,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "XuUsQC7jUq8": {
       "video_id": "XuUsQC7jUq8",
       "title": "Best 4K NVIDIA Gaming GPUs 2026 | Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T05:44:00Z"
+      "publish_at": "2026-12-30T05:44:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.23,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "S0l4hduW2U4": {
       "video_id": "S0l4hduW2U4",
       "title": "Top 10 PC Power Supplies: Safe Power • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T05:40:00Z"
+      "publish_at": "2026-12-30T05:40:00Z",
+      "views_24h": 10,
+      "age_24h_hours": 24.3,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "PD3tjsBgUZ0": {
       "video_id": "PD3tjsBgUZ0",
       "title": "GPU Ranking 2026: 10 Best NVIDIA Cards for 1080p #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T05:30:00Z"
+      "publish_at": "2026-12-30T05:30:00Z",
+      "views_24h": 8,
+      "age_24h_hours": 24.46,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "YoD68NR8wtE": {
       "video_id": "YoD68NR8wtE",
       "title": "Top 10 PC Cases: Best Airflow • 2026 Edit (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T05:20:00Z"
+      "publish_at": "2026-12-30T05:20:00Z",
+      "views_24h": 22,
+      "age_24h_hours": 24.63,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "PCjGGQj4-Vs": {
       "video_id": "PCjGGQj4-Vs",
       "title": "Top 10 BIOS & Board Tips: Stable Boot - Full Speed (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T05:11:00Z"
+      "publish_at": "2026-12-30T05:11:00Z",
+      "views_24h": 8,
+      "age_24h_hours": 24.78,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "nUz-9rzcCLQ": {
       "video_id": "nUz-9rzcCLQ",
       "title": "2026 1440p NVIDIA GPU Tier List: Top 10 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T05:01:00Z"
+      "publish_at": "2026-12-30T05:01:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.95,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "G8t-zAw5wek": {
       "video_id": "G8t-zAw5wek",
@@ -651,7 +672,10 @@
       "title": "Chess Strategy  Why You Should Avoid Queen Trades",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-30T05:15:00Z"
+      "publish_at": "2026-12-30T05:15:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.71,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "e7gyq7BCy_o": {
       "video_id": "e7gyq7BCy_o",
@@ -1084,7 +1108,10 @@
       "publish_at": "2026-12-29T05:20:00Z",
       "views_24h": 15,
       "age_24h_hours": 24.23,
-      "sampled_24h_at": "2026-12-30T05:33:31Z"
+      "sampled_24h_at": "2026-12-30T05:33:31Z",
+      "views_48h": 26,
+      "age_48h_hours": 48.63,
+      "sampled_48h_at": "2026-12-31T05:57:53Z"
     },
     "r7Eqxm0DrYc": {
       "video_id": "r7Eqxm0DrYc",
@@ -1094,7 +1121,10 @@
       "publish_at": "2026-12-29T05:44:00Z",
       "views_24h": 10,
       "age_24h_hours": 24.85,
-      "sampled_24h_at": "2026-12-30T06:34:51Z"
+      "sampled_24h_at": "2026-12-30T06:34:51Z",
+      "views_48h": 13,
+      "age_48h_hours": 48.23,
+      "sampled_48h_at": "2026-12-31T05:57:53Z"
     },
     "VTxoVqWhd0Q": {
       "video_id": "VTxoVqWhd0Q",
@@ -1104,7 +1134,10 @@
       "publish_at": "2026-12-29T05:54:00Z",
       "views_24h": 28,
       "age_24h_hours": 24.68,
-      "sampled_24h_at": "2026-12-30T06:34:51Z"
+      "sampled_24h_at": "2026-12-30T06:34:51Z",
+      "views_48h": 51,
+      "age_48h_hours": 48.06,
+      "sampled_48h_at": "2026-12-31T05:57:53Z"
     },
     "yqMBPe_4MC4": {
       "video_id": "yqMBPe_4MC4",
@@ -1201,28 +1234,40 @@
       "title": "VAR room chaos! Schalke 04 2-1 Borussia Monchengladbach 😂📺⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:49:00Z"
+      "publish_at": "2026-12-30T05:49:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.15,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "lRnfyrMWlok": {
       "video_id": "lRnfyrMWlok",
       "title": "Locker room chaos! Sevilla 4-0 Racing Santander 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:25:00Z"
+      "publish_at": "2026-12-30T05:25:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.55,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "u249ptUFHZ0": {
       "video_id": "u249ptUFHZ0",
       "title": "Press room chaos! Panathinaikos 1-1 Brighton 😂🎤⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:35:00Z"
+      "publish_at": "2026-12-30T05:35:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.38,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "8N_wHTQEyto": {
       "video_id": "8N_wHTQEyto",
       "title": "The Bayern Munich coach after beating Werder Bremen 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:06:00Z"
+      "publish_at": "2026-12-30T05:06:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.86,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "fRZMY7V-3GY": {
       "video_id": "fRZMY7V-3GY",
@@ -1562,7 +1607,10 @@
       "title": "Nobody expected Alaves 2-0 Elche! 😱⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T05:15:00Z"
+      "publish_at": "2026-12-30T05:15:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.71,
+      "sampled_24h_at": "2026-12-31T05:57:53Z"
     },
     "RVRFBZ-8648": {
       "video_id": "RVRFBZ-8648",
@@ -1924,8 +1972,8 @@
     "ZoOtxLxjth0": {
       "video_id": "ZoOtxLxjth0",
       "title": "Top 10 SSD & Storage Rules: More Space - Faster Loads (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T05:20:00Z"
     },
     "8TnzxoLM2rw": {
@@ -1938,8 +1986,8 @@
     "HF7eD1TDISY": {
       "video_id": "HF7eD1TDISY",
       "title": "Top 10 Windows 11 Must-Knows: Cleaner Windows - More Speed (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T05:11:00Z"
     },
     "u1A9yxZW8e4": {
@@ -1952,8 +2000,8 @@
     "IIjDSXuHB0A": {
       "video_id": "IIjDSXuHB0A",
       "title": "Top 10 Laptop Must-Knows: More Battery - Cooler Laptop #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2026-12-31T05:54:00Z"
     }
   }
