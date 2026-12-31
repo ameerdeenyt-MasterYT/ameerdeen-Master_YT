@@ -1,12 +1,15 @@
 {
-  "updated_at": "2026-12-31T03:56:46Z",
+  "updated_at": "2026-12-31T04:59:55Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
       "title": "VAR room chaos! Freiburg 3-0 FK Kauno Žalgiris 😂📺⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T04:03:00Z"
+      "publish_at": "2026-12-30T04:03:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.95,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "FcqhU7fnZg8": {
       "video_id": "FcqhU7fnZg8",
@@ -102,49 +105,70 @@
       "title": "Top 10 Laptop Tips: More Battery - Cooler Laptop #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T04:51:00Z"
+      "publish_at": "2026-12-30T04:51:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.15,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "AAtnUEWXa8Y": {
       "video_id": "AAtnUEWXa8Y",
       "title": "Ranked by 1080p FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T04:42:00Z"
+      "publish_at": "2026-12-30T04:42:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.3,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "qAhL3WKCfkg": {
       "video_id": "qAhL3WKCfkg",
       "title": "Top 10 PC Upgrade Tips: Big Gains - Less Cost #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T04:32:00Z"
+      "publish_at": "2026-12-30T04:32:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.47,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "xfHsFPX0DB0": {
       "video_id": "xfHsFPX0DB0",
       "title": "60hz Vs 144hz Vs 240hz: What You Actually See #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T04:27:00Z"
+      "publish_at": "2026-12-30T04:27:00Z",
+      "views_24h": 8,
+      "age_24h_hours": 24.55,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "-xUCUZQHLzk": {
       "video_id": "-xUCUZQHLzk",
       "title": "GPU Ranking 2026: 10 Best NVIDIA Cards for 1440p + 4K #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T04:17:00Z"
+      "publish_at": "2026-12-30T04:17:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.72,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "6qBHJpLM4rw": {
       "video_id": "6qBHJpLM4rw",
       "title": "Top 10 Network Tips: Lower Ping - Fewer Drops #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-30T04:08:00Z"
+      "publish_at": "2026-12-30T04:08:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.87,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "rqSweVJkL4k": {
       "video_id": "rqSweVJkL4k",
       "title": "2026 1080p + 1440p NVIDIA GPU Tier List: Top 10 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-30T03:58:00Z"
+      "publish_at": "2026-12-30T03:58:00Z",
+      "views_24h": 6,
+      "age_24h_hours": 25.03,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "RMGMtNWLawU": {
       "video_id": "RMGMtNWLawU",
@@ -634,7 +658,10 @@
       "title": "Chess Strategy  The Center Strike White Didn’t Expect",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-30T04:25:00Z"
+      "publish_at": "2026-12-30T04:25:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.58,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "bDq6odq0ufg": {
       "video_id": "bDq6odq0ufg",
@@ -1202,35 +1229,50 @@
       "title": "Atalanta 2-2 Napoli — fan verdict! ⚽🗣 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-30T04:56:00Z"
+      "publish_at": "2026-12-30T04:56:00Z",
+      "views_24h": 12,
+      "age_24h_hours": 24.07,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "_4aULHmZuZs": {
       "video_id": "_4aULHmZuZs",
       "title": "Who takes it home? Ipswich 0-0 Brentford 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T04:37:00Z"
+      "publish_at": "2026-12-30T04:37:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.38,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "H9nVwlvT2yo": {
       "video_id": "H9nVwlvT2yo",
       "title": "Tactics recap! Atletico Madrid 2-0 Celta Vigo ⚽🧠 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-30T04:46:00Z"
+      "publish_at": "2026-12-30T04:46:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.23,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "PzdXN9sUyyA": {
       "video_id": "PzdXN9sUyyA",
       "title": "Wait for the pizza party! Chelsea 3-1 Coventry 😂🍕⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T04:22:00Z"
+      "publish_at": "2026-12-30T04:22:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.63,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "d-DLvVKV-Zo": {
       "video_id": "d-DLvVKV-Zo",
       "title": "Locker room chaos! Manchester United 2-0 Nottingham Forest 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-30T04:13:00Z"
+      "publish_at": "2026-12-30T04:13:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.78,
+      "sampled_24h_at": "2026-12-31T04:59:55Z"
     },
     "3n-IZkgNgqU": {
       "video_id": "3n-IZkgNgqU",
