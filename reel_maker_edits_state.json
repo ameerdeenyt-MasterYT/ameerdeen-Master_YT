@@ -463,7 +463,7 @@
       ]
     },
     "2026-12-31": {
-      "count": 14,
+      "count": 25,
       "titles": [
         "Top 10 Mouse Settings: Better Aim - Low Latency #shorts",
         "Top 10 Keyboard Tips: Type Faster - Less Strain #shorts",
@@ -478,7 +478,18 @@
         "Top 10 Monitor Rules: Clear Screen - Smooth Motion (2026) #shorts",
         "Top 10 RAM Tips: Smoother PC - Less Stutter #shorts",
         "Top 10 Gaming Gpus: 2026 GPU Tier List #shorts",
-        "Top 10 PC Cooling Must-Knows: Cooler PC - Less Noise (2026) #shorts"
+        "Top 10 PC Cooling Must-Knows: Cooler PC - Less Noise (2026) #shorts",
+        "Top 10 RAM Must-Knows: Smoother PC - Less Stutter #shorts",
+        "Top 10 PC Upgrade Tips for Gamers | Big Gains - Less Cost #shorts",
+        "Top 10 PC Building Must-Knows: Safe Build - Clean Cables (2026) #shorts",
+        "Top 10 Windows 11 Essentials: Cleaner Windows - More Speed (2026) #shorts",
+        "Top 10 PC Upgrade Must-Knows: Big Gains - Less Cost (2026) #shorts",
+        "Top 10 Power Supply Tips: Safe Power - No Shutdowns #shorts",
+        "Top 10 PC Cable Types Explained Edit #shorts",
+        "Top 10 Free PC Programs: Better Than Paid #shorts",
+        "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed #shorts",
+        "Top 10 PC Upgrade Tips for Budget Builds | Big Gains - Less Cost #shorts",
+        "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts"
       ],
       "tracks": [
         "skye_shadows_noise",
@@ -494,9 +505,20 @@
         "palaguna_nrg",
         "palaguna_4e5",
         "palaguna_amc",
-        "palaguna_gns"
+        "palaguna_gns",
+        "palaguna_afg",
+        "palaguna_f0f",
+        "podnebo_raail",
+        "podnebo_wonderland",
+        "podnebo_opportunity",
+        "podnebo_rumbia",
+        "podnebo_hjugo",
+        "podnebo_strangers",
+        "podnebo_overlay",
+        "podnebo_spark",
+        "podnebo_lee"
       ]
     }
   },
-  "phonk_seq": 153
+  "phonk_seq": 164
 }
