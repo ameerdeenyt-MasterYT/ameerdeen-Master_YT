@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T09:33:20Z",
+  "updated_at": "2027-01-01T09:47:09Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -2887,6 +2887,76 @@
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
       "publish_at": "2027-01-02T00:01:00Z"
+    },
+    "4ilOjJ2crEY": {
+      "video_id": "4ilOjJ2crEY",
+      "title": "Who takes it home? Augsburg 3-2 Paderborn 🏆🤔⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2027-01-02T01:18:00Z"
+    },
+    "J15IHs3OBbM": {
+      "video_id": "J15IHs3OBbM",
+      "title": "Top 10 Laptop Rules: More Battery - Cooler Laptop (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-02T05:54:00Z"
+    },
+    "HsJJOblUKn8": {
+      "video_id": "HsJJOblUKn8",
+      "title": "Best Budget Gaming PC: Under $700 • 2026 Edit #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T05:40:00Z"
+    },
+    "XxOM9J6_TRk": {
+      "video_id": "XxOM9J6_TRk",
+      "title": "Top 10 Stream Settings: Smooth - No Lag #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-02T05:20:00Z"
+    },
+    "YXsd3h6trKY": {
+      "video_id": "YXsd3h6trKY",
+      "title": "Top 10 PC Build Mistakes: Avoid These • 2026 Edit #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T05:11:00Z"
+    },
+    "--f_PR8D4Co": {
+      "video_id": "--f_PR8D4Co",
+      "title": "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-02T04:51:00Z"
+    },
+    "rgjuoIQRGdY": {
+      "video_id": "rgjuoIQRGdY",
+      "title": "Top 10 Keys & Mouse Rules: Faster Input - Better Control (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-02T04:32:00Z"
+    },
+    "oD4n7QIVQvg": {
+      "video_id": "oD4n7QIVQvg",
+      "title": "Top 10 PC Parts That Fail First Edit | Warning Signs #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T04:27:00Z"
+    },
+    "0seGHhfHJ5Y": {
+      "video_id": "0seGHhfHJ5Y",
+      "title": "Top 10 CPU Must-Knows: Faster PC - Less Stutter (2026) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "publish_at": "2027-01-02T04:08:00Z"
+    },
+    "nnaJ7bqzhr8": {
+      "video_id": "nnaJ7bqzhr8",
+      "title": "Top 10 Windows 11 Tips: Cleaner Windows - More Speed (2026) #shorts",
+      "style": "other",
+      "type": "other",
+      "publish_at": "2027-01-02T01:23:00Z"
     }
   }
 }
