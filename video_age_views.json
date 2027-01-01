@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T03:58:38Z",
+  "updated_at": "2027-01-01T05:03:18Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -9,7 +9,10 @@
       "publish_at": "2026-12-30T04:03:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.95,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 3,
+      "age_48h_hours": 49.01,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "FcqhU7fnZg8": {
       "video_id": "FcqhU7fnZg8",
@@ -131,7 +134,10 @@
       "publish_at": "2026-12-30T05:01:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.95,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.04,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "G8t-zAw5wek": {
       "video_id": "G8t-zAw5wek",
@@ -141,7 +147,10 @@
       "publish_at": "2026-12-30T04:51:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.15,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.21,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "AAtnUEWXa8Y": {
       "video_id": "AAtnUEWXa8Y",
@@ -151,7 +160,10 @@
       "publish_at": "2026-12-30T04:42:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.3,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.36,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "qAhL3WKCfkg": {
       "video_id": "qAhL3WKCfkg",
@@ -161,7 +173,10 @@
       "publish_at": "2026-12-30T04:32:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.47,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.52,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "xfHsFPX0DB0": {
       "video_id": "xfHsFPX0DB0",
@@ -171,7 +186,10 @@
       "publish_at": "2026-12-30T04:27:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.55,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 10,
+      "age_48h_hours": 48.61,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "-xUCUZQHLzk": {
       "video_id": "-xUCUZQHLzk",
@@ -181,7 +199,10 @@
       "publish_at": "2026-12-30T04:17:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.72,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 5,
+      "age_48h_hours": 48.77,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "6qBHJpLM4rw": {
       "video_id": "6qBHJpLM4rw",
@@ -191,7 +212,10 @@
       "publish_at": "2026-12-30T04:08:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.87,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.92,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "rqSweVJkL4k": {
       "video_id": "rqSweVJkL4k",
@@ -624,7 +648,10 @@
       "title": "Evil Gotham’s Winning Move—and the Battle That Continued",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-31T04:25:00Z"
+      "publish_at": "2026-12-31T04:25:00Z",
+      "views_24h": 15,
+      "age_24h_hours": 24.64,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "A8uTZVbH-bs": {
       "video_id": "A8uTZVbH-bs",
@@ -736,7 +763,10 @@
       "publish_at": "2026-12-30T04:25:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.58,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.64,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "bDq6odq0ufg": {
       "video_id": "bDq6odq0ufg",
@@ -1361,7 +1391,10 @@
       "publish_at": "2026-12-30T04:56:00Z",
       "views_24h": 12,
       "age_24h_hours": 24.07,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 12,
+      "age_48h_hours": 48.12,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "_4aULHmZuZs": {
       "video_id": "_4aULHmZuZs",
@@ -1371,7 +1404,10 @@
       "publish_at": "2026-12-30T04:37:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.38,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.44,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "H9nVwlvT2yo": {
       "video_id": "H9nVwlvT2yo",
@@ -1381,7 +1417,10 @@
       "publish_at": "2026-12-30T04:46:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.23,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.29,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "PzdXN9sUyyA": {
       "video_id": "PzdXN9sUyyA",
@@ -1391,7 +1430,10 @@
       "publish_at": "2026-12-30T04:22:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.63,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.69,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "d-DLvVKV-Zo": {
       "video_id": "d-DLvVKV-Zo",
@@ -1401,7 +1443,10 @@
       "publish_at": "2026-12-30T04:13:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.78,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.84,
+      "sampled_48h_at": "2027-01-01T05:03:18Z"
     },
     "3n-IZkgNgqU": {
       "video_id": "3n-IZkgNgqU",
@@ -1809,14 +1854,20 @@
       "title": "Athletic Club 2-1 Real Betis — match recap! ⚽🔥 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T04:22:00Z"
+      "publish_at": "2026-12-31T04:22:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.69,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "yKGFCwMoGwk": {
       "video_id": "yKGFCwMoGwk",
       "title": "Who takes it home? FC Twente 1-0 Kairat Almaty 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T04:13:00Z"
+      "publish_at": "2026-12-31T04:13:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.84,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "iHkSKJxpw5Y": {
       "video_id": "iHkSKJxpw5Y",
@@ -1843,56 +1894,80 @@
       "title": "Wait for the pizza party! Torino 1-0 Cagliari 😂🍕⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T04:03:00Z"
+      "publish_at": "2026-12-31T04:03:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 25.01,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "z_-FpeOhrGQ": {
       "video_id": "z_-FpeOhrGQ",
       "title": "1440p FPS Chart: Top 10 NVIDIA GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T05:01:00Z"
+      "publish_at": "2026-12-31T05:01:00Z",
+      "views_24h": 6,
+      "age_24h_hours": 24.04,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "oj8DAlB6LUU": {
       "video_id": "oj8DAlB6LUU",
       "title": "Top 10 Free Games: Low Spec PC (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T04:51:00Z"
+      "publish_at": "2026-12-31T04:51:00Z",
+      "views_24h": 49,
+      "age_24h_hours": 24.21,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "bAFXHmLOAJI": {
       "video_id": "bAFXHmLOAJI",
       "title": "1080p Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T04:42:00Z"
+      "publish_at": "2026-12-31T04:42:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.36,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "JQDkE6SQh5k": {
       "video_id": "JQDkE6SQh5k",
       "title": "Top 10 PC Upgrade Tips: Big Gains - Less Cost (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T04:32:00Z"
+      "publish_at": "2026-12-31T04:32:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.52,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "kmEL6iWOoj8": {
       "video_id": "kmEL6iWOoj8",
       "title": "Top 10 Things To Do: After A PC Reset #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T04:27:00Z"
+      "publish_at": "2026-12-31T04:27:00Z",
+      "views_24h": 10,
+      "age_24h_hours": 24.61,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "Akvp3sLshC8": {
       "video_id": "Akvp3sLshC8",
       "title": "NVIDIA Top 10: Best 1440p + 4K Gaming GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T04:17:00Z"
+      "publish_at": "2026-12-31T04:17:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.77,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "ly5PcyO-Ibw": {
       "video_id": "ly5PcyO-Ibw",
       "title": "Top 10 Compatibility Checks: Before You Buy #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T04:08:00Z"
+      "publish_at": "2026-12-31T04:08:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.92,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "_bkEEWXC5wo": {
       "video_id": "_bkEEWXC5wo",
@@ -2169,21 +2244,30 @@
       "title": "The Lazio coach after beating Frosinone 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T04:56:00Z"
+      "publish_at": "2026-12-31T04:56:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.12,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "JU2zHBGrUUg": {
       "video_id": "JU2zHBGrUUg",
       "title": "Tactics recap! Barcelona 3-0 Real Sociedad ⚽🧠 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T04:37:00Z"
+      "publish_at": "2026-12-31T04:37:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.44,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "EBhT6E7XQfo": {
       "video_id": "EBhT6E7XQfo",
       "title": "Juventus 3-0 Roma — fan verdict! ⚽🗣 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T04:46:00Z"
+      "publish_at": "2026-12-31T04:46:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.29,
+      "sampled_24h_at": "2027-01-01T05:03:18Z"
     },
     "bDWmo_U2mkg": {
       "video_id": "bDWmo_U2mkg",
@@ -2433,22 +2517,22 @@
     "0twUU8qy4Vk": {
       "video_id": "0twUU8qy4Vk",
       "title": "Top 10 Power Supply Tips: Safe Power - No Shutdowns #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T04:32:00Z"
     },
     "7LpoTH0WOOk": {
       "video_id": "7LpoTH0WOOk",
       "title": "Top 10 PC Upgrade Must-Knows: Big Gains - Less Cost (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T04:27:00Z"
     },
     "NXR59b10mYY": {
       "video_id": "NXR59b10mYY",
       "title": "Top 10 Windows 11 Essentials: Cleaner Windows - More Speed (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T04:08:00Z"
     },
     "GuXfjiKr9dw": {
