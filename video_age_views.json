@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T01:09:58Z",
+  "updated_at": "2027-01-01T02:11:18Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -630,7 +630,10 @@
       "title": "Create Viral 3D Shorts with Free AI and One Skill",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-31T01:55:00Z"
+      "publish_at": "2026-12-31T01:55:00Z",
+      "views_24h": 11,
+      "age_24h_hours": 24.27,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "zaQecMnXKVI": {
       "video_id": "zaQecMnXKVI",
@@ -1153,7 +1156,10 @@
       "publish_at": "2026-12-30T01:43:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.33,
-      "sampled_24h_at": "2026-12-31T02:02:48Z"
+      "sampled_24h_at": "2026-12-31T02:02:48Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.47,
+      "sampled_48h_at": "2027-01-01T02:11:18Z"
     },
     "jXPzV9sj_Do": {
       "video_id": "jXPzV9sj_Do",
@@ -1163,7 +1169,10 @@
       "publish_at": "2026-12-30T01:52:00Z",
       "views_24h": 6,
       "age_24h_hours": 24.18,
-      "sampled_24h_at": "2026-12-31T02:02:48Z"
+      "sampled_24h_at": "2026-12-31T02:02:48Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.32,
+      "sampled_48h_at": "2027-01-01T02:11:18Z"
     },
     "JOgKA0Im7nQ": {
       "video_id": "JOgKA0Im7nQ",
@@ -1173,7 +1182,10 @@
       "publish_at": "2026-12-30T02:02:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.01,
-      "sampled_24h_at": "2026-12-31T02:02:48Z"
+      "sampled_24h_at": "2026-12-31T02:02:48Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.16,
+      "sampled_48h_at": "2027-01-01T02:11:18Z"
     },
     "L4kw5Qc5rRY": {
       "video_id": "L4kw5Qc5rRY",
@@ -1183,7 +1195,10 @@
       "publish_at": "2026-12-30T02:07:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.83,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.07,
+      "sampled_48h_at": "2027-01-01T02:11:18Z"
     },
     "UeulE7r5xKw": {
       "video_id": "UeulE7r5xKw",
@@ -1494,21 +1509,30 @@
       "title": "Nobody expected Hoffenheim 5-1 Union Berlin! 😱⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T01:38:00Z"
+      "publish_at": "2026-12-31T01:38:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.56,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "OZrN_GPiPpU": {
       "video_id": "OZrN_GPiPpU",
       "title": "The Getafe coach after beating Levante 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T01:28:00Z"
+      "publish_at": "2026-12-31T01:28:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.72,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "kVEvBE0mctM": {
       "video_id": "kVEvBE0mctM",
       "title": "Udinese 2-0 Genoa but the coach lost the tactics board 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T01:18:00Z"
+      "publish_at": "2026-12-31T01:18:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.89,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "aVm9OeSrmAI": {
       "video_id": "aVm9OeSrmAI",
@@ -1610,14 +1634,20 @@
       "title": "Match recap! Bologna 3-1 Fiorentina ⚽📋 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T01:57:00Z"
+      "publish_at": "2026-12-31T01:57:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.24,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "Sp331Et1kwU": {
       "video_id": "Sp331Et1kwU",
       "title": "Locker room chaos! Espanyol 2-0 Valencia 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T01:47:00Z"
+      "publish_at": "2026-12-31T01:47:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.41,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "D-YqOEIVwm8": {
       "video_id": "D-YqOEIVwm8",
@@ -1854,49 +1884,70 @@
       "title": "Top 10 CPU Coolers: Best Cooling • 2026 Edit (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T02:07:00Z"
+      "publish_at": "2026-12-31T02:07:00Z",
+      "views_24h": 26,
+      "age_24h_hours": 24.07,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "GXX-MXWgpns": {
       "video_id": "GXX-MXWgpns",
       "title": "4K Gaming: Top 10 NVIDIA GPUs Ranked 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T02:02:00Z"
+      "publish_at": "2026-12-31T02:02:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.16,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "onWj9f74v8g": {
       "video_id": "onWj9f74v8g",
       "title": "Best PC Upgrade Order: FPS First • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T01:52:00Z"
+      "publish_at": "2026-12-31T01:52:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.32,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "Xhe5jgVHmQE": {
       "video_id": "Xhe5jgVHmQE",
       "title": "Ranked by 1440p FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T01:43:00Z"
+      "publish_at": "2026-12-31T01:43:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.47,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "YQVZFI8zBWE": {
       "video_id": "YQVZFI8zBWE",
       "title": "Top 10 Laptop Essentials: More Battery - Cooler Laptop #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T01:33:00Z"
+      "publish_at": "2026-12-31T01:33:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.64,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "v4cJ24ZazAw": {
       "video_id": "v4cJ24ZazAw",
       "title": "Top 10 PC Building Tips: Safe Build - Clean Cables #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T01:23:00Z"
+      "publish_at": "2026-12-31T01:23:00Z",
+      "views_24h": 6,
+      "age_24h_hours": 24.81,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "hcEL3Zg27FQ": {
       "video_id": "hcEL3Zg27FQ",
       "title": "Best 4K NVIDIA GPU? Top 10 Ranked by FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T01:14:00Z"
+      "publish_at": "2026-12-31T01:14:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.96,
+      "sampled_24h_at": "2027-01-01T02:11:18Z"
     },
     "uL5WxjDI-c0": {
       "video_id": "uL5WxjDI-c0",
@@ -2142,8 +2193,8 @@
     "6uXQBCQPY7w": {
       "video_id": "6uXQBCQPY7w",
       "title": "Top 10 Startup Tips: Faster Boot - Less Wait (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T02:07:00Z"
     },
     "gqBkqtJtMNs": {
@@ -2156,8 +2207,8 @@
     "vSy_gxgKNuk": {
       "video_id": "vSy_gxgKNuk",
       "title": "Top 10 Desk Setup Ideas: Small Room - Clean Look #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T01:52:00Z"
     },
     "CscVYrkFQ9o": {
