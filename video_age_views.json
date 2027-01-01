@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:11:18Z",
+  "updated_at": "2027-01-01T02:56:12Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -259,7 +259,10 @@
       "publish_at": "2026-12-30T02:55:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.03,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.02,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "z-EK4gCQmDQ": {
       "video_id": "z-EK4gCQmDQ",
@@ -616,7 +619,10 @@
       "title": "Double Rook Sacrifice Leads to a Brilliant Chess Checkmate",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-31T02:45:00Z"
+      "publish_at": "2026-12-31T02:45:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.19,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "7fe9ahKVIIg": {
       "video_id": "7fe9ahKVIIg",
@@ -714,7 +720,10 @@
       "publish_at": "2026-12-30T02:45:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.2,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 8,
+      "age_48h_hours": 48.19,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "P7P_9EhZw0g": {
       "video_id": "P7P_9EhZw0g",
@@ -1208,7 +1217,10 @@
       "publish_at": "2026-12-30T02:16:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.68,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.67,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "-s1Mnb2guds": {
       "video_id": "-s1Mnb2guds",
@@ -1218,7 +1230,10 @@
       "publish_at": "2026-12-30T02:26:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.52,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 7,
+      "age_48h_hours": 48.5,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "OrdUTEoIaY8": {
       "video_id": "OrdUTEoIaY8",
@@ -1228,7 +1243,10 @@
       "publish_at": "2026-12-30T02:36:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.35,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.34,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "byNcERrR8rc": {
       "video_id": "byNcERrR8rc",
@@ -1238,7 +1256,10 @@
       "publish_at": "2026-12-30T02:41:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.27,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.25,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "BZcCsUFgzJY": {
       "video_id": "BZcCsUFgzJY",
@@ -1248,7 +1269,10 @@
       "publish_at": "2026-12-30T02:31:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.43,
-      "sampled_24h_at": "2026-12-31T02:56:54Z"
+      "sampled_24h_at": "2026-12-31T02:56:54Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.42,
+      "sampled_48h_at": "2027-01-01T02:56:12Z"
     },
     "Di2_QImKEDQ": {
       "video_id": "Di2_QImKEDQ",
@@ -1613,21 +1637,30 @@
       "title": "Recap and verdict! Elversberg 1-1 Hamburger SV ⚽📋 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T02:21:00Z"
+      "publish_at": "2026-12-31T02:21:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.59,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "3tY2hxMtgi4": {
       "video_id": "3tY2hxMtgi4",
       "title": "CSKA Sofia 4-1 Thun — tactics recap! ⚽📋 #soccer #shorts",
       "style": "soccer",
       "type": "soccer_recap",
-      "publish_at": "2026-12-31T02:12:00Z"
+      "publish_at": "2026-12-31T02:12:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.74,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "zXJ5g-SUcbY": {
       "video_id": "zXJ5g-SUcbY",
       "title": "Who takes it home? Mainz 05 2-2 FC Koln 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T02:31:00Z"
+      "publish_at": "2026-12-31T02:31:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.42,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "t5x8saW_0yo": {
       "video_id": "t5x8saW_0yo",
@@ -1702,14 +1735,20 @@
       "title": "Premier League chaos! Liverpool 2-1 Tottenham Hotspur 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T02:41:00Z"
+      "publish_at": "2026-12-31T02:41:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.25,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "H21Jn0DBjvs": {
       "video_id": "H21Jn0DBjvs",
       "title": "POV: Sassuolo 4-1 Parma and the locker room goes CRAZY 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T02:50:00Z"
+      "publish_at": "2026-12-31T02:50:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.1,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "wTwm0HU3Dss": {
       "video_id": "wTwm0HU3Dss",
@@ -1849,35 +1888,50 @@
       "title": "Top 10 PC Upgrade Rules: Big Gains - Less Cost (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T02:55:00Z"
+      "publish_at": "2026-12-31T02:55:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.02,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "bJHXIyUUjek": {
       "video_id": "bJHXIyUUjek",
       "title": "Overall Gaming: Top 10 NVIDIA GPUs Ranked 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T02:45:00Z"
+      "publish_at": "2026-12-31T02:45:00Z",
+      "views_24h": 7,
+      "age_24h_hours": 24.19,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "IrBTUNN7VCk": {
       "video_id": "IrBTUNN7VCk",
       "title": "Top 10 Signs Your PC Needs a Reset Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T02:36:00Z"
+      "publish_at": "2026-12-31T02:36:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.34,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "QhKfST0gxFY": {
       "video_id": "QhKfST0gxFY",
       "title": "4K NVIDIA GPU Guide 2026: Top 10 Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T02:26:00Z"
+      "publish_at": "2026-12-31T02:26:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.5,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "cKmZ94UmJvA": {
       "video_id": "cKmZ94UmJvA",
       "title": "Top 10 PC Cooling Tips: Cooler PC - Less Noise #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T02:16:00Z"
+      "publish_at": "2026-12-31T02:16:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.67,
+      "sampled_24h_at": "2027-01-01T02:56:12Z"
     },
     "LzuIs1IuEIo": {
       "video_id": "LzuIs1IuEIo",
@@ -2172,15 +2226,15 @@
     "kiXW_igQku8": {
       "video_id": "kiXW_igQku8",
       "title": "Top 10 RAM Tips: Smoother PC - Less Stutter #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T02:55:00Z"
     },
     "t2QGPXj81PM": {
       "video_id": "t2QGPXj81PM",
       "title": "Top 10 Monitor Rules: Clear Screen - Smooth Motion (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T02:36:00Z"
     },
     "lAFsOluhzxQ": {
@@ -2340,8 +2394,8 @@
     "ioYwA4mYTeA": {
       "video_id": "ioYwA4mYTeA",
       "title": "Top 10 RAM Must-Knows: Smoother PC - Less Stutter #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T02:16:00Z"
     },
     "cDfQt5TPUF0": {

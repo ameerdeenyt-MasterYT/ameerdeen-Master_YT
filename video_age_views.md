@@ -1,6 +1,6 @@
 # Views at 24 Hours and 48 Hours by Video Type
 
-Updated: 2027-01-01T02:11:18Z (UTC)
+Updated: 2027-01-01T02:56:12Z (UTC)
 
 Each video is sampled once after it goes public: the 24-hour sample is taken between 24 and 30 hours after publish, and the 48-hour sample between 48 and 54 hours after publish. The table shows the real view count at that age, so fresh videos are judged fairly. Soccer videos are split into skits and recaps.
 
@@ -10,16 +10,16 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 
 | Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | 48h samples | Views at 48h | Avg at 48h |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PC edits (Reel Maker) | 70 | 32 | 299 | 9.3 | 19 | 433 | 22.8 |
-| Rig Notes | 57 | 19 | 99 | 5.2 | 6 | 68 | 11.3 |
-| Soccer skits | 63 | 27 | 51 | 1.9 | 2 | 33 | 16.5 |
-| Soccer recaps | 9 | 4 | 18 | 4.5 | 0 | 0 | 0.0 |
-| Other | 92 | 7 | 22 | 3.1 | 0 | 0 | 0.0 |
+| PC edits (Reel Maker) | 73 | 35 | 303 | 8.7 | 22 | 436 | 19.8 |
+| Rig Notes | 55 | 21 | 106 | 5.0 | 7 | 75 | 10.7 |
+| Soccer skits | 63 | 30 | 56 | 1.9 | 3 | 34 | 11.3 |
+| Soccer recaps | 9 | 6 | 20 | 3.3 | 1 | 1 | 1.0 |
+| Other | 91 | 8 | 22 | 2.8 | 1 | 8 | 8.0 |
 
 ## Soccer skits vs recaps
 
-- Soccer skits: 27 video(s) sampled at 24h, average 1.9 views; 2 video(s) sampled at 48h, average 16.5 views.
-- Soccer recaps: 4 video(s) sampled at 24h, average 4.5 views; 0 video(s) sampled at 48h, average 0.0 views.
+- Soccer skits: 30 video(s) sampled at 24h, average 1.9 views; 3 video(s) sampled at 48h, average 11.3 views.
+- Soccer recaps: 6 video(s) sampled at 24h, average 3.3 views; 1 video(s) sampled at 48h, average 1.0 views.
 
 ## Recent tracked videos (newest first)
 
