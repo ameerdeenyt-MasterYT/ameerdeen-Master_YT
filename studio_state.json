@@ -139,7 +139,6 @@
       "Hibernian and St. Johnstone drew 2-2 in the Premiership",
       "Dundee United beat Kilmarnock 1-0 in the Premiership",
       "Benfica beat Rio Ave 5-2 in the Liga Portugal",
-      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
       "PSV Eindhoven beat PEC Zwolle 1-0 in the Eredivisie",
       "Galatasaray and Alanyaspor drew 1-1 in the Süper Lig",
       "Gençlerbirliği beat Çorum FK 2-1 in the Süper Lig",
@@ -441,7 +440,6 @@
       "Derby and Lincoln City drew 1-1 in the Championship",
       "Norwich beat Wolves 3-1 in the Championship",
       "Espanyol beat Valencia 2-0 in La Liga",
-      "Augsburg beat Paderborn 3-2 in the Bundesliga",
       "Leeds beat Fulham 3-0 in the Premier League",
       "Lorient beat Lille 2-0 in Ligue 1",
       "Angers beat Strasbourg 1-0 in Ligue 1",
@@ -501,7 +499,9 @@
       "Barcelona beat Real Sociedad 3-0 in La Liga",
       "Juventus beat Roma 3-0 in Serie A",
       "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
-      "Inter Milan beat Lecce 5-1 in Serie A"
+      "Inter Milan beat Lecce 5-1 in Serie A",
+      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
+      "Augsburg beat Paderborn 3-2 in the Bundesliga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -6146,6 +6146,22 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2026-12-31T02:09:18+00:00"
+    },
+    {
+      "file": "soccer-20270101-093426-265917.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2027-01-01T09:42:17+00:00"
+    },
+    {
+      "file": "soccer-20270101-093426-046191.mp4",
+      "style": "soccer",
+      "idea": "Augsburg beat Paderborn 3-2 in the Bundesliga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2027-01-01T09:46:15+00:00"
     }
   ],
   "used_custom": {
@@ -6317,7 +6333,7 @@
     "espanyol|valencia": "2026-12-30",
     "bologna|fiorentina": "2026-12-30",
     "cska sofia|thun": "2026-12-30",
-    "augsburg|paderborn": "2026-12-26",
+    "augsburg|paderborn": "2027-01-01",
     "fulham|leeds": "2026-12-26",
     "elversberg|hamburger sv": "2026-12-30",
     "fc koln|mainz 05": "2026-12-30",
@@ -6358,7 +6374,8 @@
     "frosinone|lazio": "2026-12-31",
     "barcelona|real sociedad": "2026-12-31",
     "juventus|roma": "2026-12-31",
-    "lincoln red imps fc|monaco": "2026-12-31"
+    "lincoln red imps fc|monaco": "2026-12-31",
+    "deportivo a coruna|real madrid": "2027-01-01"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-30",
@@ -6367,7 +6384,7 @@
     "como": "2026-12-28",
     "castellon": "2026-12-25",
     "cordoba": "2026-12-25",
-    "real madrid": "2026-12-25",
+    "real madrid": "2027-01-01",
     "osasuna": "2026-12-30",
     "athletic club": "2026-12-30",
     "real betis": "2026-12-30",
@@ -6469,8 +6486,8 @@
     "bologna": "2026-12-30",
     "thun": "2026-12-30",
     "cska sofia": "2026-12-30",
-    "paderborn": "2026-12-26",
-    "augsburg": "2026-12-26",
+    "paderborn": "2027-01-01",
+    "augsburg": "2027-01-01",
     "fulham": "2026-12-26",
     "leeds": "2026-12-30",
     "hamburger sv": "2026-12-30",
@@ -6519,6 +6536,7 @@
     "frosinone": "2026-12-31",
     "real sociedad": "2026-12-31",
     "juventus": "2026-12-31",
-    "lincoln red imps fc": "2026-12-31"
+    "lincoln red imps fc": "2026-12-31",
+    "deportivo a coruna": "2027-01-01"
   }
 }
