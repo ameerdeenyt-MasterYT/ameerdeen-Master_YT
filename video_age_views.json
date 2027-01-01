@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T02:56:12Z",
+  "updated_at": "2027-01-01T03:58:38Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -19,7 +19,10 @@
       "publish_at": "2026-12-30T03:53:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.06,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.09,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "PmJkIhgATk0": {
       "video_id": "PmJkIhgATk0",
@@ -29,7 +32,10 @@
       "publish_at": "2026-12-30T03:24:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.55,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 9,
+      "age_48h_hours": 48.58,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "npwknyzO_Vk": {
       "video_id": "npwknyzO_Vk",
@@ -39,7 +45,10 @@
       "publish_at": "2026-12-30T03:34:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.38,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.41,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "h4gvpzlHji0": {
       "video_id": "h4gvpzlHji0",
@@ -49,7 +58,10 @@
       "publish_at": "2026-12-30T03:10:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.78,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.81,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "We1oCvi24Sw": {
       "video_id": "We1oCvi24Sw",
@@ -189,7 +201,10 @@
       "publish_at": "2026-12-30T03:58:00Z",
       "views_24h": 6,
       "age_24h_hours": 25.03,
-      "sampled_24h_at": "2026-12-31T04:59:55Z"
+      "sampled_24h_at": "2026-12-31T04:59:55Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.01,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "RMGMtNWLawU": {
       "video_id": "RMGMtNWLawU",
@@ -199,7 +214,10 @@
       "publish_at": "2026-12-30T03:48:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.15,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.18,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "xv9gxml94eQ": {
       "video_id": "xv9gxml94eQ",
@@ -209,7 +227,10 @@
       "publish_at": "2026-12-30T03:39:00Z",
       "views_24h": 21,
       "age_24h_hours": 24.3,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 31,
+      "age_48h_hours": 48.33,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "c7rTXsHho3o": {
       "video_id": "c7rTXsHho3o",
@@ -219,7 +240,10 @@
       "publish_at": "2026-12-30T03:29:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.46,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 4,
+      "age_48h_hours": 48.49,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "CU__WK9FZt4": {
       "video_id": "CU__WK9FZt4",
@@ -229,7 +253,10 @@
       "publish_at": "2026-12-30T03:19:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.63,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.66,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "-i0GYoVQxQA": {
       "video_id": "-i0GYoVQxQA",
@@ -239,7 +266,10 @@
       "publish_at": "2026-12-30T03:14:00Z",
       "views_24h": 6,
       "age_24h_hours": 24.71,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.74,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "xxZHx-nMjRI": {
       "video_id": "xxZHx-nMjRI",
@@ -249,7 +279,10 @@
       "publish_at": "2026-12-30T03:05:00Z",
       "views_24h": 12,
       "age_24h_hours": 24.86,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 12,
+      "age_48h_hours": 48.89,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "8RDrop_EmQk": {
       "video_id": "8RDrop_EmQk",
@@ -598,7 +631,10 @@
       "title": "Evil Gotham’s Rook Sacrifice Creates an unstoppable Passed Pawn",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-31T03:35:00Z"
+      "publish_at": "2026-12-31T03:35:00Z",
+      "views_24h": 11,
+      "age_24h_hours": 24.39,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "u19Nqgg8AU4": {
       "video_id": "u19Nqgg8AU4",
@@ -710,7 +746,10 @@
       "publish_at": "2026-12-30T03:35:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.36,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.39,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "HCG-876GpwQ": {
       "video_id": "HCG-876GpwQ",
@@ -1372,7 +1411,10 @@
       "publish_at": "2026-12-30T03:44:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.21,
-      "sampled_24h_at": "2026-12-31T03:56:46Z"
+      "sampled_24h_at": "2026-12-31T03:56:46Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.24,
+      "sampled_48h_at": "2027-01-01T03:58:38Z"
     },
     "USjpKriuKuY": {
       "video_id": "USjpKriuKuY",
@@ -1707,28 +1749,40 @@
       "title": "Locker room chaos! Villarreal 3-1 Osasuna 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:34:00Z"
+      "publish_at": "2026-12-31T03:34:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.41,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "1zPKNL4LcEo": {
       "video_id": "1zPKNL4LcEo",
       "title": "Nobody expected Riga FC 6-0 Borac Banja Luka! 😱⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:24:00Z"
+      "publish_at": "2026-12-31T03:24:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.58,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "xCX8NgTe7ik": {
       "video_id": "xCX8NgTe7ik",
       "title": "The Nordsjælland coach after beating KuPS 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:10:00Z"
+      "publish_at": "2026-12-31T03:10:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.81,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "h7a5-sXqPZQ": {
       "video_id": "h7a5-sXqPZQ",
       "title": "FC Midtjylland 0-0 Hajduk Split but the coaches cannot stop arguing 😂⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:00:00Z"
+      "publish_at": "2026-12-31T03:00:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.98,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "hIOUHOjdOnM": {
       "video_id": "hIOUHOjdOnM",
@@ -1769,14 +1823,20 @@
       "title": "VAR room chaos! Inter Club d'Escaldes 0-0 AGF 😂📺⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:53:00Z"
+      "publish_at": "2026-12-31T03:53:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.09,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "KFMJgf5UM04": {
       "video_id": "KFMJgf5UM04",
       "title": "Press room chaos! Heart of Midlothian 2-0 Pafos FC 😂🎤⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T03:44:00Z"
+      "publish_at": "2026-12-31T03:44:00Z",
+      "views_24h": 13,
+      "age_24h_hours": 24.24,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "kVw02SnZc5Q": {
       "video_id": "kVw02SnZc5Q",
@@ -1839,49 +1899,70 @@
       "title": "NVIDIA 1080p + 1440p GPU Guide 2026 | Top 10 FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T03:58:00Z"
+      "publish_at": "2026-12-31T03:58:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.01,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "sIJeevN9OUY": {
       "video_id": "sIJeevN9OUY",
       "title": "Top 10 PC Power Supplies: Safe Power • 2026 Edit (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T03:48:00Z"
+      "publish_at": "2026-12-31T03:48:00Z",
+      "views_24h": 13,
+      "age_24h_hours": 24.18,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "B9nILmXROfo": {
       "video_id": "B9nILmXROfo",
       "title": "Top 10 Startup Tips: Faster Boot - Less Wait #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T03:39:00Z"
+      "publish_at": "2026-12-31T03:39:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.33,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "9_fMmlGJJGY": {
       "video_id": "9_fMmlGJJGY",
       "title": "Ranked by 1440p + 4K FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T03:29:00Z"
+      "publish_at": "2026-12-31T03:29:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.49,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "tBHP5BMwGkM": {
       "video_id": "tBHP5BMwGkM",
       "title": "Top 10 RAM Rules: Smoother PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T03:19:00Z"
+      "publish_at": "2026-12-31T03:19:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.66,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "bAEGopQ3J1c": {
       "video_id": "bAEGopQ3J1c",
       "title": "NVIDIA GPU List 2026 | Best 4K Gaming FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T03:14:00Z"
+      "publish_at": "2026-12-31T03:14:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.74,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "hDIGWMek7Ho": {
       "video_id": "hDIGWMek7Ho",
       "title": "Top 10 Power Saving Essentials: Lower Power - Less Heat #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T03:05:00Z"
+      "publish_at": "2026-12-31T03:05:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.89,
+      "sampled_24h_at": "2027-01-01T03:58:38Z"
     },
     "aC2vj2lTb6w": {
       "video_id": "aC2vj2lTb6w",
@@ -2205,8 +2286,8 @@
     "7HqK3qrTT4s": {
       "video_id": "7HqK3qrTT4s",
       "title": "Top 10 PC Cooling Must-Knows: Cooler PC - Less Noise (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T03:19:00Z"
     },
     "sMT4Nrs2tNI": {
@@ -2219,8 +2300,8 @@
     "RkpQhwlwlZI": {
       "video_id": "RkpQhwlwlZI",
       "title": "Top 10 Gaming Gpus: 2026 GPU Tier List #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T03:05:00Z"
     },
     "kiXW_igQku8": {
@@ -2373,15 +2454,15 @@
     "GuXfjiKr9dw": {
       "video_id": "GuXfjiKr9dw",
       "title": "Top 10 PC Building Must-Knows: Safe Build - Clean Cables (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T03:48:00Z"
     },
     "6o5o7R7KryY": {
       "video_id": "6o5o7R7KryY",
       "title": "Top 10 PC Upgrade Tips for Gamers | Big Gains - Less Cost #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T03:39:00Z"
     },
     "h0SZSkp-zFw": {
