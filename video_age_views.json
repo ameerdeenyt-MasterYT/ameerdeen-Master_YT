@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T05:03:18Z",
+  "updated_at": "2027-01-01T05:59:54Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -74,7 +74,10 @@
       "publish_at": "2026-12-30T05:54:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.06,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 4,
+      "age_48h_hours": 48.1,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "XuUsQC7jUq8": {
       "video_id": "XuUsQC7jUq8",
@@ -84,7 +87,10 @@
       "publish_at": "2026-12-30T05:44:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.23,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.27,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "S0l4hduW2U4": {
       "video_id": "S0l4hduW2U4",
@@ -94,7 +100,10 @@
       "publish_at": "2026-12-30T05:40:00Z",
       "views_24h": 10,
       "age_24h_hours": 24.3,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 19,
+      "age_48h_hours": 48.33,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "PD3tjsBgUZ0": {
       "video_id": "PD3tjsBgUZ0",
@@ -104,7 +113,10 @@
       "publish_at": "2026-12-30T05:30:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.46,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 13,
+      "age_48h_hours": 48.5,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "YoD68NR8wtE": {
       "video_id": "YoD68NR8wtE",
@@ -114,7 +126,10 @@
       "publish_at": "2026-12-30T05:20:00Z",
       "views_24h": 22,
       "age_24h_hours": 24.63,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 39,
+      "age_48h_hours": 48.67,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "PCjGGQj4-Vs": {
       "video_id": "PCjGGQj4-Vs",
@@ -124,7 +139,10 @@
       "publish_at": "2026-12-30T05:11:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.78,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 11,
+      "age_48h_hours": 48.82,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "nUz-9rzcCLQ": {
       "video_id": "nUz-9rzcCLQ",
@@ -592,7 +610,10 @@
       "title": "Gotham Chess Gets a Yu Gi Oh! Card from a Fan",
       "style": "other",
       "type": "other",
-      "publish_at": "2026-12-31T05:15:00Z"
+      "publish_at": "2026-12-31T05:15:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.75,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "AK-UBin8lyc": {
       "video_id": "AK-UBin8lyc",
@@ -753,7 +774,10 @@
       "publish_at": "2026-12-30T05:15:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.71,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.75,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "e7gyq7BCy_o": {
       "video_id": "e7gyq7BCy_o",
@@ -1351,7 +1375,10 @@
       "publish_at": "2026-12-30T05:49:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.15,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.18,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "lRnfyrMWlok": {
       "video_id": "lRnfyrMWlok",
@@ -1361,7 +1388,10 @@
       "publish_at": "2026-12-30T05:25:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.55,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.58,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "u249ptUFHZ0": {
       "video_id": "u249ptUFHZ0",
@@ -1371,7 +1401,10 @@
       "publish_at": "2026-12-30T05:35:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.38,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.42,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "8N_wHTQEyto": {
       "video_id": "8N_wHTQEyto",
@@ -1381,7 +1414,10 @@
       "publish_at": "2026-12-30T05:06:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.86,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.9,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "fRZMY7V-3GY": {
       "video_id": "fRZMY7V-3GY",
@@ -1683,7 +1719,10 @@
       "publish_at": "2026-12-30T05:59:00Z",
       "views_24h": 1,
       "age_24h_hours": 25.26,
-      "sampled_24h_at": "2026-12-31T07:14:27Z"
+      "sampled_24h_at": "2026-12-31T07:14:27Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.02,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "hy68UFcy__c": {
       "video_id": "hy68UFcy__c",
@@ -1787,7 +1826,10 @@
       "publish_at": "2026-12-30T05:15:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.71,
-      "sampled_24h_at": "2026-12-31T05:57:53Z"
+      "sampled_24h_at": "2026-12-31T05:57:53Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.75,
+      "sampled_48h_at": "2027-01-01T05:59:54Z"
     },
     "RVRFBZ-8648": {
       "video_id": "RVRFBZ-8648",
@@ -2274,56 +2316,80 @@
       "title": "4K NVIDIA FPS Ranking: Top 10 Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T05:44:00Z"
+      "publish_at": "2026-12-31T05:44:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.27,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "3WLG82SwBs4": {
       "video_id": "3WLG82SwBs4",
       "title": "Top 10 Used PC Checks: Buy Safe • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T05:40:00Z"
+      "publish_at": "2026-12-31T05:40:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.33,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "grrJjCadJcg": {
       "video_id": "grrJjCadJcg",
       "title": "NVIDIA Top 10: Best 1080p Gaming GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2026-12-31T05:30:00Z"
+      "publish_at": "2026-12-31T05:30:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.5,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "ZoOtxLxjth0": {
       "video_id": "ZoOtxLxjth0",
       "title": "Top 10 SSD & Storage Rules: More Space - Faster Loads (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T05:20:00Z"
+      "publish_at": "2026-12-31T05:20:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.67,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "8TnzxoLM2rw": {
       "video_id": "8TnzxoLM2rw",
       "title": "Press room chaos! Inter Milan 5-1 Lecce 😂🎤⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T05:25:00Z"
+      "publish_at": "2026-12-31T05:25:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.58,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "HF7eD1TDISY": {
       "video_id": "HF7eD1TDISY",
       "title": "Top 10 Windows 11 Must-Knows: Cleaner Windows - More Speed (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T05:11:00Z"
+      "publish_at": "2026-12-31T05:11:00Z",
+      "views_24h": 5,
+      "age_24h_hours": 24.82,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "u1A9yxZW8e4": {
       "video_id": "u1A9yxZW8e4",
       "title": "Nobody expected Monaco 6-0 Lincoln Red Imps FC! 😱⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-31T05:06:00Z"
+      "publish_at": "2026-12-31T05:06:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.9,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "IIjDSXuHB0A": {
       "video_id": "IIjDSXuHB0A",
       "title": "Top 10 Laptop Must-Knows: More Battery - Cooler Laptop #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-31T05:54:00Z"
+      "publish_at": "2026-12-31T05:54:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.1,
+      "sampled_24h_at": "2027-01-01T05:59:54Z"
     },
     "znoUWRG50fs": {
       "video_id": "znoUWRG50fs",
@@ -2573,22 +2639,22 @@
     "IlqIyUK-mV8": {
       "video_id": "IlqIyUK-mV8",
       "title": "Top 10 PC Upgrade Tips for Budget Builds | Big Gains - Less Cost #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T05:40:00Z"
     },
     "f5Zy8jNiYps": {
       "video_id": "f5Zy8jNiYps",
       "title": "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T05:20:00Z"
     },
     "OV2mdVWjtlQ": {
       "video_id": "OV2mdVWjtlQ",
       "title": "Top 10 PC Cooling Rules: Cooler PC - Less Noise (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T05:11:00Z"
     },
     "7rlrZsyENaE": {
@@ -2601,8 +2667,8 @@
     "NQ-J6N7hyQU": {
       "video_id": "NQ-J6N7hyQU",
       "title": "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T05:54:00Z"
     }
   }
