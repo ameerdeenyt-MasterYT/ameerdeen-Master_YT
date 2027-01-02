@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T01:58:59Z",
+  "updated_at": "2027-01-02T02:52:39Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -603,7 +603,10 @@
       "title": "King’s Indian Attack  The French Defense Sideline Explained",
       "style": "other",
       "type": "other",
-      "publish_at": "2027-01-01T02:45:00Z"
+      "publish_at": "2027-01-01T02:45:00Z",
+      "views_24h": 9,
+      "age_24h_hours": 24.13,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "jfvwFDVAyPE": {
       "video_id": "jfvwFDVAyPE",
@@ -706,7 +709,10 @@
       "publish_at": "2026-12-31T02:45:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.19,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.13,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "7fe9ahKVIIg": {
       "video_id": "7fe9ahKVIIg",
@@ -1808,7 +1814,10 @@
       "publish_at": "2026-12-31T02:21:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.59,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.53,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "3tY2hxMtgi4": {
       "video_id": "3tY2hxMtgi4",
@@ -1818,7 +1827,10 @@
       "publish_at": "2026-12-31T02:12:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.74,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.68,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "zXJ5g-SUcbY": {
       "video_id": "zXJ5g-SUcbY",
@@ -1828,7 +1840,10 @@
       "publish_at": "2026-12-31T02:31:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.42,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.36,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "t5x8saW_0yo": {
       "video_id": "t5x8saW_0yo",
@@ -1930,7 +1945,10 @@
       "publish_at": "2026-12-31T02:41:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.25,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.19,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "H21Jn0DBjvs": {
       "video_id": "H21Jn0DBjvs",
@@ -1940,7 +1958,10 @@
       "publish_at": "2026-12-31T02:50:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.1,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 9,
+      "age_48h_hours": 48.04,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "wTwm0HU3Dss": {
       "video_id": "wTwm0HU3Dss",
@@ -2150,7 +2171,10 @@
       "publish_at": "2026-12-31T02:45:00Z",
       "views_24h": 7,
       "age_24h_hours": 24.19,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 7,
+      "age_48h_hours": 48.13,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "IrBTUNN7VCk": {
       "video_id": "IrBTUNN7VCk",
@@ -2160,7 +2184,10 @@
       "publish_at": "2026-12-31T02:36:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.34,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.28,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "QhKfST0gxFY": {
       "video_id": "QhKfST0gxFY",
@@ -2170,7 +2197,10 @@
       "publish_at": "2026-12-31T02:26:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.5,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.44,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "cKmZ94UmJvA": {
       "video_id": "cKmZ94UmJvA",
@@ -2180,7 +2210,10 @@
       "publish_at": "2026-12-31T02:16:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.67,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "views_48h": 5,
+      "age_48h_hours": 48.61,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "LzuIs1IuEIo": {
       "video_id": "LzuIs1IuEIo",
@@ -2190,7 +2223,10 @@
       "publish_at": "2026-12-31T02:07:00Z",
       "views_24h": 26,
       "age_24h_hours": 24.07,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 30,
+      "age_48h_hours": 48.76,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "GXX-MXWgpns": {
       "video_id": "GXX-MXWgpns",
@@ -2200,7 +2236,10 @@
       "publish_at": "2026-12-31T02:02:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.16,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.84,
+      "sampled_48h_at": "2027-01-02T02:52:39Z"
     },
     "onWj9f74v8g": {
       "video_id": "onWj9f74v8g",
@@ -2556,28 +2595,40 @@
       "title": "Top 10 Monitor Rules: Clear Screen - Smooth Motion (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T02:36:00Z"
+      "publish_at": "2027-01-01T02:36:00Z",
+      "views_24h": 16,
+      "age_24h_hours": 24.28,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "lAFsOluhzxQ": {
       "video_id": "lAFsOluhzxQ",
       "title": "4K FPS Ranking 2026: Best NVIDIA GPUs #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T02:26:00Z"
+      "publish_at": "2027-01-01T02:26:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.44,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "6uXQBCQPY7w": {
       "video_id": "6uXQBCQPY7w",
       "title": "Top 10 Startup Tips: Faster Boot - Less Wait (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T02:07:00Z"
+      "publish_at": "2027-01-01T02:07:00Z",
+      "views_24h": 3,
+      "age_24h_hours": 24.76,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "gqBkqtJtMNs": {
       "video_id": "gqBkqtJtMNs",
       "title": "Ranked by 4K FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T02:02:00Z"
+      "publish_at": "2027-01-01T02:02:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.84,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "vSy_gxgKNuk": {
       "video_id": "vSy_gxgKNuk",
@@ -2749,14 +2800,20 @@
       "title": "NVIDIA GPU List 2026 | Best Overall Gaming FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T02:45:00Z"
+      "publish_at": "2027-01-01T02:45:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.13,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "ioYwA4mYTeA": {
       "video_id": "ioYwA4mYTeA",
       "title": "Top 10 RAM Must-Knows: Smoother PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T02:16:00Z"
+      "publish_at": "2027-01-01T02:16:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.61,
+      "sampled_24h_at": "2027-01-02T02:52:39Z"
     },
     "cDfQt5TPUF0": {
       "video_id": "cDfQt5TPUF0",
@@ -2901,8 +2958,8 @@
     "xNr7cl6JRa0": {
       "video_id": "xNr7cl6JRa0",
       "title": "Top 10 Ways To Fix Lag: Online Game Checklist #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T02:36:00Z"
     },
     "Ij7GMM0Q79o": {
@@ -2915,8 +2972,8 @@
     "sJgZU81Gga0": {
       "video_id": "sJgZU81Gga0",
       "title": "Top 10 PC Security Tips: Safer PC - Less Risk #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T02:16:00Z"
     },
     "j1H4UXYHuYI": {
