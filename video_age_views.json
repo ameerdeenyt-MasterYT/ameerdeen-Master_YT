@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T02:52:39Z",
+  "updated_at": "2027-01-02T03:28:44Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -12,7 +12,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 3,
       "age_48h_hours": 49.01,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "FcqhU7fnZg8": {
       "video_id": "FcqhU7fnZg8",
@@ -25,7 +26,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 0,
       "age_48h_hours": 48.09,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "PmJkIhgATk0": {
       "video_id": "PmJkIhgATk0",
@@ -38,7 +40,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 9,
       "age_48h_hours": 48.58,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "npwknyzO_Vk": {
       "video_id": "npwknyzO_Vk",
@@ -51,7 +54,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 1,
       "age_48h_hours": 48.41,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "h4gvpzlHji0": {
       "video_id": "h4gvpzlHji0",
@@ -64,7 +68,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 0,
       "age_48h_hours": 48.81,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "We1oCvi24Sw": {
       "video_id": "We1oCvi24Sw",
@@ -77,7 +82,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 4,
       "age_48h_hours": 48.1,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "XuUsQC7jUq8": {
       "video_id": "XuUsQC7jUq8",
@@ -90,7 +96,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 1,
       "age_48h_hours": 48.27,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "S0l4hduW2U4": {
       "video_id": "S0l4hduW2U4",
@@ -103,7 +110,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 19,
       "age_48h_hours": 48.33,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "PD3tjsBgUZ0": {
       "video_id": "PD3tjsBgUZ0",
@@ -116,7 +124,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 13,
       "age_48h_hours": 48.5,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "YoD68NR8wtE": {
       "video_id": "YoD68NR8wtE",
@@ -129,7 +138,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 39,
       "age_48h_hours": 48.67,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "PCjGGQj4-Vs": {
       "video_id": "PCjGGQj4-Vs",
@@ -142,7 +152,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 11,
       "age_48h_hours": 48.82,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "nUz-9rzcCLQ": {
       "video_id": "nUz-9rzcCLQ",
@@ -155,7 +166,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 6,
       "age_48h_hours": 48.04,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "G8t-zAw5wek": {
       "video_id": "G8t-zAw5wek",
@@ -168,7 +180,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.21,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "AAtnUEWXa8Y": {
       "video_id": "AAtnUEWXa8Y",
@@ -181,7 +194,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 0,
       "age_48h_hours": 48.36,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "qAhL3WKCfkg": {
       "video_id": "qAhL3WKCfkg",
@@ -194,7 +208,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.52,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "xfHsFPX0DB0": {
       "video_id": "xfHsFPX0DB0",
@@ -207,7 +222,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 10,
       "age_48h_hours": 48.61,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "-xUCUZQHLzk": {
       "video_id": "-xUCUZQHLzk",
@@ -220,7 +236,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 5,
       "age_48h_hours": 48.77,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "6qBHJpLM4rw": {
       "video_id": "6qBHJpLM4rw",
@@ -233,7 +250,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.92,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "rqSweVJkL4k": {
       "video_id": "rqSweVJkL4k",
@@ -246,7 +264,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 6,
       "age_48h_hours": 48.01,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "RMGMtNWLawU": {
       "video_id": "RMGMtNWLawU",
@@ -259,7 +278,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 2,
       "age_48h_hours": 48.18,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "xv9gxml94eQ": {
       "video_id": "xv9gxml94eQ",
@@ -272,7 +292,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 31,
       "age_48h_hours": 48.33,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "c7rTXsHho3o": {
       "video_id": "c7rTXsHho3o",
@@ -285,7 +306,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 4,
       "age_48h_hours": 48.49,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "CU__WK9FZt4": {
       "video_id": "CU__WK9FZt4",
@@ -298,7 +320,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 3,
       "age_48h_hours": 48.66,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "-i0GYoVQxQA": {
       "video_id": "-i0GYoVQxQA",
@@ -311,7 +334,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 6,
       "age_48h_hours": 48.74,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "xxZHx-nMjRI": {
       "video_id": "xxZHx-nMjRI",
@@ -324,7 +348,8 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 12,
       "age_48h_hours": 48.89,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "8RDrop_EmQk": {
       "video_id": "8RDrop_EmQk",
@@ -337,374 +362,425 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 3,
       "age_48h_hours": 48.02,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "z-EK4gCQmDQ": {
       "video_id": "z-EK4gCQmDQ",
       "title": "Would Ronaldo Have Saved Real Madrid Against Ajax",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-15T04:25:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-15T04:25:00Z",
+      "source": "manual_batch"
     },
     "jUV9CnJBhCs": {
       "video_id": "jUV9CnJBhCs",
       "title": "World Cup vs Champions League  What Defines Football’s GOAT",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-15T03:35:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-15T03:35:00Z",
+      "source": "manual_batch"
     },
     "MXah4L0LpoA": {
       "video_id": "MXah4L0LpoA",
       "title": "Winter Special Drafts  Claiming Vouchers and Reaching Level 124",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-15T02:45:00Z"
+      "publish_at": "2027-01-15T02:45:00Z",
+      "source": "manual_batch"
     },
     "X588iIeUOH8": {
       "video_id": "X588iIeUOH8",
       "title": "Winter Chain Pack Opening  Can We Pull a 124",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-15T01:55:00Z"
+      "publish_at": "2027-01-15T01:55:00Z",
+      "source": "manual_batch"
     },
     "XLQVJvA22DI": {
       "video_id": "XLQVJvA22DI",
       "title": "When Should You Trade Queens in Chess",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-15T01:05:00Z"
+      "publish_at": "2027-01-15T01:05:00Z",
+      "source": "manual_batch"
     },
     "CVA7ArpSl8U": {
       "video_id": "CVA7ArpSl8U",
       "title": "Juan Pushes Through the Pain for His Family",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T03:35:00Z"
+      "publish_at": "2027-01-13T03:35:00Z",
+      "source": "manual_batch"
     },
     "4nYtOnrRO4s": {
       "video_id": "4nYtOnrRO4s",
       "title": "Joey Chestnut Takes on 16 Pounds of Beans for Cars",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T02:45:00Z"
+      "publish_at": "2027-01-13T02:45:00Z",
+      "source": "manual_batch"
     },
     "DKUOj2d0bCk": {
       "video_id": "DKUOj2d0bCk",
       "title": "He Asked Her Parents for Permission to Propose—Their Answer Says It All",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T01:55:00Z"
+      "publish_at": "2027-01-13T01:55:00Z",
+      "source": "manual_batch"
     },
     "oVavqcxUmrU": {
       "video_id": "oVavqcxUmrU",
       "title": "Grocery Store Challenge  Can They Finish Before Time Runs Out",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T01:05:00Z"
+      "publish_at": "2027-01-13T01:05:00Z",
+      "source": "manual_batch"
     },
     "Xy9-7vZKHhc": {
       "video_id": "Xy9-7vZKHhc",
       "title": "Grocery Store Challenge Turns Into a Bittersweet Goodbye",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T00:15:00Z"
+      "publish_at": "2027-01-13T00:15:00Z",
+      "source": "manual_batch"
     },
     "TA5EuQaaJAs": {
       "video_id": "TA5EuQaaJAs",
       "title": "From Jailhouse Prank to Teamwork  The Crew Makes Room",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-12T05:15:00Z"
+      "publish_at": "2027-01-12T05:15:00Z",
+      "source": "manual_batch"
     },
     "M-VVtneRo0w": {
       "video_id": "M-VVtneRo0w",
       "title": "Football Catch Challenge  Build a Team to Eat the Store",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-12T04:25:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-12T04:25:00Z",
+      "source": "manual_batch"
     },
     "YlV5rgEa9xM": {
       "video_id": "YlV5rgEa9xM",
       "title": "Fitbit Challenge Awards  Who Burned, Slept, and Stepped the Most",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-12T03:35:00Z"
+      "publish_at": "2027-01-12T03:35:00Z",
+      "source": "manual_batch"
     },
     "j_EyWorDvM4": {
       "video_id": "j_EyWorDvM4",
       "title": "Can You Handle 5 Miles  Plan Your Run Smart",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-12T02:45:00Z"
+      "publish_at": "2027-01-12T02:45:00Z",
+      "source": "manual_batch"
     },
     "N-Bsa6rJ-KA": {
       "video_id": "N-Bsa6rJ-KA",
       "title": "Can We Eat Everything in the Grocery Store  Day 3",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-12T01:55:00Z"
+      "publish_at": "2027-01-12T01:55:00Z",
+      "source": "manual_batch"
     },
     "fcZoGV1lc-s": {
       "video_id": "fcZoGV1lc-s",
       "title": "Can They Catch 7 Football Players’ Passes",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-12T01:05:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-12T01:05:00Z",
+      "source": "manual_batch"
     },
     "L4hSVS_DQqU": {
       "video_id": "L4hSVS_DQqU",
       "title": "Blindfolded Grocery Store Challenge  200,000 Calories in 10 Days!",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-12T00:15:00Z"
+      "publish_at": "2027-01-12T00:15:00Z",
+      "source": "manual_batch"
     },
     "nHF76W62nIc": {
       "video_id": "nHF76W62nIc",
       "title": "After 150 Days, Juan Reunites With His Soccer Tradition",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-11T05:15:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-11T05:15:00Z",
+      "source": "manual_batch"
     },
     "U6d8ai4VM1w": {
       "video_id": "U6d8ai4VM1w",
       "title": "After 6 Months Apart, We’re Finally Eating Together Again",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T04:25:00Z"
+      "publish_at": "2027-01-11T04:25:00Z",
+      "source": "manual_batch"
     },
     "AhjnIdOW1vw": {
       "video_id": "AhjnIdOW1vw",
       "title": "202 Days in a Grocery Store—Their Emotional Final Meal",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T03:35:00Z"
+      "publish_at": "2027-01-11T03:35:00Z",
+      "source": "manual_batch"
     },
     "T0HjQ3y0HsU": {
       "video_id": "T0HjQ3y0HsU",
       "title": "100 Miles in 24 Hours to Give Away 600,000 Calories",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T02:45:00Z"
+      "publish_at": "2027-01-11T02:45:00Z",
+      "source": "manual_batch"
     },
     "XjwW8AT6H2s": {
       "video_id": "XjwW8AT6H2s",
       "title": "100 Days in a Grocery Store  $40,000 Family Surprise",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T01:55:00Z"
+      "publish_at": "2027-01-11T01:55:00Z",
+      "source": "manual_batch"
     },
     "PEmh3aC9wYw": {
       "video_id": "PEmh3aC9wYw",
       "title": "37,000 Calories Down… and the Grocery Store Was Still Full",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T01:05:00Z"
+      "publish_at": "2027-01-11T01:05:00Z",
+      "source": "manual_batch"
     },
     "zTi3jXrpO6Y": {
       "video_id": "zTi3jXrpO6Y",
       "title": "30 Day Calorie Challenge  Every Calorie Becomes Food for Those in Need",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-11T00:15:00Z"
+      "publish_at": "2027-01-11T00:15:00Z",
+      "source": "manual_batch"
     },
     "5_AgQJubeUI": {
       "video_id": "5_AgQJubeUI",
       "title": "24 Hour Grocery Store Challenge  One Player Gets Taken Away",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T05:15:00Z"
+      "publish_at": "2027-01-10T05:15:00Z",
+      "source": "manual_batch"
     },
     "WlN3rrHFSiE": {
       "video_id": "WlN3rrHFSiE",
       "title": "10,000 Calorie Grocery Store Challenge  Can They Finish",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T04:25:00Z"
+      "publish_at": "2027-01-10T04:25:00Z",
+      "source": "manual_batch"
     },
     "siYCZepgzrQ": {
       "video_id": "siYCZepgzrQ",
       "title": "4 3 Million Calories  The Team’s Grueling Daily Routine",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T03:35:00Z"
+      "publish_at": "2027-01-10T03:35:00Z",
+      "source": "manual_batch"
     },
     "JI3Cf7QT-7s": {
       "video_id": "JI3Cf7QT-7s",
       "title": "4 3 Million Calories  The Team’s Grueling Daily Routine",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T02:45:00Z"
+      "publish_at": "2027-01-10T02:45:00Z",
+      "source": "manual_batch"
     },
     "nq-fyhgzhBU": {
       "video_id": "nq-fyhgzhBU",
       "title": "Ronaldo Stayed at Real Madrid  Could They Have Won Five",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-03T01:05:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-03T01:05:00Z",
+      "source": "manual_batch"
     },
     "wYaB9ua3FW4": {
       "video_id": "wYaB9ua3FW4",
       "title": "Pack Opening  Chasing 123s and 124s—Did We Get Lucky",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T01:55:00Z"
+      "publish_at": "2027-01-10T01:55:00Z",
+      "source": "manual_batch"
     },
     "FwWPzgL1eXQ": {
       "video_id": "FwWPzgL1eXQ",
       "title": "Mbappé vs Arsenal  The MLS Mix Up That Aged Badly",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-10T01:05:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-10T01:05:00Z",
+      "source": "manual_batch"
     },
     "iX9fUO-jyL0": {
       "video_id": "iX9fUO-jyL0",
       "title": "Make Viral AI Videos for Free With One Coding Skill",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-01T04:25:00Z"
+      "publish_at": "2027-01-01T04:25:00Z",
+      "source": "manual_batch"
     },
     "9x5oVXKMdVc": {
       "video_id": "9x5oVXKMdVc",
       "title": "Luis Suárez vs Mbappé  Who’s the Greatest Striker",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-10T00:15:00Z"
+      "publish_at": "2027-01-10T00:15:00Z",
+      "source": "manual_batch"
     },
     "PmTsc1Db5cY": {
       "video_id": "PmTsc1Db5cY",
       "title": "Luis Suárez vs Mbappé  Who Was Truly Better",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-09T05:15:00Z"
+      "publish_at": "2027-01-09T05:15:00Z",
+      "source": "manual_batch"
     },
     "pIZborRWSt8": {
       "video_id": "pIZborRWSt8",
       "title": "Lewandowski vs Haaland  Who’s Better at Link Up Play",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-09T04:25:00Z"
+      "publish_at": "2027-01-09T04:25:00Z",
+      "source": "manual_batch"
     },
     "8E6JttAtDZo": {
       "video_id": "8E6JttAtDZo",
       "title": "Lamine Yamal vs Inter  A Legendary Performance Without a Goal",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-09T03:35:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-09T03:35:00Z",
+      "source": "manual_batch"
     },
     "LqNPzzee3vg": {
       "video_id": "LqNPzzee3vg",
       "title": "kling 20261222 VIDEO Title  90  2632 0",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-01T03:35:00Z"
+      "publish_at": "2027-01-01T03:35:00Z",
+      "source": "manual_batch"
     },
     "i-EX_b2f5RE": {
       "video_id": "i-EX_b2f5RE",
       "title": "King’s Indian Attack  The French Defense Sideline Explained",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2027-01-01T02:45:00Z",
       "views_24h": 9,
       "age_24h_hours": 24.13,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "manual_batch"
     },
     "jfvwFDVAyPE": {
       "video_id": "jfvwFDVAyPE",
       "title": "Gotham Chess Gets a Yu Gi Oh! Card from a Fan",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T05:15:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.75,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "manual_batch"
     },
     "AK-UBin8lyc": {
       "video_id": "AK-UBin8lyc",
       "title": "Golden Pack Pull  Axel Witsel Wasn't the Player I Wanted",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T01:05:00Z"
+      "publish_at": "2027-01-08T01:05:00Z",
+      "source": "manual_batch"
     },
     "9ITwv6GORz8": {
       "video_id": "9ITwv6GORz8",
       "title": "GOAT Debate  Is a First World Cup More Impressive",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T00:15:00Z"
+      "publish_at": "2027-01-08T00:15:00Z",
+      "source": "manual_batch"
     },
     "mUTehoZzlSQ": {
       "video_id": "mUTehoZzlSQ",
       "title": "Football Hot Take  Is Reinald Cherkley Qatar’s Greatest Ever",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-07T05:15:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-07T05:15:00Z",
+      "source": "manual_batch"
     },
     "oowZW8d8Cmw": {
       "video_id": "oowZW8d8Cmw",
       "title": "FC Pack Opening  Huge Pulls, Then a Colombian Letdown",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T04:25:00Z"
+      "publish_at": "2027-01-07T04:25:00Z",
+      "source": "manual_batch"
     },
     "wT1gGjlzNUM": {
       "video_id": "wT1gGjlzNUM",
       "title": "FC Mobile Winter Chain Pack  Scam or 124 Rated Win",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T03:35:00Z"
+      "publish_at": "2027-01-07T03:35:00Z",
+      "source": "manual_batch"
     },
     "b7E0qci33e0": {
       "video_id": "b7E0qci33e0",
       "title": "FC Mobile Pack Opening  5,000 Points, No 124+ Players",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T02:45:00Z"
+      "publish_at": "2027-01-07T02:45:00Z",
+      "source": "manual_batch"
     },
     "9ENuqoOTWz0": {
       "video_id": "9ENuqoOTWz0",
       "title": "FC Mobile Draft Voucher Packs  Are They Worth It",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T01:55:00Z"
+      "publish_at": "2027-01-07T01:55:00Z",
+      "source": "manual_batch"
     },
     "vyIjMxa44XA": {
       "video_id": "vyIjMxa44XA",
       "title": "Evil Gotham’s Winning Move—and the Battle That Continued",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T04:25:00Z",
       "views_24h": 15,
       "age_24h_hours": 24.64,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "manual_batch"
     },
     "A8uTZVbH-bs": {
       "video_id": "A8uTZVbH-bs",
       "title": "Evil Gotham’s Rook Sacrifice Creates an unstoppable Passed Pawn",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T03:35:00Z",
       "views_24h": 11,
       "age_24h_hours": 24.39,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "manual_batch"
     },
     "u19Nqgg8AU4": {
       "video_id": "u19Nqgg8AU4",
       "title": "EA FC Player Picks  Can We Pack a 123+ Star",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T01:05:00Z"
+      "publish_at": "2027-01-07T01:05:00Z",
+      "source": "manual_batch"
     },
     "z1thj8cCF1M": {
       "video_id": "z1thj8cCF1M",
       "title": "EA FC Pack Opening  Is This Finally a Good Pull",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-07T00:15:00Z"
+      "publish_at": "2027-01-07T00:15:00Z",
+      "source": "manual_batch"
     },
     "69Uei8IX16g": {
       "video_id": "69Uei8IX16g",
       "title": "Double Rook Sacrifice Leads to a Brilliant Chess Checkmate",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T02:45:00Z",
       "views_24h": 0,
@@ -712,19 +788,21 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 0,
       "age_48h_hours": 48.13,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "manual_batch"
     },
     "7fe9ahKVIIg": {
       "video_id": "7fe9ahKVIIg",
       "title": "Did Erling Haaland Deserve a Ballon d’Or",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-06T05:15:00Z"
+      "publish_at": "2027-01-06T05:15:00Z",
+      "source": "manual_batch"
     },
     "wuCmKx9LtVQ": {
       "video_id": "wuCmKx9LtVQ",
       "title": "Create Viral 3D Shorts with Free AI and One Skill",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T01:55:00Z",
       "views_24h": 11,
@@ -732,33 +810,37 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 18,
       "age_48h_hours": 48.07,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "manual_batch"
     },
     "zaQecMnXKVI": {
       "video_id": "zaQecMnXKVI",
       "title": "Could Ronaldo Have Saved Real Madrid Against Ajax in 2019",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-06T04:25:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-06T04:25:00Z",
+      "source": "manual_batch"
     },
     "pm2_v94zjcg": {
       "video_id": "pm2_v94zjcg",
       "title": "Could Messi Have Won a World Cup With Portugal",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-06T03:35:00Z"
+      "publish_at": "2027-01-06T03:35:00Z",
+      "source": "manual_batch"
     },
     "XnV1jth3-OQ": {
       "video_id": "XnV1jth3-OQ",
       "title": "Could Haaland Thrive at Barcelona  The La Liga Debate",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-06T02:45:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-06T02:45:00Z",
+      "source": "manual_batch"
     },
     "1C4ACSpNBxc": {
       "video_id": "1C4ACSpNBxc",
       "title": "Chess  The Knight Teleport Power Up We Need",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T01:05:00Z",
       "views_24h": 0,
@@ -766,12 +848,13 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 1,
       "age_48h_hours": 48.9,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "manual_batch"
     },
     "pj_OW2CRP-A": {
       "video_id": "pj_OW2CRP-A",
       "title": "Chess Tactics  Why You Must Smash the Center with d5",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-31T00:15:00Z",
       "views_24h": 5,
@@ -779,12 +862,13 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 9,
       "age_48h_hours": 48.75,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "manual_batch"
     },
     "AkKNjrUWav8": {
       "video_id": "AkKNjrUWav8",
       "title": "Chess Strategy  Why You Should Avoid Queen Trades",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-30T05:15:00Z",
       "views_24h": 0,
@@ -792,12 +876,13 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 0,
       "age_48h_hours": 48.75,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "manual_batch"
     },
     "e7gyq7BCy_o": {
       "video_id": "e7gyq7BCy_o",
       "title": "Chess Strategy  The Center Strike White Didn’t Expect",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-30T04:25:00Z",
       "views_24h": 1,
@@ -805,12 +890,13 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.64,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "manual_batch"
     },
     "bDq6odq0ufg": {
       "video_id": "bDq6odq0ufg",
       "title": "Chess Strategy  Carve Up the Black Position with Pressure",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-30T03:35:00Z",
       "views_24h": 0,
@@ -818,12 +904,13 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 0,
       "age_48h_hours": 48.39,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "manual_batch"
     },
     "HCG-876GpwQ": {
       "video_id": "HCG-876GpwQ",
       "title": "Chess Positional Masterclass  The Slav Suffocation Game",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2026-12-30T02:45:00Z",
       "views_24h": 5,
@@ -831,182 +918,208 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 8,
       "age_48h_hours": 48.19,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "manual_batch"
     },
     "P7P_9EhZw0g": {
       "video_id": "P7P_9EhZw0g",
       "title": "Champions League Debate  Were Teams Stronger Back Then",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-06T01:55:00Z"
+      "publish_at": "2027-01-06T01:55:00Z",
+      "source": "manual_batch"
     },
     "70RAJedQB-s": {
       "video_id": "70RAJedQB-s",
       "title": "Can We Finally Pack a 124 OVR Icon    FC Mobile",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-06T01:05:00Z"
+      "publish_at": "2027-01-06T01:05:00Z",
+      "source": "manual_batch"
     },
     "uY_eK6E2rHY": {
       "video_id": "uY_eK6E2rHY",
       "title": "Cafu vs Achraf Hakimi  Who’s the Better Right Back",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-06T00:15:00Z"
+      "publish_at": "2027-01-06T00:15:00Z",
+      "source": "manual_batch"
     },
     "sJM5dWFKPFo": {
       "video_id": "sJM5dWFKPFo",
       "title": "The Most Unbelievable Goal Season Ever",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-05T05:15:00Z"
+      "publish_at": "2027-01-05T05:15:00Z",
+      "source": "manual_batch"
     },
     "5y9Lc5sdP1A": {
       "video_id": "5y9Lc5sdP1A",
       "title": "Suárez vs Neymar  Who Was the More Complete Striker",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-05T04:25:00Z"
+      "publish_at": "2027-01-05T04:25:00Z",
+      "source": "manual_batch"
     },
     "1KaDdrs574w": {
       "video_id": "1KaDdrs574w",
       "title": "Ronaldo Stayed at Real Madrid  Could They Have Won Five",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-05T03:35:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-05T03:35:00Z",
+      "source": "manual_batch"
     },
     "1Jk-5hwRs7Y": {
       "video_id": "1Jk-5hwRs7Y",
       "title": "Most Overrated Center Back  La Liga Debate Gets Heated",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-05T02:45:00Z"
+      "publish_at": "2027-01-05T02:45:00Z",
+      "source": "manual_batch"
     },
     "iy5zGQq8m_w": {
       "video_id": "iy5zGQq8m_w",
       "title": "Lamine Yamal vs Inter  A Legendary Performance Without a Goal",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-05T01:55:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-05T01:55:00Z",
+      "source": "manual_batch"
     },
     "F1yjQRFCWTc": {
       "video_id": "F1yjQRFCWTc",
       "title": "KDB the Greatest Midfielder Ever  Soccer Takes Roasted",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-05T00:15:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-05T00:15:00Z",
+      "source": "manual_batch"
     },
     "OWM6WBCl59I": {
       "video_id": "OWM6WBCl59I",
       "title": "Jude Bellingham  England’s Greatest Midfielder in the Making",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T05:15:00Z"
+      "publish_at": "2027-01-04T05:15:00Z",
+      "source": "manual_batch"
     },
     "6F99oxSm7gc": {
       "video_id": "6F99oxSm7gc",
       "title": "FC Pack Opening  Huge Pulls, Then a Colombian Letdown",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T04:25:00Z"
+      "publish_at": "2027-01-04T04:25:00Z",
+      "source": "manual_batch"
     },
     "1MSzVdXqr_c": {
       "video_id": "1MSzVdXqr_c",
       "title": "Could Messi Have Won a World Cup With Portugal",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T03:35:00Z"
+      "publish_at": "2027-01-04T03:35:00Z",
+      "source": "manual_batch"
     },
     "UZRPgdEmARI": {
       "video_id": "UZRPgdEmARI",
       "title": "Could Haaland Thrive at Barcelona  The La Liga Debate",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-04T02:45:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-04T02:45:00Z",
+      "source": "manual_batch"
     },
     "broTU511MLo": {
       "video_id": "broTU511MLo",
       "title": "Can We Finally Pack a 124 OVR Icon    FC Mobile",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T00:15:00Z"
+      "publish_at": "2027-01-04T00:15:00Z",
+      "source": "manual_batch"
     },
     "2cGvJMi0Lec": {
       "video_id": "2cGvJMi0Lec",
       "title": "Barcelona vs Real Madrid  Was Their Champions League Era Overrated",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-03T00:15:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-03T00:15:00Z",
+      "source": "manual_batch"
     },
     "NCwJ4whtAzk": {
       "video_id": "NCwJ4whtAzk",
       "title": "Arda Güler vs Zidane  Is This Hot Take Actually Right",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-05T01:05:00Z"
+      "publish_at": "2027-01-05T01:05:00Z",
+      "source": "manual_batch"
     },
     "2v_Ft4MLFhg": {
       "video_id": "2v_Ft4MLFhg",
       "title": "Alan Shearer Walkout! We’ll Absolutely Take That",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T01:55:00Z"
+      "publish_at": "2027-01-04T01:55:00Z",
+      "source": "manual_batch"
     },
     "hedK3VaNe2I": {
       "video_id": "hedK3VaNe2I",
       "title": "Achraf Hakimi  The Greatest Right Back of His Generation",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-04T01:05:00Z"
+      "publish_at": "2027-01-04T01:05:00Z",
+      "source": "manual_batch"
     },
     "d9mEztzYlKM": {
       "video_id": "d9mEztzYlKM",
       "title": "A 190cm Goalkeeper Makes the Save!",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-03T03:35:00Z"
+      "publish_at": "2027-01-03T03:35:00Z",
+      "source": "manual_batch"
     },
     "wdZQEJ6MK_s": {
       "video_id": "wdZQEJ6MK_s",
       "title": "123+ Player Pack Opening  Did We Pull a 124",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-03T02:45:00Z"
+      "publish_at": "2027-01-03T02:45:00Z",
+      "source": "manual_batch"
     },
     "H63Guk5WWgY": {
       "video_id": "H63Guk5WWgY",
       "title": "1,000 FC Points  Which Belgian Left Wing Will We Pack",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-03T01:55:00Z"
+      "publish_at": "2027-01-03T01:55:00Z",
+      "source": "manual_batch"
     },
     "u4cSF6fA7so": {
       "video_id": "u4cSF6fA7so",
       "title": "Nobody expected Lazio 2-1 Roma! 😱⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-27T02:21:00Z"
+      "publish_at": "2026-12-27T02:21:00Z",
+      "source": "bot"
     },
     "hYQqfUyp_ME": {
       "video_id": "hYQqfUyp_ME",
       "title": "Top 10 Settings To Lower: Free FPS - Same Look #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-27T03:10:00Z"
+      "publish_at": "2026-12-27T03:10:00Z",
+      "source": "bot"
     },
     "kJUa99wpBnM": {
       "video_id": "kJUa99wpBnM",
       "title": "Top 10 New PC Setup Tips: First Boot Checklist #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2026-12-27T03:14:00Z"
+      "publish_at": "2026-12-27T03:14:00Z",
+      "source": "bot"
     },
     "BFSYLVAf9Xc": {
       "video_id": "BFSYLVAf9Xc",
       "title": "Who takes it home? Rennes 4-2 Monaco 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2026-12-27T03:48:00Z"
+      "publish_at": "2026-12-27T03:48:00Z",
+      "source": "bot"
     },
     "ua4Amtcvy7Y": {
       "video_id": "ua4Amtcvy7Y",
@@ -1016,7 +1129,8 @@
       "publish_at": "2026-12-28T00:25:00Z",
       "views_48h": 14,
       "age_48h_hours": 50.33,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "LTiTW5YWkzM": {
       "video_id": "LTiTW5YWkzM",
@@ -1026,7 +1140,8 @@
       "publish_at": "2026-12-28T00:35:00Z",
       "views_48h": 39,
       "age_48h_hours": 50.16,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "spxNCzSW9eU": {
       "video_id": "spxNCzSW9eU",
@@ -1036,7 +1151,8 @@
       "publish_at": "2026-12-28T01:52:00Z",
       "views_48h": 28,
       "age_48h_hours": 48.88,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "HrJg-1oybik": {
       "video_id": "HrJg-1oybik",
@@ -1046,7 +1162,8 @@
       "publish_at": "2026-12-28T02:07:00Z",
       "views_48h": 27,
       "age_48h_hours": 48.63,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "XHWiBHRuHEE": {
       "video_id": "XHWiBHRuHEE",
@@ -1056,7 +1173,8 @@
       "publish_at": "2026-12-28T02:12:00Z",
       "views_48h": 11,
       "age_48h_hours": 48.54,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "WlLR0auKgDE": {
       "video_id": "WlLR0auKgDE",
@@ -1066,7 +1184,8 @@
       "publish_at": "2026-12-28T02:26:00Z",
       "views_48h": 18,
       "age_48h_hours": 48.31,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "Re0ZyM0ZC5g": {
       "video_id": "Re0ZyM0ZC5g",
@@ -1076,7 +1195,8 @@
       "publish_at": "2026-12-28T02:41:00Z",
       "views_48h": 11,
       "age_48h_hours": 48.06,
-      "sampled_48h_at": "2026-12-30T02:44:36Z"
+      "sampled_48h_at": "2026-12-30T02:44:36Z",
+      "source": "bot"
     },
     "4W856jmlO4I": {
       "video_id": "4W856jmlO4I",
@@ -1086,7 +1206,8 @@
       "publish_at": "2026-12-28T02:50:00Z",
       "views_48h": 11,
       "age_48h_hours": 48.76,
-      "sampled_48h_at": "2026-12-30T03:35:34Z"
+      "sampled_48h_at": "2026-12-30T03:35:34Z",
+      "source": "bot"
     },
     "GtpyX9s8bZk": {
       "video_id": "GtpyX9s8bZk",
@@ -1096,7 +1217,8 @@
       "publish_at": "2026-12-28T03:00:00Z",
       "views_48h": 53,
       "age_48h_hours": 48.59,
-      "sampled_48h_at": "2026-12-30T03:35:34Z"
+      "sampled_48h_at": "2026-12-30T03:35:34Z",
+      "source": "bot"
     },
     "RRxia2gE3rw": {
       "video_id": "RRxia2gE3rw",
@@ -1106,7 +1228,8 @@
       "publish_at": "2026-12-28T03:10:00Z",
       "views_48h": 26,
       "age_48h_hours": 48.43,
-      "sampled_48h_at": "2026-12-30T03:35:34Z"
+      "sampled_48h_at": "2026-12-30T03:35:34Z",
+      "source": "bot"
     },
     "UXoYZI8uIiw": {
       "video_id": "UXoYZI8uIiw",
@@ -1116,7 +1239,8 @@
       "publish_at": "2026-12-28T03:34:00Z",
       "views_48h": 19,
       "age_48h_hours": 48.03,
-      "sampled_48h_at": "2026-12-30T03:35:34Z"
+      "sampled_48h_at": "2026-12-30T03:35:34Z",
+      "source": "bot"
     },
     "jSumU9plFNA": {
       "video_id": "jSumU9plFNA",
@@ -1126,7 +1250,8 @@
       "publish_at": "2026-12-28T03:48:00Z",
       "views_48h": 12,
       "age_48h_hours": 48.78,
-      "sampled_48h_at": "2026-12-30T04:35:05Z"
+      "sampled_48h_at": "2026-12-30T04:35:05Z",
+      "source": "bot"
     },
     "CPJ8Xc0-ZaY": {
       "video_id": "CPJ8Xc0-ZaY",
@@ -1136,7 +1261,8 @@
       "publish_at": "2026-12-28T04:22:00Z",
       "views_48h": 11,
       "age_48h_hours": 48.22,
-      "sampled_48h_at": "2026-12-30T04:35:05Z"
+      "sampled_48h_at": "2026-12-30T04:35:05Z",
+      "source": "bot"
     },
     "PEDF4rmt9cM": {
       "video_id": "PEDF4rmt9cM",
@@ -1149,7 +1275,8 @@
       "sampled_24h_at": "2026-12-30T02:44:36Z",
       "views_48h": 16,
       "age_48h_hours": 48.58,
-      "sampled_48h_at": "2026-12-31T02:02:48Z"
+      "sampled_48h_at": "2026-12-31T02:02:48Z",
+      "source": "bot"
     },
     "6HiJxUHL3C0": {
       "video_id": "6HiJxUHL3C0",
@@ -1159,7 +1286,8 @@
       "publish_at": "2026-12-28T05:49:00Z",
       "views_48h": 17,
       "age_48h_hours": 48.76,
-      "sampled_48h_at": "2026-12-30T06:34:51Z"
+      "sampled_48h_at": "2026-12-30T06:34:51Z",
+      "source": "bot"
     },
     "fQGZBxBUaQw": {
       "video_id": "fQGZBxBUaQw",
@@ -1172,7 +1300,8 @@
       "sampled_24h_at": "2026-12-30T02:44:36Z",
       "views_48h": 18,
       "age_48h_hours": 48.5,
-      "sampled_48h_at": "2026-12-31T02:02:48Z"
+      "sampled_48h_at": "2026-12-31T02:02:48Z",
+      "source": "bot"
     },
     "Gn0Qm6mpE7g": {
       "video_id": "Gn0Qm6mpE7g",
@@ -1185,7 +1314,8 @@
       "sampled_24h_at": "2026-12-30T02:44:36Z",
       "views_48h": 20,
       "age_48h_hours": 48.18,
-      "sampled_48h_at": "2026-12-31T02:02:48Z"
+      "sampled_48h_at": "2026-12-31T02:02:48Z",
+      "source": "bot"
     },
     "3u-tkQ0GEdc": {
       "video_id": "3u-tkQ0GEdc",
@@ -1198,7 +1328,8 @@
       "sampled_24h_at": "2026-12-30T03:35:34Z",
       "views_48h": 15,
       "age_48h_hours": 48.03,
-      "sampled_48h_at": "2026-12-31T02:56:54Z"
+      "sampled_48h_at": "2026-12-31T02:56:54Z",
+      "source": "bot"
     },
     "9ggjX0wvq4g": {
       "video_id": "9ggjX0wvq4g",
@@ -1211,7 +1342,8 @@
       "sampled_24h_at": "2026-12-30T03:35:34Z",
       "views_48h": 22,
       "age_48h_hours": 48.2,
-      "sampled_48h_at": "2026-12-31T02:56:54Z"
+      "sampled_48h_at": "2026-12-31T02:56:54Z",
+      "source": "bot"
     },
     "kPRRzx53J8I": {
       "video_id": "kPRRzx53J8I",
@@ -1224,7 +1356,8 @@
       "sampled_24h_at": "2026-12-30T03:35:34Z",
       "views_48h": 44,
       "age_48h_hours": 48.63,
-      "sampled_48h_at": "2026-12-31T03:56:46Z"
+      "sampled_48h_at": "2026-12-31T03:56:46Z",
+      "source": "bot"
     },
     "aDmG4mx2ntA": {
       "video_id": "aDmG4mx2ntA",
@@ -1237,7 +1370,8 @@
       "sampled_24h_at": "2026-12-30T05:33:31Z",
       "views_48h": 26,
       "age_48h_hours": 48.63,
-      "sampled_48h_at": "2026-12-31T05:57:53Z"
+      "sampled_48h_at": "2026-12-31T05:57:53Z",
+      "source": "bot"
     },
     "r7Eqxm0DrYc": {
       "video_id": "r7Eqxm0DrYc",
@@ -1250,7 +1384,8 @@
       "sampled_24h_at": "2026-12-30T06:34:51Z",
       "views_48h": 13,
       "age_48h_hours": 48.23,
-      "sampled_48h_at": "2026-12-31T05:57:53Z"
+      "sampled_48h_at": "2026-12-31T05:57:53Z",
+      "source": "bot"
     },
     "VTxoVqWhd0Q": {
       "video_id": "VTxoVqWhd0Q",
@@ -1263,7 +1398,8 @@
       "sampled_24h_at": "2026-12-30T06:34:51Z",
       "views_48h": 51,
       "age_48h_hours": 48.06,
-      "sampled_48h_at": "2026-12-31T05:57:53Z"
+      "sampled_48h_at": "2026-12-31T05:57:53Z",
+      "source": "bot"
     },
     "yqMBPe_4MC4": {
       "video_id": "yqMBPe_4MC4",
@@ -1276,7 +1412,8 @@
       "sampled_24h_at": "2026-12-31T02:02:48Z",
       "views_48h": 3,
       "age_48h_hours": 48.47,
-      "sampled_48h_at": "2027-01-01T02:11:18Z"
+      "sampled_48h_at": "2027-01-01T02:11:18Z",
+      "source": "bot"
     },
     "jXPzV9sj_Do": {
       "video_id": "jXPzV9sj_Do",
@@ -1289,7 +1426,8 @@
       "sampled_24h_at": "2026-12-31T02:02:48Z",
       "views_48h": 6,
       "age_48h_hours": 48.32,
-      "sampled_48h_at": "2027-01-01T02:11:18Z"
+      "sampled_48h_at": "2027-01-01T02:11:18Z",
+      "source": "bot"
     },
     "JOgKA0Im7nQ": {
       "video_id": "JOgKA0Im7nQ",
@@ -1302,7 +1440,8 @@
       "sampled_24h_at": "2026-12-31T02:02:48Z",
       "views_48h": 1,
       "age_48h_hours": 48.16,
-      "sampled_48h_at": "2027-01-01T02:11:18Z"
+      "sampled_48h_at": "2027-01-01T02:11:18Z",
+      "source": "bot"
     },
     "L4kw5Qc5rRY": {
       "video_id": "L4kw5Qc5rRY",
@@ -1315,7 +1454,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 2,
       "age_48h_hours": 48.07,
-      "sampled_48h_at": "2027-01-01T02:11:18Z"
+      "sampled_48h_at": "2027-01-01T02:11:18Z",
+      "source": "bot"
     },
     "UeulE7r5xKw": {
       "video_id": "UeulE7r5xKw",
@@ -1328,7 +1468,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 0,
       "age_48h_hours": 48.67,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "-s1Mnb2guds": {
       "video_id": "-s1Mnb2guds",
@@ -1341,7 +1482,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 7,
       "age_48h_hours": 48.5,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "OrdUTEoIaY8": {
       "video_id": "OrdUTEoIaY8",
@@ -1354,7 +1496,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 0,
       "age_48h_hours": 48.34,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "byNcERrR8rc": {
       "video_id": "byNcERrR8rc",
@@ -1367,7 +1510,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 1,
       "age_48h_hours": 48.25,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "BZcCsUFgzJY": {
       "video_id": "BZcCsUFgzJY",
@@ -1380,7 +1524,8 @@
       "sampled_24h_at": "2026-12-31T02:56:54Z",
       "views_48h": 1,
       "age_48h_hours": 48.42,
-      "sampled_48h_at": "2027-01-01T02:56:12Z"
+      "sampled_48h_at": "2027-01-01T02:56:12Z",
+      "source": "bot"
     },
     "Di2_QImKEDQ": {
       "video_id": "Di2_QImKEDQ",
@@ -1393,7 +1538,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 0,
       "age_48h_hours": 48.18,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "lRnfyrMWlok": {
       "video_id": "lRnfyrMWlok",
@@ -1406,7 +1552,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 2,
       "age_48h_hours": 48.58,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "u249ptUFHZ0": {
       "video_id": "u249ptUFHZ0",
@@ -1419,7 +1566,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 2,
       "age_48h_hours": 48.42,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "8N_wHTQEyto": {
       "video_id": "8N_wHTQEyto",
@@ -1432,7 +1580,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 2,
       "age_48h_hours": 48.9,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "fRZMY7V-3GY": {
       "video_id": "fRZMY7V-3GY",
@@ -1445,7 +1594,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 12,
       "age_48h_hours": 48.12,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "_4aULHmZuZs": {
       "video_id": "_4aULHmZuZs",
@@ -1458,7 +1608,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.44,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "H9nVwlvT2yo": {
       "video_id": "H9nVwlvT2yo",
@@ -1471,7 +1622,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 2,
       "age_48h_hours": 48.29,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "PzdXN9sUyyA": {
       "video_id": "PzdXN9sUyyA",
@@ -1484,7 +1636,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 2,
       "age_48h_hours": 48.69,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "d-DLvVKV-Zo": {
       "video_id": "d-DLvVKV-Zo",
@@ -1497,7 +1650,8 @@
       "sampled_24h_at": "2026-12-31T04:59:55Z",
       "views_48h": 1,
       "age_48h_hours": 48.84,
-      "sampled_48h_at": "2027-01-01T05:03:18Z"
+      "sampled_48h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "3n-IZkgNgqU": {
       "video_id": "3n-IZkgNgqU",
@@ -1510,170 +1664,193 @@
       "sampled_24h_at": "2026-12-31T03:56:46Z",
       "views_48h": 0,
       "age_48h_hours": 48.24,
-      "sampled_48h_at": "2027-01-01T03:58:38Z"
+      "sampled_48h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "USjpKriuKuY": {
       "video_id": "USjpKriuKuY",
       "title": "We Must Eat 4 3 Million Calories Without Leaving This Store",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-15T00:15:00Z"
+      "publish_at": "2027-01-15T00:15:00Z",
+      "source": "manual_batch"
     },
     "DDcB3v39uKo": {
       "video_id": "DDcB3v39uKo",
       "title": "We Must Eat 4 3 Million Calories Before the Food Expires!",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-14T05:15:00Z"
+      "publish_at": "2027-01-14T05:15:00Z",
+      "source": "manual_batch"
     },
     "SZYwzV-dqlo": {
       "video_id": "SZYwzV-dqlo",
       "title": "We Don’t Believe in Ghosts  A Chess Tactic Revealed",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-14T04:25:00Z"
+      "publish_at": "2027-01-14T04:25:00Z",
+      "source": "manual_batch"
     },
     "ATsyVaIMu6k": {
       "video_id": "ATsyVaIMu6k",
       "title": "We Beat Stockfish in a Wild Chess Endgame!",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-14T03:35:00Z"
+      "publish_at": "2027-01-14T03:35:00Z",
+      "source": "manual_batch"
     },
     "5-PDpzDGOmM": {
       "video_id": "5-PDpzDGOmM",
       "title": "Was Real Madrid’s Champions League Three Peat Overrated",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-14T02:45:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-14T02:45:00Z",
+      "source": "manual_batch"
     },
     "NCGnWaO04ss": {
       "video_id": "NCGnWaO04ss",
       "title": "Was Real Madrid’s Champions League Era Overrated",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-14T01:55:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-14T01:55:00Z",
+      "source": "manual_batch"
     },
     "IK84mfI6S5U": {
       "video_id": "IK84mfI6S5U",
       "title": "Operation Heal Juan  The Patio Surprise That Worked",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-14T01:05:00Z"
+      "publish_at": "2027-01-14T01:05:00Z",
+      "source": "manual_batch"
     },
     "LI3u-nHqnVw": {
       "video_id": "LI3u-nHqnVw",
       "title": "Operation Heal Juan  The DIY Recovery That Worked",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-14T00:15:00Z"
+      "publish_at": "2027-01-14T00:15:00Z",
+      "source": "manual_batch"
     },
     "wxavaYPso2c": {
       "video_id": "wxavaYPso2c",
       "title": "Learning to Read and Write  A Heartwarming English Lesson",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T05:15:00Z"
+      "publish_at": "2027-01-13T05:15:00Z",
+      "source": "manual_batch"
     },
     "VIlbenf9Tck": {
       "video_id": "VIlbenf9Tck",
       "title": "Kizik Shoes Review  The Slip On Sneakers We Wear Every Day",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-13T04:25:00Z"
+      "publish_at": "2027-01-13T04:25:00Z",
+      "source": "manual_batch"
     },
     "FCJDdz42WAg": {
       "video_id": "FCJDdz42WAg",
       "title": "John Terry  The Premier League’s Most Complete Center Back",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-09T01:05:00Z"
+      "publish_at": "2027-01-09T01:05:00Z",
+      "source": "manual_batch"
     },
     "D0n-A7T_N9Q": {
       "video_id": "D0n-A7T_N9Q",
       "title": "Is Van Dijk Overrated  The Greatest Defender Debate",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-09T00:15:00Z"
+      "publish_at": "2027-01-09T00:15:00Z",
+      "source": "manual_batch"
     },
     "B4yGaj4dU0k": {
       "video_id": "B4yGaj4dU0k",
       "title": "Is This Disrespectful Chess Opening Actually Losing",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2027-01-01T01:55:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.07,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "manual_batch"
     },
     "DoTNhrhOjSE": {
       "video_id": "DoTNhrhOjSE",
       "title": "Is Luis Suárez the Greatest Striker of All Time",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T05:15:00Z"
+      "publish_at": "2027-01-08T05:15:00Z",
+      "source": "manual_batch"
     },
     "5db3a4-mja8": {
       "video_id": "5db3a4-mja8",
       "title": "Is Luis Suárez the Best No  9 of All Time",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T04:25:00Z"
+      "publish_at": "2027-01-08T04:25:00Z",
+      "source": "manual_batch"
     },
     "ywvx9NLzD4A": {
       "video_id": "ywvx9NLzD4A",
       "title": "Iniesta vs Zidane  Who Was the Better Midfielder",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T03:35:00Z"
+      "publish_at": "2027-01-08T03:35:00Z",
+      "source": "manual_batch"
     },
     "oB--NTiFBvE": {
       "video_id": "oB--NTiFBvE",
       "title": "Iniesta vs Zidane  The Trophy Gap That Ends the Debate",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T02:45:00Z"
+      "publish_at": "2027-01-08T02:45:00Z",
+      "source": "manual_batch"
     },
     "DjtvjsUIjHI": {
       "video_id": "DjtvjsUIjHI",
       "title": "I Packed 1123 Rated Oblak in FC Mobile!",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-08T01:55:00Z"
+      "publish_at": "2027-01-08T01:55:00Z",
+      "source": "manual_batch"
     },
     "x7J1AUScA4g": {
       "video_id": "x7J1AUScA4g",
       "title": "How to Crush Stockfish Without Checkmate  A Positional Masterclass",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2027-01-01T01:05:00Z",
       "views_24h": 10,
       "age_24h_hours": 24.9,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "manual_batch"
     },
     "oq_6ZrKt11I": {
       "video_id": "oq_6ZrKt11I",
       "title": "Gotham vs  Mittens  The Threefold Repetition Draw",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
       "publish_at": "2027-01-01T00:15:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.75,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "manual_batch"
     },
     "Hi9f958Txng": {
       "video_id": "Hi9f958Txng",
       "title": "Cafu vs Achraf Hakimi  Who’s the Better Right Back",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-03T05:15:00Z"
+      "publish_at": "2027-01-03T05:15:00Z",
+      "source": "manual_batch"
     },
     "OVh9Vj0gozo": {
       "video_id": "OVh9Vj0gozo",
       "title": "Bruno Fernandes Stat Padding  The Teams Behind His G A",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-03T04:25:00Z"
+      "publish_at": "2027-01-03T04:25:00Z",
+      "source": "manual_batch"
     },
     "zcgivQzO5S4": {
       "video_id": "zcgivQzO5S4",
@@ -1686,7 +1863,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 0,
       "age_48h_hours": 48.35,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "OZrN_GPiPpU": {
       "video_id": "OZrN_GPiPpU",
@@ -1699,7 +1877,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 2,
       "age_48h_hours": 48.52,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "kVEvBE0mctM": {
       "video_id": "kVEvBE0mctM",
@@ -1712,7 +1891,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 2,
       "age_48h_hours": 48.68,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "aVm9OeSrmAI": {
       "video_id": "aVm9OeSrmAI",
@@ -1725,7 +1905,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 0,
       "age_48h_hours": 48.25,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "I4MpZ-8moJU": {
       "video_id": "I4MpZ-8moJU",
@@ -1738,7 +1919,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 2,
       "age_48h_hours": 48.02,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "IFufg1fq2HA": {
       "video_id": "IFufg1fq2HA",
@@ -1751,7 +1933,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 5,
       "age_48h_hours": 48.42,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "Z-7RzcToIEM": {
       "video_id": "Z-7RzcToIEM",
@@ -1764,7 +1947,8 @@
       "sampled_24h_at": "2026-12-31T07:14:27Z",
       "views_48h": 2,
       "age_48h_hours": 48.02,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "hy68UFcy__c": {
       "video_id": "hy68UFcy__c",
@@ -1777,7 +1961,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 2,
       "age_48h_hours": 48.09,
-      "sampled_48h_at": "2027-01-02T00:11:09Z"
+      "sampled_48h_at": "2027-01-02T00:11:09Z",
+      "source": "bot"
     },
     "tCvHNj6qFsE": {
       "video_id": "tCvHNj6qFsE",
@@ -1790,21 +1975,24 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 3,
       "age_48h_hours": 48.59,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "PePFmKu8htc": {
       "video_id": "PePFmKu8htc",
       "title": "KDB the Greatest Midfielder Ever  Soccer Takes Roasted",
-      "style": "soccer",
-      "type": "soccer_skit",
-      "publish_at": "2027-01-09T02:45:00Z"
+      "style": "manual_batch",
+      "type": "other",
+      "publish_at": "2027-01-09T02:45:00Z",
+      "source": "manual_batch"
     },
     "GxYasyAKpTk": {
       "video_id": "GxYasyAKpTk",
       "title": "Jude Bellingham  England’s Greatest Midfielder in the Making",
-      "style": "other",
+      "style": "manual_batch",
       "type": "other",
-      "publish_at": "2027-01-09T01:55:00Z"
+      "publish_at": "2027-01-09T01:55:00Z",
+      "source": "manual_batch"
     },
     "PkgAPaRDfpI": {
       "video_id": "PkgAPaRDfpI",
@@ -1817,7 +2005,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 0,
       "age_48h_hours": 48.53,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "3tY2hxMtgi4": {
       "video_id": "3tY2hxMtgi4",
@@ -1830,7 +2019,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 3,
       "age_48h_hours": 48.68,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "zXJ5g-SUcbY": {
       "video_id": "zXJ5g-SUcbY",
@@ -1843,7 +2033,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 2,
       "age_48h_hours": 48.36,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "t5x8saW_0yo": {
       "video_id": "t5x8saW_0yo",
@@ -1856,7 +2047,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 3,
       "age_48h_hours": 48.03,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "Sp331Et1kwU": {
       "video_id": "Sp331Et1kwU",
@@ -1869,7 +2061,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 0,
       "age_48h_hours": 48.2,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "D-YqOEIVwm8": {
       "video_id": "D-YqOEIVwm8",
@@ -1882,7 +2075,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 6,
       "age_48h_hours": 48.83,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "boUU9Mhlf5A": {
       "video_id": "boUU9Mhlf5A",
@@ -1895,7 +2089,8 @@
       "sampled_24h_at": "2026-12-31T05:57:53Z",
       "views_48h": 1,
       "age_48h_hours": 48.75,
-      "sampled_48h_at": "2027-01-01T05:59:54Z"
+      "sampled_48h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "RVRFBZ-8648": {
       "video_id": "RVRFBZ-8648",
@@ -1905,7 +2100,8 @@
       "publish_at": "2026-12-31T03:34:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.41,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "1zPKNL4LcEo": {
       "video_id": "1zPKNL4LcEo",
@@ -1915,7 +2111,11 @@
       "publish_at": "2026-12-31T03:24:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.58,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 5,
+      "age_48h_hours": 48.08,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "xCX8NgTe7ik": {
       "video_id": "xCX8NgTe7ik",
@@ -1925,7 +2125,11 @@
       "publish_at": "2026-12-31T03:10:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.81,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 0,
+      "age_48h_hours": 48.31,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "h7a5-sXqPZQ": {
       "video_id": "h7a5-sXqPZQ",
@@ -1935,7 +2139,11 @@
       "publish_at": "2026-12-31T03:00:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.98,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 3,
+      "age_48h_hours": 48.48,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "hIOUHOjdOnM": {
       "video_id": "hIOUHOjdOnM",
@@ -1948,7 +2156,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 1,
       "age_48h_hours": 48.19,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "H21Jn0DBjvs": {
       "video_id": "H21Jn0DBjvs",
@@ -1961,7 +2170,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 9,
       "age_48h_hours": 48.04,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "wTwm0HU3Dss": {
       "video_id": "wTwm0HU3Dss",
@@ -1971,7 +2181,8 @@
       "publish_at": "2026-12-31T04:22:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.69,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "yKGFCwMoGwk": {
       "video_id": "yKGFCwMoGwk",
@@ -1981,7 +2192,8 @@
       "publish_at": "2026-12-31T04:13:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.84,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "iHkSKJxpw5Y": {
       "video_id": "iHkSKJxpw5Y",
@@ -1991,7 +2203,8 @@
       "publish_at": "2026-12-31T03:53:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.09,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "KFMJgf5UM04": {
       "video_id": "KFMJgf5UM04",
@@ -2001,7 +2214,8 @@
       "publish_at": "2026-12-31T03:44:00Z",
       "views_24h": 13,
       "age_24h_hours": 24.24,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "kVw02SnZc5Q": {
       "video_id": "kVw02SnZc5Q",
@@ -2011,7 +2225,8 @@
       "publish_at": "2026-12-31T04:03:00Z",
       "views_24h": 0,
       "age_24h_hours": 25.01,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "z_-FpeOhrGQ": {
       "video_id": "z_-FpeOhrGQ",
@@ -2021,7 +2236,8 @@
       "publish_at": "2026-12-31T05:01:00Z",
       "views_24h": 6,
       "age_24h_hours": 24.04,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "oj8DAlB6LUU": {
       "video_id": "oj8DAlB6LUU",
@@ -2031,7 +2247,8 @@
       "publish_at": "2026-12-31T04:51:00Z",
       "views_24h": 49,
       "age_24h_hours": 24.21,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "bAFXHmLOAJI": {
       "video_id": "bAFXHmLOAJI",
@@ -2041,7 +2258,8 @@
       "publish_at": "2026-12-31T04:42:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.36,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "JQDkE6SQh5k": {
       "video_id": "JQDkE6SQh5k",
@@ -2051,7 +2269,8 @@
       "publish_at": "2026-12-31T04:32:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.52,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "kmEL6iWOoj8": {
       "video_id": "kmEL6iWOoj8",
@@ -2061,7 +2280,8 @@
       "publish_at": "2026-12-31T04:27:00Z",
       "views_24h": 10,
       "age_24h_hours": 24.61,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "Akvp3sLshC8": {
       "video_id": "Akvp3sLshC8",
@@ -2071,7 +2291,8 @@
       "publish_at": "2026-12-31T04:17:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.77,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "ly5PcyO-Ibw": {
       "video_id": "ly5PcyO-Ibw",
@@ -2081,7 +2302,8 @@
       "publish_at": "2026-12-31T04:08:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.92,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "_bkEEWXC5wo": {
       "video_id": "_bkEEWXC5wo",
@@ -2091,7 +2313,8 @@
       "publish_at": "2026-12-31T03:58:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.01,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "sIJeevN9OUY": {
       "video_id": "sIJeevN9OUY",
@@ -2101,7 +2324,8 @@
       "publish_at": "2026-12-31T03:48:00Z",
       "views_24h": 13,
       "age_24h_hours": 24.18,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "B9nILmXROfo": {
       "video_id": "B9nILmXROfo",
@@ -2111,7 +2335,8 @@
       "publish_at": "2026-12-31T03:39:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.33,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot"
     },
     "9_fMmlGJJGY": {
       "video_id": "9_fMmlGJJGY",
@@ -2121,7 +2346,11 @@
       "publish_at": "2026-12-31T03:29:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.49,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 3,
+      "age_48h_hours": 48.0,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "tBHP5BMwGkM": {
       "video_id": "tBHP5BMwGkM",
@@ -2131,7 +2360,11 @@
       "publish_at": "2026-12-31T03:19:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.66,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 1,
+      "age_48h_hours": 48.16,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "bAEGopQ3J1c": {
       "video_id": "bAEGopQ3J1c",
@@ -2141,7 +2374,11 @@
       "publish_at": "2026-12-31T03:14:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.74,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 0,
+      "age_48h_hours": 48.25,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "hDIGWMek7Ho": {
       "video_id": "hDIGWMek7Ho",
@@ -2151,7 +2388,11 @@
       "publish_at": "2026-12-31T03:05:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.89,
-      "sampled_24h_at": "2027-01-01T03:58:38Z"
+      "sampled_24h_at": "2027-01-01T03:58:38Z",
+      "source": "bot",
+      "views_48h": 1,
+      "age_48h_hours": 48.4,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "aC2vj2lTb6w": {
       "video_id": "aC2vj2lTb6w",
@@ -2161,7 +2402,11 @@
       "publish_at": "2026-12-31T02:55:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.02,
-      "sampled_24h_at": "2027-01-01T02:56:12Z"
+      "sampled_24h_at": "2027-01-01T02:56:12Z",
+      "source": "bot",
+      "views_48h": 2,
+      "age_48h_hours": 48.56,
+      "sampled_48h_at": "2027-01-02T03:28:44Z"
     },
     "bJHXIyUUjek": {
       "video_id": "bJHXIyUUjek",
@@ -2174,7 +2419,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 7,
       "age_48h_hours": 48.13,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "IrBTUNN7VCk": {
       "video_id": "IrBTUNN7VCk",
@@ -2187,7 +2433,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 1,
       "age_48h_hours": 48.28,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "QhKfST0gxFY": {
       "video_id": "QhKfST0gxFY",
@@ -2200,7 +2447,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 0,
       "age_48h_hours": 48.44,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "cKmZ94UmJvA": {
       "video_id": "cKmZ94UmJvA",
@@ -2213,7 +2461,8 @@
       "sampled_24h_at": "2027-01-01T02:56:12Z",
       "views_48h": 5,
       "age_48h_hours": 48.61,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "LzuIs1IuEIo": {
       "video_id": "LzuIs1IuEIo",
@@ -2226,7 +2475,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 30,
       "age_48h_hours": 48.76,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "GXX-MXWgpns": {
       "video_id": "GXX-MXWgpns",
@@ -2239,7 +2489,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 3,
       "age_48h_hours": 48.84,
-      "sampled_48h_at": "2027-01-02T02:52:39Z"
+      "sampled_48h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "onWj9f74v8g": {
       "video_id": "onWj9f74v8g",
@@ -2252,7 +2503,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 0,
       "age_48h_hours": 48.12,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "Xhe5jgVHmQE": {
       "video_id": "Xhe5jgVHmQE",
@@ -2265,7 +2517,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 6,
       "age_48h_hours": 48.27,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "YQVZFI8zBWE": {
       "video_id": "YQVZFI8zBWE",
@@ -2278,7 +2531,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 2,
       "age_48h_hours": 48.43,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "v4cJ24ZazAw": {
       "video_id": "v4cJ24ZazAw",
@@ -2291,7 +2545,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 7,
       "age_48h_hours": 48.6,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "hcEL3Zg27FQ": {
       "video_id": "hcEL3Zg27FQ",
@@ -2304,7 +2559,8 @@
       "sampled_24h_at": "2027-01-01T02:11:18Z",
       "views_48h": 0,
       "age_48h_hours": 48.75,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "uL5WxjDI-c0": {
       "video_id": "uL5WxjDI-c0",
@@ -2317,7 +2573,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 3,
       "age_48h_hours": 48.92,
-      "sampled_48h_at": "2027-01-02T01:58:59Z"
+      "sampled_48h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "GK5mUZmkS6g": {
       "video_id": "GK5mUZmkS6g",
@@ -2330,7 +2587,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 12,
       "age_48h_hours": 48.1,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "mbi9KrmU_a4": {
       "video_id": "mbi9KrmU_a4",
@@ -2343,7 +2601,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 1,
       "age_48h_hours": 48.5,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "Tn7lXYrLyO4": {
       "video_id": "Tn7lXYrLyO4",
@@ -2356,7 +2615,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 13,
       "age_48h_hours": 48.0,
-      "sampled_48h_at": "2027-01-02T00:11:09Z"
+      "sampled_48h_at": "2027-01-02T00:11:09Z",
+      "source": "bot"
     },
     "oONA-9qfRQ0": {
       "video_id": "oONA-9qfRQ0",
@@ -2369,7 +2629,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 16,
       "age_48h_hours": 48.19,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "ZLcMHzeGGeg": {
       "video_id": "ZLcMHzeGGeg",
@@ -2382,7 +2643,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 11,
       "age_48h_hours": 48.34,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "kUVm4D_Cp78": {
       "video_id": "kUVm4D_Cp78",
@@ -2395,7 +2657,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 38,
       "age_48h_hours": 48.67,
-      "sampled_48h_at": "2027-01-02T01:00:11Z"
+      "sampled_48h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "c7F2yagk84E": {
       "video_id": "c7F2yagk84E",
@@ -2408,7 +2671,8 @@
       "sampled_24h_at": "2027-01-01T01:09:58Z",
       "views_48h": 26,
       "age_48h_hours": 48.17,
-      "sampled_48h_at": "2027-01-02T00:11:09Z"
+      "sampled_48h_at": "2027-01-02T00:11:09Z",
+      "source": "bot"
     },
     "yM4bJY7NyrI": {
       "video_id": "yM4bJY7NyrI",
@@ -2418,7 +2682,8 @@
       "publish_at": "2026-12-31T04:56:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.12,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "JU2zHBGrUUg": {
       "video_id": "JU2zHBGrUUg",
@@ -2428,7 +2693,8 @@
       "publish_at": "2026-12-31T04:37:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.44,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "EBhT6E7XQfo": {
       "video_id": "EBhT6E7XQfo",
@@ -2438,7 +2704,8 @@
       "publish_at": "2026-12-31T04:46:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.29,
-      "sampled_24h_at": "2027-01-01T05:03:18Z"
+      "sampled_24h_at": "2027-01-01T05:03:18Z",
+      "source": "bot"
     },
     "bDWmo_U2mkg": {
       "video_id": "bDWmo_U2mkg",
@@ -2448,7 +2715,8 @@
       "publish_at": "2026-12-31T05:44:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.27,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "3WLG82SwBs4": {
       "video_id": "3WLG82SwBs4",
@@ -2458,7 +2726,8 @@
       "publish_at": "2026-12-31T05:40:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.33,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "grrJjCadJcg": {
       "video_id": "grrJjCadJcg",
@@ -2468,7 +2737,8 @@
       "publish_at": "2026-12-31T05:30:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.5,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "ZoOtxLxjth0": {
       "video_id": "ZoOtxLxjth0",
@@ -2478,7 +2748,8 @@
       "publish_at": "2026-12-31T05:20:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.67,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "8TnzxoLM2rw": {
       "video_id": "8TnzxoLM2rw",
@@ -2488,7 +2759,8 @@
       "publish_at": "2026-12-31T05:25:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.58,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "HF7eD1TDISY": {
       "video_id": "HF7eD1TDISY",
@@ -2498,7 +2770,8 @@
       "publish_at": "2026-12-31T05:11:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.82,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "u1A9yxZW8e4": {
       "video_id": "u1A9yxZW8e4",
@@ -2508,7 +2781,8 @@
       "publish_at": "2026-12-31T05:06:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.9,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "IIjDSXuHB0A": {
       "video_id": "IIjDSXuHB0A",
@@ -2518,77 +2792,103 @@
       "publish_at": "2026-12-31T05:54:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.1,
-      "sampled_24h_at": "2027-01-01T05:59:54Z"
+      "sampled_24h_at": "2027-01-01T05:59:54Z",
+      "source": "bot"
     },
     "znoUWRG50fs": {
       "video_id": "znoUWRG50fs",
       "title": "Which NVIDIA Card Wins 1080p? 2026 Top 10 List #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T05:30:00Z"
+      "publish_at": "2027-01-01T05:30:00Z",
+      "source": "bot"
     },
     "-Xx5iHi0q-E": {
       "video_id": "-Xx5iHi0q-E",
       "title": "NVIDIA 1440p GPU Guide 2026 | Top 10 FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T05:01:00Z"
+      "publish_at": "2027-01-01T05:01:00Z",
+      "source": "bot"
     },
     "1ABPclEUfK0": {
       "video_id": "1ABPclEUfK0",
       "title": "2026 NVIDIA GPU Tier List: Best 1080p Cards Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T04:42:00Z"
+      "publish_at": "2027-01-01T04:42:00Z",
+      "source": "bot"
     },
     "_Ti5Q7Zvc3k": {
       "video_id": "_Ti5Q7Zvc3k",
       "title": "Which NVIDIA Card Wins 1440p + 4K? 2026 Top 10 List #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T04:17:00Z"
+      "publish_at": "2027-01-01T04:17:00Z",
+      "source": "bot"
     },
     "D2k-PnsWRjM": {
       "video_id": "D2k-PnsWRjM",
       "title": "Which NVIDIA GPU Is Best for 1080p + 1440p? 2026 List #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T03:58:00Z"
+      "publish_at": "2027-01-01T03:58:00Z",
+      "source": "bot"
     },
     "_izBRymJ_C4": {
       "video_id": "_izBRymJ_C4",
       "title": "NVIDIA GPU Buying Guide 2026: Best 1440p + 4K Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T03:29:00Z"
+      "publish_at": "2027-01-01T03:29:00Z",
+      "source": "bot",
+      "views_24h": 1,
+      "age_24h_hours": 24.0,
+      "sampled_24h_at": "2027-01-02T03:28:44Z"
     },
     "7HqK3qrTT4s": {
       "video_id": "7HqK3qrTT4s",
       "title": "Top 10 PC Cooling Must-Knows: Cooler PC - Less Noise (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T03:19:00Z"
+      "publish_at": "2027-01-01T03:19:00Z",
+      "source": "bot",
+      "views_24h": 3,
+      "age_24h_hours": 24.16,
+      "sampled_24h_at": "2027-01-02T03:28:44Z"
     },
     "sMT4Nrs2tNI": {
       "video_id": "sMT4Nrs2tNI",
       "title": "NVIDIA GPU Buying Guide 2026: Best 4K Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T03:14:00Z"
+      "publish_at": "2027-01-01T03:14:00Z",
+      "source": "bot",
+      "views_24h": 0,
+      "age_24h_hours": 24.25,
+      "sampled_24h_at": "2027-01-02T03:28:44Z"
     },
     "RkpQhwlwlZI": {
       "video_id": "RkpQhwlwlZI",
       "title": "Top 10 Gaming Gpus: 2026 GPU Tier List #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T03:05:00Z"
+      "publish_at": "2027-01-01T03:05:00Z",
+      "source": "bot",
+      "views_24h": 2,
+      "age_24h_hours": 24.4,
+      "sampled_24h_at": "2027-01-02T03:28:44Z"
     },
     "kiXW_igQku8": {
       "video_id": "kiXW_igQku8",
       "title": "Top 10 RAM Tips: Smoother PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T02:55:00Z"
+      "publish_at": "2027-01-01T02:55:00Z",
+      "source": "bot",
+      "views_24h": 0,
+      "age_24h_hours": 24.56,
+      "sampled_24h_at": "2027-01-02T03:28:44Z"
     },
     "t2QGPXj81PM": {
       "video_id": "t2QGPXj81PM",
@@ -2598,7 +2898,8 @@
       "publish_at": "2027-01-01T02:36:00Z",
       "views_24h": 16,
       "age_24h_hours": 24.28,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "lAFsOluhzxQ": {
       "video_id": "lAFsOluhzxQ",
@@ -2608,7 +2909,8 @@
       "publish_at": "2027-01-01T02:26:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.44,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "6uXQBCQPY7w": {
       "video_id": "6uXQBCQPY7w",
@@ -2618,7 +2920,8 @@
       "publish_at": "2027-01-01T02:07:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.76,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "gqBkqtJtMNs": {
       "video_id": "gqBkqtJtMNs",
@@ -2628,7 +2931,8 @@
       "publish_at": "2027-01-01T02:02:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.84,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "vSy_gxgKNuk": {
       "video_id": "vSy_gxgKNuk",
@@ -2638,7 +2942,8 @@
       "publish_at": "2027-01-01T01:52:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.12,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "CscVYrkFQ9o": {
       "video_id": "CscVYrkFQ9o",
@@ -2648,7 +2953,8 @@
       "publish_at": "2027-01-01T01:43:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.27,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "TEoIo9GWnrk": {
       "video_id": "TEoIo9GWnrk",
@@ -2658,7 +2964,8 @@
       "publish_at": "2027-01-01T01:33:00Z",
       "views_24h": 7,
       "age_24h_hours": 24.43,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "prOfKYhvKJ0": {
       "video_id": "prOfKYhvKJ0",
@@ -2668,7 +2975,8 @@
       "publish_at": "2027-01-01T01:23:00Z",
       "views_24h": 76,
       "age_24h_hours": 24.6,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "8IxX5ZNW6hs": {
       "video_id": "8IxX5ZNW6hs",
@@ -2678,7 +2986,8 @@
       "publish_at": "2027-01-01T01:14:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.75,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "mBY01f-5rO0": {
       "video_id": "mBY01f-5rO0",
@@ -2688,7 +2997,8 @@
       "publish_at": "2027-01-01T01:04:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.92,
-      "sampled_24h_at": "2027-01-02T01:58:59Z"
+      "sampled_24h_at": "2027-01-02T01:58:59Z",
+      "source": "bot"
     },
     "Y4XG4dNav78": {
       "video_id": "Y4XG4dNav78",
@@ -2698,7 +3008,8 @@
       "publish_at": "2027-01-01T00:54:00Z",
       "views_24h": 8,
       "age_24h_hours": 24.1,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "ri_8dtVr1x8": {
       "video_id": "ri_8dtVr1x8",
@@ -2708,7 +3019,8 @@
       "publish_at": "2027-01-01T00:49:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.19,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "1pw5U4KgTmA": {
       "video_id": "1pw5U4KgTmA",
@@ -2718,7 +3030,8 @@
       "publish_at": "2027-01-01T00:30:00Z",
       "views_24h": 4,
       "age_24h_hours": 24.5,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "7qxFnsTbeHk": {
       "video_id": "7qxFnsTbeHk",
@@ -2728,7 +3041,8 @@
       "publish_at": "2027-01-01T00:11:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.0,
-      "sampled_24h_at": "2027-01-02T00:11:09Z"
+      "sampled_24h_at": "2027-01-02T00:11:09Z",
+      "source": "bot"
     },
     "eeBwn8K44ME": {
       "video_id": "eeBwn8K44ME",
@@ -2738,7 +3052,8 @@
       "publish_at": "2027-01-01T00:40:00Z",
       "views_24h": 4,
       "age_24h_hours": 24.34,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "yitoOlTRhnk": {
       "video_id": "yitoOlTRhnk",
@@ -2748,7 +3063,8 @@
       "publish_at": "2027-01-01T00:20:00Z",
       "views_24h": 18,
       "age_24h_hours": 24.67,
-      "sampled_24h_at": "2027-01-02T01:00:11Z"
+      "sampled_24h_at": "2027-01-02T01:00:11Z",
+      "source": "bot"
     },
     "QghsOKKd-KA": {
       "video_id": "QghsOKKd-KA",
@@ -2758,42 +3074,48 @@
       "publish_at": "2027-01-01T00:01:00Z",
       "views_24h": 32,
       "age_24h_hours": 24.17,
-      "sampled_24h_at": "2027-01-02T00:11:09Z"
+      "sampled_24h_at": "2027-01-02T00:11:09Z",
+      "source": "bot"
     },
     "0twUU8qy4Vk": {
       "video_id": "0twUU8qy4Vk",
       "title": "Top 10 Power Supply Tips: Safe Power - No Shutdowns #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T04:32:00Z"
+      "publish_at": "2027-01-01T04:32:00Z",
+      "source": "bot"
     },
     "7LpoTH0WOOk": {
       "video_id": "7LpoTH0WOOk",
       "title": "Top 10 PC Upgrade Must-Knows: Big Gains - Less Cost (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T04:27:00Z"
+      "publish_at": "2027-01-01T04:27:00Z",
+      "source": "bot"
     },
     "NXR59b10mYY": {
       "video_id": "NXR59b10mYY",
       "title": "Top 10 Windows 11 Essentials: Cleaner Windows - More Speed (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T04:08:00Z"
+      "publish_at": "2027-01-01T04:08:00Z",
+      "source": "bot"
     },
     "GuXfjiKr9dw": {
       "video_id": "GuXfjiKr9dw",
       "title": "Top 10 PC Building Must-Knows: Safe Build - Clean Cables (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T03:48:00Z"
+      "publish_at": "2027-01-01T03:48:00Z",
+      "source": "bot"
     },
     "6o5o7R7KryY": {
       "video_id": "6o5o7R7KryY",
       "title": "Top 10 PC Upgrade Tips for Gamers | Big Gains - Less Cost #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T03:39:00Z"
+      "publish_at": "2027-01-01T03:39:00Z",
+      "source": "bot"
     },
     "h0SZSkp-zFw": {
       "video_id": "h0SZSkp-zFw",
@@ -2803,7 +3125,8 @@
       "publish_at": "2027-01-01T02:45:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.13,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "ioYwA4mYTeA": {
       "video_id": "ioYwA4mYTeA",
@@ -2813,343 +3136,392 @@
       "publish_at": "2027-01-01T02:16:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.61,
-      "sampled_24h_at": "2027-01-02T02:52:39Z"
+      "sampled_24h_at": "2027-01-02T02:52:39Z",
+      "source": "bot"
     },
     "cDfQt5TPUF0": {
       "video_id": "cDfQt5TPUF0",
       "title": "4K Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T05:44:00Z"
+      "publish_at": "2027-01-01T05:44:00Z",
+      "source": "bot"
     },
     "IlqIyUK-mV8": {
       "video_id": "IlqIyUK-mV8",
       "title": "Top 10 PC Upgrade Tips for Budget Builds | Big Gains - Less Cost #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T05:40:00Z"
+      "publish_at": "2027-01-01T05:40:00Z",
+      "source": "bot"
     },
     "f5Zy8jNiYps": {
       "video_id": "f5Zy8jNiYps",
       "title": "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T05:20:00Z"
+      "publish_at": "2027-01-01T05:20:00Z",
+      "source": "bot"
     },
     "OV2mdVWjtlQ": {
       "video_id": "OV2mdVWjtlQ",
       "title": "Top 10 PC Cooling Rules: Cooler PC - Less Noise (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T05:11:00Z"
+      "publish_at": "2027-01-01T05:11:00Z",
+      "source": "bot"
     },
     "7rlrZsyENaE": {
       "video_id": "7rlrZsyENaE",
       "title": "Top 10 PC Cable Types Explained Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T04:51:00Z"
+      "publish_at": "2027-01-01T04:51:00Z",
+      "source": "bot"
     },
     "NQ-J6N7hyQU": {
       "video_id": "NQ-J6N7hyQU",
       "title": "Top 10 PC Upgrade Tips for Small Budgets | Big Gains - Less Cost #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T05:54:00Z"
+      "publish_at": "2027-01-01T05:54:00Z",
+      "source": "bot"
     },
     "x9DTKRidSt4": {
       "video_id": "x9DTKRidSt4",
       "title": "Best 4K Gaming GPUs 2026: NVIDIA Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T05:44:00Z"
+      "publish_at": "2027-01-02T05:44:00Z",
+      "source": "bot"
     },
     "30qhxU9QCxU": {
       "video_id": "30qhxU9QCxU",
       "title": "1080p FPS Ranking 2026: Best NVIDIA GPUs #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T05:30:00Z"
+      "publish_at": "2027-01-02T05:30:00Z",
+      "source": "bot"
     },
     "2wANix_Xe7s": {
       "video_id": "2wANix_Xe7s",
       "title": "Top 10 NVIDIA Cards: 1440p FPS Test 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T05:01:00Z"
+      "publish_at": "2027-01-02T05:01:00Z",
+      "source": "bot"
     },
     "RnCnTWKFnOo": {
       "video_id": "RnCnTWKFnOo",
       "title": "Top 10 NVIDIA GPUs for 1080p Gaming in 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T04:42:00Z"
+      "publish_at": "2027-01-02T04:42:00Z",
+      "source": "bot"
     },
     "wYeCw7l325U": {
       "video_id": "wYeCw7l325U",
       "title": "1440p + 4K FPS Ranking 2026: Best NVIDIA GPUs #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T04:17:00Z"
+      "publish_at": "2027-01-02T04:17:00Z",
+      "source": "bot"
     },
     "KA4ZQfMefJ8": {
       "video_id": "KA4ZQfMefJ8",
       "title": "1080p + 1440p GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T03:58:00Z"
+      "publish_at": "2027-01-02T03:58:00Z",
+      "source": "bot"
     },
     "X9xxWdbGkpU": {
       "video_id": "X9xxWdbGkpU",
       "title": "Top 10 Network Rules: Lower Ping - Fewer Drops (2026) #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T03:48:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T03:48:00Z",
+      "source": "bot"
     },
     "OW2BNlJSjuc": {
       "video_id": "OW2BNlJSjuc",
       "title": "Top 10 Power Plan Tips Edit | Save Energy #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T03:39:00Z"
+      "publish_at": "2027-01-02T03:39:00Z",
+      "source": "bot"
     },
     "cWgzUgc2jwY": {
       "video_id": "cWgzUgc2jwY",
       "title": "1440p + 4K Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T03:29:00Z"
+      "publish_at": "2027-01-02T03:29:00Z",
+      "source": "bot"
     },
     "tLKoHRMAHvI": {
       "video_id": "tLKoHRMAHvI",
       "title": "Top 10 Backup Rules: Never Lose Your Data #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T03:19:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T03:19:00Z",
+      "source": "bot"
     },
     "1NhrScRNdt0": {
       "video_id": "1NhrScRNdt0",
       "title": "4K FPS Test: Top 10 NVIDIA GPUs (2026) #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T03:14:00Z"
+      "publish_at": "2027-01-02T03:14:00Z",
+      "source": "bot"
     },
     "HhPSxj2y1iY": {
       "video_id": "HhPSxj2y1iY",
       "title": "Top 10 Monitor Must-Knows: Clear Screen - Smooth Motion #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T03:05:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T03:05:00Z",
+      "source": "bot"
     },
     "4pmug1WkyLo": {
       "video_id": "4pmug1WkyLo",
       "title": "Top 10 Used PC Checks: Buy Safe • 2026 Edit (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T02:55:00Z"
+      "publish_at": "2027-01-02T02:55:00Z",
+      "source": "bot"
     },
     "2QxN8RiwAjw": {
       "video_id": "2QxN8RiwAjw",
       "title": "Overall NVIDIA FPS Ranking: Top 10 Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T02:45:00Z"
+      "publish_at": "2027-01-02T02:45:00Z",
+      "source": "bot"
     },
     "xNr7cl6JRa0": {
       "video_id": "xNr7cl6JRa0",
       "title": "Top 10 Ways To Fix Lag: Online Game Checklist #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T02:36:00Z"
+      "publish_at": "2027-01-02T02:36:00Z",
+      "source": "bot"
     },
     "Ij7GMM0Q79o": {
       "video_id": "Ij7GMM0Q79o",
       "title": "NVIDIA GPU Chart 2026: Top 10 for 4K Gaming #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T02:26:00Z"
+      "publish_at": "2027-01-02T02:26:00Z",
+      "source": "bot"
     },
     "sJgZU81Gga0": {
       "video_id": "sJgZU81Gga0",
       "title": "Top 10 PC Security Tips: Safer PC - Less Risk #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T02:16:00Z"
+      "publish_at": "2027-01-02T02:16:00Z",
+      "source": "bot"
     },
     "j1H4UXYHuYI": {
       "video_id": "j1H4UXYHuYI",
       "title": "Best Gaming PC Parts: 2026 Build Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T02:07:00Z"
+      "publish_at": "2027-01-02T02:07:00Z",
+      "source": "bot"
     },
     "x0yPbuOqJq8": {
       "video_id": "x0yPbuOqJq8",
       "title": "Best NVIDIA GPU for 4K Gaming? 2026 Ranking #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T02:02:00Z"
+      "publish_at": "2027-01-02T02:02:00Z",
+      "source": "bot"
     },
     "vo7Qhbr4WAs": {
       "video_id": "vo7Qhbr4WAs",
       "title": "Top 10 SSD & Storage Must-Knows: More Space - Faster Loads #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T01:52:00Z"
+      "publish_at": "2027-01-02T01:52:00Z",
+      "source": "bot"
     },
     "QVbknCUcZvg": {
       "video_id": "QVbknCUcZvg",
       "title": "1440p Gaming: Top 10 NVIDIA GPUs Ranked by FPS #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T01:43:00Z"
+      "publish_at": "2027-01-02T01:43:00Z",
+      "source": "bot"
     },
     "Ks9DNGKa8cM": {
       "video_id": "Ks9DNGKa8cM",
       "title": "Top 10 RAM Essentials: Smoother PC - Less Stutter #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T01:33:00Z"
+      "publish_at": "2027-01-02T01:33:00Z",
+      "source": "bot"
     },
     "1XZA8idT9iI": {
       "video_id": "1XZA8idT9iI",
       "title": "10 Best NVIDIA GPUs for 4K (2026 Benchmark) #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T01:14:00Z"
+      "publish_at": "2027-01-02T01:14:00Z",
+      "source": "bot"
     },
     "0xP8ui0JUxQ": {
       "video_id": "0xP8ui0JUxQ",
       "title": "Which 1080p NVIDIA GPU Wins? Top 10 Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T00:54:00Z"
+      "publish_at": "2027-01-02T00:54:00Z",
+      "source": "bot"
     },
     "FlXO3ruQhHk": {
       "video_id": "FlXO3ruQhHk",
       "title": "1080p FPS Test: Top 10 NVIDIA GPUs (2026) #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T00:30:00Z"
+      "publish_at": "2027-01-02T00:30:00Z",
+      "source": "bot"
     },
     "vEin1-WaMTo": {
       "video_id": "vEin1-WaMTo",
       "title": "Top 10 NVIDIA GPUs by 1440p + 4K FPS | 2026 #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T00:11:00Z"
+      "publish_at": "2027-01-02T00:11:00Z",
+      "source": "bot"
     },
     "vWtKWGSoXGg": {
       "video_id": "vWtKWGSoXGg",
       "title": "Top 10 PC Freeze Fixes: Simple Steps To Try #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T01:04:00Z"
+      "publish_at": "2027-01-02T01:04:00Z",
+      "source": "bot"
     },
     "WUfyHyb-Qes": {
       "video_id": "WUfyHyb-Qes",
       "title": "Top 10 Case Fan Rules | Best Airflow | Best Airflow - Less Noise #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T00:49:00Z"
+      "publish_at": "2027-01-02T00:49:00Z",
+      "source": "bot"
     },
     "2SbhjLWIIz8": {
       "video_id": "2SbhjLWIIz8",
       "title": "Top 10 NVMe Ssds: Fast Storage • 2026 Edit (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T00:40:00Z"
+      "publish_at": "2027-01-02T00:40:00Z",
+      "source": "bot"
     },
     "bQgu42vwtKE": {
       "video_id": "bQgu42vwtKE",
       "title": "Top 10 Laptop Battery Tips: Make It Last Longer (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T00:20:00Z"
+      "publish_at": "2027-01-02T00:20:00Z",
+      "source": "bot"
     },
     "6liWw7V4-Tc": {
       "video_id": "6liWw7V4-Tc",
       "title": "Top 10 PC Quiet Tips: Silent PC Same Speed (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T00:01:00Z"
+      "publish_at": "2027-01-02T00:01:00Z",
+      "source": "bot"
     },
     "4ilOjJ2crEY": {
       "video_id": "4ilOjJ2crEY",
       "title": "Who takes it home? Augsburg 3-2 Paderborn 🏆🤔⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2027-01-02T01:18:00Z"
+      "publish_at": "2027-01-02T01:18:00Z",
+      "source": "bot"
     },
     "J15IHs3OBbM": {
       "video_id": "J15IHs3OBbM",
       "title": "Top 10 Laptop Rules: More Battery - Cooler Laptop (2026) #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T05:54:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T05:54:00Z",
+      "source": "bot"
     },
     "HsJJOblUKn8": {
       "video_id": "HsJJOblUKn8",
       "title": "Best Budget Gaming PC: Under $700 • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T05:40:00Z"
+      "publish_at": "2027-01-02T05:40:00Z",
+      "source": "bot"
     },
     "XxOM9J6_TRk": {
       "video_id": "XxOM9J6_TRk",
       "title": "Top 10 Stream Settings: Smooth - No Lag #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T05:20:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T05:20:00Z",
+      "source": "bot"
     },
     "YXsd3h6trKY": {
       "video_id": "YXsd3h6trKY",
       "title": "Top 10 PC Build Mistakes: Avoid These • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T05:11:00Z"
+      "publish_at": "2027-01-02T05:11:00Z",
+      "source": "bot"
     },
     "--f_PR8D4Co": {
       "video_id": "--f_PR8D4Co",
       "title": "Top 10 BIOS & Board Essentials: Stable Boot - Full Speed (2026) #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T04:51:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T04:51:00Z",
+      "source": "bot"
     },
     "rgjuoIQRGdY": {
       "video_id": "rgjuoIQRGdY",
       "title": "Top 10 Keys & Mouse Rules: Faster Input - Better Control (2026) #shorts",
-      "style": "other",
-      "type": "other",
-      "publish_at": "2027-01-02T04:32:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T04:32:00Z",
+      "source": "bot"
     },
     "oD4n7QIVQvg": {
       "video_id": "oD4n7QIVQvg",
       "title": "Top 10 PC Parts That Fail First Edit | Warning Signs #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T04:27:00Z"
+      "publish_at": "2027-01-02T04:27:00Z",
+      "source": "bot"
     },
     "0seGHhfHJ5Y": {
       "video_id": "0seGHhfHJ5Y",
       "title": "Top 10 CPU Must-Knows: Faster PC - Less Stutter (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
-      "publish_at": "2027-01-02T04:08:00Z"
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "publish_at": "2027-01-02T04:08:00Z",
+      "source": "bot"
     },
     "nnaJ7bqzhr8": {
       "video_id": "nnaJ7bqzhr8",
       "title": "Top 10 Windows 11 Tips: Cleaner Windows - More Speed (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-02T01:23:00Z"
+      "publish_at": "2027-01-02T01:23:00Z",
+      "source": "bot"
     },
     "R4ShpEaKZLc": {
       "video_id": "R4ShpEaKZLc",
       "title": "Wait for the pizza party! Real Madrid 3-0 Deportivo A Coruña 😂🍕⚽ #soccer #shorts",
       "style": "soccer",
       "type": "soccer_skit",
-      "publish_at": "2027-01-02T01:09:00Z"
+      "publish_at": "2027-01-02T01:09:00Z",
+      "source": "bot"
     }
   }
 }

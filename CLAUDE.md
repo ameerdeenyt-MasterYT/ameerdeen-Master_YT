@@ -255,12 +255,13 @@ Files:
 - `analytics_history.json` holds daily snapshots.
 - `analytics_monthly.md` is the monthly table.
 - `video_age_views.json` holds per-video view samples at 24h and 48h after publish.
-- `video_age_views.md` is the readable 24h/48h table by type, with soccer skits and recaps split.
+- `video_age_views.md` is the readable 24h/48h table by type, with soccer skits and recaps split. Manual-batch videos are shown as Other (manual batch) and left out of type averages.
 
 24-hour and 48-hour view tracking (`channel.update_age_view_tracking`, called on every `studio.py batch` run after daily analytics):
 - Adds every scheduled video on the channel by video id and publish time: videos from `channel_scan(token)['scheduled_videos']` passed by `studio.channel_scheduled_details()` (includes the fixed manual batch, which is not in `state.json`) plus recent `state.json` entries (within 4 days of publish).
 - Once a video is public, it saves its real view count once at 24 hours (window 24–30 hours after publish) and once at 48 hours (window 48–54 hours after publish), with the real sample age (`age_24h_hours`, `age_48h_hours`). Videos still private at that age wait for the next run inside the window.
 - Types: `pc_reelmaker_edit`, `pc_rig_notes`, `soccer_skit`, `soccer_recap`, `other`. `channel.analytics_type_label(style, title)` splits soccer: titles with recap wording (`Match recap!`, `Full-time recap!`, `Tactics recap!`, `Match verdict!`, `Fan verdict!`, `Recap and verdict!`) are `soccer_recap`; other soccer titles are `soccer_skit`.
+- Videos scheduled on the channel but not in `state.json` are tagged `source: manual_batch`, style `manual_batch`, type `other`. `channel.is_manual_age_entry()` finds them. The report shows them as Other (manual batch) in the recent table, lists their tracked and sample counts in a note, and leaves them out of all type averages (including soccer skits and recaps). Existing tracked videos outside `state.json` get the tag on the next update.
 - `channel.age_view_summary()` returns per-type `v24` and `v48` counts, view totals and averages. Entries are kept for 7 days after publish (`AGE_VIEW_KEEP_DAYS`).
 - `channel.channel_scan(token)` is the shared channel read behind `channel_title_and_scheduled`; it also returns `scheduled_videos` with video ids. `studio._remote_channel_data()` caches it once per process.
 - These numbers are report-only. Do not change content rules, slot styles or the mix from one early snapshot; wait for several days of samples first. The existing `apply_low_views_quality_tuning` behavior is not changed.

@@ -1958,6 +1958,9 @@ AGE_VIEW_TYPE_LABELS = {
     "soccer_recap": "Soccer recaps",
     "other": "Other",
 }
+AGE_VIEW_SOURCE_BOT = "bot"
+AGE_VIEW_SOURCE_MANUAL = "manual_batch"
+AGE_VIEW_MANUAL_LABEL = "Other (manual batch)"
 _SOCCER_RECAP_RE = re.compile(
     r"\b(match recap|full-time recap|tactics recap|match verdict|"
     r"fan verdict|recap and verdict)\b",
@@ -1965,9 +1968,25 @@ _SOCCER_RECAP_RE = re.compile(
 )
 
 
+def is_manual_age_entry(entry):
+    """True for a video scheduled outside the bot (for example the fixed
+    manual batch). These are not bot skits or recaps, so they stay out of all
+    type averages."""
+    if not isinstance(entry, dict):
+        return False
+    return (
+        str(entry.get("source") or "") == AGE_VIEW_SOURCE_MANUAL
+        or str(entry.get("style") or "") == AGE_VIEW_SOURCE_MANUAL
+        or str(entry.get("type") or "") == AGE_VIEW_SOURCE_MANUAL
+    )
+
+
 def analytics_type_label(style, title):
-    """Report type for a video. Soccer videos split into skits and recaps."""
+    """Report type for a video. Soccer videos split into skits and recaps.
+    Videos scheduled outside the bot are labeled other, never a bot skit."""
     style = str(style or "other")
+    if style == AGE_VIEW_SOURCE_MANUAL:
+        return "other"
     if style == "soccer":
         if _SOCCER_RECAP_RE.search(str(title or "")):
             return "soccer_recap"
@@ -2008,11 +2027,12 @@ def save_age_views(data):
 
 
 def age_view_summary(data=None):
-    """Per-type 24h and 48h view totals and averages from tracked videos."""
+    """Per-type 24h and 48h view totals and averages from tracked videos.
+    Manual-batch videos are tagged source manual_batch and left out."""
     data = data if isinstance(data, dict) else load_age_views()
     out = {}
     for _vid, entry in (data.get("videos") or {}).items():
-        if not isinstance(entry, dict):
+        if not isinstance(entry, dict) or is_manual_age_entry(entry):
             continue
         label = str(entry.get("type") or analytics_type_label(entry.get("style"), entry.get("title")))
         bucket = out.setdefault(label, {
@@ -2049,7 +2069,9 @@ def write_age_views_report(data=None):
         "taken between 24 and 30 hours after publish, and the 48-hour sample "
         "between 48 and 54 hours after publish. The table shows the real view "
         "count at that age, so fresh videos are judged fairly. Soccer videos "
-        "are split into skits and recaps.",
+        "are split into skits and recaps. Manual-batch videos (scheduled "
+        "outside the bot) are tagged `manual_batch`, shown as Other (manual "
+        "batch), and left out of all type averages.",
         "",
         f"Tracked videos stay in the file for {AGE_VIEW_KEEP_DAYS} days after "
         "publish. Do not change content rules from one early snapshot; wait "
@@ -2070,6 +2092,24 @@ def write_age_views_report(data=None):
         )
     if not order:
         lines.append("| (no videos tracked yet) | 0 | 0 | 0 | 0.0 | 0 | 0 | 0 |")
+    manual_entries = [
+        entry for entry in (data.get("videos") or {}).values()
+        if isinstance(entry, dict) and is_manual_age_entry(entry)
+    ]
+    if manual_entries:
+        def _manual_samples(field):
+            return sum(
+                1 for entry in manual_entries
+                if not isinstance(entry.get(field), bool)
+                and isinstance(entry.get(field), (int, float))
+            )
+        lines += [
+            "",
+            "Manual-batch videos are tagged `manual_batch` and left out of all "
+            f"type averages: {len(manual_entries)} tracked, "
+            f"{_manual_samples('views_24h')} sampled at 24h, "
+            f"{_manual_samples('views_48h')} sampled at 48h.",
+        ]
     skit = summary.get("soccer_skit")
     recap = summary.get("soccer_recap")
     if skit or recap:
@@ -2100,10 +2140,13 @@ def write_age_views_report(data=None):
     for _pub, _vid, entry in entries[:40]:
         v24 = entry.get("views_24h")
         v48 = entry.get("views_48h")
-        label = AGE_VIEW_TYPE_LABELS.get(
-            str(entry.get("type") or analytics_type_label(entry.get("style"), entry.get("title"))),
-            str(entry.get("type") or ""),
-        )
+        if is_manual_age_entry(entry):
+            label = AGE_VIEW_MANUAL_LABEL
+        else:
+            label = AGE_VIEW_TYPE_LABELS.get(
+                str(entry.get("type") or analytics_type_label(entry.get("style"), entry.get("title"))),
+                str(entry.get("type") or ""),
+            )
         lines.append(
             f"| {_md_cell(entry.get('publish_at'))} | {_md_cell(label)} | "
             f"{'—' if v24 is None else v24} | {'—' if v48 is None else v48} | "
@@ -2118,17 +2161,26 @@ def write_age_views_report(data=None):
     return text
 
 
-def _age_entry(vid, title, publish_at, style=""):
+def _age_entry(vid, title, publish_at, style="", source=""):
     pub = _parse_utc(publish_at)
     if not vid or pub is None:
         return None
     title = str(title or "")
-    style_name = str(style or "") or _analytics_style("", title)
+    style_raw = str(style or "")
+    source_name = str(source or AGE_VIEW_SOURCE_BOT)
+    if source_name == AGE_VIEW_SOURCE_MANUAL or style_raw == AGE_VIEW_SOURCE_MANUAL:
+        source_name = AGE_VIEW_SOURCE_MANUAL
+        style_name = AGE_VIEW_SOURCE_MANUAL
+        type_name = "other"
+    else:
+        style_name = style_raw or _analytics_style("", title)
+        type_name = analytics_type_label(style_name, title)
     return {
         "video_id": vid,
         "title": title,
         "style": style_name,
-        "type": analytics_type_label(style_name, title),
+        "type": type_name,
+        "source": source_name,
         "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
@@ -2153,40 +2205,82 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
         except Exception as e:
             log(f"Age view channel scan skipped: {e}")
             scheduled_videos = []
-    candidates = {}
-    for item in scheduled_videos or []:
-        if not isinstance(item, dict):
-            continue
-        vid = str(item.get("video_id") or "").strip()
-        if vid:
-            candidates[vid] = item
-    # Bot uploads in state.json have their video id and publish time even
-    # after they go public. Recent ones count too.
+    state_by_vid = {}
     try:
         state = load_state()
         for fname, entry in (state.get("scheduled") or {}).items():
             if not isinstance(entry, dict):
                 continue
             vid = str(entry.get("video_id") or "").strip()
-            if not vid or vid in candidates:
-                continue
-            pub = _parse_utc(entry.get("publish_at"))
-            if pub is None:
-                continue
-            age_days = (tz_now - pub).total_seconds() / 86400.0
-            if -AGE_VIEW_LOOKBACK_DAYS <= age_days <= AGE_VIEW_LOOKBACK_DAYS:
-                candidates[vid] = {
-                    "video_id": vid,
-                    "title": entry.get("title") or "",
-                    "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                    "style": _analytics_style(fname, entry.get("title")),
-                }
+            if vid:
+                state_by_vid[vid] = (fname, entry)
     except ChannelError:
-        pass
+        state_by_vid = {}
+    candidates = {}
+    for item in scheduled_videos or []:
+        if not isinstance(item, dict):
+            continue
+        vid = str(item.get("video_id") or "").strip()
+        if not vid:
+            continue
+        title = str(item.get("title") or "")
+        publish_at = item.get("publish_at")
+        if vid in state_by_vid:
+            fname, entry = state_by_vid[vid]
+            title = title or str(entry.get("title") or "")
+            publish_at = publish_at or entry.get("publish_at")
+            style = _analytics_style(fname, entry.get("title") or title)
+            source = AGE_VIEW_SOURCE_BOT
+        else:
+            # Scheduled on the channel but not uploaded by the bot: tag it as
+            # manual batch so it never counts as a soccer skit or recap.
+            style = AGE_VIEW_SOURCE_MANUAL
+            source = AGE_VIEW_SOURCE_MANUAL
+        candidates[vid] = {
+            "video_id": vid,
+            "title": title,
+            "publish_at": publish_at,
+            "style": style,
+            "source": source,
+        }
+    # Bot uploads in state.json have their video id and publish time even
+    # after they go public. Recent ones count too.
+    for vid, (fname, entry) in state_by_vid.items():
+        if vid in candidates:
+            continue
+        pub = _parse_utc(entry.get("publish_at"))
+        if pub is None:
+            continue
+        age_days = (tz_now - pub).total_seconds() / 86400.0
+        if -AGE_VIEW_LOOKBACK_DAYS <= age_days <= AGE_VIEW_LOOKBACK_DAYS:
+            candidates[vid] = {
+                "video_id": vid,
+                "title": entry.get("title") or "",
+                "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "style": _analytics_style(fname, entry.get("title")),
+                "source": AGE_VIEW_SOURCE_BOT,
+            }
     changed = False
+    # Legacy entries had no source tag. Videos tracked on the channel but not
+    # in state.json belong to the manual batch; tag them once so old samples
+    # also leave the type averages.
+    if state_by_vid:
+        for vid, entry in tracked.items():
+            if not isinstance(entry, dict):
+                continue
+            if vid in state_by_vid:
+                if entry.get("source") != AGE_VIEW_SOURCE_BOT and not is_manual_age_entry(entry):
+                    entry["source"] = AGE_VIEW_SOURCE_BOT
+                    changed = True
+            elif not is_manual_age_entry(entry):
+                entry["source"] = AGE_VIEW_SOURCE_MANUAL
+                entry["style"] = AGE_VIEW_SOURCE_MANUAL
+                entry["type"] = "other"
+                changed = True
     for vid, item in candidates.items():
         fresh = _age_entry(vid, str(item.get("title") or ""),
-                           item.get("publish_at"), style=str(item.get("style") or ""))
+                           item.get("publish_at"), style=str(item.get("style") or ""),
+                           source=str(item.get("source") or ""))
         if fresh is None:
             continue
         existing = tracked.get(vid)
@@ -2194,7 +2288,7 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
             tracked[vid] = fresh
             changed = True
             continue
-        for key in ("title", "style", "type"):
+        for key in ("title", "style", "type", "source"):
             if fresh.get(key) and fresh.get(key) != existing.get(key):
                 existing[key] = fresh[key]
                 changed = True
