@@ -1241,6 +1241,34 @@ def shift_edge_rate(rate_str, delta_pct):
     return f"{new_pct:+d}%"
 
 
+def plan_scene_removals(durations, max_sec, min_scenes=3):
+    """Return middle scene indexes to drop, longest first, until the video fits.
+
+    The hook (scene 1) and the last scene (the follow @Master_YT end card) are
+    never removed. Returns [] when the video already fits or has too few scenes.
+    """
+    data = list(durations or [])
+    keep = list(range(len(data)))
+    total = float(sum(float(d or 0) for d in data))
+    try:
+        limit = float(max_sec or 0)
+    except (TypeError, ValueError):
+        limit = 0.0
+    if limit <= 0:
+        return []
+    floor = max(2, int(min_scenes or 3))
+    drops = []
+    while total > limit + 1e-6 and len(keep) > floor:
+        middle = keep[1:-1]
+        if not middle:
+            break
+        idx = max(middle, key=lambda i: float(data[i] or 0))
+        keep.remove(idx)
+        total -= float(data[idx] or 0)
+        drops.append(idx)
+    return drops
+
+
 def _humanize_story(story):
     out = []
     for scene in story:
@@ -2759,9 +2787,9 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                     durs.append(wav_duration(part) + gap_i)
                 out_wav = work / (f"voice{tag}.wav" if tag else "voice.wav")
                 concat_wavs(parts, gaps, out_wav)
-                return durs, out_wav
+                return durs, out_wav, parts
 
-            durations, wav = build_voice_track()
+            durations, wav, voice_parts = build_voice_track()
             total = sum(durations)
             min_sec = float(style.get("video_min_seconds", free_cfg.get("video_min_seconds", 25)) or 25)
             max_sec = float(style.get("video_max_seconds", free_cfg.get("video_max_seconds", 35)) or 35)
@@ -2771,15 +2799,37 @@ def create_video(cfg, style_name, style, idea, dest_path, images_dir=None, story
                 delta = max(-20, min(35, int(round((factor - 1.0) * 100))))
                 if delta:
                     try:
-                        adj_durs, adj_wav = build_voice_track(delta, "_adjust", allow_fallback=False)
+                        adj_durs, adj_wav, adj_parts = build_voice_track(delta, "_adjust", allow_fallback=False)
                         adj_total = sum(adj_durs)
                         if abs(adj_total - target) < abs(total - target):
-                            durations, wav, total = adj_durs, adj_wav, adj_total
-                            channel.log(f"Voice speed adjusted by {delta:+d}% to keep the video near {target:.0f} seconds.")
+                            durations, wav, total, voice_parts = adj_durs, adj_wav, adj_total, adj_parts
+                            channel.log(f"Voice speed adjusted by {delta:+d}% to fit {min_sec:.0f}-{max_sec:.0f} seconds.")
                         else:
                             channel.log(f"Kept normal voice speed (length {total:.1f}s).")
                     except channel.ChannelError as e:
                         channel.log(f"Voice speed adjust failed ({e}); keeping normal voice speed.")
+            # Hard length cap: the voice speed cap alone leaves many videos over
+            # 35 s. Drop the longest middle scene(s) and reuse their voice parts
+            # so the video stays inside the 25-35 s Shorts window.
+            if total > max_sec:
+                drops = plan_scene_removals(durations, max_sec)
+                if drops:
+                    for idx in sorted(drops, reverse=True):
+                        for arr in (lines, descriptions, moves, scene_voices, loop_flags, durations):
+                            del arr[idx]
+                        del voice_parts[idx]
+                    n_scenes = len(descriptions)
+                    fit_gaps = [
+                        pause if i < n_scenes - 1 else tail
+                        for i in range(n_scenes)
+                    ]
+                    wav = work / "voice_fit.wav"
+                    concat_wavs(voice_parts, fit_gaps, wav)
+                    total = sum(durations)
+                    channel.log(
+                        f"Video shortened to fit {max_sec:.0f}s: removed {len(drops)} middle scene(s); "
+                        f"now {total:.1f}s, {n_scenes} scenes."
+                    )
             channel.log(f"Video length: {total:.1f} seconds, {n_scenes} scenes.")
             music = work / "music.wav"
             music_path = None

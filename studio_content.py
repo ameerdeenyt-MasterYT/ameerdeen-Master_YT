@@ -2546,7 +2546,9 @@ def build_soccer_story(style, idea, variant=0):
         (1, 2, 4, 5, 7),
     )
     pattern = patterns[(v // 2) % len(patterns)]
-    want_pre = 5 + (v % 2)
+    # 5-6 scenes keep soccer videos inside the 25-35 s window after the voice
+    # speed adjust. The old 6-7 scene scripts ran 36-63 s.
+    want_pre = 4 + (v % 2)
     for pos in pattern:
         if len(compact) >= want_pre:
             break
@@ -2589,7 +2591,19 @@ def build_soccer_story(style, idea, variant=0):
     if "@master_yt" not in ending['line'].lower():
         ending['line'] = ending['line'].rstrip() + " Follow @Master_YT!"
     compact.append(ending)
-    return compact
+    # Drop repeated middle lines (for example the same Player of the Match
+    # sentence twice). The opening hook and the end card always stay.
+    seen_lines = {compact[0]['line'].strip().lower()}
+    unique = [compact[0]]
+    for scene in compact[1:-1]:
+        key = scene['line'].strip().lower()
+        if key in seen_lines:
+            continue
+        seen_lines.add(key)
+        unique.append(scene)
+    if len(compact) > 1:
+        unique.append(compact[-1])
+    return unique
 
 
 SOCCER_CHAOS_1 = [

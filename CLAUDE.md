@@ -98,6 +98,7 @@ These rules come from `RULES.md` and the user's requests. Follow all of them.
 - Every soccer scene must move. Use real video clips when free, action pose cycles with a moving camera, and coded motion for the rest.
 - Soccer hook and thumbnail text: short format hook (skit or recap) plus checked result and league. No hashtags, emojis, or filler. Hook caption shows for the first 3 seconds.
 - Thumbnails use big centered hook text, a bright grade, and a sharpened picture.
+- All free videos (soccer) stay in the 25-35 second window: 5-6 scenes, repeated middle lines removed, and the longest middle scene(s) dropped if still over 35 seconds after the voice speed adjust.
 - Reel Maker PC edit thumbnails: bright 1080x1920 cover card with the big hook text, topic word, #1 list item, and `FOLLOW @Master_YT`. The cover is separate from the first video card.
 - Never add nudity, sexual content, ads, sponsors, promos, affiliate links, weird stories, or clickbait.
 - The ad-content check must not match a bare "ad" word, because real club names include `AD Ceuta FC`.
