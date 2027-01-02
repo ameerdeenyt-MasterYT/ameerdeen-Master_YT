@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T09:37:02Z",
+  "updated_at": "2027-01-02T09:44:06Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -4065,6 +4065,50 @@
       "source": "bot",
       "publish_at": "2027-01-03T00:01:00Z",
       "edit_id": "gen_input_rules_clean_setups"
+    },
+    "-TStmI3TjG4": {
+      "video_id": "-TStmI3TjG4",
+      "title": "1080p NVIDIA GPU Guide 2026: Top 10 Ranked #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:54:00Z"
+    },
+    "kMa6vNFkPSA": {
+      "video_id": "kMa6vNFkPSA",
+      "title": "Top 10 Network Essentials: Lower Ping - Fewer Drops (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:40:00Z",
+      "edit_id": "gen_net_ess_slow_internet"
+    },
+    "6ZaqVy_R97k": {
+      "video_id": "6ZaqVy_R97k",
+      "title": "Top 10 Windows 11 Must-Knows for Gamers | Cleaner Windows - More Speed #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:20:00Z",
+      "edit_id": "gen_win_must_gamers"
+    },
+    "ZG4lZCxhEvY": {
+      "video_id": "ZG4lZCxhEvY",
+      "title": "Top 10 SSD & Storage Must-Knows: More Space - Faster Loads (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:11:00Z",
+      "edit_id": "gen_ssd_must_quiet"
+    },
+    "BKx2EAcyB0A": {
+      "video_id": "BKx2EAcyB0A",
+      "title": "Top 10 Power Supply Tips: Safe Power - No Shutdowns (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:51:00Z",
+      "edit_id": "gen_psu_tips_gamers"
     }
   }
 }
