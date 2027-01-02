@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T00:11:09Z",
+  "updated_at": "2027-01-02T01:00:11Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -764,7 +764,10 @@
       "publish_at": "2026-12-31T00:15:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.92,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 9,
+      "age_48h_hours": 48.75,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "AkKNjrUWav8": {
       "video_id": "AkKNjrUWav8",
@@ -1635,7 +1638,10 @@
       "title": "Gotham vs  Mittens  The Threefold Repetition Draw",
       "style": "other",
       "type": "other",
-      "publish_at": "2027-01-01T00:15:00Z"
+      "publish_at": "2027-01-01T00:15:00Z",
+      "views_24h": 8,
+      "age_24h_hours": 24.75,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "Hi9f958Txng": {
       "video_id": "Hi9f958Txng",
@@ -1689,7 +1695,10 @@
       "publish_at": "2026-12-31T00:45:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.42,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.25,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "I4MpZ-8moJU": {
       "video_id": "I4MpZ-8moJU",
@@ -1699,7 +1708,10 @@
       "publish_at": "2026-12-31T00:59:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.18,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.02,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "IFufg1fq2HA": {
       "video_id": "IFufg1fq2HA",
@@ -1709,7 +1721,10 @@
       "publish_at": "2026-12-31T00:35:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.58,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 5,
+      "age_48h_hours": 48.42,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "Z-7RzcToIEM": {
       "video_id": "Z-7RzcToIEM",
@@ -1745,7 +1760,10 @@
       "publish_at": "2026-12-31T00:25:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.75,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.59,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "PePFmKu8htc": {
       "video_id": "PePFmKu8htc",
@@ -2222,7 +2240,10 @@
       "publish_at": "2026-12-31T00:54:00Z",
       "views_24h": 9,
       "age_24h_hours": 24.27,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 12,
+      "age_48h_hours": 48.1,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "mbi9KrmU_a4": {
       "video_id": "mbi9KrmU_a4",
@@ -2232,7 +2253,10 @@
       "publish_at": "2026-12-31T00:30:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.67,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.5,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "Tn7lXYrLyO4": {
       "video_id": "Tn7lXYrLyO4",
@@ -2255,7 +2279,10 @@
       "publish_at": "2026-12-31T00:49:00Z",
       "views_24h": 9,
       "age_24h_hours": 24.35,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 16,
+      "age_48h_hours": 48.19,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "ZLcMHzeGGeg": {
       "video_id": "ZLcMHzeGGeg",
@@ -2265,7 +2292,10 @@
       "publish_at": "2026-12-31T00:40:00Z",
       "views_24h": 11,
       "age_24h_hours": 24.5,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 11,
+      "age_48h_hours": 48.34,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "kUVm4D_Cp78": {
       "video_id": "kUVm4D_Cp78",
@@ -2275,7 +2305,10 @@
       "publish_at": "2026-12-31T00:20:00Z",
       "views_24h": 21,
       "age_24h_hours": 24.83,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 38,
+      "age_48h_hours": 48.67,
+      "sampled_48h_at": "2027-01-02T01:00:11Z"
     },
     "c7F2yagk84E": {
       "video_id": "c7F2yagk84E",
@@ -2545,21 +2578,30 @@
       "title": "10 Best NVIDIA GPUs for 1080p Gaming (2026 List) #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T00:54:00Z"
+      "publish_at": "2027-01-01T00:54:00Z",
+      "views_24h": 8,
+      "age_24h_hours": 24.1,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "ri_8dtVr1x8": {
       "video_id": "ri_8dtVr1x8",
       "title": "Top 10 Keys & Mouse Tips: Faster Input - Better Control #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T00:49:00Z"
+      "publish_at": "2027-01-01T00:49:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.19,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "1pw5U4KgTmA": {
       "video_id": "1pw5U4KgTmA",
       "title": "Best NVIDIA GPU for 1080p Gaming? 2026 Ranking #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T00:30:00Z"
+      "publish_at": "2027-01-01T00:30:00Z",
+      "views_24h": 4,
+      "age_24h_hours": 24.5,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "7qxFnsTbeHk": {
       "video_id": "7qxFnsTbeHk",
@@ -2576,14 +2618,20 @@
       "title": "Top 10 DLSS and FSR Facts Edit | Free FPS (2026) #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T00:40:00Z"
+      "publish_at": "2027-01-01T00:40:00Z",
+      "views_24h": 4,
+      "age_24h_hours": 24.34,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "yitoOlTRhnk": {
       "video_id": "yitoOlTRhnk",
       "title": "Top 10 Keyboard Tips: Type Faster - Less Strain #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T00:20:00Z"
+      "publish_at": "2027-01-01T00:20:00Z",
+      "views_24h": 18,
+      "age_24h_hours": 24.67,
+      "sampled_24h_at": "2027-01-02T01:00:11Z"
     },
     "QghsOKKd-KA": {
       "video_id": "QghsOKKd-KA",
@@ -2878,8 +2926,8 @@
     "WUfyHyb-Qes": {
       "video_id": "WUfyHyb-Qes",
       "title": "Top 10 Case Fan Rules | Best Airflow | Best Airflow - Less Noise #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T00:49:00Z"
     },
     "2SbhjLWIIz8": {
@@ -2892,8 +2940,8 @@
     "bQgu42vwtKE": {
       "video_id": "bQgu42vwtKE",
       "title": "Top 10 Laptop Battery Tips: Make It Last Longer (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T00:20:00Z"
     },
     "6liWw7V4-Tc": {
@@ -2972,6 +3020,13 @@
       "style": "other",
       "type": "other",
       "publish_at": "2027-01-02T01:23:00Z"
+    },
+    "R4ShpEaKZLc": {
+      "video_id": "R4ShpEaKZLc",
+      "title": "Wait for the pizza party! Real Madrid 3-0 Deportivo A Coruña 😂🍕⚽ #soccer #shorts",
+      "style": "soccer",
+      "type": "soccer_skit",
+      "publish_at": "2027-01-02T01:09:00Z"
     }
   }
 }
