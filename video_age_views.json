@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T09:47:09Z",
+  "updated_at": "2027-01-02T00:11:09Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -1732,7 +1732,10 @@
       "publish_at": "2026-12-31T00:06:00Z",
       "views_24h": 1,
       "age_24h_hours": 25.07,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.09,
+      "sampled_48h_at": "2027-01-02T00:11:09Z"
     },
     "tCvHNj6qFsE": {
       "video_id": "tCvHNj6qFsE",
@@ -2239,7 +2242,10 @@
       "publish_at": "2026-12-31T00:11:00Z",
       "views_24h": 10,
       "age_24h_hours": 24.98,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 13,
+      "age_48h_hours": 48.0,
+      "sampled_48h_at": "2027-01-02T00:11:09Z"
     },
     "oONA-9qfRQ0": {
       "video_id": "oONA-9qfRQ0",
@@ -2279,7 +2285,10 @@
       "publish_at": "2026-12-31T00:01:00Z",
       "views_24h": 18,
       "age_24h_hours": 25.15,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 26,
+      "age_48h_hours": 48.17,
+      "sampled_48h_at": "2027-01-02T00:11:09Z"
     },
     "yM4bJY7NyrI": {
       "video_id": "yM4bJY7NyrI",
@@ -2557,7 +2566,10 @@
       "title": "Best NVIDIA GPUs 2026 | 1440p + 4K FPS Ranked #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T00:11:00Z"
+      "publish_at": "2027-01-01T00:11:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.0,
+      "sampled_24h_at": "2027-01-02T00:11:09Z"
     },
     "eeBwn8K44ME": {
       "video_id": "eeBwn8K44ME",
@@ -2578,7 +2590,10 @@
       "title": "Top 10 Mouse Settings: Better Aim - Low Latency #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T00:01:00Z"
+      "publish_at": "2027-01-01T00:01:00Z",
+      "views_24h": 32,
+      "age_24h_hours": 24.17,
+      "sampled_24h_at": "2027-01-02T00:11:09Z"
     },
     "0twUU8qy4Vk": {
       "video_id": "0twUU8qy4Vk",
@@ -2884,8 +2899,8 @@
     "6liWw7V4-Tc": {
       "video_id": "6liWw7V4-Tc",
       "title": "Top 10 PC Quiet Tips: Silent PC Same Speed (2026) #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T00:01:00Z"
     },
     "4ilOjJ2crEY": {

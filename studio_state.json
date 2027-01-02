@@ -500,8 +500,8 @@
       "Juventus beat Roma 3-0 in Serie A",
       "Monaco beat Lincoln Red Imps FC 6-0 in the Conference League",
       "Inter Milan beat Lecce 5-1 in Serie A",
-      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
-      "Augsburg beat Paderborn 3-2 in the Bundesliga"
+      "Augsburg beat Paderborn 3-2 in the Bundesliga",
+      "Real Madrid beat Deportivo A Coruña 3-0 in La Liga"
     ],
     "trending": [
       "Trump rejects AI restrictions ‘to protect brilliant geniuses’ as UK seeks international safety pact",
@@ -6162,6 +6162,14 @@
       "model": "alibaba/wan-3.0/text-to-video",
       "task_id": "",
       "created_at": "2027-01-01T09:46:15+00:00"
+    },
+    {
+      "file": "soccer-20270102-001113-313742.mp4",
+      "style": "soccer",
+      "idea": "Real Madrid beat Deportivo A Coruña 3-0 in La Liga",
+      "model": "alibaba/wan-3.0/text-to-video",
+      "task_id": "",
+      "created_at": "2027-01-02T00:17:23+00:00"
     }
   ],
   "used_custom": {
@@ -6375,7 +6383,7 @@
     "barcelona|real sociedad": "2026-12-31",
     "juventus|roma": "2026-12-31",
     "lincoln red imps fc|monaco": "2026-12-31",
-    "deportivo a coruna|real madrid": "2027-01-01"
+    "deportivo a coruna|real madrid": "2027-01-02"
   },
   "soccer_clubs": {
     "bayer leverkusen": "2026-12-30",
@@ -6384,7 +6392,7 @@
     "como": "2026-12-28",
     "castellon": "2026-12-25",
     "cordoba": "2026-12-25",
-    "real madrid": "2027-01-01",
+    "real madrid": "2027-01-02",
     "osasuna": "2026-12-30",
     "athletic club": "2026-12-30",
     "real betis": "2026-12-30",
@@ -6537,6 +6545,6 @@
     "real sociedad": "2026-12-31",
     "juventus": "2026-12-31",
     "lincoln red imps fc": "2026-12-31",
-    "deportivo a coruna": "2027-01-01"
+    "deportivo a coruna": "2027-01-02"
   }
 }
