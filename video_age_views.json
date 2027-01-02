@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T01:00:11Z",
+  "updated_at": "2027-01-02T01:58:59Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -723,7 +723,10 @@
       "publish_at": "2026-12-31T01:55:00Z",
       "views_24h": 11,
       "age_24h_hours": 24.27,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 18,
+      "age_48h_hours": 48.07,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "zaQecMnXKVI": {
       "video_id": "zaQecMnXKVI",
@@ -754,7 +757,10 @@
       "publish_at": "2026-12-31T01:05:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.08,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 1,
+      "age_48h_hours": 48.9,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "pj_OW2CRP-A": {
       "video_id": "pj_OW2CRP-A",
@@ -1589,7 +1595,10 @@
       "title": "Is This Disrespectful Chess Opening Actually Losing",
       "style": "other",
       "type": "other",
-      "publish_at": "2027-01-01T01:55:00Z"
+      "publish_at": "2027-01-01T01:55:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.07,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "DoTNhrhOjSE": {
       "video_id": "DoTNhrhOjSE",
@@ -1631,7 +1640,10 @@
       "title": "How to Crush Stockfish Without Checkmate  A Positional Masterclass",
       "style": "other",
       "type": "other",
-      "publish_at": "2027-01-01T01:05:00Z"
+      "publish_at": "2027-01-01T01:05:00Z",
+      "views_24h": 10,
+      "age_24h_hours": 24.9,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "oq_6ZrKt11I": {
       "video_id": "oq_6ZrKt11I",
@@ -1665,7 +1677,10 @@
       "publish_at": "2026-12-31T01:38:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.56,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.35,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "OZrN_GPiPpU": {
       "video_id": "OZrN_GPiPpU",
@@ -1675,7 +1690,10 @@
       "publish_at": "2026-12-31T01:28:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.72,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.52,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "kVEvBE0mctM": {
       "video_id": "kVEvBE0mctM",
@@ -1685,7 +1703,10 @@
       "publish_at": "2026-12-31T01:18:00Z",
       "views_24h": 2,
       "age_24h_hours": 24.89,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.68,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "aVm9OeSrmAI": {
       "video_id": "aVm9OeSrmAI",
@@ -1817,7 +1838,10 @@
       "publish_at": "2026-12-31T01:57:00Z",
       "views_24h": 3,
       "age_24h_hours": 24.24,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.03,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "Sp331Et1kwU": {
       "video_id": "Sp331Et1kwU",
@@ -1827,7 +1851,10 @@
       "publish_at": "2026-12-31T01:47:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.41,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.2,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "D-YqOEIVwm8": {
       "video_id": "D-YqOEIVwm8",
@@ -1837,7 +1864,10 @@
       "publish_at": "2026-12-31T01:09:00Z",
       "views_24h": 4,
       "age_24h_hours": 24.02,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.83,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "boUU9Mhlf5A": {
       "video_id": "boUU9Mhlf5A",
@@ -2180,7 +2210,10 @@
       "publish_at": "2026-12-31T01:52:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.32,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.12,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "Xhe5jgVHmQE": {
       "video_id": "Xhe5jgVHmQE",
@@ -2190,7 +2223,10 @@
       "publish_at": "2026-12-31T01:43:00Z",
       "views_24h": 5,
       "age_24h_hours": 24.47,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 6,
+      "age_48h_hours": 48.27,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "YQVZFI8zBWE": {
       "video_id": "YQVZFI8zBWE",
@@ -2200,7 +2236,10 @@
       "publish_at": "2026-12-31T01:33:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.64,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 2,
+      "age_48h_hours": 48.43,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "v4cJ24ZazAw": {
       "video_id": "v4cJ24ZazAw",
@@ -2210,7 +2249,10 @@
       "publish_at": "2026-12-31T01:23:00Z",
       "views_24h": 6,
       "age_24h_hours": 24.81,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 7,
+      "age_48h_hours": 48.6,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "hcEL3Zg27FQ": {
       "video_id": "hcEL3Zg27FQ",
@@ -2220,7 +2262,10 @@
       "publish_at": "2026-12-31T01:14:00Z",
       "views_24h": 0,
       "age_24h_hours": 24.96,
-      "sampled_24h_at": "2027-01-01T02:11:18Z"
+      "sampled_24h_at": "2027-01-01T02:11:18Z",
+      "views_48h": 0,
+      "age_48h_hours": 48.75,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "uL5WxjDI-c0": {
       "video_id": "uL5WxjDI-c0",
@@ -2230,7 +2275,10 @@
       "publish_at": "2026-12-31T01:04:00Z",
       "views_24h": 1,
       "age_24h_hours": 24.1,
-      "sampled_24h_at": "2027-01-01T01:09:58Z"
+      "sampled_24h_at": "2027-01-01T01:09:58Z",
+      "views_48h": 3,
+      "age_48h_hours": 48.92,
+      "sampled_48h_at": "2027-01-02T01:58:59Z"
     },
     "GK5mUZmkS6g": {
       "video_id": "GK5mUZmkS6g",
@@ -2536,42 +2584,60 @@
       "title": "Top 10 Desk Setup Ideas: Small Room - Clean Look #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T01:52:00Z"
+      "publish_at": "2027-01-01T01:52:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.12,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "CscVYrkFQ9o": {
       "video_id": "CscVYrkFQ9o",
       "title": "NVIDIA GPU Buying Guide 2026: Best 1440p Cards #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T01:43:00Z"
+      "publish_at": "2027-01-01T01:43:00Z",
+      "views_24h": 0,
+      "age_24h_hours": 24.27,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "TEoIo9GWnrk": {
       "video_id": "TEoIo9GWnrk",
       "title": "Top 10 Gaming Monitors: Best Displays • 2026 Edit #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T01:33:00Z"
+      "publish_at": "2027-01-01T01:33:00Z",
+      "views_24h": 7,
+      "age_24h_hours": 24.43,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "prOfKYhvKJ0": {
       "video_id": "prOfKYhvKJ0",
       "title": "Top 10 BIOS Settings Edit | More FPS #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T01:23:00Z"
+      "publish_at": "2027-01-01T01:23:00Z",
+      "views_24h": 76,
+      "age_24h_hours": 24.6,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "8IxX5ZNW6hs": {
       "video_id": "8IxX5ZNW6hs",
       "title": "Which NVIDIA Card Wins 4K? 2026 Top 10 List #shorts",
       "style": "pc_rig_notes",
       "type": "pc_rig_notes",
-      "publish_at": "2027-01-01T01:14:00Z"
+      "publish_at": "2027-01-01T01:14:00Z",
+      "views_24h": 1,
+      "age_24h_hours": 24.75,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "mBY01f-5rO0": {
       "video_id": "mBY01f-5rO0",
       "title": "Top 10 BIOS & Board Rules: Stable Boot - Full Speed #shorts",
       "style": "pc_reelmaker_edit",
       "type": "pc_reelmaker_edit",
-      "publish_at": "2027-01-01T01:04:00Z"
+      "publish_at": "2027-01-01T01:04:00Z",
+      "views_24h": 2,
+      "age_24h_hours": 24.92,
+      "sampled_24h_at": "2027-01-02T01:58:59Z"
     },
     "Y4XG4dNav78": {
       "video_id": "Y4XG4dNav78",
@@ -2870,8 +2936,8 @@
     "vo7Qhbr4WAs": {
       "video_id": "vo7Qhbr4WAs",
       "title": "Top 10 SSD & Storage Must-Knows: More Space - Faster Loads #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T01:52:00Z"
     },
     "QVbknCUcZvg": {
@@ -2884,8 +2950,8 @@
     "Ks9DNGKa8cM": {
       "video_id": "Ks9DNGKa8cM",
       "title": "Top 10 RAM Essentials: Smoother PC - Less Stutter #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T01:33:00Z"
     },
     "1XZA8idT9iI": {
@@ -2919,8 +2985,8 @@
     "vWtKWGSoXGg": {
       "video_id": "vWtKWGSoXGg",
       "title": "Top 10 PC Freeze Fixes: Simple Steps To Try #shorts",
-      "style": "pc_rig_notes",
-      "type": "pc_rig_notes",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T01:04:00Z"
     },
     "WUfyHyb-Qes": {
@@ -3017,8 +3083,8 @@
     "nnaJ7bqzhr8": {
       "video_id": "nnaJ7bqzhr8",
       "title": "Top 10 Windows 11 Tips: Cleaner Windows - More Speed (2026) #shorts",
-      "style": "other",
-      "type": "other",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-02T01:23:00Z"
     },
     "R4ShpEaKZLc": {
