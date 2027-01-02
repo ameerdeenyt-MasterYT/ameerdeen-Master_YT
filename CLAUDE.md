@@ -247,6 +247,15 @@ Do not count queue files as posted today. Do not use `_pc_day_counts` inside `da
 
 The slot planner (`studio.planned_free_slots`) reserves every minute in `studio.channel_scheduled_videos()` as well as the saved schedule and queued videos. `studio._pc_day_counts` counts channel-scheduled PC videos for the day, so `pc_cards_plan` makes fewer PC videos on days when a manual batch already has PC videos. One channel scan per process is shared by `_remote_channel_data` (used by `channel_scheduled_videos` and `_remote_soccer_window_keys`) and cached for 20 minutes.
 
+## Daily alert
+
+`studio.maybe_send_daily_alert(cfg)` runs in `studio.py batch` right after `log_run_status` and sends one short email per Pacific day. Conditions:
+- **Daily target failed**: only checked after 22:00 Pacific (after the last 21:59 slot), when posted plus scheduled today is below 24 PC edits, 16 Rig Notes or 35 soccer (`_today_style_counts`).
+- **Free soccer pool empty**: `studio.soccer_pool_status()['free'] <= 0`.
+- **Upload cap hit**: `uploads_last_24h() >= daily_upload_goal(cfg)` (75).
+
+All true conditions go into one email. `daily_alert_state.json` stores `last_sent_date` (at most one email per day) and `last_skip_date` (one log line per day when email secrets are missing). A send error logs `Daily alert failed: ...` and never fails the batch. Email uses `studio.send_daily_alert_email` (Python `smtplib`): GitHub secrets `ALERT_SMTP_USER` and `ALERT_SMTP_PASS` are required; `ALERT_EMAIL_TO` defaults to the sender; `ALERT_SMTP_HOST` defaults to `smtp.gmail.com`; `ALERT_SMTP_PORT` defaults to 465 (SSL; other ports use STARTTLS when offered). The workflow passes these secrets to the batch step and commits `daily_alert_state.json`.
+
 ## 6. Analytics report behavior
 
 Files:
@@ -325,6 +334,8 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `queue/`: waiting video files with sidecar `.json` metadata.
 - `analytics_last100.json`, `analytics_last100.md`, `analytics_history.json`, `analytics_monthly.md`: analytics outputs.
 - `video_age_views.json`, `video_age_views.md`: 24h and 48h view tracking per video type (soccer skits and recaps split). Committed by the workflow.
+- `daily_alert_state.json`: last daily alert date and delivery result. Committed by the workflow.
+- `test_daily_alert.py`: unit tests for the daily alert rules and one-email-per-day state.
 - `test_ad_content.py`: existing unit test for the ad-content regex.
 - `test_soccer_competition.py`: unit tests for the soccer competition rule and the upload filter. It covers the 8 allowed competitions and aliases, tricky off-rule names (Championship, LaLiga 2, 2. Bundesliga, Liga Portugal and more), and `channel.filter_off_rule_soccer` removing off-rule soccer from a temporary queue while keeping allowed soccer and PC videos.
 - `run.log`: cloud run log, useful for checking real upload errors and limit messages.

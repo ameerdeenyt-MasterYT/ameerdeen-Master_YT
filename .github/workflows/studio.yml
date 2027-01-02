@@ -196,6 +196,12 @@ jobs:
 
       - name: Upload waiting videos and make new ones
         timeout-minutes: 60
+        env:
+          ALERT_SMTP_USER: ${{ secrets.ALERT_SMTP_USER }}
+          ALERT_SMTP_PASS: ${{ secrets.ALERT_SMTP_PASS }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_SMTP_HOST: ${{ secrets.ALERT_SMTP_HOST }}
+          ALERT_SMTP_PORT: ${{ secrets.ALERT_SMTP_PORT }}
         run: |
           set -o pipefail
           python3 studio.py batch 2>&1 | tee -a run.log
@@ -256,7 +262,7 @@ jobs:
         run: |
           git config user.name "studio-bot"
           git config user.email "studio-bot@users.noreply.github.com"
-          git add -f state.json studio_state.json motion_state.json trending_cache.json analytics_history.json analytics_monthly.md analytics_last100.md analytics_last100.json video_age_views.json video_age_views.md reel_maker_state.json pc_parts_state.json reel_maker_edits_state.json rig_notes_state.json ideas/custom_*.txt ideas/auto_trending.txt run.log || true
+          git add -f state.json studio_state.json motion_state.json trending_cache.json analytics_history.json analytics_monthly.md analytics_last100.md analytics_last100.json video_age_views.json video_age_views.md daily_alert_state.json reel_maker_state.json pc_parts_state.json reel_maker_edits_state.json rig_notes_state.json ideas/custom_*.txt ideas/auto_trending.txt run.log || true
           git add -u queue || true
           git commit -m "Update studio state" || echo "No state change"
           git pull --no-rebase -X ours || true

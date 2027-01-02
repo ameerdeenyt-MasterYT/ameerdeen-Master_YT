@@ -43,6 +43,7 @@ STUDIO_STATE_PATH = ROOT / "studio_state.json"
 IDEAS_DIR = ROOT / "ideas"
 QUEUE_DIR = ROOT / "queue"
 LOCK_PATH = ROOT / ".studio.lock"
+DAILY_ALERT_STATE_PATH = ROOT / "daily_alert_state.json"
 STATE_LOCK = threading.RLock()
 MAX_TITLE = 100
 
@@ -2729,6 +2730,179 @@ def log_run_status(cfg=None, target_info=None):
         )
 
 
+def _load_daily_alert_state():
+    try:
+        data = json.loads(DAILY_ALERT_STATE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _save_daily_alert_state(state):
+    tmp = DAILY_ALERT_STATE_PATH.with_name(DAILY_ALERT_STATE_PATH.name + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, DAILY_ALERT_STATE_PATH)
+
+
+def daily_alert_conditions(cfg=None, now=None):
+    """Check the three alert rules for one Pacific day:
+    - daily target fails (checked after 22:00 local, when all slots are done)
+    - the free top-5 league / UEFA soccer pool is empty
+    - uploads in the last 24 hours reach the rolling upload cap
+    Returns one combined dict so the daily email stays short."""
+    cfg = cfg or load_settings()
+    day, targets, counts, scheduled_counts, _other = _today_style_counts(cfg, now)
+    tz = channel.analytics_tz()
+    local_now = now.astimezone(tz) if now is not None else datetime.now(tz)
+    reasons = []
+    if local_now.hour >= 22:
+        short = []
+        for style, label in _DAILY_TARGET_LABELS:
+            target = int(targets.get(style, 0) or 0)
+            have = int(counts.get(style, 0) or 0) + int(scheduled_counts.get(style, 0) or 0)
+            if target > 0 and have < target:
+                short.append(f"{label} {have}/{target}")
+        if short:
+            reasons.append(("daily_target", "Daily target failed: " + ", ".join(short) + "."))
+    pool = soccer_pool_status()
+    if int(pool.get("free", 0) or 0) <= 0:
+        reasons.append((
+            "soccer_pool_empty",
+            f"Free soccer pool is empty: 0 free of {pool.get('total', 0)} allowed match(es).",
+        ))
+    goal = channel.daily_upload_goal(cfg)
+    done = uploads_last_24h()
+    if goal > 0 and done >= goal:
+        reasons.append((
+            "upload_cap",
+            f"Upload cap hit: {done}/{goal} uploads in the last 24 hours.",
+        ))
+    return {
+        "day": day.isoformat(),
+        "conditions": [key for key, _reason in reasons],
+        "reasons": reasons,
+        "local_time": local_now.isoformat(timespec="seconds"),
+        "targets": dict(targets),
+        "posted": dict(counts),
+        "scheduled": dict(scheduled_counts),
+        "pool": dict(pool),
+        "uploads_24h": done,
+        "upload_goal": goal,
+    }
+
+
+def format_daily_alert(info):
+    """Return (subject, short body) for the daily alert email."""
+    names = {
+        "daily_target": "daily target",
+        "soccer_pool_empty": "soccer pool empty",
+        "upload_cap": "upload cap",
+    }
+    conditions = list(info.get("conditions") or [])
+    subject = f"Master_YT alert {info.get('day')}: " + ", ".join(
+        names.get(key, key) for key in conditions
+    )
+    lines = [f"Master_YT daily alert for {info.get('day')} (Pacific)", ""]
+    for _key, reason in info.get("reasons") or []:
+        lines.append("- " + str(reason))
+    lines += ["", "Open run.log in the repository for details."]
+    return subject, "\n".join(lines)
+
+
+def send_daily_alert_email(subject, body):
+    """Send one alert email through SMTP. Secrets come from environment:
+    ALERT_SMTP_USER and ALERT_SMTP_PASS (required), ALERT_EMAIL_TO (optional,
+    defaults to the sender), ALERT_SMTP_HOST (default smtp.gmail.com) and
+    ALERT_SMTP_PORT (default 465, SSL; other ports use STARTTLS when offered)."""
+    from email.message import EmailMessage
+    import smtplib
+
+    user = os.environ.get("ALERT_SMTP_USER", "").strip()
+    password = os.environ.get("ALERT_SMTP_PASS", "").strip()
+    if not user or not password:
+        return False, "not configured"
+    host = os.environ.get("ALERT_SMTP_HOST", "").strip() or "smtp.gmail.com"
+    port_text = os.environ.get("ALERT_SMTP_PORT", "").strip() or "465"
+    try:
+        port = int(port_text)
+    except ValueError:
+        port = 465
+    to_addr = os.environ.get("ALERT_EMAIL_TO", "").strip() or user
+    from_addr = os.environ.get("ALERT_EMAIL_FROM", "").strip() or user
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = from_addr
+    msg["To"] = to_addr
+    msg.set_content(body)
+    if port == 465:
+        with smtplib.SMTP_SSL(host, port, timeout=30) as smtp:
+            smtp.login(user, password)
+            smtp.send_message(msg)
+    else:
+        with smtplib.SMTP(host, port, timeout=30) as smtp:
+            smtp.ehlo()
+            if smtp.has_extn("starttls"):
+                smtp.starttls()
+                smtp.ehlo()
+            smtp.login(user, password)
+            smtp.send_message(msg)
+    return True, "email"
+
+
+def maybe_send_daily_alert(cfg=None, now=None):
+    """Send at most one short alert email per Pacific day when a target
+    fails, the free soccer pool is empty, or the upload cap is hit. A send
+    error never fails the batch."""
+    cfg = cfg or load_settings()
+    info = daily_alert_conditions(cfg, now=now)
+    day = str(info.get("day") or "")
+    if not info.get("conditions"):
+        return {"sent": False, "skipped": "no condition", "day": day}
+    state = _load_daily_alert_state()
+    if str(state.get("last_sent_date") or "") == day:
+        return {"sent": False, "skipped": "already sent today", "day": day,
+                "conditions": info["conditions"]}
+    subject, body = format_daily_alert(info)
+    configured = bool(
+        os.environ.get("ALERT_SMTP_USER", "").strip()
+        and os.environ.get("ALERT_SMTP_PASS", "").strip()
+    )
+    if not configured:
+        if str(state.get("last_skip_date") or "") != day:
+            channel.log(
+                "Daily alert not sent: set ALERT_SMTP_USER and ALERT_SMTP_PASS. "
+                + " ".join(str(reason) for _key, reason in info.get("reasons") or [])
+            )
+            state["last_skip_date"] = day
+            state["last_skip_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            _save_daily_alert_state(state)
+        return {"sent": False, "skipped": "not configured", "day": day,
+                "conditions": info["conditions"]}
+    try:
+        ok, delivery = send_daily_alert_email(subject, body)
+    except Exception as e:
+        channel.log(f"Daily alert failed: {e}")
+        return {"sent": False, "skipped": "send failed", "day": day,
+                "conditions": info["conditions"], "error": str(e)}
+    if not ok:
+        return {"sent": False, "skipped": delivery or "not configured", "day": day,
+                "conditions": info["conditions"]}
+    state.update({
+        "last_sent_date": day,
+        "last_sent_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "last_conditions": info["conditions"],
+        "last_delivery": delivery,
+    })
+    _save_daily_alert_state(state)
+    channel.log(
+        f"Daily alert sent by {delivery} for {day}: "
+        + ", ".join(info["conditions"])
+        + "."
+    )
+    return {"sent": True, "delivery": delivery, "day": day,
+            "conditions": info["conditions"]}
+
+
 def pc_cards_plan(cfg, ch_cfg, hours=None, limit=40, now=None):
     """Plan PC videos for the free PC slots so both Reel Maker edits and Rig
     Notes reach their daily targets. Styles are mixed in the plan, so a run
@@ -3047,6 +3221,12 @@ def cmd_batch(dry_run=False, hours=None):
             log_run_status(cfg, target_check)
         except Exception as e:
             channel.log(f"Run status skipped: {e}")
+        try:
+            alert_result = maybe_send_daily_alert(cfg)
+            if alert_result.get("sent"):
+                print(f"Daily alert sent by {alert_result.get('delivery')}.")
+        except Exception as e:
+            channel.log(f"Daily alert skipped: {e}")
 
         if upload_blocked:
             waiting_cap = int(cfg.get("max_waiting_when_blocked", 2) or 0)
