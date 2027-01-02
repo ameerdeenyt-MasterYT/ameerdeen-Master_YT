@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T06:58:14Z",
+  "updated_at": "2027-01-02T09:37:02Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -3774,6 +3774,297 @@
       "type": "soccer_skit",
       "publish_at": "2027-01-02T01:09:00Z",
       "source": "bot"
+    },
+    "zMsgg3l0X9s": {
+      "video_id": "zMsgg3l0X9s",
+      "title": "Overall GPU Benchmark 2026: 10 Best NVIDIA Cards #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:44:00Z"
+    },
+    "CY-8ROjJt_4": {
+      "video_id": "CY-8ROjJt_4",
+      "title": "NVIDIA GPU Chart 2026: Top 10 for 1080p Gaming #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:30:00Z"
+    },
+    "HCfsbOgY_aU": {
+      "video_id": "HCfsbOgY_aU",
+      "title": "1440p Gaming: Top 10 NVIDIA GPUs Ranked 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T05:01:00Z"
+    },
+    "F_tqzXHJVT4": {
+      "video_id": "F_tqzXHJVT4",
+      "title": "Best 1080p NVIDIA GPU? Top 10 Ranked by FPS #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:42:00Z"
+    },
+    "Yxyc9WijIeg": {
+      "video_id": "Yxyc9WijIeg",
+      "title": "Top 10 CPU Rules for Quiet PCs | Faster PC - Less Stutter #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:32:00Z",
+      "edit_id": "gen_cpu_rules_quiet"
+    },
+    "R7WJXuOESz0": {
+      "video_id": "R7WJXuOESz0",
+      "title": "Top 10 Keys & Mouse Essentials: Faster Input - Better Control (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:27:00Z",
+      "edit_id": "gen_input_ess_faster_pcs"
+    },
+    "APgyWAX4UoE": {
+      "video_id": "APgyWAX4UoE",
+      "title": "10 Best NVIDIA GPUs for 1440p + 4K (2026 Benchmark) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:17:00Z"
+    },
+    "v-3UI27FXfM": {
+      "video_id": "v-3UI27FXfM",
+      "title": "Top 10 Undervolting Facts Edit | Cooler PC #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T04:08:00Z",
+      "edit_id": "undervolt_edit"
+    },
+    "vAnxI8GrqbA": {
+      "video_id": "vAnxI8GrqbA",
+      "title": "Ranked by 1080p + 1440p FPS: Top 10 NVIDIA GPUs in 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:58:00Z"
+    },
+    "sw96hgflcqQ": {
+      "video_id": "sw96hgflcqQ",
+      "title": "Top 10 Gaming Monitors: Best Displays • 2026 Edit (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:48:00Z",
+      "edit_id": "monitor_edit"
+    },
+    "QxYpb4J-WUo": {
+      "video_id": "QxYpb4J-WUo",
+      "title": "Top 10 Laptop Battery Tips | Longer Life | Make It Last Longer #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:39:00Z",
+      "edit_id": "laptop_battery_edit"
+    },
+    "ZwQV0uabONM": {
+      "video_id": "ZwQV0uabONM",
+      "title": "Best NVIDIA GPU for 1440p + 4K Gaming? 2026 Ranking #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:29:00Z"
+    },
+    "V2gztWKHrCk": {
+      "video_id": "V2gztWKHrCk",
+      "title": "Top 10 Windows 11 Tips for Faster PCs | Cleaner Windows - More Speed #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:19:00Z",
+      "edit_id": "gen_win_tips_faster_pcs"
+    },
+    "jr77u0yvic0": {
+      "video_id": "jr77u0yvic0",
+      "title": "Which NVIDIA GPU Is Best for Overall? 2026 List #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:14:00Z"
+    },
+    "m2VmmSv-vJ0": {
+      "video_id": "m2VmmSv-vJ0",
+      "title": "Top 10 Windows 11 Must-Knows for Quiet PCs | Cleaner Windows - More Speed #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T03:05:00Z",
+      "edit_id": "gen_win_must_quiet"
+    },
+    "Dltgy2dAZv0": {
+      "video_id": "Dltgy2dAZv0",
+      "title": "Top 10 BIOS & Board Must-Knows: Stable Boot - Full Speed #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:55:00Z",
+      "edit_id": "gen_bios_must_first_owners"
+    },
+    "lxBLbvDyiGg": {
+      "video_id": "lxBLbvDyiGg",
+      "title": "Top 10 PC Airflow Tips: Cooler And Quieter PC (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:36:00Z",
+      "edit_id": "airflow_edit"
+    },
+    "bIA0S5WwSGs": {
+      "video_id": "bIA0S5WwSGs",
+      "title": "GPU Ranking 2026: 10 Best NVIDIA Cards for Overall #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:26:00Z"
+    },
+    "SuqhLnWyeTU": {
+      "video_id": "SuqhLnWyeTU",
+      "title": "Top 10 CPU Tips: Faster PC - Less Stutter (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:16:00Z",
+      "edit_id": "gen_cpu_tips_competitive"
+    },
+    "fICPhORkaLA": {
+      "video_id": "fICPhORkaLA",
+      "title": "Top 10 SSD & Storage Tips: More Space - Faster Loads #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:07:00Z",
+      "edit_id": "gen_ssd_tips_old_pcs"
+    },
+    "-9uTru4lPuY": {
+      "video_id": "-9uTru4lPuY",
+      "title": "Best NVIDIA Cards for Overall Gaming in 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T02:02:00Z"
+    },
+    "Y3CXM-O7A7g": {
+      "video_id": "Y3CXM-O7A7g",
+      "title": "Top 10 Compatibility Checks: Before You Buy (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:52:00Z",
+      "edit_id": "compatibility_edit"
+    },
+    "mshMluapbsg": {
+      "video_id": "mshMluapbsg",
+      "title": "Top 10 NVIDIA GPUs for 1440p Gaming in 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:43:00Z"
+    },
+    "O-wp2k92MMI": {
+      "video_id": "O-wp2k92MMI",
+      "title": "Top 10 PC Security Basics Edit #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:33:00Z",
+      "edit_id": "password_edit"
+    },
+    "17qTGz3924U": {
+      "video_id": "17qTGz3924U",
+      "title": "Top 10 Monitor & Display Rules for Students | Clear Screen - Smooth Motion #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:23:00Z",
+      "edit_id": "gen_mon_rules_students"
+    },
+    "7X43ON-3Ef8": {
+      "video_id": "7X43ON-3Ef8",
+      "title": "Best NVIDIA GPUs 2026 | 4K FPS Ranked #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:14:00Z"
+    },
+    "nexLTNRcXpA": {
+      "video_id": "nexLTNRcXpA",
+      "title": "Top 10 PC Cables: Explained Simply #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T01:04:00Z",
+      "edit_id": "cable_types_edit"
+    },
+    "3tJgwbvrU2A": {
+      "video_id": "3tJgwbvrU2A",
+      "title": "Best 1080p NVIDIA Gaming GPUs 2026 | Ranked #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:54:00Z"
+    },
+    "M3GZ5ajwtDQ": {
+      "video_id": "M3GZ5ajwtDQ",
+      "title": "NVIDIA GPUs for 1080p: 10 Best Cards Ranked (2026) #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:30:00Z"
+    },
+    "AnOKj8rUcCs": {
+      "video_id": "AnOKj8rUcCs",
+      "title": "NVIDIA GPUs Ranked: Best 1440p + 4K Gaming FPS 2026 #shorts",
+      "style": "pc_rig_notes",
+      "type": "pc_rig_notes",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:11:00Z"
+    },
+    "C4Z0Xo4JrWc": {
+      "video_id": "C4Z0Xo4JrWc",
+      "title": "Top 10 Windows 11 Must-Knows for Competitive Play | Cleaner Windows - More Speed #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:49:00Z",
+      "edit_id": "gen_win_must_competitive"
+    },
+    "OnpK3jzcDqw": {
+      "video_id": "OnpK3jzcDqw",
+      "title": "Top 10 Blue Screen Fixes | Simple Steps | Read The Code First #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:40:00Z",
+      "edit_id": "blue_screen_edit"
+    },
+    "XaZr-8v9KUk": {
+      "video_id": "XaZr-8v9KUk",
+      "title": "Top 10 Monitor Settings: Sharp - Smooth - Easy (2026) #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:20:00Z",
+      "edit_id": "monitor_settings_edit"
+    },
+    "iIVCgDq6Rso": {
+      "video_id": "iIVCgDq6Rso",
+      "title": "Top 10 Keyboard & Mouse Rules for Cleaner Setups | Faster Input - Better Control #shorts",
+      "style": "pc_reelmaker_edit",
+      "type": "pc_reelmaker_edit",
+      "source": "bot",
+      "publish_at": "2027-01-03T00:01:00Z",
+      "edit_id": "gen_input_rules_clean_setups"
     }
   }
 }

@@ -579,7 +579,7 @@
       ]
     },
     "2027-01-02": {
-      "count": 19,
+      "count": 23,
       "titles": [
         "Top 10 Keyboard & Mouse Rules for Cleaner Setups | Faster Input - Better Control #shorts",
         "Top 10 Monitor Settings: Sharp - Smooth - Easy (2026) #shorts",
@@ -599,7 +599,11 @@
         "Top 10 Gaming Monitors: Best Displays • 2026 Edit (2026) #shorts",
         "Top 10 Undervolting Facts Edit | Cooler PC #shorts",
         "Top 10 Keys & Mouse Essentials: Faster Input - Better Control (2026) #shorts",
-        "Top 10 CPU Rules for Quiet PCs | Faster PC - Less Stutter #shorts"
+        "Top 10 CPU Rules for Quiet PCs | Faster PC - Less Stutter #shorts",
+        "Top 10 Power Supply Tips: Safe Power - No Shutdowns (2026) #shorts",
+        "Top 10 SSD & Storage Must-Knows: More Space - Faster Loads (2026) #shorts",
+        "Top 10 Windows 11 Must-Knows for Gamers | Cleaner Windows - More Speed #shorts",
+        "Top 10 Network Essentials: Lower Ping - Fewer Drops (2026) #shorts"
       ],
       "tracks": [
         "dforest_dr_livesey",
@@ -620,9 +624,13 @@
         "podnebo_strangers",
         "podnebo_overlay",
         "podnebo_spark",
-        "podnebo_lee"
+        "podnebo_lee",
+        "podnebo_swan_song",
+        "podnebo_naiveer",
+        "podnebo_fantasy",
+        "podnebo_end_game"
       ]
     }
   },
-  "phonk_seq": 209
+  "phonk_seq": 213
 }
