@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T05:47:07Z",
+  "updated_at": "2027-01-02T06:58:14Z",
   "videos": {
     "cPES4AeAmQI": {
       "video_id": "cPES4AeAmQI",
@@ -2946,7 +2946,10 @@
       "age_24h_hours": 24.1,
       "sampled_24h_at": "2027-01-01T05:59:54Z",
       "source": "bot",
-      "edit_id": "gen_lap_must_quiet"
+      "edit_id": "gen_lap_must_quiet",
+      "views_48h": 5,
+      "age_48h_hours": 49.07,
+      "sampled_48h_at": "2027-01-02T06:58:14Z"
     },
     "znoUWRG50fs": {
       "video_id": "znoUWRG50fs",
@@ -3407,7 +3410,10 @@
       "type": "pc_reelmaker_edit",
       "publish_at": "2027-01-01T05:54:00Z",
       "source": "bot",
-      "edit_id": "gen_upg_tips_small_budgets"
+      "edit_id": "gen_upg_tips_small_budgets",
+      "views_24h": 6,
+      "age_24h_hours": 25.07,
+      "sampled_24h_at": "2027-01-02T06:58:14Z"
     },
     "x9DTKRidSt4": {
       "video_id": "x9DTKRidSt4",
