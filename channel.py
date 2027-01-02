@@ -793,15 +793,23 @@ def set_queue_hold(path, hold_day):
 _PROVEN_PC_TITLE_CACHE = None
 
 
-def _proven_pc_title_map():
-    """Map proven Reel Maker title forms to their latest public views."""
+def _proven_pc_title_map(proven=None):
+    """Map proven Reel Maker title forms to their 48-hour views."""
     global _PROVEN_PC_TITLE_CACHE
-    if _PROVEN_PC_TITLE_CACHE is not None:
-        return _PROVEN_PC_TITLE_CACHE
+    if proven is None:
+        try:
+            import reel_maker_edits
+            proven = reel_maker_edits.proven_topic_views()
+        except Exception:
+            return {}
+    proven = {str(k): int(v) for k, v in (proven or {}).items()}
+    key = tuple(sorted(proven.items()))
+    cache = _PROVEN_PC_TITLE_CACHE
+    if isinstance(cache, tuple) and cache[0] == key:
+        return cache[1]
     titles = {}
     try:
         import reel_maker_edits
-        proven = {str(k): int(v) for k, v in (reel_maker_edits._PROVEN_VIEWS or {}).items()}
         for edit in getattr(reel_maker_edits, "EDITS", []) or []:
             eid = str(edit.get("id") or "")
             if eid not in proven:
@@ -814,24 +822,24 @@ def _proven_pc_title_map():
             except Exception:
                 variants = []
             for variant in variants:
-                key = " ".join(str(variant or "").split()).lower()
-                if key:
-                    titles.setdefault(key, proven[eid])
+                key_title = " ".join(str(variant or "").split()).lower()
+                if key_title:
+                    titles.setdefault(key_title, proven[eid])
     except Exception:
         titles = {}
-    _PROVEN_PC_TITLE_CACHE = titles
+    _PROVEN_PC_TITLE_CACHE = (key, titles)
     return titles
 
 
 def proven_pc_topic_views(path, meta):
-    """Return latest public views for a proven Reel Maker topic, else 0."""
+    """Return current 48-hour proven views for a Reel Maker topic, else 0."""
     meta = meta or {}
     style = str(meta.get("style") or "")
     if style and style != "pc_reelmaker_edit":
         return 0
     try:
         import reel_maker_edits
-        proven = {str(k): int(v) for k, v in (reel_maker_edits._PROVEN_VIEWS or {}).items()}
+        proven = {str(k): int(v) for k, v in reel_maker_edits.proven_topic_views().items()}
     except Exception:
         return 0
     if not proven:
@@ -847,7 +855,7 @@ def proven_pc_topic_views(path, meta):
     title = str((meta.get("snippet") or {}).get("title") or meta.get("title") or meta.get("idea") or "")
     title = " ".join(title.split()).lower()
     if title:
-        return int(_proven_pc_title_map().get(title, 0))
+        return int(_proven_pc_title_map(proven).get(title, 0))
     return 0
 
 
@@ -2161,7 +2169,13 @@ def write_age_views_report(data=None):
     return text
 
 
-def _age_entry(vid, title, publish_at, style="", source=""):
+def _pc_edit_id_from_name(fname):
+    """Return the edit id from pc_reeledit-<edit_id>-<date>-<time>-<n>.mp4."""
+    match = re.match(r"^pc_reeledit-(.+?)-\d{8}-\d{6}-\d+\.", str(fname or ""))
+    return match.group(1) if match else ""
+
+
+def _age_entry(vid, title, publish_at, style="", source="", edit_id=""):
     pub = _parse_utc(publish_at)
     if not vid or pub is None:
         return None
@@ -2175,7 +2189,7 @@ def _age_entry(vid, title, publish_at, style="", source=""):
     else:
         style_name = style_raw or _analytics_style("", title)
         type_name = analytics_type_label(style_name, title)
-    return {
+    entry = {
         "video_id": vid,
         "title": title,
         "style": style_name,
@@ -2183,6 +2197,9 @@ def _age_entry(vid, title, publish_at, style="", source=""):
         "source": source_name,
         "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
+    if edit_id:
+        entry["edit_id"] = str(edit_id)
+    return entry
 
 
 def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
@@ -2225,12 +2242,14 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
             continue
         title = str(item.get("title") or "")
         publish_at = item.get("publish_at")
+        edit_id = ""
         if vid in state_by_vid:
             fname, entry = state_by_vid[vid]
             title = title or str(entry.get("title") or "")
             publish_at = publish_at or entry.get("publish_at")
             style = _analytics_style(fname, entry.get("title") or title)
             source = AGE_VIEW_SOURCE_BOT
+            edit_id = _pc_edit_id_from_name(fname)
         else:
             # Scheduled on the channel but not uploaded by the bot: tag it as
             # manual batch so it never counts as a soccer skit or recap.
@@ -2242,6 +2261,7 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
             "publish_at": publish_at,
             "style": style,
             "source": source,
+            "edit_id": edit_id,
         }
     # Bot uploads in state.json have their video id and publish time even
     # after they go public. Recent ones count too.
@@ -2259,6 +2279,7 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
                 "publish_at": pub.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "style": _analytics_style(fname, entry.get("title")),
                 "source": AGE_VIEW_SOURCE_BOT,
+                "edit_id": _pc_edit_id_from_name(fname),
             }
     changed = False
     # Legacy entries had no source tag. Videos tracked on the channel but not
@@ -2272,6 +2293,11 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
                 if entry.get("source") != AGE_VIEW_SOURCE_BOT and not is_manual_age_entry(entry):
                     entry["source"] = AGE_VIEW_SOURCE_BOT
                     changed = True
+                fname = state_by_vid[vid][0]
+                edit_id = _pc_edit_id_from_name(fname)
+                if edit_id and entry.get("edit_id") != edit_id:
+                    entry["edit_id"] = edit_id
+                    changed = True
             elif not is_manual_age_entry(entry):
                 entry["source"] = AGE_VIEW_SOURCE_MANUAL
                 entry["style"] = AGE_VIEW_SOURCE_MANUAL
@@ -2280,7 +2306,8 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
     for vid, item in candidates.items():
         fresh = _age_entry(vid, str(item.get("title") or ""),
                            item.get("publish_at"), style=str(item.get("style") or ""),
-                           source=str(item.get("source") or ""))
+                           source=str(item.get("source") or ""),
+                           edit_id=str(item.get("edit_id") or ""))
         if fresh is None:
             continue
         existing = tracked.get(vid)
@@ -2288,7 +2315,7 @@ def update_age_view_tracking(token=None, scheduled_videos=None, now=None):
             tracked[vid] = fresh
             changed = True
             continue
-        for key in ("title", "style", "type", "source"):
+        for key in ("title", "style", "type", "source", "edit_id"):
             if fresh.get(key) and fresh.get(key) != existing.get(key):
                 existing[key] = fresh[key]
                 changed = True

@@ -166,16 +166,17 @@ The upload cap works like this:
 - The content mix stays 24 Reel Maker edits + 16 Rig Notes + 35 soccer so the daily plan and the upload cap both equal 75.
 
 Upload order in `channel._cmd_run_unlocked`:
-1. Proven Reel Maker PC topics first, highest proven public views first.
+1. Proven Reel Maker PC topics first, highest proven 48-hour views first from the dynamic list.
 2. Big-club soccer: two big clubs first (`big_big`), then one big club (`big_small`).
 3. Other PC videos.
 4. Small-club soccer last.
 
 How "proven" works:
-- Proven topic data lives in `reel_maker_edits._PROVEN_VIEWS` and `_PROVEN_TOPICS`.
-- Queue metadata now includes `edit_id`.
-- Old queue files also match by filename `pc_reeledit-<edit_id>-...mp4` or by a proven title variant.
-- Function: `channel.proven_pc_topic_views(path, meta)`.
+- There is no fixed proven list in `reel_maker_edits.py`. `reel_maker_edits.proven_topic_views()` reads `video_age_views.json` and keeps bot `pc_reelmaker_edit` entries with numeric `views_48h > 0` (manual batch entries are skipped).
+- Each video maps to its topic by `edit_id` or by the `state.json` filename `pc_reeledit-<edit_id>-<date>-<time>-<n>.mp4`. The best 48-hour sample per topic counts, and the top 24 topics are kept, sorted by 48-hour views.
+- The result is cached by file mtime and refreshes when `video_age_views.json` or `state.json` changes. `channel._age_entry` and `update_age_view_tracking` now save `edit_id` on tracked PC videos.
+- Queue metadata includes `edit_id`. Old queue files also match by filename `pc_reeledit-<edit_id>-...mp4` or by a proven title variant.
+- Functions: `reel_maker_edits.proven_topic_views()`, `channel.proven_pc_topic_views(path, meta)`.
 
 How big-club soccer works:
 - Uses `meta["research"]["match_type"]` when present.
@@ -319,7 +320,7 @@ Latest analytics context (2026-12-25 snapshot captured at 09:40 PT):
 - `channel.py`: YouTube auth, uploads, queue, schedule, duplicate checks, soccer fixture/club keys, upload priority/holds, analytics fetch and report.
 - `studio.py`: main batch flow, `cmd_batch`, `daily_target_check`, `next_idea`, `generate_one`, soccer title and research wiring, PC card planning.
 - `studio_content.py`: soccer club list/aliases, `_soccer_find_clubs`, `parse_soccer_match`, skit content and formats.
-- `reel_maker_edits.py`: 2,295 Reel Maker PC edit topics, proven views, topic weighting, title forms, phonk edit video queueing, `edit_id` in queue metadata.
+- `reel_maker_edits.py`: 2,295 Reel Maker PC edit topics, dynamic 48-hour proven topics, topic weighting, title forms, phonk edit video queueing, `edit_id` in queue metadata.
 - `reel_maker_topics.py`: generated PC topic pool and area+goal fit table.
 - `rig_notes.py`: GPU ranking cards, Rig Notes queueing and rendering.
 - `free_engine.py`: video generation engine, safety checks, ad-content regex, soccer hooks, captions, motion and thumbnail checks.
@@ -462,7 +463,7 @@ Do not render videos locally.
    - `soccer_big_club_level`
    - `set_queue_hold`, `hold_low_value_queue`, `is_upload_held`
    - `UploadLimitReached`, `_api_error`, `upload_video`
-2. Read `reel_maker_edits.py` `_PROVEN_VIEWS`, `_queue_edit`.
+2. Read `reel_maker_edits.py` `proven_topic_views()`, `_queue_edit`.
 3. Read `studio.py` `cmd_batch` around `upload_blocked`, `done_today`, `daily_upload_goal`, `slow_queue`, `waiting_cap`.
 4. Priority must be:
    - proven Reel Maker PC edits (highest public views first)
@@ -517,7 +518,7 @@ Do not render videos locally.
 Ranked ideas discussed with the user:
 1. Move more posting slots to the stronger evening hours (18:00-21:00 PT showed higher average views than 06:00/09:00).
 2. Track 24-hour and 48-hour views per video instead of judging fresh videos from one early snapshot.
-3. Automatically update proven PC topics from analytics instead of the fixed `_PROVEN_VIEWS` list.
+3. Automatically update proven PC topics from analytics instead of the fixed list (done: top 24 48-hour winners from `video_age_views.json`).
 4. Expand the soccer match/club pool for the strict 5-day club block.
 5. Rework Rig Notes titles/cards because Rig Notes averaged 0.2 views in the latest report.
 6. Add a simple title/hook A/B test and compare 48-hour views.

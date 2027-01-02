@@ -1120,38 +1120,96 @@ def _topic_strength(edit: dict) -> int:
     )
 
 
-# Public Reel Maker PC edits and their views in the latest 100-video analytics
-# (2026-12-24 snapshot). These topics get extra weight each day, and evening
-# peak slots get them first, in view order.
-_PROVEN_VIEWS = {
-    "mouse_settings_edit": 138,
-    "pc_terms_edit": 128,
-    "cheap_upgrade_edit": 94,
-    "win11_settings_edit": 69,
-    "monitor_settings_edit": 58,
-    "psu_cables_edit": 41,
-    "game_settings_edit": 40,
-    "resolution_edit": 35,
-    "laptop_edit": 32,
-    "first_boot_edit": 30,
-    "keyboard_tips_edit": 29,
-    "quiet_edit": 29,
-    "windows_speed_edit": 28,
-    "laptop_battery_edit": 24,
-    "cable_tips_edit": 18,
-    "fan_setup_edit": 17,
-    "ssd_edit": 17,
-    "pc_freeze_edit": 14,
-    "ssd_health_edit": 14,
-    "dlss_fsr_edit": 13,
-    "free_upgrade_edit": 12,
-    "virus_edit": 11,
-    "blue_screen_edit": 11,
-}
-_PROVEN_TOPICS = set(_PROVEN_VIEWS)
+# Proven PC topics are refreshed from the newest 48-hour view winners in
+# video_age_views.json (bot PC edits only, not the manual batch). Each video is
+# mapped to its topic by edit_id or by the state.json file name
+# pc_reeledit-<edit_id>-...mp4. The best 48-hour sample per topic counts, and
+# the top 24 topics get extra weight and evening peak slots first.
+AGE_VIEWS_FILE = ROOT / "video_age_views.json"
+CHANNEL_STATE_FILE = ROOT / "state.json"
+_PROVEN_TOPIC_LIMIT = 24
+_PROVEN_CACHE_KEY = None
+_PROVEN_CACHE: dict[str, int] = {}
+_EDIT_IDS = {str(e.get("id") or "") for e in EDITS}
 _PEAK_START_HOUR = 16
 _PEAK_END_HOUR = 22
 _DAILY_PICK_COUNT = 24
+
+
+def _edit_id_from_state_name(fname):
+    """Return the edit id from pc_reeledit-<edit_id>-<date>-<time>-<n>.mp4."""
+    match = re.match(r"^pc_reeledit-(.+?)-\d{8}-\d{6}-\d+\.", str(fname or ""))
+    return match.group(1) if match else ""
+
+
+def _state_edit_ids(path):
+    """Map video_id -> edit_id from the saved channel schedule file names."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {}
+    for fname, entry in (data.get("scheduled") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        vid = str(entry.get("video_id") or "").strip()
+        eid = _edit_id_from_state_name(fname)
+        if vid and eid:
+            out[vid] = eid
+    return out
+
+
+def _proven_file_stamp(path):
+    p = Path(path)
+    try:
+        return (str(p), p.stat().st_mtime_ns)
+    except OSError:
+        return (str(p), None)
+
+
+def proven_topic_views(age_views_path=None, state_path=None) -> dict[str, int]:
+    """Return the current proven Reel Maker topics from 48-hour views."""
+    global _PROVEN_CACHE_KEY, _PROVEN_CACHE
+    views_path = Path(age_views_path) if age_views_path else AGE_VIEWS_FILE
+    st_path = Path(state_path) if state_path else CHANNEL_STATE_FILE
+    key = (_proven_file_stamp(views_path), _proven_file_stamp(st_path))
+    if key == _PROVEN_CACHE_KEY:
+        return dict(_PROVEN_CACHE)
+    state_ids = _state_edit_ids(st_path)
+    try:
+        data = json.loads(views_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        data = {}
+    videos = data.get("videos") if isinstance(data, dict) else {}
+    best: dict[str, int] = {}
+    for vid, entry in (videos or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        if str(entry.get("type") or "") != "pc_reelmaker_edit":
+            continue
+        if str(entry.get("source") or "") == "manual_batch":
+            continue
+        value = entry.get("views_48h")
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+            continue
+        eid = str(entry.get("edit_id") or "").strip() or state_ids.get(str(vid), "")
+        if not eid or eid not in _EDIT_IDS:
+            continue
+        views = int(value)
+        if views > best.get(eid, -1):
+            best[eid] = views
+    ranked = sorted(best.items(), key=lambda item: (-item[1], item[0]))
+    out = dict(ranked[:_PROVEN_TOPIC_LIMIT])
+    _PROVEN_CACHE_KEY = key
+    _PROVEN_CACHE = out
+    return dict(out)
+
+
+def proven_topics() -> set[str]:
+    """Set of the current proven Reel Maker topic ids."""
+    return set(proven_topic_views())
 
 
 def _is_peak_slot(slot=None) -> bool:
@@ -1159,10 +1217,12 @@ def _is_peak_slot(slot=None) -> bool:
     return slot is not None and _PEAK_START_HOUR <= int(slot.hour) < _PEAK_END_HOUR
 
 
-def _topic_weight(edit: dict) -> float:
-    """Weight for the daily seeded pick. Proven analytics winners lead."""
+def _topic_weight(edit: dict, proven=None) -> float:
+    """Weight for the daily seeded pick. Proven 48h winners lead."""
     eid = str(edit.get("id") or "")
-    if eid in _PROVEN_TOPICS:
+    if proven is None:
+        proven = proven_topic_views()
+    if eid in proven:
         return 150.0
     if not eid.startswith("gen_"):
         return 80.0
@@ -1185,12 +1245,13 @@ def _daily_edits(day_ord: int) -> list[dict]:
     rnd = random.Random(f"masteryt-pc-edits-{day_ord}")
     strong: list[tuple[float, dict]] = []
     weak: list[dict] = []
+    proven = proven_topic_views()
     for edit in EDITS:
         strength = _topic_strength(edit)
         if strength < _STRONG_TOPIC_MIN:
             weak.append(edit)
             continue
-        weight = max(1.0, _topic_weight(edit))
+        weight = max(1.0, _topic_weight(edit, proven))
         key = rnd.random() ** (1.0 / weight)
         strong.append((key, edit))
     strong.sort(key=lambda item: item[0], reverse=True)
@@ -1219,14 +1280,15 @@ def _ordered_edits_for_slot(order: list[dict], slot=None) -> list[dict]:
     """
     if slot is None or not order:
         return order
+    proven = proven_topic_views()
     top = order[:_DAILY_PICK_COUNT]
-    proven_today = [e for e in top if str(e.get("id") or "") in _PROVEN_TOPICS]
-    proven_today.sort(key=lambda e: -int(_PROVEN_VIEWS.get(str(e.get("id") or ""), 0)))
+    proven_today = [e for e in top if str(e.get("id") or "") in proven]
+    proven_today.sort(key=lambda e: -int(proven.get(str(e.get("id") or ""), 0)))
     if _is_peak_slot(slot):
         first_ids = {str(e.get("id") or "") for e in proven_today}
         return proven_today + [e for e in order if str(e.get("id") or "") not in first_ids]
-    off_peak = [e for e in order if str(e.get("id") or "") not in _PROVEN_TOPICS]
-    proven_rest = [e for e in order if str(e.get("id") or "") in _PROVEN_TOPICS]
+    off_peak = [e for e in order if str(e.get("id") or "") not in proven]
+    proven_rest = [e for e in order if str(e.get("id") or "") in proven]
     return off_peak + proven_rest
 
 
