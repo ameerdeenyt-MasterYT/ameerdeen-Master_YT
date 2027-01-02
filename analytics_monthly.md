@@ -9,6 +9,7 @@ Daily Change is the latest-100 views minus the day before.
 | Date | Videos Posted | Latest 100 Views | Daily Change | Average Views | Public | Scheduled |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027-01-01 | 0 | 276 | +154 | 2.8 | 100 | 0 |
+| 2027-01-02 | 0 | 472 | +196 | 4.7 | 100 | 0 |
 
 ## 2026-12
 
