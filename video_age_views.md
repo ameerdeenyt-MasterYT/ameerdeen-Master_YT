@@ -1,6 +1,6 @@
 # Views at 24 Hours and 48 Hours by Video Type
 
-Updated: 2027-01-02T03:28:44Z (UTC)
+Updated: 2027-01-02T03:51:29Z (UTC)
 
 Each video is sampled once after it goes public: the 24-hour sample is taken between 24 and 30 hours after publish, and the 48-hour sample between 48 and 54 hours after publish. The table shows the real view count at that age, so fresh videos are judged fairly. Soccer videos are split into skits and recaps. Manual-batch videos (scheduled outside the bot) are tagged `manual_batch`, shown as Other (manual batch), and left out of all type averages.
 
@@ -10,16 +10,16 @@ Tracked videos stay in the file for 7 days after publish. Do not change content 
 
 | Type | Tracked videos | 24h samples | Views at 24h | Avg at 24h | 48h samples | Views at 48h | Avg at 48h |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| PC edits (Reel Maker) | 108 | 61 | 558 | 9.1 | 48 | 713 | 14.9 |
+| PC edits (Reel Maker) | 108 | 63 | 569 | 9.0 | 50 | 731 | 14.6 |
 | Rig Notes | 63 | 39 | 140 | 3.6 | 25 | 161 | 6.4 |
-| Soccer skits | 46 | 41 | 79 | 1.9 | 34 | 102 | 3.0 |
+| Soccer skits | 46 | 41 | 79 | 1.9 | 36 | 120 | 3.3 |
 | Soccer recaps | 9 | 9 | 26 | 2.9 | 6 | 21 | 3.5 |
 
-Manual-batch videos are tagged `manual_batch` and left out of all type averages: 107 tracked, 15 sampled at 24h, 8 sampled at 48h.
+Manual-batch videos are tagged `manual_batch` and left out of all type averages: 107 tracked, 16 sampled at 24h, 9 sampled at 48h.
 
 ## Soccer skits vs recaps
 
-- Soccer skits: 41 video(s) sampled at 24h, average 1.9 views; 34 video(s) sampled at 48h, average 3.0 views.
+- Soccer skits: 41 video(s) sampled at 24h, average 1.9 views; 36 video(s) sampled at 48h, average 3.3 views.
 - Soccer recaps: 9 video(s) sampled at 24h, average 2.9 views; 6 video(s) sampled at 48h, average 3.5 views.
 
 ## Recent tracked videos (newest first)
